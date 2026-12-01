@@ -59,8 +59,11 @@ img{display:block;max-width:100%}
 .hero h1 .l{display:block}
 .hero h1 .where{display:block;margin-top:12px;font-size:24px;line-height:1.3;font-weight:400}
 .hero .lead{font-size:18px;line-height:1.5;color:var(--ink2);max-width:560px}
+.hero .lead .l{display:block}
 .facts{margin-top:16px;font-size:14px;color:var(--ink2)}
 .facts span+span::before{content:"·";margin:0 8px;color:var(--mut)}
+.facts span{white-space:nowrap}
+.facts.lic{margin-top:6px;color:var(--ink);font-weight:500}
 .dirlinks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 .pc{background:var(--card);border-radius:8px;padding:24px}
 .pc h2{font-size:22px;line-height:1.25}
@@ -106,6 +109,7 @@ section.s+section.s{padding-top:0}
 .dir h3 a{text-decoration:none}
 .dir .pr{font-size:20px;font-weight:600;margin-top:8px}
 .dir ul{list-style:none;margin:12px 0 20px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.dir .lic{margin:-6px 0 20px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.4;font-weight:500;color:var(--ink)}
 .dir .btn{margin-top:auto}
 @media (max-width:900px){.dirs{grid-template-columns:1fr;gap:12px}.dir .ph{aspect-ratio:16/9}.dir .body{padding:20px}.dir .pr{font-size:18px}}
 .season{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:32px;padding:20px 24px}
@@ -124,8 +128,13 @@ section.s+section.s{padding-top:0}
 .tbl .name a:hover{color:var(--a-text)}
 .tbl .name small,.tbl .pr small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
 .tbl .pr{font-size:17px;font-weight:600;text-align:right}
+.tbl .tr.veh{grid-template-columns:132px 1fr auto}
+.mini{display:flex;align-items:flex-end;justify-content:center;height:46px}
+.mini svg{display:block;width:auto;flex:none}
+.mini .det,.mini text{display:none}
 .tbl .foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 24px 20px;font-size:14px;color:var(--ink2)}
 @media (max-width:900px){.tbl h3{font-size:20px;padding:20px 20px 14px}.tbl .th,.tbl .tr{padding-inline:20px}.tbl .tr{min-height:52px}.tbl .pr{font-size:16px}.tbl .foot{padding:14px 20px 18px}}
+@media (max-width:560px){.tbl .tr.veh{grid-template-columns:100px 1fr auto;gap:12px}.mini{height:35px}.mini svg{zoom:.76}}
 
 /* why: yard photo + 2×2 facts */
 .why{display:grid;grid-template-columns:5fr 7fr;gap:20px}

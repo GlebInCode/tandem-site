@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
 import { pricesDate, heroGroups, materials, vehicles } from '../data/prices';
 import { towns } from '../data/towns';
+import { mini } from '../data/drawings';
 
 const M = '/nerudnye-materialy/', V = '/vyvoz-musora/', H = '/utilizaciya-opasnyh-othodov/';
 const steps = [
@@ -22,20 +23,21 @@ const works = [
   ['work-red-sand.jpg', 'Доставка материала самосвалом'],
 ];
 ---
-<Base title="ТАНДЕМ — нерудные материалы с доставкой, вывоз мусора и утилизация отходов в Москве и МО" description="Щебень, песок, ПГС с доставкой, вывоз мусора контейнерами и самосвалами, утилизация отходов 3–5 класса. Своя техника, работаем 24/7.">
+<Base title="ТАНДЕМ — нерудные материалы с доставкой, вывоз мусора и утилизация опасных отходов в Москве и МО" description="Щебень, песок, ПГС с доставкой, вывоз мусора контейнерами и самосвалами, утилизация опасных отходов 3–5 класса по лицензии. Своя техника, работаем 24/7.">
 <main id="top">
 <section class="hero"><div class="in">
   <div class="text">
-    <h1><span class="l">Нерудные материалы</span> <span class="l">Вывоз мусора</span> <span class="l">Утилизация отходов</span> <span class="where">в Москве и Московской области</span></h1>
-    <p class="lead">Обеспечиваем стройки материалами, вывозим мусор и грунт, утилизируем промышленные отходы.</p>
-    <p class="facts"><span>Своя техника</span><span>Работаем 24/7</span><span>Договор и закрывающие документы</span></p>
+    <h1><span class="l">Нерудные материалы</span> <span class="l">Вывоз мусора</span> <span class="l">Утилизация опасных&nbsp;отходов</span> <span class="where">в Москве и Московской области</span></h1>
+    <p class="lead"><span class="l">Обеспечиваем стройки материалами,</span> <span class="l">вывозим мусор и&nbsp;грунт,</span> <span class="l">утилизируем опасные и&nbsp;промышленные&nbsp;отходы.</span></p>
+    <p class="facts"><span>Своя техника</span><span>Работаем 24/7</span><span>Договор и&nbsp;закрывающие документы</span></p>
+    <p class="facts lic">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию отходов</p>
   </div>
   <div class="act">
     <a class="btn p" href="#zayavka">Оставить заявку</a>
     <ul class="dirlinks">
       <li><a class="more" href={u(M)}>Каталог материалов →</a></li>
       <li><a class="more" href={u(V)}>Вывоз мусора →</a></li>
-      <li><a class="more" href={u(H)}>Утилизация отходов →</a></li>
+      <li><a class="more" href={u(H)}>Утилизация опасных отходов →</a></li>
     </ul>
   </div>
   <div class="prices"><div class="pc">
@@ -45,7 +47,7 @@ const works = [
       <h3>{g.title}</h3>
       <ul>{g.rows.map(r => <li><a href={u(r.href!)}>{r.name}</a><b class="n">{r.price}</b></li>)}</ul>
     </>))}
-    <div class="foot"><span>Утилизация 3–5 класса — по заявке</span><a class="more" href="#ceny">Все цены →</a></div>
+    <div class="foot"><span>Опасные отходы 3–5 класса — по&nbsp;заявке</span><a class="more" href="#ceny">Все цены →</a></div>
   </div></div>
 </div></section>
 
@@ -71,8 +73,9 @@ const works = [
       <div class="body">
         <h3><a href={u(V)}>Вывоз мусора и грунта</a></h3><span class="pr n">от 8 000 ₽</span>
         <ul>
-          <li><a class="ln" href={u(V + 'gazel/')}>Газель</a>, самосвалы 20 и 30 м³</li>
-          <li><a class="ln" href={u(V + 'kontejner-8-m3/')}>Контейнер 8 м³</a>, <a class="ln" href={u(V + 'kontejner-20-27-m3/')}>контейнеры 20 и 27 м³</a></li>
+          <li><a class="ln" href={u(V + 'gazel/')}>Газель</a> до 12 м³</li>
+          <li><a class="ln" href={u(V + 'kontejner-8-m3/')}>Контейнеры</a> 9, <a class="ln" href={u(V + 'kontejner-20-27-m3/')}>20 и 27 м³</a></li>
+          <li>Самосвалы 20 и 30 м³</li>
           <li><a class="ln" href={u('/vyvoz-grunta/')}>Вывоз грунта</a> — от 900 ₽ за м³</li>
           <li><a class="ln" href={u('/vyvoz-snega/')}>Вывоз снега</a></li>
         </ul>
@@ -82,13 +85,14 @@ const works = [
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-ibc-site.jpg')} alt="Еврокубы с отходами на площадке" loading="lazy"></div>
       <div class="body">
-        <h3><a href={u(H)}>Утилизация отходов</a></h3><span class="pr">3–5 класс опасности</span>
+        <h3><a href={u(H)}>Утилизация опасных&nbsp;отходов</a></h3><span class="pr">3–5 класс опасности</span>
         <ul>
           <li><a class="ln" href={u(H + 'promyshlennye-othody/')}>Промышленные отходы</a></li>
           <li>Отходы <a class="ln" href={u(H + '3-klass/')}>3 класса</a>, <a class="ln" href={u(H + '4-klass/')}>4 класса</a>, <a class="ln" href={u(H + '5-klass/')}>5 класса</a></li>
           <li><a class="ln" href={u(H + 'zachistka-rezervuarov/')}>Зачистка резервуаров</a></li>
-          <li>Нефтешламы, кислоты, лакокрасочные — по лицензии</li>
+          <li>Нефтешламы, кислоты, лакокрасочные</li>
         </ul>
+        <p class="lic">Лицензия на транспортировку и&nbsp;утилизацию отходов <span class="todo">№</span></p>
         <a class="btn soft" href={u(H)}>Подробнее</a>
       </div>
     </article>
@@ -112,7 +116,7 @@ const works = [
     <div class="card tbl">
       <h3>Вывоз мусора</h3>
       <div class="th"><span>Машина</span><span>от, ₽ за рейс</span></div>
-      {vehicles.map(r => <div class="tr"><span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
+      {vehicles.map(r => <div class="tr veh">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
       <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <span class="todo">цена по машинам</span>. Подземный паркинг +5 000 ₽</span></div>
     </div>
   </div>
@@ -126,7 +130,7 @@ const works = [
     <div class="tiles">
       <div class="card"><span class="num">24/7</span><b>Круглосуточно</b><p>Принимаем заявки и выезжаем в выходные и праздники.</p></div>
       <div class="card"><span class="num todo">N</span><b>Машин в парке</b><p>Самосвалы, контейнеровозы, погрузчики.</p></div>
-      <div class="card"><span class="num">3–5</span><b>Класс отходов по лицензии</b><p>Обращение с опасными отходами, грунт. <span class="todo">№ лицензии</span></p></div>
+      <div class="card"><span class="num">3–5</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация опасных отходов 3–5 класса. <span class="todo">№ лицензии</span></p></div>
       <div class="card"><span class="num">1</span><b>Договор на всё</b><p>Талоны и утилизационные акты для отчётности.</p></div>
     </div>
   </div>
@@ -143,7 +147,7 @@ const works = [
 <section class="s"><div class="in">
   <div class="card how">
     <h2><span class="or">Как</span> мы работаем</h2>
-    <p>Один подрядчик на материалы, вывоз и утилизацию — один договор и один менеджер.</p>
+    <p>Один подрядчик на материалы, вывоз мусора и утилизацию опасных отходов — один договор и один менеджер.</p>
     <ol class="steps">
       {steps.map(([t, d], i) => (
         <li><b>{t}</b><span>{d}</span>{i < steps.length - 1 && <svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}</li>
@@ -179,7 +183,7 @@ const works = [
     <form id="f" novalidate>
       <label>Телефон<input type="tel" autocomplete="tel" placeholder="+7" required></label>
       <label>Имя <i>— необязательно</i><input autocomplete="name"></label>
-      <label class="wide">Услуга<select><option>Нерудные материалы</option><option>Вывоз мусора</option><option>Вывоз грунта</option><option>Вывоз снега</option><option>Утилизация отходов</option></select></label>
+      <label class="wide">Услуга<select><option>Нерудные материалы</option><option>Вывоз мусора</option><option>Вывоз грунта</option><option>Вывоз снега</option><option>Утилизация опасных отходов</option></select></label>
       <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea></textarea></label>
       <button class="btn p" type="submit">Оставить заявку</button>
       <small id="f-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>. Пробная версия: заявка пока не отправляется.</small>
