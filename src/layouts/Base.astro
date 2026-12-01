@@ -1,10 +1,9 @@
 ---
-// Shared page shell: head, header, footer and the phone dock. Visual rules: docs/site/design-system.md.
+// Shared page shell: head, header (phone first, then messengers), footer, phone bar.
+// Visual rules: docs/site/design-system.md (D-42).
 import '@fontsource/golos-text/400.css';
 import '@fontsource/golos-text/500.css';
 import '@fontsource/golos-text/600.css';
-import '@fontsource/golos-text/700.css';
-import '@fontsource/golos-text/800.css';
 import '../styles/global.css';
 import { company, indexable, u } from '../data/site';
 
@@ -12,11 +11,14 @@ interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
-  { href: '/nerudnye-materialy/', text: 'Материалы' },
+  { href: '/nerudnye-materialy/', text: 'Нерудные материалы' },
   { href: '/vyvoz-musora/', text: 'Вывоз мусора' },
   { href: '/utilizaciya-opasnyh-othodov/', text: 'Утилизация' },
   { href: '/obekty/', text: 'Объекты', opt: true },
   { href: '/kontakty/', text: 'Контакты' },
+];
+const messengers = [
+  { name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max' }, { name: 'WhatsApp', icon: 'wa' },
 ];
 ---
 <!doctype html>
@@ -29,28 +31,26 @@ const nav = [
   {indexable ? <link rel="canonical" href={canonical.href}> : <meta name="robots" content="noindex,nofollow">}
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 19.5l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 4L3 11l6 2.5L19 7l-8 8 .5 5 3-3.5L19 19z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></symbol>
-</svg>
-
 <header class="hdr"><div class="in">
-  <a class="logo" href={u('/')}>ТАНДЕМ<b>.</b></a>
+  <a class="logo" href={u('/')}><img src={u('/img/brand/logo-dark.svg')} alt="ТАНДЕМ — комплексные решения" width="155" height="49"></a>
   <nav aria-label="Разделы">{nav.map(n => <a class={n.opt ? 'opt' : undefined} href={u(n.href)}>{n.text}</a>)}</nav>
   <div class="right">
     <a class="tel n" href={company.phoneHref}>{company.phone}<small>{company.hours}</small></a>
-    <div class="msgr"><a href={u('/kontakty/')} aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-chat"/></svg></a><a href={u('/kontakty/')} aria-label="Telegram"><svg width="24" height="24"><use href="#i-send"/></svg></a></div>
+    <div class="msg">{messengers.map(m => <a href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
+    <button class="burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
   </div>
-  <button class="menu" type="button"><svg width="18" height="18" aria-hidden="true"><use href="#i-menu"/></svg>Меню</button>
 </div></header>
 
 <slot />
 
-<footer id="kontakty"><div class="in">
-  <div class="cols">
-    <div><a class="logo" href={u('/')}>ТАНДЕМ<b>.</b></a></div>
+<footer id="kontakty">
+  <div class="in cols">
+    <div>
+      <a class="logo" href={u('/')}><img src={u('/img/brand/logo-dark.svg')} alt="ТАНДЕМ — комплексные решения" width="155" height="49"></a>
+      <a class="big n" href={company.phoneHref}>{company.phone}</a>
+      <span class="hrs">Круглосуточно, без выходных</span>
+      <div class="msg">{messengers.map(m => <a href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
+    </div>
     <div><h4>Услуги</h4><ul>
       <li><a href={u('/nerudnye-materialy/')}>Нерудные материалы</a></li>
       <li><a href={u('/vyvoz-musora/')}>Вывоз мусора</a></li>
@@ -64,16 +64,11 @@ const nav = [
       <li><a href={u('/dostavka/')}>Доставка</a></li>
       <li><a href={u('/kontakty/')}>Контакты</a></li>
     </ul></div>
-    <div><h4>Связаться</h4><ul>
-      <li class="n"><a href={company.phoneHref}><b>{company.phone}</b></a></li>
-      <li>WhatsApp · Telegram · MAX</li>
-      <li>Круглосуточно</li>
-      <li><span class="todo">{company.address}</span></li>
-    </ul></div>
+    <div><h4>Адрес</h4><ul><li><span class="todo">{company.address}</span></li><li><span class="todo">Карта</span></li></ul></div>
   </div>
-  <div class="legal"><span class="todo">{company.legal}</span><span>Политика конфиденциальности</span></div>
-</div></footer>
+  <div class="legal"><div class="in"><span class="todo">{company.legal}</span><a class="ln" href={u('/privacy/')}>Политика конфиденциальности</a><span>ТАНДЕМ © 2026</span></div></div>
+</footer>
 
-<div class="dock"><a class="call" href={company.phoneHref}><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a><a class="ic" href={u('/kontakty/')} aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-chat"/></svg></a><a class="ic" href={u('/kontakty/')} aria-label="Telegram"><svg width="24" height="24"><use href="#i-send"/></svg></a></div>
+<div class="dock"><a class="call" href={company.phoneHref}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>Позвонить</a>{messengers.map(m => <a class="ic" href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
 </body>
 </html>

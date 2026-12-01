@@ -1,8 +1,0 @@
----
-// Inlines a line drawing from src/drawings/ by name, so its lines stay crisp and inherit page styles.
-const files = import.meta.glob('../drawings/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const { name } = Astro.props as { name: string };
-const svg = files[`../drawings/${name}.svg`];
-if (!svg) throw new Error(`Drawing not found: ${name}`);
----
-<Fragment set:html={svg} />
