@@ -335,8 +335,9 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
    the whole row is a button with the word «Заказать», unit under the price, tags as plain grey text */
 .pl-jump{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 8px;font-size:16px}
 .pl-sec{font-size:22px;font-weight:500;margin:40px 0 16px;scroll-margin-top:88px}
-.pl-grid{columns:2;column-gap:20px}
-.pl{break-inside:avoid;margin:0 0 20px;padding-bottom:8px;scroll-margin-top:88px}
+.pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.pl-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.pl{padding-bottom:8px;scroll-margin-top:88px}
 .pl-head{display:flex;gap:16px;align-items:flex-start;padding:24px 24px 16px}
 .pl-ttl{flex:1;min-width:0}
 .pl-ph{flex:none;width:128px;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--page)}
@@ -361,13 +362,14 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .pl-go{display:flex;align-items:center;justify-content:center;height:36px;border-radius:4px;background:var(--page);font:600 14px var(--f)}
 .pl-r:hover .pl-go,.pl-r:focus-visible .pl-go{background:var(--a);color:#fff}
 @media (max-width:900px){
-  .pl-grid{columns:1}
-  .pl{max-width:640px;margin-bottom:12px}
+  .pl-grid{grid-template-columns:minmax(0,1fr);gap:12px;max-width:640px}
+  .pl-col{gap:12px}
   .pl-head{padding:20px 20px 12px}.pl-head h4{font-size:20px}
   .pl-r{padding-inline:20px}
 }
 @media (max-width:560px){
-  .pl{max-width:none;scroll-margin-top:76px}.pl-sec{scroll-margin-top:76px}
+  .pl-grid{max-width:none}
+  .pl{scroll-margin-top:76px}.pl-sec{scroll-margin-top:76px}
   .pl-head{gap:12px;padding:16px 16px 12px}
   .pl-ph{width:80px}
   .pl-use{font-size:14px}
