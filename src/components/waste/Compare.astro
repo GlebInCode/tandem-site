@@ -4,7 +4,7 @@
 import { u } from '../../data/site';
 import { mini } from '../../data/drawings';
 import { wasteWays, type WasteWayId } from '../../data/waste';
-interface Props { title: string; sub?: string; current: WasteWayId; when?: Partial<Record<WasteWayId, string>> }
+interface Props { title: string; sub?: string; current?: WasteWayId; when?: Partial<Record<WasteWayId, string>> }
 const { title, sub, current, when = {} } = Astro.props;
 const [first, ...rest] = title.split(' ');
 ---

@@ -43,6 +43,9 @@ export const wasteDrafts = {
   container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: 'до 12 т', tonnesNum: 12, extraDay: 'от 1 000 ₽ в сутки' },
   bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуск в ЦАО',
     heavy: 'по цене рейса, если не тяжелее допустимого веса' },
+  // Apartment page (brief iz-kvartiry.md §6, §9): carrying out, lift, packing, clutter; market norm until the client answers.
+  flat: { lift: 'защищаем лифт и пол плёнкой, подметаем за собой', pack: 'соберём россыпь в мешки', packPrice: 'от 150 ₽ за мешок',
+    clutter: 'ценное и документы отложим по вашему списку' },
 } as const;
 
 // Bulk density of heavy construction waste (бетон, кирпич, бой), т/м³ — market rule, brief §6.6.

@@ -37,7 +37,7 @@ const bags = bagsPerM3.map(n => n * S.gazel);                                   
 const r5 = (n: number) => Math.round(n / 5) * 5;
 const heavy = [r5(D.tonnesKg / heavyBagKg[1]), r5(D.tonnesKg / heavyBagKg[0])]; // heavy bags: weight limit first
 const tripsDump = Math.ceil(S.dump30 / S.gazel);                                // Gazelles in one 30 m³ dump truck
-const loaders = `${V}s-gruzchikami/`, flat = `${V}iz-kvartiry/`, bulky = `${V}krupnogabaritnyj/`, parking = `${V}iz-parkinga/`;
+const loaders = wasteHref.loaders, flat = wasteHref.flat, bulky = wasteHref.furniture, parking = `${V}iz-parkinga/`;
 
 // Cost examples (D-50): typical volumes, marked as estimates on the page.
 const examples = [
@@ -196,7 +196,7 @@ const schema = [
   { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Для стройки и демонтажа — от ${rub(P.container20)} ₽.` },
   { name: 'С грузчиками', href: loaders, text: 'Бригада грузчиков для больших объёмов.' },
   { name: 'Из квартиры', href: flat, text: 'Мешки, мебель и хлам с любого этажа.' },
-  { name: 'Крупногабаритный мусор', href: bulky, text: 'Мебель, техника, сантехника.' },
+  { name: 'Старая мебель', href: bulky, text: 'Шкафы, диваны, техника, сантехника.' },
   { name: 'Из подземного паркинга', href: parking, text: `Машина под низкий въезд — +${rub(P.parking)} ₽ к рейсу.` },
 ]} />
 
