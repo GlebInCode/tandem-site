@@ -115,7 +115,7 @@ const others = [
     { name: 'Адрес в области', gap: 'waste-oblast' },
     { name: 'Оплата для юрлиц', gap: 'waste-vat' },
   ]}>
-  Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Цена от {rub(P[id])}&nbsp;₽ <Gap id="bigcont-price">актуальна на сегодня</Gap>.
+  Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Грузить некому — <a class="ln" href={u(wasteHref.loaders)}>бригада грузчиков</a>. Цена от {rub(P[id])}&nbsp;₽ <Gap id="bigcont-price">актуальна на сегодня</Gap>.
 </PriceRows>
 
 <InfoTiles id="dlya-rabot" title={c.jobs.title} sub={c.jobs.sub} items={c.jobs.items} cols={c.jobs.items.length}>

@@ -46,6 +46,10 @@ export const wasteDrafts = {
   // Apartment page (brief iz-kvartiry.md §6, §9): carrying out, lift, packing, clutter; market norm until the client answers.
   flat: { lift: 'защищаем лифт и пол плёнкой, подметаем за собой', pack: 'соберём россыпь в мешки', packPrice: 'от 150 ₽ за мешок',
     clutter: 'ценное и документы отложим по вашему списку' },
+  // Loaders page (brief s-gruzchikami.md §6, §9): crew, hourly, scope; market norm until the client answers.
+  loaders: { crew: 'бригада из 2 грузчиков, на большие объёмы — 3–4', hour: 'от 600 ₽ в час за грузчика, минимум 2 часа',
+    dismantle: 'разберём шкафы и кровати своим инструментом', office: 'вечером и в выходные, чтобы не мешать работе',
+    places: 'офисы, склады, подвалы, чердаки, гаражи' },
 } as const;
 
 // Bulk density of heavy construction waste (бетон, кирпич, бой), т/м³ — market rule, brief §6.6.
