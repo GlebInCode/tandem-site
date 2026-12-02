@@ -1,0 +1,24 @@
+---
+// Tiles block for waste-type pages: «Где поставить», «Документы и оплата» and similar. A tile text can end with a
+// client gap (draft shown in yellow). Optional id for anchors, cols = tiles per row on desktop (2–4).
+import Gap from '../Gap.astro';
+import type { GapId } from '../../data/gaps';
+export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?: string };
+interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string }
+const { title, sub, items, cols = 3, id } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s" id={id}><div class="in">
+  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
+  <div class="grid" style={`--c:${cols}`}>
+    {items.map(it => (
+      <div class="card tile">
+        {it.k && <span class="k">{it.k}</span>}
+        <b>{it.t}</b>
+        <p>{it.p}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>
+      </div>
+    ))}
+  </div>
+  <slot />
+</div></section>

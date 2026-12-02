@@ -164,7 +164,7 @@ section.s+section.s{padding-top:0}
 /* works */
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .works figure{margin:0;overflow:hidden}
-.works img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.works img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .works figcaption{padding:14px 20px 16px;font-size:15px}
 @media (max-width:900px){.works{grid-template-columns:1fr;gap:12px}.works figcaption{padding:12px 16px 14px}}
 
@@ -315,7 +315,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .gaps-list li{padding-left:4px}
 .gaps-list code{font-size:13px;color:var(--mut)}
 .xlinks i{font-style:normal;font-weight:600;margin-top:6px}
-.xlinks.ways{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xlinks.ways{grid-template-columns:repeat(3,minmax(0,1fr))}
 .xlinks.ways a{align-content:start}
 @media (max-width:1100px){.xlinks.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.xlinks.ways{grid-template-columns:1fr}}
@@ -405,3 +405,57 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .pc ul.cats a:hover .nm{color:var(--a-text);border-bottom-color:var(--a-text)}
 .pc ul.cats b{font-size:17px;font-weight:600}
 @media (max-width:900px){.pc ul.cats a{min-height:48px}.pc ul.cats b{font-size:16px}}
+
+/* ---------- waste-type template (docs/pages/waste-type.md, components/waste/) ---------- */
+/* specs: drawing + rows + photo */
+.specs{display:grid;grid-template-columns:5fr 4fr 4fr;gap:20px;align-items:stretch}
+.specs figure{margin:0;display:flex;flex-direction:column;overflow:hidden}
+.spec-draw .dr{flex:1;display:flex;align-items:center;padding:32px 28px 8px}
+.spec-draw .dr svg{display:block;max-height:220px}
+.spec-draw .det{stroke:#9a9a9a}
+.specs figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+.spec-rows{padding:8px 24px 20px}
+.spec-rows dl{margin:0}
+.spec-rows dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec-rows dt{color:var(--ink2);font-size:15px}
+.spec-rows dd{margin:0;font-weight:600;text-align:right}
+.spec-note{margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.spec-note b{color:var(--ink);font-weight:600}
+.spec-photo img{flex:1;width:100%;min-height:0;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:1100px){.specs{grid-template-columns:1fr 1fr}.spec-photo{grid-column:1/-1}.spec-photo img{aspect-ratio:16/9}}
+@media (max-width:760px){.specs{grid-template-columns:minmax(0,1fr);gap:12px}.spec-draw .dr{padding:24px 16px 4px}.spec-rows{padding:4px 20px 18px}.spec-photo img{aspect-ratio:4/3}}
+
+/* price rows: name + note left, price right; first row is the main price */
+.prow .tr.main .name{font-size:18px}
+.prow .tr.main .pr{font-size:20px}
+.prow .pr{font-weight:500;font-size:16px}
+.prow .tr.main .pr{font-weight:600}
+.prow .foot{align-items:center}
+.prow .foot>span{max-width:640px}
+@media (max-width:560px){.prow .foot .btn{width:100%}}
+
+/* compare ways: drawing, name, when, price */
+.cmp .th,.cmp .tr.veh{grid-template-columns:132px 210px minmax(0,1fr) 110px}
+.cmp .why-txt{max-width:none}
+.cmp .tr.cur{background:var(--a-soft)}
+.cmp .tr.cur .name small{color:var(--a-text)}
+@media (max-width:900px){.cmp .th{display:none}.cmp .tr.veh{grid-template-columns:100px minmax(0,1fr) auto;row-gap:4px;padding-block:14px}.cmp .why-txt{grid-column:2/-1;font-size:14px}}
+@media (max-width:560px){.cmp .tr.veh{grid-template-columns:76px minmax(0,1fr) auto;gap:4px 12px}.cmp .mini svg{zoom:.6}.cmp .why-txt{grid-column:1/-1}}
+
+/* можно / нельзя */
+.acc.ok b::before,.acc.no b::before{display:inline-block;width:22px;font-weight:600}
+.acc.ok b::before{content:"✓";color:#2f7a3b}
+.acc.no b::before{content:"✕";color:var(--a-text)}
+
+/* cost examples */
+.ex .tile{display:flex;flex-direction:column}
+.ex ol{list-style:none;margin:12px 0 0;padding:0;margin-top:auto}
+.ex b+ol{margin-top:12px}
+.ex li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ex li span{color:var(--ink2)}
+.ex li b{display:inline;font-size:15px;font-weight:600;margin:0;text-align:right}
+.ex li.tot b{font-size:18px}
+.ex-note{margin-top:16px;font-size:14px;color:var(--mut);max-width:760px}
+.facts:not(.lic) span span::before,.facts span span::before{content:none;display:none}
+@media (max-width:900px){.cmp .tr.veh .pr{grid-row:1;grid-column:3}}
+@media (max-width:560px){.prow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}.prow .pr{text-align:left}.prow .th span+span{display:none}}

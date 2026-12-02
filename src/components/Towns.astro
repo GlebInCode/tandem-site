@@ -1,0 +1,16 @@
+---
+// Town links block (docs/market/cities.md). Town pages are not built yet: links open the 404 «в работе».
+import { u } from '../data/site';
+import { towns as wasteTowns } from '../data/towns';
+interface Props { title: string; sub?: string; towns?: { name: string; href: string }[] }
+const { title, sub = 'Работаем по Москве и всей области. Для городов ниже — отдельные страницы с ценами и сроками.', towns = wasteTowns } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s"><div class="in">
+  <div class="card geo">
+    <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+    <p class="sub">{sub}</p>
+    <ul class="towns">{towns.map(t => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
+    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем.</p>
+  </div>
+</div></section>

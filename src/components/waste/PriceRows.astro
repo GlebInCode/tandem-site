@@ -1,0 +1,27 @@
+---
+// Waste-type block 3 «Цена»: what the trip includes and what is extra. The first row is the main price (button
+// «Заказать» opens OrderDialog); other rows may be client gaps with a market draft. Slot: the table foot.
+import Gap from '../Gap.astro';
+import type { GapId } from '../../data/gaps';
+export type PriceRow = { name: string; note?: string; price?: string; gap?: GapId; draft?: string };
+interface Props { title: string; sub?: string; rows: PriceRow[]; order: { title: string; price: string } }
+const { title, sub, rows, order } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s" id="ceny"><div class="in">
+  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  {sub && <p class="sub">{sub}</p>}
+  <div class="card tbl prow">
+    <div class="th"><span>Что входит</span><span>Цена</span></div>
+    {rows.map((r, i) => (
+      <div class={i === 0 ? 'tr main' : 'tr'}>
+        <span class="name">{r.name}{r.note && <small>{r.note}</small>}</span>
+        <span class="pr">
+          {r.price && <span class="n">{r.price}</span>}
+          {r.gap && (r.draft ? <Gap id={r.gap}>{r.draft}</Gap> : <Gap id={r.gap} />)}
+        </span>
+      </div>
+    ))}
+    <div class="foot"><span><slot /></span><button class="btn p" type="button" data-order={order.title} data-price={order.price}>Заказать</button></div>
+  </div>
+</div></section>

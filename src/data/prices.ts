@@ -20,7 +20,9 @@ const r = (n: number) => `${rub(n)} ₽`;
 type Row = { name: string; price: string; href?: string; note?: string; draw?: string };
 
 const G = '/nerudnye-materialy/', W = '/vyvoz-musora/';
-const container8Href = `${W}kontejner-8-m3/`, bigContainerHref = `${W}kontejner-20-27-m3/`;
+// Waste-type page URLs (D-64: separate pages for 20 and 27 m³).
+export const wasteHref = { gazel: `${W}gazel/`, container8: `${W}kontejner-8-m3/`, container20: `${W}kontejner-20-m3/`, container27: `${W}kontejner-27-m3/` } as const;
+const container8Href = wasteHref.container8;
 
 export const materials: Row[] = [
   { name: 'Щебень гранитный', note: '5–20, 20–40, 40–70 мм', price: t(P.gravelGranite), href: `${G}shcheben/granitnyj/` },
@@ -36,8 +38,8 @@ export const materials: Row[] = [
 export const vehicles: Row[] = [
   { name: 'Газель', note: `кузов до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/`, draw: 'gazelle' },
   { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href, draw: 'skip-8' },
-  { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: bigContainerHref, draw: 'container-20' },
-  { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: bigContainerHref, draw: 'container-27' },
+  { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: wasteHref.container20, draw: 'container-20' },
+  { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: wasteHref.container27, draw: 'container-27' },
   { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), draw: 'dump-truck-debris' },
   { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), draw: 'dump-truck-30' },
 ];

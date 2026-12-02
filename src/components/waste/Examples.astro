@@ -1,0 +1,25 @@
+---
+// Worked cost examples (D-50) for waste-type pages: each card = a job, its volume and the resulting trip price.
+// Always marked as an estimate: volumes are typical, not measured.
+export type Example = { t: string; rows: [string, string][]; total: string; totalLabel?: string };
+interface Props { title: string; sub?: string; items: Example[]; note: string }
+const { title, sub, items, note } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s" id="primery"><div class="in">
+  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  {sub && <p class="sub">{sub}</p>}
+  <div class="grid ex" style={`--c:${items.length}`}>
+    {items.map(e => (
+      <div class="card tile">
+        <span class="k">Пример расчёта</span>
+        <b>{e.t}</b>
+        <ol>
+          {e.rows.map(([k, v]) => <li><span>{k}</span><b class="n">{v}</b></li>)}
+          <li class="tot"><span>{e.totalLabel ?? 'Стоимость'}</span><b class="n">{e.total}</b></li>
+        </ol>
+      </div>
+    ))}
+  </div>
+  <p class="ex-note">{note}</p>
+</div></section>

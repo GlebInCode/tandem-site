@@ -1,0 +1,15 @@
+---
+// «Наши работы»: 2–3 client photos, 4:3, plates and faces blurred (media-plan.md). Captions wait for the client (gap).
+import Gap from './Gap.astro';
+import type { GapId } from '../data/gaps';
+import { u } from '../data/site';
+interface Props { items: [file: string, caption: string][]; gap?: GapId; title?: string }
+const { items, gap = 'waste-objects', title = 'работы' } = Astro.props;
+---
+<section class="s" id="raboty"><div class="in">
+  <h2><span class="or">Наши</span> {title}</h2>
+  <p class="sub"><Gap id={gap} /></p>
+  <div class="works">
+    {items.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>)}
+  </div>
+</div></section>

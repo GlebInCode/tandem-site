@@ -3,6 +3,9 @@
 // one-tap call, call-back request and messengers. Bottom sheet on phones. Opened by any [data-order] button:
 // data-order = position title, data-price = price text. Trial build: the call-back is not sent yet (D-41).
 import { company, u } from '../data/site';
+// callText: label of the call-back field (materials: delivery; waste pages pass their own).
+interface Props { callText?: string }
+const { callText = 'перезвоним и посчитаем доставку' } = Astro.props;
 const messengers = [{ name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max' }, { name: 'WhatsApp', icon: 'wa' }];
 ---
 <dialog class="odlg" aria-labelledby="odlg-t">
@@ -14,7 +17,7 @@ const messengers = [{ name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max'
   <span class="odlg-or">или</span>
   <form class="odlg-f" novalidate>
     <input type="hidden" name="position">
-    <label>Телефон — перезвоним и посчитаем доставку<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+    <label>Телефон — {callText}<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
     <button class="btn soft" type="submit">Перезвоните мне</button>
     <small class="odlg-msg"></small>
   </form>

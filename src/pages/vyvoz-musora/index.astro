@@ -10,18 +10,21 @@ import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import Works from '../../components/Works.astro';
+import Towns from '../../components/Towns.astro';
+import { faqSchema } from '../../data/schema';
 import { u } from '../../data/site';
-import { P, S, rub, vehicles, minWaste } from '../../data/prices';
-import { towns } from '../../data/towns';
+import { P, S, rub, vehicles, minWaste, wasteHref } from '../../data/prices';
 
 const V = '/vyvoz-musora/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }];
 
 // Ways to remove waste; order: Gazelle, containers, then the rest (client, 2026-12-01).
 const ways = [
-  { name: 'Газель', href: `${V}gazel/`, price: `от ${rub(P.gazel)} ₽`, text: `Кузов до ${S.gazel} м³. Мусор в мешках после ремонта, заезд в узкий двор.` },
-  { name: `Контейнер ${S.container8} м³`, href: `${V}kontejner-8-m3/`, price: `от ${rub(P.container8)} ₽`, text: 'Ставим у объекта, вы заполняете в своём темпе, забираем полный.' },
-  { name: `Контейнеры ${S.container20} и ${S.container27} м³`, href: `${V}kontejner-20-27-m3/`, price: `от ${rub(P.container20)} ₽`, text: 'Для строек, демонтажа и расчистки участков.' },
+  { name: 'Газель', href: wasteHref.gazel, price: `от ${rub(P.gazel)} ₽`, text: `Кузов до ${S.gazel} м³. Мусор в мешках после ремонта, заезд в узкий двор.` },
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, price: `от ${rub(P.container8)} ₽`, text: 'Ставим у объекта, вы заполняете в своём темпе, забираем полный.' },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, price: `от ${rub(P.container20)} ₽`, text: 'Для строек, демонтажа и тяжёлого мусора: бетон, кирпич.' },
+  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, price: `от ${rub(P.container27)} ₽`, text: 'Для объёмного лёгкого мусора: дерево, мебель, расчистка участка.' },
   { name: 'Из квартиры, с грузчиками', href: `${V}iz-kvartiry/`, gap: 'waste-loaders', text: 'Вынесем мешки и старую мебель, погрузим и вывезем.' },
   { name: 'Крупногабаритный мусор', href: `${V}krupnogabaritnyj/`, gap: 'waste-bulky', text: 'Старая мебель, двери, окна, сантехника.' },
   { name: 'Из подземного паркинга', href: `${V}iz-parkinga/`, price: `+${rub(P.parking)} ₽ к рейсу`, text: 'Машина, которая проходит под низкий въезд.' },
@@ -60,11 +63,10 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Service', name: 'Вывоз строительного мусора', serviceType: 'Вывоз строительного мусора',
     areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' },
     offers: vehicles.map(v => ({ '@type': 'Offer', name: v.name, priceCurrency: 'RUB', price: Number(v.price.replace(/\D/g, '')) })) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  faqSchema(faq),
 ];
 
-const works = [
+const works: [string, string][] = [
   ['work-skip-bricks.jpg', 'Бункер с битым кирпичом и мусором в мешках во дворе'],
   ['work-grab-yard.jpg', 'Ломовоз с манипулятором забирает мусор во дворе жилого дома'],
   ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
@@ -155,22 +157,9 @@ const works = [
   </div>
 </div></section>
 
-<section class="s"><div class="in">
-  <h2><span class="or">Наши</span> работы</h2>
-  <p class="sub"><Gap id="waste-objects" /></p>
-  <div class="works">
-    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
-  </div>
-</div></section>
+<Works items={works} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">Вывоз</span> мусора по Московской области</h2>
-    <p class="sub">Работаем по Москве и всей области. Для городов ниже — отдельные страницы с ценами и сроками.</p>
-    <ul class="towns">{towns.map(t => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
-    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем.</p>
-  </div>
-</div></section>
+<Towns title="Вывоз мусора по Московской области" />
 
 <Faq items={faq} />
 

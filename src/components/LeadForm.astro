@@ -2,8 +2,9 @@
 // Lead form. Trial build: not wired to the lead server yet (D-41); later it posts to the Node server.
 import { company, u } from '../data/site';
 export const services = ['Нерудные материалы', 'Вывоз мусора', 'Вывоз грунта', 'Вывоз снега', 'Утилизация опасных отходов'] as const;
-interface Props { service?: (typeof services)[number]; title?: string; text?: string }
-const { service = services[0], title = 'стоимость', text = 'Оставьте телефон — перезвоним, уточним адрес и объём и пришлём расчёт.' } = Astro.props;
+// comment: prefilled position on type pages, e.g. «Контейнер 8 м³» (the visitor can edit it).
+interface Props { service?: (typeof services)[number]; title?: string; text?: string; comment?: string }
+const { service = services[0], title = 'стоимость', text = 'Оставьте телефон — перезвоним, уточним адрес и объём и пришлём расчёт.', comment } = Astro.props;
 ---
 <section class="s" id="zayavka"><div class="in">
   <div class="card formw">
@@ -17,7 +18,7 @@ const { service = services[0], title = 'стоимость', text = 'Остав�
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
       <label>Имя <i>— необязательно</i><input name="name" autocomplete="name"></label>
       <label class="wide">Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
-      <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea name="comment"></textarea></label>
+      <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea name="comment">{comment && `${comment}. `}</textarea></label>
       <button class="btn p" type="submit">Оставить заявку</button>
       <small class="msg-out">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>. Пробная версия: заявка пока не отправляется.</small>
     </form>

@@ -1,0 +1,26 @@
+---
+// Waste-type block 4 «… или другое?»: all ways from data/waste.ts with one-scale drawings, the current page marked.
+// Routes wrong-size visitors to sibling pages. Slot: tips under the table (e.g. «полупустой бункер стоит так же»).
+import { u } from '../../data/site';
+import { mini } from '../../data/drawings';
+import { wasteWays, type WasteWayId } from '../../data/waste';
+interface Props { title: string; sub?: string; current: WasteWayId; when?: Partial<Record<WasteWayId, string>> }
+const { title, sub, current, when = {} } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s" id="sravnenie"><div class="in">
+  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  {sub && <p class="sub">{sub}</p>}
+  <div class="card tbl cmp">
+    <div class="th"><span></span><span>Способ</span><span>Когда подходит</span><span>от, ₽ за рейс</span></div>
+    {wasteWays.map(w => (
+      <div class={w.id === current ? 'tr veh cur' : 'tr veh'}>
+        <span class="mini" set:html={mini(w.draw)} />
+        <span class="name">{w.id === current || !w.href ? w.name : <a href={u(w.href)}>{w.name}</a>}<small>{w.id === current ? 'эта страница' : w.size}</small></span>
+        <span class="why-txt">{when[w.id] ?? w.when}</span>
+        <span class="pr n">{w.price.replace('от ', '')}</span>
+      </div>
+    ))}
+    <div class="foot"><slot /></div>
+  </div>
+</div></section>
