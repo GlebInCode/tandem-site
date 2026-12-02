@@ -52,10 +52,11 @@ img{display:block;max-width:100%}
 
 /* hero: grey, text left, white price card right; on phones prices go right after the lead */
 .hero .in{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"text prices" "act prices";column-gap:64px;padding-block:64px 80px;align-items:start;align-content:start;grid-template-rows:auto 1fr}
-.hero .text{grid-area:text}
+.hero .text{grid-area:text;container-type:inline-size}
 .hero .act{grid-area:act;margin-top:32px}
 .hero .prices{grid-area:prices}
-.hero h1{font-size:44px;line-height:1.1;letter-spacing:-.01em;margin-bottom:20px}
+/* H1 ladder (D-45): each service stays on one line at any width; the longest line is 14.37em, so the size follows the text column */
+.hero h1{font-size:min(44px, 100cqi / 14.6);line-height:1.1;letter-spacing:-.01em;margin-bottom:20px}
 .hero h1 .l{display:block}
 .hero h1 .where{display:block;margin-top:12px;font-size:24px;line-height:1.3;font-weight:400}
 .hero .lead{font-size:18px;line-height:1.5;color:var(--ink2);max-width:560px}
@@ -76,8 +77,8 @@ img{display:block;max-width:100%}
 .pc li b{font-size:17px;font-weight:600}
 .pc .foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--ink2)}
 @media (max-width:900px){
-  .hero .in{grid-template-columns:1fr;grid-template-areas:"text" "prices" "act";padding-block:32px 56px}
-  .hero h1{font-size:30px;line-height:1.15;margin-bottom:14px}
+  .hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "prices" "act";padding-block:32px 56px}
+  .hero h1{font-size:min(30px, 100cqi / 14.6);line-height:1.15;margin-bottom:14px}
   .hero h1 .where{font-size:18px;margin-top:8px}
   .hero .lead{font-size:16px}
   .hero .prices{margin-top:24px}
@@ -88,7 +89,17 @@ img{display:block;max-width:100%}
   .pc li{min-height:48px}
   .pc li b{font-size:16px}
 }
-@media (max-width:360px){.hero h1{font-size:26px}}
+.facts:not(.lic){display:flex;flex-wrap:wrap}
+@media (max-width:560px){
+  .hero .in{padding-top:24px}
+  .hero h1{margin-bottom:12px}
+  .hero h1 .where{font-size:16px;line-height:1.3;margin-top:4px}
+  .hero .lead .l{display:inline}  /* lead as running text on phones */
+  .facts:not(.lic){gap:2px 16px;margin-top:12px}
+  .facts span+span::before{content:none}
+  .facts:not(.lic) span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--mut);margin:0 8px 0 0;vertical-align:middle}
+  .facts.lic{text-wrap:balance}
+}
 
 /* sections: same rhythm everywhere */
 section.s{padding-block:80px;scroll-margin-top:72px}
@@ -120,7 +131,7 @@ section.s+section.s{padding-top:0}
 .tables{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 @media (max-width:900px){.tables{grid-template-columns:1fr;gap:12px}}
 .tbl h3{font-size:22px;line-height:1.25;padding:24px 24px 16px}
-.tbl .th,.tbl .tr{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:0 24px}
+.tbl .th,.tbl .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:0 24px}
 .tbl .th{border-bottom:1px solid var(--line);padding-bottom:8px;font-size:13px;font-weight:500;color:var(--mut)}
 .tbl .tr{min-height:56px;padding-block:8px;border-bottom:1px solid var(--line)}
 .tbl .name{font-size:16px;font-weight:500}
@@ -134,7 +145,7 @@ section.s+section.s{padding-top:0}
 .mini .det,.mini text{display:none}
 .tbl .foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 24px 20px;font-size:14px;color:var(--ink2)}
 @media (max-width:900px){.tbl h3{font-size:20px;padding:20px 20px 14px}.tbl .th,.tbl .tr{padding-inline:20px}.tbl .tr{min-height:52px}.tbl .pr{font-size:16px}.tbl .foot{padding:14px 20px 18px}}
-@media (max-width:560px){.tbl .tr.veh{grid-template-columns:100px 1fr auto;gap:12px}.mini{height:35px}.mini svg{zoom:.76}}
+@media (max-width:560px){.tbl .tr.veh{grid-template-columns:100px minmax(0,1fr) auto;gap:12px}.mini{height:35px}.mini svg{zoom:.76}}
 
 /* why: yard photo + 2×2 facts */
 .why{display:grid;grid-template-columns:5fr 7fr;gap:20px}

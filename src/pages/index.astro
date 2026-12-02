@@ -2,7 +2,7 @@
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
 import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
-import { pricesDate, heroGroups, materials, vehicles } from '../data/prices';
+import { pricesDate, heroGroups, materials, vehicles, P, S, rub, minMaterial, minWaste } from '../data/prices';
 import { towns } from '../data/towns';
 import { mini } from '../data/drawings';
 
@@ -28,9 +28,9 @@ const works = [
 <section class="hero"><div class="in">
   <div class="text">
     <h1><span class="l">Утилизация опасных&nbsp;отходов</span> <span class="l">Нерудные материалы</span> <span class="l">Вывоз мусора</span> <span class="where">в Москве и Московской области</span></h1>
-    <p class="lead"><span class="l">Утилизируем опасные и&nbsp;промышленные&nbsp;отходы,</span> <span class="l">обеспечиваем стройки материалами,</span> <span class="l">вывозим мусор и&nbsp;грунт.</span></p>
-    <p class="facts"><span>Своя техника</span><span>Работаем 24/7</span><span>Договор и&nbsp;закрывающие документы</span></p>
-    <p class="facts lic">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию отходов</p>
+    <p class="lead"><span class="l">Утилизируем опасные и&nbsp;промышленные отходы,</span> <span class="l">обеспечиваем стройки материалами,</span> <span class="l">вывозим мусор и&nbsp;грунт.</span></p>
+    <p class="facts"><span>Своя техника</span> <span>Работаем 24/7</span> <span>Договор и&nbsp;закрывающие документы</span></p>
+    <p class="facts lic">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию&nbsp;отходов</p>
   </div>
   <div class="act">
     <a class="btn p" href="#zayavka">Оставить заявку</a>
@@ -58,7 +58,7 @@ const works = [
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-gravel-truck.jpg')} alt="Щебень в кузове самосвала" loading="lazy"></div>
       <div class="body">
-        <h3><a href={u(M)}>Нерудные материалы</a></h3><span class="pr n">от 600 ₽/т</span>
+        <h3><a href={u(M)}>Нерудные материалы</a></h3><span class="pr n">от {rub(minMaterial)} ₽/т</span>
         <ul>
           <li><a class="ln" href={u(M + 'shcheben/')}>Щебень</a> <a class="ln" href={u(M + 'shcheben/granitnyj/')}>гранитный</a>, <a class="ln" href={u(M + 'shcheben/gravijnyj/')}>гравийный</a>, <a class="ln" href={u(M + 'shcheben/izvestnyakovyj/')}>известняковый</a></li>
           <li><a class="ln" href={u(M + 'pesok/')}>Песок</a> <a class="ln" href={u(M + 'pesok/karernyj/')}>карьерный</a> и <a class="ln" href={u(M + 'pesok/mytyj/')}>мытый</a></li>
@@ -71,12 +71,12 @@ const works = [
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-skip-yard.jpg')} alt="Бункер с мусором во дворе" loading="lazy"></div>
       <div class="body">
-        <h3><a href={u(V)}>Вывоз мусора и грунта</a></h3><span class="pr n">от 8 000 ₽</span>
+        <h3><a href={u(V)}>Вывоз мусора и грунта</a></h3><span class="pr n">от {rub(minWaste)} ₽</span>
         <ul>
-          <li><a class="ln" href={u(V + 'gazel/')}>Газель</a> до 12 м³</li>
-          <li><a class="ln" href={u(V + 'kontejner-8-m3/')}>Контейнеры</a> 9, <a class="ln" href={u(V + 'kontejner-20-27-m3/')}>20 и 27 м³</a></li>
-          <li>Самосвалы 20 и 30 м³</li>
-          <li><a class="ln" href={u('/vyvoz-grunta/')}>Вывоз грунта</a> — от 900 ₽ за м³</li>
+          <li><a class="ln" href={u(V + 'gazel/')}>Газель</a> до {S.gazel} м³</li>
+          <li><a class="ln" href={u(V + 'kontejner-8-m3/')}>Контейнеры</a> {S.container8}, <a class="ln" href={u(V + 'kontejner-20-27-m3/')}>{S.container20} и {S.container27} м³</a></li>
+          <li>Самосвалы {S.dump20} и {S.dump30} м³</li>
+          <li><a class="ln" href={u('/vyvoz-grunta/')}>Вывоз грунта</a> — от {rub(P.soil)} ₽ за м³</li>
           <li><a class="ln" href={u('/vyvoz-snega/')}>Вывоз снега</a></li>
         </ul>
         <a class="btn soft" href={u(V)}>Подробнее</a>
@@ -117,7 +117,7 @@ const works = [
       <h3>Вывоз мусора</h3>
       <div class="th"><span>Машина</span><span>от, ₽ за рейс</span></div>
       {vehicles.map(r => <div class="tr veh">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <span class="todo">цена по машинам</span>. Подземный паркинг +5 000 ₽</span></div>
+      <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <span class="todo">цена по машинам</span>. Подземный паркинг +{rub(P.parking)} ₽</span></div>
     </div>
   </div>
 </div></section>
