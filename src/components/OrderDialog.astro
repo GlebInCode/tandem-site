@@ -1,0 +1,45 @@
+---
+// «Заказать» from a price-list row (designer review 2026-12-02, D-56): native <dialog> with the chosen position,
+// one-tap call, call-back request and messengers. Bottom sheet on phones. Opened by any [data-order] button:
+// data-order = position title, data-price = price text. Trial build: the call-back is not sent yet (D-41).
+import { company, u } from '../data/site';
+const messengers = [{ name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max' }, { name: 'WhatsApp', icon: 'wa' }];
+---
+<dialog class="odlg" aria-labelledby="odlg-t">
+  <button class="odlg-x" type="button" aria-label="Закрыть">×</button>
+  <span class="odlg-k">Заказ</span>
+  <h3 id="odlg-t" class="odlg-t" tabindex="-1" autofocus></h3>
+  <p class="odlg-p"></p>
+  <a class="btn p odlg-call" href={company.phoneHref}>Позвонить {company.phone}</a>
+  <span class="odlg-or">или</span>
+  <form class="odlg-f" novalidate>
+    <input type="hidden" name="position">
+    <label>Телефон — перезвоним и посчитаем доставку<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+    <button class="btn soft" type="submit">Перезвоните мне</button>
+    <small class="odlg-msg"></small>
+  </form>
+  <div class="odlg-m">{messengers.map(m => <a href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}<span>Написать в мессенджер</span></div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.odlg');
+  if (dlg) {
+    const title = dlg.querySelector('.odlg-t')!, price = dlg.querySelector('.odlg-p')!;
+    const pos = dlg.querySelector<HTMLInputElement>('input[name=position]')!, msg = dlg.querySelector('.odlg-msg')!;
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-order]');
+      if (!b) return;
+      title.textContent = b.dataset.order ?? '';
+      price.textContent = b.dataset.price ?? '';
+      pos.value = `${b.dataset.order} — ${b.dataset.price}`;
+      msg.textContent = '';
+      dlg.showModal();
+    });
+    dlg.querySelector('.odlg-x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('form')!.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.textContent = 'Пробная версия: в рабочей заявка с позицией уйдёт менеджеру в Telegram.';
+    });
+  }
+</script>

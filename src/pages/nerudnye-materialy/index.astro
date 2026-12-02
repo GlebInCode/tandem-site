@@ -10,7 +10,8 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u } from '../../data/site';
-import { catalog, catalogSize, groupMin, pricesDate, rub, P } from '../../data/prices';
+import { catalog, catalogSize, groupMin, priceLines, sections, pricesDate, rub, P } from '../../data/prices';
+import OrderDialog from '../../components/OrderDialog.astro';
 import { gravelTowns } from '../../data/towns';
 
 const M = '/nerudnye-materialy/';
@@ -60,7 +61,7 @@ const schema = [
     areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' } },
   { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Нерудные материалы',
     itemListElement: catalog.map(g => ({ '@type': 'OfferCatalog', name: g.name,
-      itemListElement: g.rows.map(r => ({ '@type': 'Offer', name: [r.name, r.spec].filter(Boolean).join(', '), price: r.price, priceCurrency: 'RUB' })) })) },
+      itemListElement: priceLines(g).map(l => ({ '@type': 'Offer', name: l.title, price: l.price, priceCurrency: 'RUB' })) })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
@@ -102,15 +103,36 @@ const works = [
 <section class="s" id="prajs"><div class="in">
   <h2><span class="or">Прайс</span> на нерудные материалы</h2>
   <p class="sub">Прайс от {pricesDate}, {catalogSize} позиций. Цены ориентировочные: итог зависит от объёма, наличия и условий доставки. НДС: <Gap id="vat" /></p>
-  <div class="tables pricelist">
-    {catalog.map(g => (
-      <div class="card tbl">
-        <h3><a href={u(g.href)}>{g.name}</a></h3>
-        <div class="th"><span>Материал, фракция</span><span>от, ₽ {g.rows[0].unit === 'т' ? 'за тонну' : 'за биг-бэг'}</span></div>
-        {g.rows.map(r => <div class="tr"><span class="name">{r.name}{r.spec && <small>{r.spec}</small>}</span><span class="pr n">{rub(r.price)} ₽</span></div>)}
-      </div>
-    ))}
-  </div>
+  <nav class="pl-nav" aria-label="Группы материалов">
+    {catalog.map(g => <a class="chip" href={`#pl-${g.id}`}>{g.name}</a>)}
+  </nav>
+  {sections.map((sec, si) => (<>
+    <h3 class="pl-sec" style={si === 0 ? 'margin-top:0' : undefined}>{sec.name}</h3>
+    <div class="pl-grid">
+      {catalog.filter(g => g.section === sec.id).map((g, gi) => {
+        const lines = priceLines(g);
+        const tagged = lines.some(l => l.tags.length);
+        return (
+          <div class:list={['card pl', { wide: g.rows.length > 6, notags: !tagged }]} id={`pl-${g.id}`}>
+            <header class="pl-head">
+              <div><h4><a href={u(g.href)}>{g.name}</a></h4><p class="pl-use">{g.use}</p></div>
+              <a class="more" href={u(g.href)}>Подробнее →</a>
+            </header>
+            <div class="pl-th"><span>{g.col1}</span>{tagged && <span class="t">Вид, цвет</span>}<span class="r">от, ₽ за {lines[0].unit === 'т' ? 'тонну' : 'биг-бэг'}</span><span></span></div>
+            {lines.map(l => (
+              <div class="pl-tr">
+                <span class="pl-k n">{l.label}</span>
+                {tagged && <span class="pl-tags">{l.tags.map(t => <i>{t}</i>)}</span>}
+                <span class="pl-pr n">{rub(l.price)} ₽</span>
+                <button class="pl-btn" type="button" data-order={l.title} data-price={`от ${rub(l.price)} ₽ за ${l.unit === 'т' ? 'тонну' : 'биг-бэг'} + доставка`}>Заказать</button>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  </>))}
+  <OrderDialog />
 </div></section>
 
 <section class="s" id="dostavka"><div class="in">

@@ -14,10 +14,10 @@ const { service = services[0], title = 'стоимость', text = 'Остав�
       <p style="margin-top:2px;font-size:14px;color:var(--mut)">круглосуточно</p>
     </div>
     <form class="lead" novalidate>
-      <label>Телефон<input type="tel" autocomplete="tel" placeholder="+7" required></label>
-      <label>Имя <i>— необязательно</i><input autocomplete="name"></label>
-      <label class="wide">Услуга<select>{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
-      <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea></textarea></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+      <label>Имя <i>— необязательно</i><input name="name" autocomplete="name"></label>
+      <label class="wide">Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
+      <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea name="comment"></textarea></label>
       <button class="btn p" type="submit">Оставить заявку</button>
       <small class="msg-out">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>. Пробная версия: заявка пока не отправляется.</small>
     </form>
