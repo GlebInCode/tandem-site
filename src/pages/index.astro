@@ -2,7 +2,7 @@
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
 import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
-import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste } from '../data/prices';
+import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize } from '../data/prices';
 import { towns } from '../data/towns';
 import Gap from '../components/Gap.astro';
 import VehicleTable from '../components/VehicleTable.astro';
@@ -112,7 +112,7 @@ const works = [
       <h3>Нерудные материалы</h3>
       <div class="th"><span>Материал</span><span>от, ₽ за тонну <Gap id="vat" /></span></div>
       {materials.map(r => <div class="tr"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href={u(M)}>Весь прайс, 40 позиций →</a></div>
+      <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href={u(M)}>Весь прайс, {catalogSize} позиций →</a></div>
     </div>
     <VehicleTable><span>Вывоз и утилизация включены. Погрузка — <Gap id="loading-price" />. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
   </div>

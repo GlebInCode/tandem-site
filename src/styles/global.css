@@ -324,3 +324,9 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .tbl.choose .th,.tbl.choose .tr{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .tbl.choose .why-txt{max-width:none}
 @media (max-width:560px){.tbl.choose .th span+span{display:none}.tbl.choose .th,.tbl.choose .tr{grid-template-columns:1fr;gap:4px}.tbl.choose .tr{padding-block:14px}}
+.tables.pricelist{display:block;columns:2;column-gap:20px}
+.pricelist .tbl{break-inside:avoid;margin-bottom:20px;padding-bottom:8px}
+.pricelist .tbl .tr:last-child{border-bottom:0}
+.tbl h3 a{text-decoration:none}
+.tbl h3 a:hover{color:var(--a-text)}
+@media (max-width:900px){.tables.pricelist{columns:1}.pricelist .tbl{margin-bottom:12px}}

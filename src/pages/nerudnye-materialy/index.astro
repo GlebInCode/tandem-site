@@ -1,0 +1,172 @@
+---
+// Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
+// Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
+// Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Client facts not known yet are <Gap> marks.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gap from '../../components/Gap.astro';
+import Steps, { type Step } from '../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../components/Faq.astro';
+import OtherServices from '../../components/OtherServices.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { u } from '../../data/site';
+import { catalog, catalogSize, groupMin, pricesDate, rub, P } from '../../data/prices';
+import { gravelTowns } from '../../data/towns';
+
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }];
+
+const gravelMin = Math.min(groupMin('shchebenGranite'), groupMin('shchebenGravel'), groupMin('shchebenLimestone'));
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+
+// Category cards (8 categories, docs/site/structure.md).
+const cats = [
+  { name: 'Щебень', href: `${M}shcheben/`, price: t(gravelMin), text: 'Гранитный, гравийный, известняковый — фракции от 4–8 до 40–70 мм.' },
+  { name: 'Песок', href: `${M}pesok/`, price: t(groupMin('pesok')), text: 'Карьерный и мытый — для засыпки, бетона, раствора.' },
+  { name: 'Отсев', href: `${M}otsev/`, price: t(groupMin('otsev')), text: 'Гранитный серый и розовый, гравийный — для дорожек и плитки.' },
+  { name: 'ПГС', href: `${M}pgs/`, price: t(groupMin('pgs')), text: 'Песчано-гравийная смесь 30% и обогащённая 50%.' },
+  { name: 'ЩПС', href: `${M}shchps/`, price: t(groupMin('shchps')), text: 'Щебёночно-песчаные смеси на граните, гравии и известняке.' },
+  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')), text: 'Для подсыпки дорог, площадок и парковок.' },
+  { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг`, text: 'Против гололёда, в биг-бэгах, с антислёживателем и без.' },
+  { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')), text: 'Россыпью, пропорции 80/20, 70/30, 50/50.' },
+];
+
+// Worked example (D-50): bulk density is a typical reference value, the exact weight is in the material passport.
+const ex = { w: 10, l: 10, layer: 0.15, density: 1.4 };
+const exVolume = ex.w * ex.l * ex.layer;
+const exTonnes = Math.round(exVolume * ex.density);
+const exPrice = exTonnes * P.gravelGranite;
+
+const steps: Step[] = [
+  ['Заявка', 'Материал, фракция, объём и адрес объекта'],
+  ['Расчёт', 'Цена материала и доставки до вашего адреса'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций'],
+  ['Доставка', 'Самосвалом в согласованное время'],
+  ['Документы', 'Накладная и документы на материал'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько тонн в кубе щебня и песка?', a: 'Ориентир по насыпной плотности: щебень — около 1,3–1,5 т в м³, песок — около 1,5–1,6 т, ПГС — около 1,6–1,7 т. Точный вес зависит от фракции и влажности и указан в паспорте материала.' },
+  { q: 'Какой щебень выбрать?', a: 'Для бетона и фундамента обычно берут гранитный щебень 5–20 или 20–40 мм. Для отсыпки дорог и площадок — 20–40 и 40–70 мм; гравийный и известняковый дешевле гранитного и подходят для подсыпки и дренажа.' },
+  { q: 'Цены указаны с НДС?', gap: 'vat' },
+  { q: 'Какой минимальный заказ?', gap: 'mat-min' },
+  { q: 'Как быстро привезёте?', gap: 'mat-leadtime' },
+  { q: 'Можно забрать самовывозом?', gap: 'mat-pickup' },
+  { q: 'Какие документы на материал вы даёте?', gap: 'mat-docs' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Продажа и доставка нерудных материалов', serviceType: 'Доставка нерудных материалов',
+    areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' } },
+  { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Нерудные материалы',
+    itemListElement: catalog.map(g => ({ '@type': 'OfferCatalog', name: g.name,
+      itemListElement: g.rows.map(r => ({ '@type': 'Offer', name: [r.name, r.spec].filter(Boolean).join(', '), price: r.price, priceCurrency: 'RUB' })) })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+const works = [
+  ['work-gravel-unload.jpg', 'Выгрузка щебня из самосвала'],
+  ['work-loader-gravel.jpg', 'Погрузчик набирает щебень на площадке'],
+];
+---
+<Base
+  title={`Нерудные материалы с доставкой в Москве и МО — щебень, песок, ПГС от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
+  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, техническая соль и пескосоль с доставкой самосвалами по Москве и области. ${catalogSize} позиций, цены за тонну.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Нерудные материалы с доставкой по Москве и Московской области"
+  lead="Щебень, песок, ПГС, асфальтная крошка и другие нерудные материалы для строительства и благоустройства. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
+  facts={['Цены за тонну', 'Доставка самосвалами', 'Частные и оптовые заказы']}
+  cta="Рассчитать с доставкой">
+  <p class="facts lic" slot="after-facts">Приём заказов: <Gap id="mat-hours" /></p>
+  <div class="pc" slot="side">
+    <h2>Цены от</h2>
+    <span class="date">Прайс от {pricesDate}, за тонну <Gap id="vat" /></span>
+    <ul>
+      {cats.slice(0, 5).map(c => <li><a href={u(c.href)}>{c.name}</a><b class="n">{c.price.replace('от ', '')}</b></li>)}
+    </ul>
+    <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href="#prajs">Весь прайс →</a></div>
+  </div>
+</PageHero>
+
+<section class="s"><div class="in">
+  <h2><span class="or">Каталог</span> материалов</h2>
+  <p class="sub">Выберите материал — на его странице виды, фракции, применение и цены.</p>
+  <div class="xlinks ways">
+    {cats.map(c => <a class="card" href={u(c.href)}><b>{c.name} →</b><span>{c.text}</span><i class="n">{c.price}</i></a>)}
+  </div>
+</div></section>
+
+<section class="s" id="prajs"><div class="in">
+  <h2><span class="or">Прайс</span> на нерудные материалы</h2>
+  <p class="sub">Прайс от {pricesDate}, {catalogSize} позиций. Цены ориентировочные: итог зависит от объёма, наличия и условий доставки. НДС: <Gap id="vat" /></p>
+  <div class="tables pricelist">
+    {catalog.map(g => (
+      <div class="card tbl">
+        <h3><a href={u(g.href)}>{g.name}</a></h3>
+        <div class="th"><span>Материал, фракция</span><span>от, ₽ {g.rows[0].unit === 'т' ? 'за тонну' : 'за биг-бэг'}</span></div>
+        {g.rows.map(r => <div class="tr"><span class="name">{r.name}{r.spec && <small>{r.spec}</small>}</span><span class="pr n">{rub(r.price)} ₽</span></div>)}
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<section class="s" id="dostavka"><div class="in">
+  <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={u('/dostavka/')}>Доставка и цены по зонам →</a></div>
+  <p class="sub">Возим по Москве, Московской области и ближайшим городам. Машину подбираем по материалу, объёму и подъезду к объекту.</p>
+  <div class="grid" style="--c:4">
+    <div class="card tile"><b>Цена доставки</b><p>За рейс, зависит от адреса: <Gap id="delivery-price" /></p></div>
+    <div class="card tile"><b>Самосвалы</b><p><Gap id="mat-trucks" /></p></div>
+    <div class="card tile"><b>Минимальный заказ</b><p><Gap id="mat-min" /></p></div>
+    <div class="card tile"><b>Самовывоз</b><p><Gap id="mat-pickup" /></p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="in">
+  <div class="card calc">
+    <div>
+      <h3>Сколько материала нужно: пример</h3>
+      <p>Объём считаем по площади и толщине слоя, вес — по насыпной плотности материала. Пришлите размеры — посчитаем точно, вместе с доставкой.</p>
+      <p class="note">Плотность — ориентир для гранитного щебня; точный вес указан в паспорте материала. Цена — без доставки.</p>
+    </div>
+    <ol>
+      <li><span>Площадка {ex.w} × {ex.l} м, слой {ex.layer * 100} см</span><b class="n">{exVolume} м³</b></li>
+      <li><span>Щебень гранитный 20–40, ≈&nbsp;{String(ex.density).replace('.', ',')} т/м³</span><b class="n">≈ {exTonnes} т</b></li>
+      <li><span>Цена от {rub(P.gravelGranite)} ₽/т</span><b class="n">≈ {rub(exPrice)} ₽</b></li>
+      <li><span>Доставка</span><b><Gap id="delivery-price" /></b></li>
+    </ol>
+  </div>
+</div></section>
+
+<Steps title="заказать материалы" steps={steps} />
+
+<section class="s"><div class="in">
+  <h2><span class="or">Откуда</span> материал</h2>
+  <p class="sub"><Gap id="mat-source" /></p>
+  <div class="works">
+    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
+  </div>
+</div></section>
+
+<section class="s"><div class="in">
+  <div class="card geo">
+    <h2><span class="or">Щебень</span> с доставкой по области</h2>
+    <p class="sub">Для городов ниже — отдельные страницы с ценой доставки и сроками.</p>
+    <ul class="towns">{gravelTowns.map(t => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
+    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем доставку.</p>
+  </div>
+</div></section>
+
+<Faq items={faq} />
+
+<OtherServices items={[
+  { name: 'Вывоз мусора', href: '/vyvoz-musora/', text: 'Газель, контейнеры и самосвалы с объекта.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами, от ${rub(P.soil)} ₽ за м³.` },
+  { name: 'Утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/', text: 'Отходы 3–5 класса по лицензии.' },
+]} />
+
+<LeadForm service="Нерудные материалы" title="материалы с доставкой" text="Оставьте телефон — перезвоним, уточним материал, объём и адрес и посчитаем цену с доставкой." />
+</main>
+</Base>
