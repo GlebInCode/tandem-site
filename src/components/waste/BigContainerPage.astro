@@ -1,0 +1,193 @@
+---
+// Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
+// Brief: docs/pages/briefs/kontejner-20-27-m3.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
+// Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
+// Prices and sizes only from data/prices.ts (D-46).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Gap from '../Gap.astro';
+import Steps, { type Step } from '../Steps.astro';
+import Faq, { type FaqItem } from '../Faq.astro';
+import OtherServices from '../OtherServices.astro';
+import LeadForm from '../LeadForm.astro';
+import OrderDialog from '../OrderDialog.astro';
+import Works from '../Works.astro';
+import Towns from '../Towns.astro';
+import Specs from './Specs.astro';
+import PriceRows from './PriceRows.astro';
+import Compare from './Compare.astro';
+import InfoTiles from './InfoTiles.astro';
+import Accepts from './Accepts.astro';
+import Examples from './Examples.astro';
+import { u } from '../../data/site';
+import { P, S, rub, wasteHref } from '../../data/prices';
+import { wasteDrafts, wasteWays, heavyDensity } from '../../data/waste';
+import { bigContainer, heavyM3, type BigContainerId } from '../../data/bigContainers';
+import { faqSchema, serviceSchema } from '../../data/schema';
+
+interface Props { id: BigContainerId }
+const { id } = Astro.props;
+const c = bigContainer(id);
+const V = '/vyvoz-musora/';
+const nb = ' ';
+const size = S[id], otherSize = S[c.other];
+const vol = `${size}${nb}м³`, otherVol = `${otherSize}${nb}м³`;
+const name = `Контейнер ${vol}`;
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }, { name, href: wasteHref[id] }];
+const price = `от ${rub(P[id])} ₽`;
+const D = wasteDrafts[id], B = wasteDrafts.bigcont;
+const h = heavyM3(id);
+const dens = `${String(heavyDensity[0]).replace('.', ',')}–${heavyDensity[1]}`;
+const dumpHref = `${V}#samosval`;
+
+const steps: Step[] = [
+  ['Заявка', 'По телефону или в мессенджере, круглосуточно. Пришлите фото мусора и места — подберём контейнер'],
+  ['Цена', 'Называем цену рейса и срок подачи до выезда'],
+  ['Подача', 'Мультилифт ставит контейнер на согласованное место'],
+  ['Загрузка', 'Заполняете контейнер в согласованный срок, не выше бортов'],
+  ['Вывоз', 'Звоните — забираем полный контейнер, везём на полигон и отдаём талон'],
+];
+
+const faq: FaqItem[] = [
+  { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: 'Грузоподъёмность контейнера —', gap: 'bigcont-size', draft: `${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
+  { q: `Какие размеры у контейнера ${vol}?`, a: 'Длина, ширина и высота борта:', gap: 'bigcont-size', draft: `${D.dims}. Чертёж — в разделе «Размеры и вес».` },
+  { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: `Площадь у них одинаковая, у ${S.container27}${nb}м³ выше борта. ${S.container20}${nb}м³ — для тяжёлого мусора и демонтажа: бетон, кирпич, стяжка. ${S.container27}${nb}м³ — для лёгкого объёмного: дерево, мебель, кровля, расчистка участка. Тяжёлый мусор упирается в вес раньше, чем заполнит объём.` },
+  { q: `Можно ли грузить бетон и кирпич в контейнер ${vol}?`, ...c.faqHeavy },
+  { q: 'Сколько дней контейнер стоит у объекта и сколько стоит лишний день?', gap: 'container-rent', draft: `Сутки у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
+  { q: 'Какой подъезд нужен мультилифту и можно ли поставить контейнер во дворе жилого дома?', a: 'Во дворе многоквартирного дома место согласуйте с управляющей компанией, на улице в Москве нужен ордер ОАТИ. Мультилифту нужна', gap: 'bigcont-size', draft: `${B.site}.` },
+  { q: 'Сколько кубов мусора получается после демонтажа или расчистки участка?', a: c.faqVolume },
+  { q: 'Работаете с юрлицами: договор, НДС, талоны?', a: 'Да: договор, талоны и акты полигона, с которым у нас договор.', gap: 'waste-vat', draft: 'Безнал с НДС и без, закрывающие документы.' },
+  { q: `Что дешевле: контейнер ${vol} или самосвал?`, a: `Самосвал ${S.dump20}${nb}м³ — от ${rub(P.dump20)} ₽, контейнер ${vol} — ${price}.`, gap: 'bigcont-price', draft: 'Самосвал грузят сразу, пока он стоит у объекта, — нужна погрузка. Контейнер стоит у объекта, и вы заполняете его в своём темпе.' },
+];
+
+const schema = [
+  serviceSchema(`Вывоз мусора контейнером ${size} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${size} м³, рейс с вывозом и утилизацией`, price: P[id], unit: 'рейс' }], c.serviceDesc),
+  faqSchema(faq),
+];
+
+const others = [
+  ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: `${w.when} ${w.price}.` })),
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт в контейнер не берём — вывозим самосвалами, от ${rub(P.soil)} ₽/м³.` },
+];
+---
+<Base title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs} h1={c.h1} lead={c.lead} cta="Заказать контейнер">
+  <p class="facts" slot="after-facts">
+    <span>{c.use}</span>
+    <span>Грузим <Gap id="bigcont-size">{D.tonnes}</Gap></span>
+    <span>Подача <Gap id="waste-leadtime">в день заявки</Gap></span>
+    <span><Gap id="container-rent">Сутки у объекта — в цене</Gap></span>
+  </p>
+  <div class="pc" slot="side">
+    <h2>Цена от</h2>
+    <span class="date">за рейс, вывоз и утилизация включены</span>
+    <ul>
+      <li><span>{name}</span><b class="n">{rub(P[id])} ₽</b></li>
+      <li><span>Бетон и кирпич</span><b><Gap id="heavy-waste">та же цена</Gap></b></li>
+      <li><span>Лишние сутки</span><b><Gap id="container-rent">{D.extraDay}</Gap></b></li>
+    </ul>
+    <div class="foot"><span>Договор, талоны и акты</span><a class="more" href="#ceny">Подробнее →</a></div>
+  </div>
+</PageHero>
+
+<Specs title={`Размеры и вес контейнера ${vol}`} sub={c.specsSub}
+  draw={id === 'container20' ? 'container-20' : 'container-27'} caption={`Контейнер ${vol} сбоку, по типовым размерам`}
+  photo={c.photo}
+  rows={[
+    { k: 'Объём', v: vol },
+    { k: 'Размеры (Д × Ш × В)', gap: 'bigcont-size', v: D.dims },
+    { k: 'Грузоподъёмность', gap: 'bigcont-size', v: D.tonnes },
+    { k: 'Бетона и кирпича по весу', gap: 'bigcont-size', v: `≈ ${h[0]}–${h[1]}${nb}м³` },
+    { k: 'Машина', v: 'мультилифт (крюковой захват)' },
+  ]}>
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят {dens}&nbsp;т в кубометре: полный контейнер такого мусора тяжелее допустимого. Грузите их не больше <Gap id="bigcont-size">{h[1]}&nbsp;м³</Gap> или берите <a class="ln" href={u(dumpHref)}>самосвал</a>.
+</Specs>
+
+<PriceRows title={`Цена вывоза контейнером ${vol}`}
+  sub="Цена — за рейс: подадим контейнер, заберём полный и утилизируем мусор на полигоне с талоном."
+  order={{ title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` }}
+  rows={[
+    { name: `Рейс: ${name}`, note: 'подача, вывоз, утилизация на полигоне', price },
+    { name: 'Бетон, кирпич, бой', note: 'в пределах веса контейнера', gap: 'heavy-waste', draft: B.heavy },
+    { name: 'Погрузка', note: 'если грузить мусор некому', gap: 'loading-price' },
+    { name: 'Простой сверх срока', note: 'сутки у объекта входят в цену', gap: 'container-rent', draft: D.extraDay },
+    { name: 'Адрес в области', gap: 'waste-oblast' },
+    { name: 'Оплата для юрлиц', gap: 'waste-vat' },
+  ]}>
+  Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Цена от {rub(P[id])}&nbsp;₽ <Gap id="bigcont-price">актуальна на сегодня</Gap>.
+</PriceRows>
+
+<InfoTiles id="dlya-rabot" title={c.jobs.title} sub={c.jobs.sub} items={c.jobs.items} cols={c.jobs.items.length}>
+  <p class="sub" style="margin-top:20px">Мусор лёгкий и объёмный — смотрите <a class="ln" href={u(wasteHref[c.other])}>контейнер {otherVol}</a>: та же площадь, выше борта.</p>
+</InfoTiles>
+
+<Compare title={`Контейнер ${vol} или другой способ?`}
+  sub={`Контейнеры для мусора бывают ${S.container8}, ${S.container20} и ${S.container27}${nb}м³. Для разового большого объёма с погрузкой экскаватором есть самосвалы ${S.dump20} и ${S.dump30}${nb}м³.`}
+  current={id}>
+  {c.compareTips.map(t => <span>{t}</span>)}
+</Compare>
+
+{c.heavyBlock && (
+  <InfoTiles id="beton" title="Бетон, кирпич и бой" cols={3}
+    sub={`Тяжёлый мусор упирается в вес раньше, чем заполнит объём. Считаем по весу, а не по кубам.`}
+    items={[
+      { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
+      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: 'Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку.', gap: 'heavy-waste', draft: B.heavy },
+      { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Полный кузов боя бетона или кирпича дешевле вывезти самосвалом ${S.dump20} или ${S.dump30}${nb}м³ с погрузкой экскаватором.` },
+    ]}>
+    <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={u(dumpHref)}>вывоз мусора самосвалом</a>. Грунт в контейнер не берём: <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+  </InfoTiles>
+)}
+
+<InfoTiles id="kuda-postavit" title="Где поставить контейнер" cols={4}
+  sub="Контейнер ставит и забирает мультилифт с крюковым захватом. Пришлите фото места — подскажем, встанет ли контейнер."
+  items={[
+    { t: 'Участок или стройплощадка', p: 'Без согласований: ставим на участок, у ворот или на площадку, на землю или твёрдое покрытие.' },
+    { t: 'Двор многоквартирного дома', p: 'Место согласуйте с управляющей компанией: так контейнер не помешает проезду и мусоровозу.' },
+    { t: 'Улица, тротуар, дорога', p: 'В Москве нужен ордер ОАТИ на размещение контейнера.', gap: 'container-permit', draft: 'Поможем с оформлением' },
+    { t: 'Подъезд для мультилифта', p: 'Нужна', gap: 'bigcont-size', draft: B.site },
+  ]}>
+  <p class="sub" style="margin-top:20px">Центр Москвы и ночная подача: <Gap id="bigcont-pass">{B.pass}</Gap>.</p>
+</InfoTiles>
+
+<Accepts title={`Что можно класть в контейнер ${vol}`}
+  yes={c.yes}
+  no={[
+    { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
+    { t: 'Грунт — вывозим отдельно самосвалами:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
+    { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
+    { t: 'Также:', gap: 'waste-not-accepted', draft: 'шины, краски, ртутные лампы, асбест и шифер' },
+  ]} />
+
+<InfoTiles id="dokumenty" title="Документы для компаний" cols={4}
+  sub="Работаем со строительными и управляющими компаниями. Мусор вывозим на крупные полигоны, с которыми у нас договоры, — документы подходят для отчёта об отходах."
+  items={[
+    { t: 'Договор', p: 'С компаниями, ИП и частными заказчиками. Разовый вывоз или регулярный.' },
+    { t: 'Талоны и акты', p: 'Подтверждают, что мусор принят на полигоне.' },
+    { t: 'Безнал для юрлиц', gap: 'waste-vat' },
+    { t: 'Для строек', p: 'Замена контейнера:', gap: 'container-swap' },
+  ]}>
+  <p class="sub" style="margin-top:20px">Стройкам в Москве: <Gap id="waste-ossig">учёт вывоза в АИС ОССиГ</Gap>.</p>
+</InfoTiles>
+
+<Examples title="Сколько стоит вывоз: примеры"
+  sub={`Объём мусора после демонтажа и стройки считаем по фото или описанию. Тяжёлый мусор — по весу: не больше ${h[1]}${nb}м³ боя на контейнер.`}
+  items={c.examples}
+  note="Пример расчёта: объёмы типовые, итог зависит от вида мусора и плотности загрузки. Погрузка и простой сверх срока — отдельно." />
+
+<Steps title="заказать контейнер" steps={steps} />
+
+<Works items={c.works} />
+
+<Faq items={faq} />
+
+<Towns title={`Контейнер ${vol} по Московской области`} />
+
+<OtherServices title="способы вывоза" items={others} />
+
+<LeadForm service="Вывоз мусора" comment={name} title="вывоз контейнером"
+  text="Оставьте телефон и адрес — перезвоним, уточним вид мусора и место для контейнера, назовём цену и время подачи." />
+<OrderDialog callText="перезвоним, уточним адрес, подъезд и время подачи" />
+</main>
+</Base>

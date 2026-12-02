@@ -23,7 +23,7 @@ export const wasteWays: WasteWay[] = [
     when: `Стройка и демонтаж: больше ${S.container8} м³ мусора или тяжёлый бой бетона и кирпича.` },
   { id: 'container27', name: `Контейнер ${S.container27}${nb}м³`, size: `${S.container27}${nb}м³`, price: `от ${rub(P.container27)} ₽`, href: wasteHref.container27, draw: 'container-27',
     when: 'Много лёгкого объёмного мусора: дерево, мебель, расчистка участка.' },
-  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: '/vyvoz-musora/#ceny', draw: 'dump-truck-debris',
+  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: '/vyvoz-musora/#samosval', draw: 'dump-truck-debris',
     when: 'Большой разовый объём с погрузкой экскаватором: остатки после сноса, бой бетона.' },
 ];
 
@@ -37,7 +37,16 @@ export const wasteDrafts = {
   gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: 'до 1,5 т', tonnesKg: 1500, height: 'около 2,9 м',
     loading: 'от 2 000 ₽', floor: 'от 1 000 ₽ за этаж', wait: 'час погрузки — в цене рейса',
     pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда' },
+  // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
+  // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
+  container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: 'до 10 т', tonnesNum: 10, extraDay: 'от 1 000 ₽ в сутки' },
+  container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: 'до 12 т', tonnesNum: 12, extraDay: 'от 1 000 ₽ в сутки' },
+  bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуск в ЦАО',
+    heavy: 'по цене рейса, если не тяжелее допустимого веса' },
 } as const;
+
+// Bulk density of heavy construction waste (бетон, кирпич, бой), т/м³ — market rule, brief §6.6.
+export const heavyDensity = [1.6, 2] as const;
 
 // Typical bag volume: 1 м³ ≈ 15–20 строительных мешков по 50–60 л (D-50 estimate).
 export const bagsPerM3 = [15, 20] as const;

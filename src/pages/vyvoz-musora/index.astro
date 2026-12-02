@@ -12,6 +12,7 @@ import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Works from '../../components/Works.astro';
 import Towns from '../../components/Towns.astro';
+import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { faqSchema } from '../../data/schema';
 import { u } from '../../data/site';
 import { P, S, rub, vehicles, minWaste, wasteHref } from '../../data/prices';
@@ -119,6 +120,17 @@ const works: [string, string][] = [
     </div>
   </div>
 </div></section>
+
+<!-- Dump-truck queries (вывоз мусора самосвалом 136, самосвал мусора 244) live here until /vyvoz-musora/samosvalom/ (D-64, wave 2). -->
+<InfoTiles id="samosval" title={`Самосвал ${S.dump20} и ${S.dump30} м³`} cols={3}
+  sub="Самосвал приезжает и уезжает сразу: мусор грузят экскаватором или погрузчиком, пока машина стоит у объекта. Выгодно, когда мусора много и он уже собран в кучу."
+  items={[
+    { k: `от ${rub(P.dump20)} ₽ за рейс`, t: `Самосвал ${S.dump20}\u00a0м³`, p: 'Бой бетона и кирпича, остатки после демонтажа, мусор со стройплощадки.' },
+    { k: `от ${rub(P.dump30)} ₽ за рейс`, t: `Самосвал ${S.dump30}\u00a0м³`, p: 'Большой разовый объём: снос строения, расчистка участка.' },
+    { k: 'Погрузка', t: 'Экскаватор или погрузчик', p: 'Цена погрузки —', gap: 'loading-price' },
+  ]}>
+  <p class="sub" style="margin-top:20px">Мусор копится несколько дней — удобнее <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе. Грунт — <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+</InfoTiles>
 
 <section class="s"><div class="in">
   <h2><span class="or">Что</span> вывозим</h2>
