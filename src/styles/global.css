@@ -324,6 +324,10 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .tbl.choose .th,.tbl.choose .tr{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .tbl.choose .why-txt{max-width:none}
 @media (max-width:560px){.tbl.choose .th span+span{display:none}.tbl.choose .th,.tbl.choose .tr{grid-template-columns:1fr;gap:4px}.tbl.choose .tr{padding-block:14px}}
+/* Soil page: grunt × weight × loosening (vyvoz-grunta) */
+.tbl.soilw .th,.tbl.soilw .tr{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.tbl.soilw .pr{text-align:left}
+@media (max-width:560px){.tbl.soilw .th,.tbl.soilw .tr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px}.tbl.soilw .pr{font-size:15px}}
 .tables.pricelist{display:block;columns:2;column-gap:20px}
 .pricelist .tbl{break-inside:avoid;margin-bottom:20px;padding-bottom:8px}
 .pricelist .tbl .tr:last-child{border-bottom:0}
