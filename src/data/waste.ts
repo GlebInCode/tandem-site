@@ -50,6 +50,10 @@ export const wasteDrafts = {
   loaders: { crew: 'бригада из 2 грузчиков, на большие объёмы — 3–4', hour: 'от 600 ₽ в час за грузчика, минимум 2 часа',
     dismantle: 'разберём шкафы и кровати своим инструментом', office: 'вечером и в выходные, чтобы не мешать работе',
     places: 'офисы, склады, подвалы, чердаки, гаражи' },
+  // Furniture / bulky page (brief krupnogabaritnyj.md §4, §6, §9): small order (market 3 000–6 000 ₽ per sofa), appliances;
+  // market norm until the client answers.
+  bulky: { item: 'от 3 500 ₽', dismantle: 'разбираем на месте своим инструментом',
+    appliances: 'технику, ванны и пианино вывозим, ванну демонтируем', piano: '4 грузчика, доплата по фото' },
 } as const;
 
 // Bulk density of heavy construction waste (бетон, кирпич, бой), т/м³ — market rule, brief §6.6.
