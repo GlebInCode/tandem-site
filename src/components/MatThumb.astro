@@ -1,0 +1,14 @@
+---
+// Price-list group photo (D-58): real client photo if present; in the test version an intentional yellow gap slot;
+// in the client version nothing until the photo arrives.
+import { u, clientPreview } from '../data/site';
+import { matThumbs } from '../data/photos';
+import { gaps } from '../data/gaps';
+import type { CatGroup } from '../data/prices';
+interface Props { group: CatGroup }
+const { group } = Astro.props;
+const src = matThumbs[group.id];
+---
+{src
+  ? <a class="pl-ph" href={u(group.href)} tabindex="-1" aria-hidden="true"><img src={u(src)} alt="" width="128" height="96" loading="lazy" decoding="async"></a>
+  : !clientPreview && <span class="pl-ph is-gap" data-gap="mat-photos" title={`Уточнить у клиента: ${gaps['mat-photos'].q}`}>Фото материала</span>}
