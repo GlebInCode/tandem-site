@@ -1,4 +1,7 @@
 # Trial preview on GitHub Pages: every push to main rebuilds the site. Always noindex (PUBLIC_INDEXABLE is not set).
+# Two versions in one Pages site:
+#   /<repo>/            — client version: only approved pages (npm run build:client, scripts/prune-client.mjs)
+#   /<repo>/test-7q4m/  — test version: every page, gap marks visible. Do not send this link to the client.
 name: Preview on GitHub Pages
 
 on:
@@ -25,10 +28,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build:client
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}/
+      - run: npx astro build --outDir dist-test
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/test-7q4m/
+      - run: mkdir -p dist/test-7q4m && cp -R dist-test/. dist/test-7q4m/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
