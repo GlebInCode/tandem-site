@@ -1,0 +1,19 @@
+---
+// FAQ as <details>. Answers waiting for the client carry a gap and are left out of FAQPage JSON-LD (see faqSchema).
+import Gap from './Gap.astro';
+import type { GapId } from '../data/gaps';
+export type FaqItem = { q: string; a?: string; gap?: GapId };
+interface Props { items: FaqItem[]; title?: string }
+const { items, title = 'вопросы' } = Astro.props;
+---
+<section class="s" id="faq"><div class="in">
+  <h2><span class="or">Частые</span> {title}</h2>
+  <div class="faq card">
+    {items.map(it => (
+      <details>
+        <summary>{it.q}</summary>
+        <p>{it.a}{it.a && it.gap && ' '}{it.gap && <Gap id={it.gap} />}</p>
+      </details>
+    ))}
+  </div>
+</div></section>

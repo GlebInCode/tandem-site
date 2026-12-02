@@ -1,0 +1,23 @@
+---
+// Internal page (D-55): every fact the client still has to give, grouped by section.
+// Source: src/data/gaps.ts. Not in menus or sitemap, always noindex. This list is the client question batch.
+import Base from '../layouts/Base.astro';
+import { gaps, type GapInfo } from '../data/gaps';
+
+const groups = new Map<string, [string, GapInfo][]>();
+for (const [id, g] of Object.entries(gaps) as [string, GapInfo][]) {
+  if (!groups.has(g.section)) groups.set(g.section, []);
+  groups.get(g.section)!.push([id, g]);
+}
+const total = Object.keys(gaps).length;
+---
+<Base title="Пробелы: что уточнить у клиента — ТАНДЕМ" noindex>
+<main><section class="s gaps-list"><div class="in">
+  <h1 style="font-size:36px;line-height:1.15;margin-bottom:12px">Что уточнить у клиента</h1>
+  <p class="sub">Служебная страница. {total} вопросов. На страницах сайта эти места отмечены <span class="gap">жёлтым</span>; наведите курсор — появится вопрос.</p>
+  {[...groups].map(([section, items]) => (<>
+    <h2>{section} <span style="color:var(--mut);font-weight:400">· {items.length}</span></h2>
+    <ol>{items.map(([id, g]) => <li>{g.q} <code>{id}</code></li>)}</ol>
+  </>))}
+</div></section></main>
+</Base>

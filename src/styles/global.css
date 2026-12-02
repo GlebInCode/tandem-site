@@ -252,3 +252,65 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .n404{padding-block:80px}
 .n404 h1{font-size:44px;line-height:1.1;margin-bottom:16px}
 .n404 .lead{color:var(--ink2);margin-bottom:28px}
+
+/* ---------- inner pages (build step 1, D-55) ---------- */
+
+/* gap: a fact only the client can give; listed on /probely/ */
+.gap{background:#fff1a8;box-shadow:0 0 0 2px #fff1a8;border-radius:2px;color:#5c4a00;cursor:help}
+
+.crumbs ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.crumbs li+li::before{content:"/";margin:0 8px;color:var(--line2)}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+
+.hero.inner h1{font-size:44px;line-height:1.1;margin-bottom:20px}
+.pc .note{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.45}
+@media (max-width:900px){.hero.inner h1{font-size:30px;line-height:1.15;margin-bottom:14px}.crumbs ol{margin-bottom:14px}}
+@media (max-width:560px){.hero.inner h1{font-size:26px}}
+
+/* tiles: 2–4 equal cards with a title and text */
+.grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:20px}
+.tile{padding:24px}
+.tile .k{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:8px}
+.tile b{display:block;font-size:18px;font-weight:500;line-height:1.3;margin-bottom:6px}
+.tile p{font-size:15px;color:var(--ink2)}
+.tile p+p{margin-top:8px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(min(var(--c,3),2),minmax(0,1fr));gap:12px}.tile{padding:18px}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* worked cost example (D-50) */
+.calc{padding:40px;display:grid;grid-template-columns:6fr 5fr;gap:40px}
+.calc h3{font-size:22px;line-height:1.25;margin-bottom:12px}
+.calc>div>p{color:var(--ink2)}
+.calc ol{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.calc li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.calc li:last-child{border-bottom:1px solid var(--line)}
+.calc li span{color:var(--ink2)}
+.calc li b{font-weight:600;text-align:right}
+.calc .note{margin-top:14px;font-size:14px;color:var(--mut)}
+@media (max-width:900px){.calc{grid-template-columns:1fr;gap:20px;padding:24px 20px}}
+
+/* FAQ */
+.faq{padding:8px 32px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--mut);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 40px 20px 0;color:var(--ink2);max-width:760px}
+@media (max-width:900px){.faq{padding:4px 20px}.faq summary{font-size:16px;padding:16px 0}.faq details p{padding-right:0}}
+
+/* cross-links */
+.xlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.xlinks a{padding:24px;text-decoration:none;display:grid;gap:6px;border:1px solid transparent}
+.xlinks a:hover{border-color:var(--ink)}
+.xlinks b{font-size:18px;font-weight:500}
+.xlinks span{font-size:15px;color:var(--ink2)}
+@media (max-width:900px){.xlinks{grid-template-columns:1fr;gap:12px;margin-top:24px}.xlinks a{padding:18px 20px}}
+
+/* internal gap list /probely/ */
+.gaps-list h2{font-size:26px;margin:40px 0 12px}
+.gaps-list ol{margin:0;padding:0 0 0 22px;display:grid;gap:10px}
+.gaps-list li{padding-left:4px}
+.gaps-list code{font-size:13px;color:var(--mut)}

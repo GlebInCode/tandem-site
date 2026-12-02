@@ -5,9 +5,12 @@ import { company, u } from '../data/site';
 import { pricesDate, heroGroups, materials, vehicles, P, S, rub, minMaterial, minWaste } from '../data/prices';
 import { towns } from '../data/towns';
 import { mini } from '../data/drawings';
+import Gap from '../components/Gap.astro';
+import Steps from '../components/Steps.astro';
+import LeadForm from '../components/LeadForm.astro';
 
 const M = '/nerudnye-materialy/', V = '/vyvoz-musora/', H = '/utilizaciya-opasnyh-othodov/';
-const steps = [
+const steps: [string, string][] = [
   ['Заявка', 'По телефону, в мессенджере или через форму'],
   ['Расчёт', 'Стоимость с доставкой или вывозом по вашему адресу'],
   ['Договор или счёт', 'Для юрлиц и частных заказчиков'],
@@ -92,7 +95,7 @@ const works = [
           <li><a class="ln" href={u(H + 'zachistka-rezervuarov/')}>Зачистка резервуаров</a></li>
           <li>Нефтешламы, кислоты, лакокрасочные</li>
         </ul>
-        <p class="lic">Лицензия на транспортировку и&nbsp;утилизацию отходов <span class="todo">№</span></p>
+        <p class="lic">Лицензия на транспортировку и&nbsp;утилизацию отходов <Gap id="licence-no" /></p>
         <a class="btn soft" href={u(H)}>Подробнее</a>
       </div>
     </article>
@@ -109,15 +112,15 @@ const works = [
   <div class="tables">
     <div class="card tbl">
       <h3>Нерудные материалы</h3>
-      <div class="th"><span>Материал</span><span>от, ₽ за тонну <span class="todo">с НДС?</span></span></div>
+      <div class="th"><span>Материал</span><span>от, ₽ за тонну <Gap id="vat" /></span></div>
       {materials.map(r => <div class="tr"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Доставка — <span class="todo">цена за рейс по городам</span></span><a class="more" href={u(M)}>Весь прайс, 40 позиций →</a></div>
+      <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href={u(M)}>Весь прайс, 40 позиций →</a></div>
     </div>
     <div class="card tbl">
       <h3>Вывоз мусора</h3>
       <div class="th"><span>Машина</span><span>от, ₽ за рейс</span></div>
       {vehicles.map(r => <div class="tr veh">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <span class="todo">цена по машинам</span>. Подземный паркинг +{rub(P.parking)} ₽</span></div>
+      <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <Gap id="loading-price" />. Подземный паркинг +{rub(P.parking)} ₽</span></div>
     </div>
   </div>
 </div></section>
@@ -126,11 +129,11 @@ const works = [
   <h2><span class="or">Почему</span> ТАНДЕМ</h2>
   <p class="sub">Коротко о том, что важно заказчикам на стройке и на производстве.</p>
   <div class="why">
-    <figure class="card"><img src={u('/img/yard.jpg')} alt="Площадка с техникой: самосвалы, краны, погрузчик" loading="lazy"><figcaption>Наша площадка с техникой <span class="todo">адрес, сколько машин</span></figcaption></figure>
+    <figure class="card"><img src={u('/img/yard.jpg')} alt="Площадка с техникой: самосвалы, краны, погрузчик" loading="lazy"><figcaption>Наша площадка с техникой <Gap id="base-address" /></figcaption></figure>
     <div class="tiles">
       <div class="card"><span class="num">24/7</span><b>Круглосуточно</b><p>Принимаем заявки и выезжаем в выходные и праздники.</p></div>
-      <div class="card"><span class="num todo">N</span><b>Машин в парке</b><p>Самосвалы, контейнеровозы, погрузчики.</p></div>
-      <div class="card"><span class="num">3–5</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация опасных отходов 3–5 класса. <span class="todo">№ лицензии</span></p></div>
+      <div class="card"><span class="num"><Gap id="fleet-size" /></span><b>Машин в парке</b><p>Самосвалы, контейнеровозы, погрузчики.</p></div>
+      <div class="card"><span class="num">3–5</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация опасных отходов 3–5 класса. <Gap id="licence-no">№ лицензии</Gap></p></div>
       <div class="card"><span class="num">1</span><b>Договор на всё</b><p>Талоны и утилизационные акты для отчётности.</p></div>
     </div>
   </div>
@@ -138,23 +141,13 @@ const works = [
 
 <section class="s" id="raboty"><div class="in">
   <div class="rowhead"><h2><span class="or">Наши</span> работы</h2><a class="more" href={u('/obekty/')}>Все объекты →</a></div>
-  <p class="sub"><span class="todo">Подписи: где, когда и какой объём — от клиента</span></p>
+  <p class="sub"><Gap id="work-captions" /></p>
   <div class="works">
     {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
   </div>
 </div></section>
 
-<section class="s"><div class="in">
-  <div class="card how">
-    <h2><span class="or">Как</span> мы работаем</h2>
-    <p>Один подрядчик на материалы, вывоз мусора и утилизацию опасных отходов — один договор и один менеджер.</p>
-    <ol class="steps">
-      {steps.map(([t, d], i) => (
-        <li><b>{t}</b><span>{d}</span>{i < steps.length - 1 && <svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}</li>
-      ))}
-    </ol>
-  </div>
-</div></section>
+<Steps intro="Один подрядчик на материалы, вывоз мусора и утилизацию опасных отходов — один договор и один менеджер." steps={steps} />
 
 <section class="s"><div class="in">
   <h2><span class="or">Наши</span> партнёры</h2>
@@ -172,35 +165,10 @@ const works = [
   </div>
 </div></section>
 
-<section class="s" id="zayavka"><div class="in">
-  <div class="card formw">
-    <div class="intro">
-      <h2><span class="or">Рассчитаем</span> стоимость</h2>
-      <p>Оставьте телефон — перезвоним, уточним адрес и объём и пришлём расчёт.</p>
-      <a class="ph n" href={company.phoneHref}>{company.phone}</a>
-      <p style="margin-top:2px;font-size:14px;color:var(--mut)">круглосуточно</p>
-    </div>
-    <form id="f" novalidate>
-      <label>Телефон<input type="tel" autocomplete="tel" placeholder="+7" required></label>
-      <label>Имя <i>— необязательно</i><input autocomplete="name"></label>
-      <label class="wide">Услуга<select><option>Нерудные материалы</option><option>Вывоз мусора</option><option>Вывоз грунта</option><option>Вывоз снега</option><option>Утилизация опасных отходов</option></select></label>
-      <label class="wide">Комментарий <i>— адрес, объём, сроки</i><textarea></textarea></label>
-      <button class="btn p" type="submit">Оставить заявку</button>
-      <small id="f-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>. Пробная версия: заявка пока не отправляется.</small>
-    </form>
-  </div>
-</div></section>
+<LeadForm />
 </main>
 
 <!-- Client's Yandex Maps constructor map, same as on the current site -->
 <iframe class="map" src="https://yandex.ru/map-widget/v1/?um=constructor%3A0579ff8e84b0bed5a317c7e3f97b02a8fe9fcbef6905359ccc40a003c7bd4fa8&source=constructor" title="Карта: где работает ТАНДЕМ" loading="lazy"></iframe>
 
-<script>
-  // Trial build: the form is not wired to the lead server yet (D-41).
-  document.getElementById('f')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const msg = document.getElementById('f-msg');
-    if (msg) msg.textContent = 'Пробная версия: в рабочей заявка уйдёт менеджеру в Telegram.';
-  });
-</script>
 </Base>

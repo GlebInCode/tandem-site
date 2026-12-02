@@ -1,0 +1,9 @@
+---
+// A fact only the client can give: yellow mark on the page + entry on /probely/ (data/gaps.ts, D-55).
+import { gaps, type GapId } from '../data/gaps';
+interface Props { id: GapId }
+const { id } = Astro.props;
+const g = gaps[id];
+if (!g) throw new Error(`Unknown gap «${id}» — add it to src/data/gaps.ts`);
+---
+<span class="gap" data-gap={id} title={`Уточнить у клиента: ${g.q}`}><slot>{g.draft ?? '?'}</slot></span>
