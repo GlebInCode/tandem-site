@@ -51,7 +51,7 @@ const steps: Step[] = [
 const faq: FaqItem[] = [
   { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: 'Грузоподъёмность контейнера —', gap: 'bigcont-size', draft: `${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
   { q: `Какие размеры у контейнера ${vol}?`, a: 'Длина, ширина и высота борта:', gap: 'bigcont-size', draft: `${D.dims}. Чертёж — в разделе «Размеры и вес».` },
-  { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: `Площадь у них одинаковая, у ${S.container27}${nb}м³ выше борта. ${S.container20}${nb}м³ — для тяжёлого мусора и демонтажа: бетон, кирпич, стяжка. ${S.container27}${nb}м³ — для лёгкого объёмного: дерево, мебель, кровля, расчистка участка. Тяжёлый мусор упирается в вес раньше, чем заполнит объём.` },
+  { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: c.faqDiff },
   { q: `Можно ли грузить бетон и кирпич в контейнер ${vol}?`, ...c.faqHeavy },
   { q: 'Сколько дней контейнер стоит у объекта и сколько стоит лишний день?', gap: 'container-rent', draft: `Сутки у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
   { q: 'Какой подъезд нужен мультилифту и можно ли поставить контейнер во дворе жилого дома?', a: 'Во дворе многоквартирного дома место согласуйте с управляющей компанией, на улице в Москве нужен ордер ОАТИ. Мультилифту нужна', gap: 'bigcont-size', draft: `${B.site}.` },
@@ -84,7 +84,7 @@ const others = [
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
       <li><span>{name}</span><b class="n">{rub(P[id])} ₽</b></li>
-      <li><span>Бетон и кирпич</span><b><Gap id="heavy-waste">та же цена</Gap></b></li>
+      <li><span>Бетон и кирпич</span><b><Gap id="heavy-waste">{c.heavyCard}</Gap></b></li>
       <li><span>Лишние сутки</span><b><Gap id="container-rent">{D.extraDay}</Gap></b></li>
     </ul>
     <div class="foot"><span>Договор, талоны и акты</span><a class="more" href="#ceny">Подробнее →</a></div>
@@ -109,7 +109,7 @@ const others = [
   order={{ title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` }}
   rows={[
     { name: `Рейс: ${name}`, note: 'подача, вывоз, утилизация на полигоне', price },
-    { name: 'Бетон, кирпич, бой', note: 'в пределах веса контейнера', gap: 'heavy-waste', draft: B.heavy },
+    { name: 'Бетон, кирпич, бой', note: c.heavyNote, gap: 'heavy-waste', draft: B.heavy },
     { name: 'Погрузка', note: 'если грузить мусор некому', gap: 'loading-price' },
     { name: 'Простой сверх срока', note: 'сутки у объекта входят в цену', gap: 'container-rent', draft: D.extraDay },
     { name: 'Адрес в области', gap: 'waste-oblast' },
@@ -119,7 +119,7 @@ const others = [
 </PriceRows>
 
 <InfoTiles id="dlya-rabot" title={c.jobs.title} sub={c.jobs.sub} items={c.jobs.items} cols={c.jobs.items.length}>
-  <p class="sub" style="margin-top:20px">Мусор лёгкий и объёмный — смотрите <a class="ln" href={u(wasteHref[c.other])}>контейнер {otherVol}</a>: та же площадь, выше борта.</p>
+  <p class="sub" style="margin-top:20px">{c.jobs.other[0]} <a class="ln" href={u(wasteHref[c.other])}>контейнер {otherVol}</a>{c.jobs.other[1]}</p>
 </InfoTiles>
 
 <Compare title={`Контейнер ${vol} или другой способ?`}
