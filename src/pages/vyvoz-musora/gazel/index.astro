@@ -1,0 +1,207 @@
+---
+// Waste removal by a Gazelle. Brief: docs/pages/briefs/gazel.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
+// Also targets «газель с грузчиками / с погрузкой» and «вывоз мусора в мешках» (D-63); generic «с грузчиками»,
+// «из квартиры» and furniture stay on their own pages (linked below).
+// Queries: вывоз мусора газель 1 366, газель мусор москва 342, газель строительный мусор 171, мусора газель грузчиками 117,
+// вывоз мусора в мешках 67. Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
+// Prices and sizes only from data/prices.ts (D-46).
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Gap from '../../../components/Gap.astro';
+import Steps, { type Step } from '../../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../../components/Faq.astro';
+import OtherServices from '../../../components/OtherServices.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import OrderDialog from '../../../components/OrderDialog.astro';
+import Works from '../../../components/Works.astro';
+import Towns from '../../../components/Towns.astro';
+import Specs from '../../../components/waste/Specs.astro';
+import PriceRows from '../../../components/waste/PriceRows.astro';
+import Compare from '../../../components/waste/Compare.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import Accepts from '../../../components/waste/Accepts.astro';
+import Examples from '../../../components/waste/Examples.astro';
+import { u } from '../../../data/site';
+import { P, S, rub, wasteHref } from '../../../data/prices';
+import { wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
+import { faqSchema, serviceSchema } from '../../../data/schema';
+
+const V = '/vyvoz-musora/';
+const nb = ' ';
+const name = 'Газель';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }, { name, href: wasteHref.gazel }];
+const price = `от ${rub(P.gazel)} ₽`;
+const D = wasteDrafts.gazel;
+const body = `${S.gazel}${nb}м³`;
+const bags = bagsPerM3.map(n => n * S.gazel);                                   // light waste, full body
+const r5 = (n: number) => Math.round(n / 5) * 5;
+const heavy = [r5(D.tonnesKg / heavyBagKg[1]), r5(D.tonnesKg / heavyBagKg[0])]; // heavy bags: weight limit first
+const tripsDump = Math.ceil(S.dump30 / S.gazel);                                // Gazelles in one 30 m³ dump truck
+const loaders = `${V}s-gruzchikami/`, flat = `${V}iz-kvartiry/`, bulky = `${V}krupnogabaritnyj/`, parking = `${V}iz-parkinga/`;
+
+// Cost examples (D-50): typical volumes, marked as estimates on the page.
+const examples = [
+  { t: 'Ремонт ванной и туалета', rows: [['Мусор', 'плитка, штукатурка, старая ванна'], ['Мешков по 30–40 кг', `≈ ${heavy[0]}`], ['Газель', '1 рейс']] as [string, string][], total: `${price} + погрузка` },
+  { t: 'Хлам из гаража или кладовки', rows: [['Мусор', `≈ 8–${S.gazel}${nb}м³`], ['Погрузка', 'сами или грузчики'], ['Газель', '1 рейс']] as [string, string][], total: price },
+  { t: 'Ремонт квартиры 35–50 м² «под ключ»', rows: [['Мусор', '≈ 4–8 м³, много тяжёлого'], ['Газель', '1–2 рейса'], ['Или', `контейнер ${S.container8}${nb}м³`]] as [string, string][], total: `${rub(P.gazel)}–${rub(2 * P.gazel)} ₽` },
+];
+
+const steps: Step[] = [
+  ['Заявка', 'По телефону или в мессенджере, круглосуточно. Расскажите, что вывезти, сколько мешков и с какого этажа'],
+  ['Цена', 'Называем цену рейса и погрузки до выезда'],
+  ['Подача', 'Газель приезжает к подъезду или воротам в согласованное время'],
+  ['Погрузка', 'Грузчики выносят и грузят мусор — или грузите сами'],
+  ['Утилизация', 'Везём на полигон, отдаём талон или акт'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько кубов мусора входит в Газель и сколько тонн она берёт?', a: `Кузов — до ${body} лёгкого мусора. По весу Газель берёт`, gap: 'gazel-body', draft: `${D.tonnes}: это примерно 1 м³ кирпича или бетона.` },
+  { q: 'Сколько мешков строительного мусора помещается в Газель?', a: `Примерно ${heavy[0]}–${heavy[1]} мешков со штукатуркой, плиткой или кирпичом по ${heavyBagKg[0]}–${heavyBagKg[1]} кг — их ограничивает вес, а не объём. Лёгкого мусора (обои, упаковка, доски) входит больше: около ${bags[0]}–${bags[1]} мешков по 50–60 литров.` },
+  { q: 'Сколько стоит вывоз мусора Газелью и что входит в цену?', a: `${price.replace('от', 'От')} за рейс: подача машины, вывоз и утилизация на полигоне с талоном. Погрузка и подъём с этажа — отдельно.` },
+  { q: 'Грузчики и подъём с этажа: сколько стоит погрузка?', a: 'Погрузка в Газель —', gap: 'loading-price', draft: `${D.loading} за рейс. Спуск с этажа без лифта — ${D.floor}.` },
+  { q: `Что выгоднее: Газель или контейнер ${S.container8}${nb}м³?`, a: `Газель дешевле (от ${rub(P.gazel)} ₽ против ${rub(P.container8)} ₽) и подходит для мусора в мешках, который нужно вынести с этажа. Контейнер ${S.container8}${nb}м³ стоит у объекта, и его можно заполнять несколько дней. Он лучше для тяжёлого мусора: бой бетона, кирпич, стяжка.` },
+  { q: 'Можно ли вывезти старую мебель и технику Газелью?', a: 'Да, вместе со строительным мусором или отдельно. Шкафы и диваны', gap: 'waste-bulky', draft: 'разбираем на месте, если не проходят в дверь.' },
+  { q: 'Можно ли заказать Газель для нескольких мешков?', a: 'Да.', gap: 'gazel-trip', draft: 'Цена рейса та же, что и за полный кузов: выгоднее накопить мусор на одну поездку.' },
+  { q: 'Заедет ли Газель во двор с аркой или в подземный паркинг?', a: 'В большинство дворов — да: Газель короче и ниже бункеровоза. Высота машины —', gap: 'gazel-body', draft: `${D.height}. Для паркинга с низким въездом подбираем другую машину.` },
+];
+
+const schema = [
+  serviceSchema('Вывоз мусора Газелью', 'Вывоз строительного мусора', [{ name: `Газель до ${S.gazel} м³, рейс с вывозом и утилизацией`, price: P.gazel, unit: 'рейс' }],
+    `Газель с кузовом до ${S.gazel} м³ для строительного мусора, мешков и старой мебели: подача, погрузка по запросу, вывоз и утилизация на полигоне.`),
+  faqSchema(faq),
+];
+---
+<Base
+  title={`Вывоз мусора Газелью в Москве и МО — от ${rub(P.gazel)} ₽ за рейс | ТАНДЕМ`}
+  description={`Газель до ${S.gazel} м³ для строительного мусора, мешков и старой мебели: подача, вывоз и утилизация на полигоне — от ${rub(P.gazel)} ₽ за рейс. Грузчики по запросу.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Вывоз мусора Газелью в Москве и Московской области"
+  lead="Закажите Газель для вывоза строительного мусора после ремонта, мешков и хлама из квартиры, гаража или с дачи. Подадим машину для вывоза мусора, грузчики вынесут и погрузят, мусор утилизируем на полигоне."
+  cta="Заказать Газель">
+  <p class="facts" slot="after-facts">
+    <span>Кузов до {body}</span>
+    <span>Подача <Gap id="waste-leadtime">в день заявки</Gap></span>
+    <span>Грузчики по запросу</span>
+  </p>
+  <div class="pc" slot="side">
+    <h2>Цена от</h2>
+    <span class="date">за рейс, вывоз и утилизация включены</span>
+    <ul>
+      <li><span>Газель до {body}</span><b class="n">{rub(P.gazel)} ₽</b></li>
+      <li><span>Погрузка</span><b><Gap id="loading-price">{D.loading}</Gap></b></li>
+      <li><span>Этаж без лифта</span><b><Gap id="waste-loaders">{D.floor}</Gap></b></li>
+    </ul>
+    <div class="foot"><span>Талоны и акты полигона</span><a class="more" href="#ceny">Подробнее →</a></div>
+  </div>
+</PageHero>
+
+<Specs title="Газель: объём и вес"
+  sub={`Кузов до ${body} — это мусор после ремонта комнаты или ванной, хлам из гаража или кладовки за одну поездку.`}
+  draw="gazelle" caption="Газель сбоку, по типовым размерам"
+  photo={{ src: '/img/work-night-loading.jpg', alt: 'Грузчики загружают мусор в машину ночью на улице в центре Москвы' }}
+  rows={[
+    { k: 'Объём кузова', v: `до ${body}` },
+    { k: 'Кузов', gap: 'gazel-body', v: D.body },
+    { k: 'Размеры (Д × Ш × В)', gap: 'gazel-body', v: D.dims },
+    { k: 'Грузоподъёмность', gap: 'gazel-body', v: D.tonnes },
+    { k: 'Мешков лёгкого мусора', v: `≈ ${bags[0]}–${bags[1]}` },
+    { k: `Мешков по ${heavyBagKg[0]}–${heavyBagKg[1]} кг`, v: `≈ ${heavy[0]}–${heavy[1]}` },
+  ]}>
+  <b>Тяжёлый мусор.</b> Кирпич, плитка и стяжка упираются в вес раньше, чем заполнят кузов. Если такого мусора много, дешевле <a class="ln" href={u(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>.
+</Specs>
+
+<PriceRows title="Цена вывоза мусора Газелью"
+  sub="Цена — за рейс: подадим машину, вывезем мусор и утилизируем на полигоне. Погрузку считаем отдельно, только если она нужна."
+  order={{ title: 'Вывоз мусора: Газель', price: `${price} за рейс, вывоз и утилизация включены` }}
+  rows={[
+    { name: `Рейс: Газель до ${body}`, note: 'подача, вывоз, утилизация на полигоне', price },
+    { name: 'Погрузка грузчиками', note: 'вынос мешков и вещей, погрузка в кузов', gap: 'loading-price', draft: `${D.loading} за рейс` },
+    { name: 'Этаж без лифта', note: 'спуск мусора по лестнице', gap: 'waste-loaders', draft: D.floor },
+    { name: 'Неполный кузов', note: 'несколько мешков или вещей', gap: 'gazel-trip', draft: 'та же цена рейса' },
+    { name: 'Адрес в области', gap: 'waste-oblast' },
+    { name: 'Оплата для юрлиц', gap: 'waste-vat' },
+  ]}>
+  Не знаете, сколько у вас мусора, — <Gap id="gazel-order">{D.photo}</Gap>.
+</PriceRows>
+
+<InfoTiles id="gruzchiki" title="Газель с грузчиками" cols={3}
+  sub="Грузчики выносят мешки и старые вещи, спускают с этажа и грузят в кузов. Вам остаётся показать, что забрать."
+  items={[
+    { t: 'Вынос из квартиры', p: 'Мешки, старая мебель, двери, сантехника: спускаем по лестнице или на лифте.', gap: 'waste-loaders', draft: D.floor },
+    { t: 'Погрузка в кузов', p: 'Укладываем плотно, чтобы в Газель вошло больше.', gap: 'loading-price', draft: `${D.loading} за рейс` },
+    { t: 'Грузите сами', p: 'Водитель ждёт у подъезда, пока вы загружаете мусор:', gap: 'gazel-trip', draft: D.wait },
+  ]}>
+  <p class="sub" style="margin-top:20px">Много мусора и нужна бригада — <a class="ln" href={u(loaders)}>вывоз мусора с грузчиками</a>. Освободить квартиру целиком, от мешков до мебели, — <a class="ln" href={u(flat)}>вывоз мусора из квартиры</a>.</p>
+</InfoTiles>
+
+<InfoTiles id="meshki" title="Сколько мешков входит в Газель" cols={3}
+  sub="Примерный расчёт для строительных мешков по 50–60 литров. Точнее скажем по фото или списку."
+  items={[
+    { t: `${bagsPerM3[0]}–${bagsPerM3[1]} мешков в 1 м³`, p: 'Столько мешков по 50–60 литров занимают кубометр кузова.' },
+    { t: `≈ ${bags[0]}–${bags[1]} мешков лёгкого мусора`, p: `Обои, упаковка, доски, гипсокартон: полный кузов ${body}.` },
+    { t: `≈ ${heavy[0]}–${heavy[1]} мешков тяжёлого мусора`, p: `Штукатурка, плитка, кирпич по ${heavyBagKg[0]}–${heavyBagKg[1]} кг: Газель упирается в вес —`, gap: 'gazel-body', draft: D.tonnes },
+  ]} />
+
+<Compare title={`Газель или контейнер ${S.container8} м³?`}
+  sub={`Газель — самый дешёвый рейс, если мусор лёгкий или уже в мешках. Для тяжёлого мусора и больших объёмов есть контейнеры ${S.container8}, ${S.container20} и ${S.container27} м³ и самосвалы.`}
+  current="gazel">
+  <span>Мешки с кирпичом и стяжкой — в <a class="ln" href={u(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе.</span>
+  <span>Мусора на {tripsDump} Газели и больше — проще один самосвал {S.dump30}&nbsp;м³ с погрузкой экскаватором.</span>
+</Compare>
+
+<Accepts title="Что можно вывезти Газелью"
+  yes={[
+    { t: 'Строительный мусор после ремонта: штукатурка, плитка, гипсокартон, бой кирпича в мешках' },
+    { t: 'Мусор после демонтажа: двери, окна, трубы, обои, линолеум' },
+    { t: 'Хлам из квартиры, гаража, кладовки и с дачи' },
+    { t: 'Старая мебель и техника:', gap: 'waste-bulky', draft: 'разбираем на месте' },
+  ]}
+  no={[
+    { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
+    { t: 'Грунт — Газелью не возим, только самосвалами:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
+    { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
+    { t: 'Также:', gap: 'waste-not-accepted', draft: 'шины, краски, ртутные лампы, шифер' },
+  ]} />
+
+<Examples title="Сколько стоит вывоз: примеры"
+  sub={`Полная Газель — это ${bags[0]}–${bags[1]} мешков лёгкого мусора или ${heavy[0]}–${heavy[1]} мешков тяжёлого. Точный объём назовём по фото.`}
+  items={examples}
+  note="Пример расчёта: объёмы типовые, итог зависит от вида мусора и плотности загрузки. Погрузка и этаж без лифта — отдельно." />
+
+<Steps title="заказать Газель" steps={steps} />
+
+<InfoTiles id="dokumenty" title="Документы и оплата" cols={4}
+  sub="Мусор вывозим на крупные полигоны, с которыми у нас договоры. Документы подходят для отчёта об отходах."
+  items={[
+    { t: 'Договор', p: 'С частными заказчиками, ИП и компаниями. Разовый вывоз или регулярный.' },
+    { t: 'Талоны и акты', p: 'Подтверждают, что мусор принят на полигоне.' },
+    { t: 'Безнал для юрлиц', gap: 'waste-vat' },
+    { t: 'Оплата', p: 'Частным заказчикам:', gap: 'gazel-order', draft: D.pay },
+  ]} />
+
+<Works items={[
+  ['work-bags-plot.jpg', 'Грузчики упаковывают мусор с участка в мешки'],
+  ['work-skip-yard-bags.jpg', 'Мешки со строительным мусором во дворе пятиэтажки'],
+  ['work-skip-bricks.jpg', 'Битый кирпич и мусор в мешках во дворе'],
+]} />
+
+<Faq items={faq} />
+
+<Towns title="Вывоз мусора Газелью по Московской области" />
+
+<OtherServices title="способы вывоза" items={[
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: `Ставим у объекта, грузите сами — от ${rub(P.container8)} ₽.` },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Для стройки и демонтажа — от ${rub(P.container20)} ₽.` },
+  { name: 'С грузчиками', href: loaders, text: 'Бригада грузчиков для больших объёмов.' },
+  { name: 'Из квартиры', href: flat, text: 'Мешки, мебель и хлам с любого этажа.' },
+  { name: 'Крупногабаритный мусор', href: bulky, text: 'Мебель, техника, сантехника.' },
+  { name: 'Из подземного паркинга', href: parking, text: `Машина под низкий въезд — +${rub(P.parking)} ₽ к рейсу.` },
+]} />
+
+<LeadForm service="Вывоз мусора" comment="Газель" title="вывоз Газелью"
+  text="Оставьте телефон и адрес — перезвоним, уточним, сколько мусора и с какого этажа, назовём цену и время подачи." />
+<OrderDialog callText="перезвоним, уточним адрес, этаж и время подачи" />
+</main>
+</Base>

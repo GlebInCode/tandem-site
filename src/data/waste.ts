@@ -33,7 +33,13 @@ export const wasteWay = (id: WasteWayId) => wasteWays.find(w => w.id === id)!;
 // When the client confirms a number, move it to docs/project/prices.md → prices.ts and delete it here.
 export const wasteDrafts = {
   container8: { dims: '≈ 3,4 × 1,9 × 1,4 м', tonnes: 'до 5 т', extraDay: 'от 1 000 ₽ в сутки' },
+  // Газель: body after the drawing and the van on photo P07; loading / floor / wait = market (brief §3–4).
+  gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: 'до 1,5 т', tonnesKg: 1500, height: 'около 2,9 м',
+    loading: 'от 2 000 ₽', floor: 'от 1 000 ₽ за этаж', wait: 'час погрузки — в цене рейса',
+    pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда' },
 } as const;
 
 // Typical bag volume: 1 м³ ≈ 15–20 строительных мешков по 50–60 л (D-50 estimate).
 export const bagsPerM3 = [15, 20] as const;
+// Heavy construction bags (plaster, tile, brick): 30–40 kg each — the vehicle hits its weight limit before its volume.
+export const heavyBagKg = [30, 40] as const;
