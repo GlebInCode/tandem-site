@@ -3,7 +3,7 @@
 import { readdirSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const CLIENT_PAGES = new Set([]); // top-level page folders shown to the client besides the home page
+const CLIENT_PAGES = new Set(['vyvoz-snega', 'vyvoz-musora', 'vyvoz-grunta', 'utilizaciya-opasnyh-othodov', 'nerudnye-materialy']); // all built pages (user 2026-12-02); /probely/ stays internal // top-level page folders shown to the client besides the home page
 const dist = new URL('../dist/', import.meta.url).pathname;
 for (const name of readdirSync(dist)) {
   const p = join(dist, name);
