@@ -63,8 +63,9 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
 
 // Full catalog (prices.md → «Full materials catalog»). Row = one price-list position (ID); the fraction or kind is the row label,
 // colour / group / quarry / note are tags (designer review 2026-12-02). Sections group the page price list.
-export type CatRow = { id: string; frac?: string; kind?: string; color?: string; grade?: string; origin?: string; note?: string; price: number; unit?: 'биг-бэг' };
-export type CatGroup = { id: string; section: 'shcheben' | 'mixes' | 'winter'; name: string; item: string; href: string; col1: 'Фракция' | 'Вид'; use: string; rows: CatRow[] };
+// price null = not known yet (client gap `soil-prices`): the price list shows «по запросу».
+export type CatRow = { id: string; frac?: string; kind?: string; color?: string; grade?: string; origin?: string; note?: string; price: number | null; unit?: 'биг-бэг' };
+export type CatGroup = { id: string; section: 'shcheben' | 'mixes' | 'soil' | 'winter'; name: string; item: string; href: string; col1: 'Фракция' | 'Вид'; use: string; rows: CatRow[] };
 export const catalog: CatGroup[] = [
   { id: 'shchebenGranite', section: 'shcheben', name: 'Щебень гранитный', item: 'Щебень гранитный', href: `${G}shcheben/granitnyj/`, col1: 'Фракция', use: 'Самый прочный: бетон, фундаменты, дороги', rows: [
     { id: 'gr4_8', frac: '4–8 мм', price: 3050 },
@@ -88,7 +89,7 @@ export const catalog: CatGroup[] = [
     { id: 'gv20_40', frac: '20–40 мм', price: 2700 },
     { id: 'gv40_70', frac: '40–70 мм', price: 2700 },
   ]},
-  { id: 'shchebenLimestone', section: 'shcheben', name: 'Щебень известняковый', item: 'Щебень известняковый', href: `${G}shcheben/izvestnyakovyj/`, col1: 'Фракция', use: 'Самый недорогой: отсыпка дорог и площадок', rows: [
+  { id: 'shchebenLimestone', section: 'shcheben', name: 'Щебень известняковый', item: 'Щебень известняковый', href: `${G}shcheben/izvestnyakovyj/`, col1: 'Фракция', use: 'Самый недорогой, напрямую с карьера: отсыпка дорог и площадок', rows: [
     { id: 'lm5_20', frac: '5–20 мм', price: 1900 },
     { id: 'lm20_40', frac: '20–40 мм', price: 2100 },
     { id: 'lm40_70', frac: '40–70 мм', price: 2050 },
@@ -116,6 +117,15 @@ export const catalog: CatGroup[] = [
   { id: 'asfalt', section: 'mixes', name: 'Асфальтная крошка', item: 'Асфальтная крошка', href: `${G}asfaltnaya-kroshka/`, col1: 'Вид', use: 'Для подсыпки дорог, площадок и парковок', rows: [
     { id: 'asph', kind: 'асфальтная крошка', price: 1650 },
   ]},
+  // Soils: added on the client's request 2026-12-02 (D-60); not in the 2026-11-01 price list, prices unknown.
+  { id: 'chernozem', section: 'soil', name: 'Чернозём', item: 'Чернозём', href: `${G}chernozem/`, col1: 'Вид', use: 'Для огорода, клумб, сада и газона', rows: [
+    { id: 'chern', kind: 'чернозём', price: null },
+  ]},
+  { id: 'grunt', section: 'soil', name: 'Грунт', item: 'Грунт', href: `${G}plodorodnyj-grunt/`, col1: 'Вид', use: 'Плодородный — для сада и газона, простой — чтобы поднять участок', rows: [
+    { id: 'soil_fert', kind: 'плодородный', price: null },
+    { id: 'soil_lawn', kind: 'газонный', price: null },
+    { id: 'soil_fill', kind: 'для подсыпки участка', price: null },
+  ]},
   { id: 'sol', section: 'winter', name: 'Техническая соль', item: 'Техническая соль', href: `${G}tehnicheskaya-sol/`, col1: 'Вид', use: 'Против гололёда, в биг-бэгах', rows: [
     { id: 'salt_plain', kind: '«Аралтуз»', note: 'без антислёживателя', price: 9500, unit: 'биг-бэг' },
     { id: 'salt_anti', kind: '«Аралтуз»', note: 'с антислёживателем', price: 9500, unit: 'биг-бэг' },
@@ -127,13 +137,14 @@ export const catalog: CatGroup[] = [
   ]},
 ];
 export const sections = [
-  { id: 'shcheben', name: 'Щебень' }, { id: 'mixes', name: 'Песок, отсев и смеси' }, { id: 'winter', name: 'Зимние материалы' },
+  { id: 'shcheben', name: 'Щебень' }, { id: 'mixes', name: 'Песок, отсев и смеси' }, { id: 'soil', name: 'Чернозём и грунт' }, { id: 'winter', name: 'Зимние материалы' },
 ] as const;
-export const catalogSize = catalog.reduce((n, g) => n + g.rows.length, 0);
-export const groupMin = (id: string) => Math.min(...catalog.find(g => g.id === id)!.rows.map(r => r.price));
+// Positions with a known price (the client price list); soils without prices are not counted.
+export const catalogSize = catalog.reduce((n, g) => n + g.rows.filter(r => r.price !== null).length, 0);
+export const groupMin = (id: string) => Math.min(...catalog.find(g => g.id === id)!.rows.flatMap(r => r.price === null ? [] : [r.price]));
 
 // Rows for the price list: label + tags; positions with the same label, group (grade), price and unit are merged into one row.
-export type PriceLine = { ids: string[]; label: string; tags: string[]; price: number; unit: 'т' | 'биг-бэг'; title: string };
+export type PriceLine = { ids: string[]; label: string; tags: string[]; price: number | null; unit: 'т' | 'биг-бэг'; title: string };
 export function priceLines(g: CatGroup): PriceLine[] {
   const out: PriceLine[] = [];
   for (const r of g.rows) {

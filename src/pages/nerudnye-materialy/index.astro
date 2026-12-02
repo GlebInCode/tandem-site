@@ -30,7 +30,7 @@ function splitCols<T extends { rows: unknown[] }>(groups: T[]): T[][] {
 const gravelMin = Math.min(groupMin('shchebenGranite'), groupMin('shchebenGravel'), groupMin('shchebenLimestone'));
 const t = (n: number) => `от ${rub(n)} ₽/т`;
 
-// 8 categories (docs/site/structure.md) — rows of the first-screen price card (D-59).
+// 9 categories (docs/site/structure.md; soils D-60) — rows of the first-screen price card (D-59).
 const cats = [
   { name: 'Щебень', href: `${M}shcheben/`, price: t(gravelMin) },
   { name: 'Песок', href: `${M}pesok/`, price: t(groupMin('pesok')) },
@@ -38,6 +38,7 @@ const cats = [
   { name: 'ПГС', href: `${M}pgs/`, price: t(groupMin('pgs')) },
   { name: 'ЩПС', href: `${M}shchps/`, price: t(groupMin('shchps')) },
   { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')) },
+  { name: 'Чернозём и грунт', href: `${M}chernozem/`, price: 'по запросу' },
   { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг` },
   { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')) },
 ];
@@ -71,7 +72,7 @@ const schema = [
     areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' } },
   { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Нерудные материалы',
     itemListElement: catalog.map(g => ({ '@type': 'OfferCatalog', name: g.name,
-      itemListElement: priceLines(g).map(l => ({ '@type': 'Offer', name: l.title, price: l.price, priceCurrency: 'RUB' })) })) },
+      itemListElement: priceLines(g).filter(l => l.price !== null).map(l => ({ '@type': 'Offer', name: l.title, price: l.price, priceCurrency: 'RUB' })) })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
@@ -83,13 +84,13 @@ const works = [
 ];
 ---
 <Base
-  title={`Нерудные материалы с доставкой в Москве и МО — щебень, песок, ПГС от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
-  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, техническая соль и пескосоль с доставкой самосвалами по Москве и области. ${catalogSize} позиций, цены за тонну.`}
+  title={`Нерудные материалы и чернозём с доставкой в Москве и МО — щебень, песок от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
+  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём и плодородный грунт, соль и пескосоль с доставкой по Москве и области.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
   h1="Нерудные материалы с доставкой по Москве и Московской области"
-  lead="Щебень, песок, ПГС, асфальтная крошка и другие нерудные материалы для строительства и благоустройства. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
+  lead="Щебень, песок, ПГС, чернозём, плодородный грунт и другие материалы для стройки, благоустройства и участка. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
   facts={['Доставка самосвалами', 'Частные и оптовые заказы']}
   cta="Рассчитать с доставкой">
   <p class="facts lic" slot="after-facts">Приём заказов: <Gap id="mat-hours" /></p>
@@ -115,6 +116,7 @@ const works = [
       {splitCols(catalog.filter(g => g.section === sec.id)).map(col => <div class="pl-col">{col.map(g => {
         const lines = priceLines(g);
         const per = lines[0].unit === 'т' ? 'тонну' : 'биг-бэг';
+        const priceText = (l: typeof lines[number]) => l.price === null ? 'цена по запросу' : `от ${rub(l.price)} ₽ за ${per}`;
         return (
           <article class="card pl" id={`pl-${g.id}`}>
             <header class="pl-head">
@@ -127,10 +129,12 @@ const works = [
             <ul class="pl-rows">
               {lines.map(l => (
                 <li><button class="pl-r" type="button"
-                    data-order={l.title} data-price={`от ${rub(l.price)} ₽ за ${per} + доставка`}
-                    aria-label={`Заказать: ${l.title}, от ${rub(l.price)} ₽ за ${per}`}>
+                    data-order={l.title} data-price={`${priceText(l)} + доставка`}
+                    aria-label={`Заказать: ${l.title}, ${priceText(l)}`}>
                   <span class="pl-k"><b>{l.label[0].toUpperCase() + l.label.slice(1)}</b>{l.tags.length > 0 && <small>{l.tags.join(', ')}</small>}</span>
-                  <span class="pl-pr"><b class="n">{rub(l.price)} ₽</b><small>за {per}</small></span>
+                  {l.price === null
+                    ? <span class="pl-pr"><b><Gap id="soil-prices" /></b><small>с доставкой</small></span>
+                    : <span class="pl-pr"><b class="n">{rub(l.price)} ₽</b><small>за {per}</small></span>}
                   <span class="pl-go" aria-hidden="true">Заказать</span>
                 </button></li>
               ))}
