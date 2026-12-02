@@ -35,11 +35,11 @@ export const materials: Row[] = [
 // Order: Gazelle, containers, dump trucks (client, 2026-12-01).
 export const vehicles: Row[] = [
   { name: 'Газель', note: `кузов до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/`, draw: 'gazelle' },
-  { name: `Контейнер ${S.container8} м³`, price: r(P.container8), href: container8Href, draw: 'skip-8' },
-  { name: `Контейнер ${S.container20} м³`, price: r(P.container20), href: bigContainerHref, draw: 'container-20' },
-  { name: `Контейнер ${S.container27} м³`, price: r(P.container27), href: bigContainerHref, draw: 'container-27' },
-  { name: `Самосвал ${S.dump20} м³`, price: r(P.dump20), draw: 'dump-truck-debris' },
-  { name: `Самосвал ${S.dump30} м³`, price: r(P.dump30), draw: 'dump-truck-30' },
+  { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href, draw: 'skip-8' },
+  { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: bigContainerHref, draw: 'container-20' },
+  { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: bigContainerHref, draw: 'container-27' },
+  { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), draw: 'dump-truck-debris' },
+  { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), draw: 'dump-truck-30' },
 ];
 
 // Lowest prices for «от …» labels.
@@ -56,7 +56,7 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
   ]},
   { title: 'Вывоз мусора, за рейс', rows: [
     { name: `Газель, до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/` },
-    { name: `Контейнер ${S.container8} м³`, price: r(P.container8), href: container8Href },
+    { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href },
     { name: 'Грунт', price: `${rub(P.soil)} ₽/м³`, href: '/vyvoz-grunta/' },
   ]},
 ];

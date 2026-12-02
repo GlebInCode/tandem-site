@@ -314,3 +314,13 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .gaps-list ol{margin:0;padding:0 0 0 22px;display:grid;gap:10px}
 .gaps-list li{padding-left:4px}
 .gaps-list code{font-size:13px;color:var(--mut)}
+.xlinks i{font-style:normal;font-weight:600;margin-top:6px}
+.xlinks.ways{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xlinks.ways a{align-content:start}
+@media (max-width:1100px){.xlinks.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.xlinks.ways{grid-template-columns:1fr}}
+.tbl .why-txt{font-size:15px;color:var(--ink2);max-width:300px}
+.list{margin:8px 0 0;padding:0 0 0 20px;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.tbl.choose .th,.tbl.choose .tr{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.tbl.choose .why-txt{max-width:none}
+@media (max-width:560px){.tbl.choose .th span+span{display:none}.tbl.choose .th,.tbl.choose .tr{grid-template-columns:1fr;gap:4px}.tbl.choose .tr{padding-block:14px}}

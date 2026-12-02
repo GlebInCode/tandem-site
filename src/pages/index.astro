@@ -2,10 +2,10 @@
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
 import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
-import { pricesDate, heroGroups, materials, vehicles, P, S, rub, minMaterial, minWaste } from '../data/prices';
+import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste } from '../data/prices';
 import { towns } from '../data/towns';
-import { mini } from '../data/drawings';
 import Gap from '../components/Gap.astro';
+import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
 
@@ -116,12 +116,7 @@ const works = [
       {materials.map(r => <div class="tr"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
       <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href={u(M)}>Весь прайс, 40 позиций →</a></div>
     </div>
-    <div class="card tbl">
-      <h3>Вывоз мусора</h3>
-      <div class="th"><span>Машина</span><span>от, ₽ за рейс</span></div>
-      {vehicles.map(r => <div class="tr veh">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Вывоз и утилизация включены. Погрузка — <Gap id="loading-price" />. Подземный паркинг +{rub(P.parking)} ₽</span></div>
-    </div>
+    <VehicleTable><span>Вывоз и утилизация включены. Погрузка — <Gap id="loading-price" />. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
   </div>
 </div></section>
 
