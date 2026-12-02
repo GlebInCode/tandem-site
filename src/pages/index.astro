@@ -8,6 +8,7 @@ import Gap from '../components/Gap.astro';
 import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Partners from '../components/Partners.astro';
 
 const M = '/nerudnye-materialy/', V = '/vyvoz-musora/', H = '/utilizaciya-opasnyh-othodov/';
 const steps: [string, string][] = [
@@ -17,9 +18,6 @@ const steps: [string, string][] = [
   ['Доставка или вывоз', 'Своей техникой, в согласованное время'],
   ['Документы', 'Акты, талоны, утилизационные документы'],
 ];
-const partners = [
-  ['p-gazprom', 'Газпром', 46], ['p-rosneft', 'Роснефть', 42], ['p-tatneft', 'Татнефть', 36], ['p-pik', 'ПИК', 28], ['p-samolet', 'Самолёт', 22],
-] as const;
 const works = [
   ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
   ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
@@ -144,12 +142,7 @@ const works = [
 
 <Steps intro="Один подрядчик на материалы, вывоз мусора и утилизацию опасных отходов — один договор и один менеджер." steps={steps} />
 
-<section class="s"><div class="in">
-  <h2><span class="or">Наши</span> партнёры</h2>
-  <ul class="partners" style="margin-top:32px">
-    {partners.map(([f, n, h]) => <li class="card"><img src={u(`/img/${f}.png`)} style={`--h:${h}px`} alt={n}></li>)}
-  </ul>
-</div></section>
+<Partners />
 
 <section class="s"><div class="in">
   <div class="card geo">

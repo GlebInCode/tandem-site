@@ -1,0 +1,15 @@
+---
+// Client logos from the current site (partner proof still asked from the client, client-facts.md).
+import { u } from '../data/site';
+const partners = [
+  ['p-gazprom', 'Газпром', 46], ['p-rosneft', 'Роснефть', 42], ['p-tatneft', 'Татнефть', 36], ['p-pik', 'ПИК', 28], ['p-samolet', 'Самолёт', 22],
+] as const;
+interface Props { title?: string }
+const { title = 'партнёры' } = Astro.props;
+---
+<section class="s"><div class="in">
+  <h2><span class="or">Наши</span> {title}</h2>
+  <ul class="partners" style="margin-top:32px">
+    {partners.map(([f, n, h]) => <li class="card"><img src={u(`/img/${f}.png`)} style={`--h:${h}px`} alt={n}></li>)}
+  </ul>
+</div></section>
