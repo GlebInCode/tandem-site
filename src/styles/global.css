@@ -397,3 +397,11 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
   .odlg{margin:auto 0 0;width:100%;max-width:none;border-radius:8px 8px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 }
 .odlg-t:focus{outline:none}
+
+/* first-screen card with all material categories (D-59): whole row is the link, name underlined like a link */
+.pc ul.cats li{padding:0}
+.pc ul.cats a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:10px 0}
+.pc ul.cats .nm{border-bottom:1px solid var(--line2)}
+.pc ul.cats a:hover .nm{color:var(--a-text);border-bottom-color:var(--a-text)}
+.pc ul.cats b{font-size:17px;font-weight:600}
+@media (max-width:900px){.pc ul.cats a{min-height:48px}.pc ul.cats b{font-size:16px}}

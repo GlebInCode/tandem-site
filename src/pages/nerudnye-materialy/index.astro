@@ -30,16 +30,16 @@ function splitCols<T extends { rows: unknown[] }>(groups: T[]): T[][] {
 const gravelMin = Math.min(groupMin('shchebenGranite'), groupMin('shchebenGravel'), groupMin('shchebenLimestone'));
 const t = (n: number) => `от ${rub(n)} ₽/т`;
 
-// Category cards (8 categories, docs/site/structure.md).
+// 8 categories (docs/site/structure.md) — rows of the first-screen price card (D-59).
 const cats = [
-  { name: 'Щебень', href: `${M}shcheben/`, price: t(gravelMin), text: 'Гранитный, гравийный, известняковый — фракции от 4–8 до 40–70 мм.' },
-  { name: 'Песок', href: `${M}pesok/`, price: t(groupMin('pesok')), text: 'Карьерный и мытый — для засыпки, бетона, раствора.' },
-  { name: 'Отсев', href: `${M}otsev/`, price: t(groupMin('otsev')), text: 'Гранитный серый и розовый, гравийный — для дорожек и плитки.' },
-  { name: 'ПГС', href: `${M}pgs/`, price: t(groupMin('pgs')), text: 'Песчано-гравийная смесь 30% и обогащённая 50%.' },
-  { name: 'ЩПС', href: `${M}shchps/`, price: t(groupMin('shchps')), text: 'Щебёночно-песчаные смеси на граните, гравии и известняке.' },
-  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')), text: 'Для подсыпки дорог, площадок и парковок.' },
-  { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг`, text: 'Против гололёда, в биг-бэгах, с антислёживателем и без.' },
-  { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')), text: 'Россыпью, пропорции 80/20, 70/30, 50/50.' },
+  { name: 'Щебень', href: `${M}shcheben/`, price: t(gravelMin) },
+  { name: 'Песок', href: `${M}pesok/`, price: t(groupMin('pesok')) },
+  { name: 'Отсев', href: `${M}otsev/`, price: t(groupMin('otsev')) },
+  { name: 'ПГС', href: `${M}pgs/`, price: t(groupMin('pgs')) },
+  { name: 'ЩПС', href: `${M}shchps/`, price: t(groupMin('shchps')) },
+  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')) },
+  { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг` },
+  { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')) },
 ];
 
 // Worked example (D-50): bulk density is a typical reference value, the exact weight is in the material passport.
@@ -89,26 +89,18 @@ const works = [
 <PageHero crumbs={crumbs}
   h1="Нерудные материалы с доставкой по Москве и Московской области"
   lead="Щебень, песок, ПГС, асфальтная крошка и другие нерудные материалы для строительства и благоустройства. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
-  facts={['Цены за тонну', 'Доставка самосвалами', 'Частные и оптовые заказы']}
+  facts={['Доставка самосвалами', 'Частные и оптовые заказы']}
   cta="Рассчитать с доставкой">
   <p class="facts lic" slot="after-facts">Приём заказов: <Gap id="mat-hours" /></p>
   <div class="pc" slot="side">
     <h2>Цены от</h2>
     <span class="date">Прайс от {pricesDate}, за тонну <Gap id="vat" /></span>
-    <ul>
-      {cats.slice(0, 5).map(c => <li><a href={u(c.href)}>{c.name}</a><b class="n">{c.price.replace('от ', '')}</b></li>)}
+    <ul class="cats">
+      {cats.map(c => <li><a href={u(c.href)}><span class="nm">{c.name}</span><b class="n">{c.price.replace('от ', '')}</b></a></li>)}
     </ul>
     <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href="#prajs">Весь прайс →</a></div>
   </div>
 </PageHero>
-
-<section class="s"><div class="in">
-  <h2><span class="or">Каталог</span> материалов</h2>
-  <p class="sub">Выберите материал — на его странице виды, фракции, применение и цены.</p>
-  <div class="xlinks ways">
-    {cats.map(c => <a class="card" href={u(c.href)}><b>{c.name} →</b><span>{c.text}</span><i class="n">{c.price}</i></a>)}
-  </div>
-</div></section>
 
 <section class="s" id="prajs"><div class="in">
   <h2><span class="or">Прайс</span> на нерудные материалы</h2>
@@ -153,8 +145,7 @@ const works = [
 <section class="s" id="dostavka"><div class="in">
   <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={u('/dostavka/')}>Доставка и цены по зонам →</a></div>
   <p class="sub">Возим по Москве, Московской области и ближайшим городам. Машину подбираем по материалу, объёму и подъезду к объекту.</p>
-  <div class="grid" style="--c:4">
-    <div class="card tile"><b>Цена доставки</b><p>За рейс, зависит от адреса: <Gap id="delivery-price" /></p></div>
+  <div class="grid">
     <div class="card tile"><b>Самосвалы</b><p><Gap id="mat-trucks" /></p></div>
     <div class="card tile"><b>Минимальный заказ</b><p><Gap id="mat-min" /></p></div>
     <div class="card tile"><b>Самовывоз</b><p><Gap id="mat-pickup" /></p></div>
@@ -199,9 +190,9 @@ const works = [
 <Faq items={faq} />
 
 <OtherServices items={[
-  { name: 'Вывоз мусора', href: '/vyvoz-musora/', text: 'Газель, контейнеры и самосвалы с объекта.' },
+  { name: 'Вывоз мусора', href: '/vyvoz-musora/' },
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами, от ${rub(P.soil)} ₽ за м³.` },
-  { name: 'Утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/', text: 'Отходы 3–5 класса по лицензии.' },
+  { name: 'Утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' },
 ]} />
 
 <LeadForm service="Нерудные материалы" title="материалы с доставкой" text="Оставьте телефон — перезвоним, уточним материал, объём и адрес и посчитаем цену с доставкой." />
