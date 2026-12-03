@@ -7,6 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { S } from '../../data/prices';
@@ -53,7 +54,7 @@ const schema = [
     mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base
+<Base orderCall="перезвоним, уточним адрес, объём снега и время"
   title={`Вывоз снега с погрузкой в Москве и МО — самосвалы ${S.dump20} и ${S.dump30} м³, круглосуточно | ТАНДЕМ`}
   description={`Вывоз снега с погрузкой с территорий предприятий, парковок и участков в Москве и области. Самосвалы ${S.dump20} и ${S.dump30} м³, работаем ночью, договор на сезон.`}
   crumbs={crumbs} schema={schema}>
@@ -125,6 +126,8 @@ const schema = [
   <h2><span class="or">Наши</span> объекты</h2>
   <p class="sub"><Gap id="snow-objects" /></p>
 </div></section>
+
+<Reviews service="Вывоз снега" />
 
 <Faq items={faq} />
 

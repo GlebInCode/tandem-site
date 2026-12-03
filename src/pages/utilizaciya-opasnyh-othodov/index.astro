@@ -7,6 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
 import Partners from '../../components/Partners.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
@@ -70,7 +71,7 @@ const works = [
   ['work-slurry-backhoe.jpg', 'Экскаватор-погрузчик на площадке со шламом'],
 ];
 ---
-<Base
+<Base orderCall="перезвоним, уточним вид отходов, объём и тару"
   title="Утилизация опасных отходов 3–5 класса в Москве и МО — по лицензии, договор и акты | ТАНДЕМ"
   description="Вывоз, обезвреживание и утилизация опасных и промышленных отходов 3–5 класса опасности по лицензии. Нефтешламы, кислоты, гальваношламы, лакокрасочные отходы. Договор и акты для Росприроднадзора."
   crumbs={crumbs} schema={schema}>
@@ -140,6 +141,8 @@ const works = [
 </div></section>
 
 <Partners />
+
+<Reviews service="Утилизация опасных отходов" />
 
 <Faq items={faq} />
 

@@ -8,9 +8,9 @@ import PageHero from '../PageHero.astro';
 import Gap from '../Gap.astro';
 import Steps, { type Step } from '../Steps.astro';
 import Faq, { type FaqItem } from '../Faq.astro';
+import Reviews from '../Reviews.astro';
 import OtherServices from '../OtherServices.astro';
 import LeadForm from '../LeadForm.astro';
-import OrderDialog from '../OrderDialog.astro';
 import Works from '../Works.astro';
 import { licensedWaste } from '../../data/waste';
 import Towns from '../Towns.astro';
@@ -71,7 +71,7 @@ const others = [
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт в контейнер не берём — вывозим самосвалами, от ${rub(P.soil)} ₽/м³.` },
 ];
 ---
-<Base title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
+<Base orderCall="перезвоним, уточним адрес, подъезд и время подачи" title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs} h1={c.h1} lead={c.lead} cta="Заказать контейнер">
   <p class="facts" slot="after-facts">
@@ -180,6 +180,8 @@ const others = [
 
 <Works items={c.works} />
 
+<Reviews service="Вывоз мусора" />
+
 <Faq items={faq} />
 
 <Towns title={`Контейнер ${vol} по Московской области`} />
@@ -188,6 +190,5 @@ const others = [
 
 <LeadForm service="Вывоз мусора" comment={name} title="вывоз контейнером"
   text="Оставьте телефон и адрес — перезвоним, уточним вид мусора и место для контейнера, назовём цену и время подачи." />
-<OrderDialog callText="перезвоним, уточним адрес, подъезд и время подачи" />
 </main>
 </Base>

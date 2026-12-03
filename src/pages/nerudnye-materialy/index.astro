@@ -7,11 +7,11 @@ import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u } from '../../data/site';
 import { catalog, catalogSize, groupMin, priceLines, sections, pricesDate, rub, P } from '../../data/prices';
-import OrderDialog from '../../components/OrderDialog.astro';
 import MatThumb from '../../components/MatThumb.astro';
 import { gravelTowns } from '../../data/towns';
 
@@ -84,7 +84,7 @@ const works = [
   ['work-crusher-concrete.jpg', 'Дробилка перерабатывает бой бетона во вторичный щебень'],
 ];
 ---
-<Base
+<Base orderCall="перезвоним и посчитаем доставку"
   title={`Нерудные материалы и чернозём с доставкой в Москве и МО — щебень, песок от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
   description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём и плодородный грунт, соль и пескосоль с доставкой по Москве и области.`}
   crumbs={crumbs} schema={schema}>
@@ -145,7 +145,6 @@ const works = [
       })}</div>)}
     </div>
   </>))}
-  <OrderDialog />
 </div></section>
 
 <section class="s" id="dostavka"><div class="in">
@@ -192,6 +191,8 @@ const works = [
     <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем доставку.</p>
   </div>
 </div></section>
+
+<Reviews service="Нерудные материалы" />
 
 <Faq items={faq} />
 

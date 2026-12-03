@@ -7,11 +7,13 @@ import '@fontsource/golos-text/600.css';
 import '../styles/global.css';
 import { company, indexable, u } from '../data/site';
 import Gap from '../components/Gap.astro';
+import OrderDialog from '../components/OrderDialog.astro';
 import type { Crumb } from '../components/Crumbs.astro';
 
 // schema: page JSON-LD objects (Service, FAQPage…); crumbs add BreadcrumbList. Organization is on every page (D-51).
-interface Props { title: string; description?: string; crumbs?: Crumb[]; schema?: object[]; noindex?: boolean }
-const { title, description, crumbs, schema = [], noindex = false } = Astro.props;
+// orderCall: label of the call-back field in the order dialog (waste pages pass their own).
+interface Props { title: string; description?: string; crumbs?: Crumb[]; schema?: object[]; noindex?: boolean; orderCall?: string }
+const { title, description, crumbs, schema = [], noindex = false, orderCall } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const abs = (p: string) => new URL(u(p), Astro.site).href;
 const ld: object[] = [
@@ -56,6 +58,7 @@ const messengers = [
 </div></header>
 
 <slot />
+<OrderDialog callText={orderCall} />
 
 <footer id="kontakty">
   <div class="in cols">

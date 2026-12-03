@@ -9,6 +9,7 @@ import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Partners from '../components/Partners.astro';
+import Reviews from '../components/Reviews.astro';
 
 const M = '/nerudnye-materialy/', V = '/vyvoz-musora/', H = '/utilizaciya-opasnyh-othodov/';
 const steps: [string, string][] = [
@@ -34,7 +35,7 @@ const works = [
     <p class="facts lic">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию&nbsp;отходов</p>
   </div>
   <div class="act">
-    <a class="btn p" href="#zayavka">Оставить заявку</a>
+    <a class="btn p" href="#zayavka" data-order="Заявка">Оставить заявку</a>
     <ul class="dirlinks">
       <li><a class="more" href={u(M)}>Каталог материалов →</a></li>
       <li><a class="more" href={u(V)}>Вывоз мусора →</a></li>
@@ -146,6 +147,8 @@ const works = [
 <Steps intro="Один подрядчик на материалы, вывоз мусора и утилизацию опасных отходов — один договор и один менеджер." steps={steps} />
 
 <Partners />
+
+<Reviews />
 
 <section class="s"><div class="in">
   <div class="card geo">

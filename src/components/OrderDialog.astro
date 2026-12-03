@@ -5,10 +5,10 @@
 import { company, u } from '../data/site';
 // callText: label of the call-back field (materials: delivery; waste pages pass their own).
 interface Props { callText?: string }
-const { callText = 'перезвоним и посчитаем доставку' } = Astro.props;
+const { callText = 'перезвоним и посчитаем стоимость' } = Astro.props;
 const messengers = [{ name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max' }, { name: 'WhatsApp', icon: 'wa' }];
 ---
-<dialog class="odlg" aria-labelledby="odlg-t">
+<dialog class="odlg order" aria-labelledby="odlg-t">
   <button class="odlg-x" type="button" aria-label="Закрыть">×</button>
   <span class="odlg-k">Заказ</span>
   <h3 id="odlg-t" class="odlg-t" tabindex="-1" autofocus></h3>
@@ -25,16 +25,17 @@ const messengers = [{ name: 'Telegram', icon: 'tg' }, { name: 'MAX', icon: 'max'
 </dialog>
 
 <script>
-  const dlg = document.querySelector<HTMLDialogElement>('dialog.odlg');
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.odlg.order');
   if (dlg) {
     const title = dlg.querySelector('.odlg-t')!, price = dlg.querySelector('.odlg-p')!;
     const pos = dlg.querySelector<HTMLInputElement>('input[name=position]')!, msg = dlg.querySelector('.odlg-msg')!;
     document.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-order]');
       if (!b) return;
+      e.preventDefault();
       title.textContent = b.dataset.order ?? '';
-      price.textContent = b.dataset.price ?? '';
-      pos.value = `${b.dataset.order} — ${b.dataset.price}`;
+      price.textContent = b.dataset.price || 'Позвоните или оставьте телефон — посчитаем стоимость.';
+      pos.value = [b.dataset.order, b.dataset.price].filter(Boolean).join(' — ');
       msg.textContent = '';
       dlg.showModal();
     });

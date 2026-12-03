@@ -1,0 +1,68 @@
+---
+// «Отзывы» block + «Оставить отзыв» dialog (D-72). Cards come from data/reviews.ts filtered by service;
+// while there are none, three draft cards marked as a client gap. Trial build: the form is not sent yet (D-41:
+// later it goes to the lead server and to moderation in Telegram, approved reviews rebuild the site).
+import Gap from './Gap.astro';
+import { services } from './LeadForm.astro';
+import { reviews, type Review } from '../data/reviews';
+import { u } from '../data/site';
+interface Props { service?: Review['service']; title?: string }
+const { service, title = 'клиентов' } = Astro.props;
+const list = reviews.filter(r => !service || r.service === service).slice(0, 3);
+const drafts = ['Частный заказчик', 'Строительная компания', 'Управляющая компания'];
+const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+---
+<section class="s" id="otzyvy"><div class="in">
+  <div class="rowhead"><h2><span class="or">Отзывы</span> {title}</h2><button class="more rv-open" type="button" data-review={service ?? ''}>Оставить отзыв →</button></div>
+  <p class="sub">Отзывы на картах и площадках: <Gap id="reviews-links" /></p>
+  <div class="grid reviews">
+    {list.length
+      ? list.map(r => (
+        <figure class="card tile rv">
+          {r.rating && <span class="rv-s" aria-label={`Оценка ${r.rating} из 5`}>{stars(r.rating)}</span>}
+          <blockquote>{r.text}</blockquote>
+          <figcaption><b>{r.name}</b><span>{[r.place, r.date].filter(Boolean).join(', ')}</span>{r.source && <a class="ln" href={r.source.href} rel="nofollow noopener" target="_blank">{r.source.name}</a>}</figcaption>
+        </figure>))
+      : drafts.map(d => (
+        <figure class="card tile rv">
+          <span class="rv-s" aria-hidden="true">{stars()}</span>
+          <blockquote><Gap id="reviews">текст отзыва — от клиента</Gap></blockquote>
+          <figcaption><b>{d}</b><span>город, месяц</span></figcaption>
+        </figure>))}
+  </div>
+</div></section>
+
+<dialog class="odlg rdlg" aria-labelledby="rdlg-t">
+  <button class="odlg-x" type="button" aria-label="Закрыть">×</button>
+  <span class="odlg-k">Отзыв</span>
+  <h3 id="rdlg-t" class="odlg-t" tabindex="-1" autofocus>Расскажите, как мы сработали</h3>
+  <p class="odlg-p">Опубликуем после проверки. Телефон на сайте не показываем — он нужен, чтобы убедиться, что заказ был.</p>
+  <form class="odlg-f rv-f" novalidate>
+    <label>Имя или компания<input name="name" autocomplete="name" required></label>
+    <label>Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
+    <label>Оценка<select name="rating">{[5, 4, 3, 2, 1].map(n => <option value={n}>{stars(n)} {n}</option>)}</select></label>
+    <label><span>Где работали <i>— необязательно</i></span><input name="place"></label>
+    <label>Отзыв<textarea name="text" required></textarea></label>
+    <label><span>Телефон <i>— не публикуем</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>
+    <button class="btn p" type="submit">Отправить отзыв</button>
+    <small class="odlg-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>.</small>
+  </form>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.rdlg');
+  if (dlg) {
+    const f = dlg.querySelector('form')!, msg = dlg.querySelector('.odlg-msg')!;
+    document.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('[data-review]')) return;
+      dlg.showModal();
+    });
+    dlg.querySelector('.odlg-x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      msg.textContent = 'Пробная версия: в рабочей отзыв уйдёт на проверку, после неё появится на сайте.';
+    });
+  }
+</script>

@@ -10,9 +10,9 @@ import PageHero from '../../../components/PageHero.astro';
 import Gap from '../../../components/Gap.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
+import Reviews from '../../../components/Reviews.astro';
 import OtherServices from '../../../components/OtherServices.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import OrderDialog from '../../../components/OrderDialog.astro';
 import Works from '../../../components/Works.astro';
 import Towns from '../../../components/Towns.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
@@ -72,7 +72,7 @@ const schema = [
   faqSchema(faq),
 ];
 ---
-<Base
+<Base orderCall="перезвоним, уточним адрес, этаж и объём"
   title="Вывоз мусора с грузчиками в Москве и МО — вынос с этажа и погрузка | ТАНДЕМ"
   description="Грузчики соберут мусор в мешки, вынесут с этажа, погрузят в Газель или контейнер и отвезут на полигон. Строительный мусор, хлам, офис, гараж, подвал."
   crumbs={crumbs} schema={schema}>
@@ -195,6 +195,8 @@ const schema = [
   ['work-plot-clearing.jpg', 'Рабочие расчищают участок перед вывозом мусора'],
 ]} />
 
+<Reviews service="Вывоз мусора" />
+
 <Faq items={faq} />
 
 <Towns title="Вывоз мусора с грузчиками по Московской области" />
@@ -208,6 +210,5 @@ const schema = [
 
 <LeadForm service="Вывоз мусора" comment="С грузчиками. Этаж, лифт, объём: " title="вывоз с грузчиками"
   text="Оставьте телефон и адрес — перезвоним, уточним этаж, лифт и объём, назовём цену бригады и время подачи." />
-<OrderDialog callText="перезвоним, уточним адрес, этаж и объём" />
 </main>
 </Base>

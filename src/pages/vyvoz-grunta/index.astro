@@ -10,9 +10,9 @@ import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import OrderDialog from '../../components/OrderDialog.astro';
 import Towns from '../../components/Towns.astro';
 import Specs from '../../components/waste/Specs.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
@@ -77,7 +77,7 @@ const schema = [
   faqSchema(faq),
 ];
 ---
-<Base
+<Base orderCall="перезвоним, уточним адрес, объём и подъезд"
   title={`Вывоз грунта в Москве и МО — от ${perM3}, с погрузкой экскаватором | ТАНДЕМ`}
   description="Вывоз грунта, земли и глины самосвалами: погрузка своим экскаватором, утилизация на полигоне, талоны и акты. С участка, из котлована и со стройки, 24/7."
   crumbs={crumbs} schema={schema}>
@@ -203,6 +203,8 @@ const schema = [
 
 {/* «Наши работы» hidden until the client sends soil photos (2026-12-03: backhoe photo is slurry, screening photo is a concrete crusher). */}
 
+<Reviews service="Вывоз грунта" />
+
 <Faq items={faq} />
 
 <Towns title="Вывоз грунта по Московской области" towns={soilTowns} />
@@ -218,6 +220,5 @@ const schema = [
 
 <LeadForm service="Вывоз грунта" comment="Вывоз грунта: адрес, объём или размеры котлована, тип грунта, нужна ли погрузка" title="вывоз грунта"
   text="Оставьте телефон и адрес — перезвоним, уточним объём, тип грунта и подъезд, назовём цену и время подачи техники. Фото можно прислать в мессенджер." />
-<OrderDialog callText="перезвоним, уточним адрес, объём и подъезд" />
 </main>
 </Base>

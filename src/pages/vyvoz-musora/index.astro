@@ -8,6 +8,7 @@ import Gap from '../../components/Gap.astro';
 import VehicleTable from '../../components/VehicleTable.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Works from '../../components/Works.astro';
@@ -75,7 +76,7 @@ const works: [string, string][] = [
   ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
 ];
 ---
-<Base
+<Base orderCall="перезвоним, уточним адрес, объём и подъезд"
   title={`Вывоз строительного мусора в Москве и МО — от ${rub(minWaste)} ₽, Газель, контейнеры ${S.container8}–${S.container27} м³ | ТАНДЕМ`}
   description={`Вывоз строительного мусора Газелью, контейнерами ${S.container8}, ${S.container20} и ${S.container27} м³ и самосвалами. С погрузкой или без, утилизация на полигоне включена. Талоны и акты, 24/7.`}
   crumbs={crumbs} schema={schema}>
@@ -174,6 +175,8 @@ const works: [string, string][] = [
 <Works items={works} />
 
 <Towns title="Вывоз мусора по Московской области" />
+
+<Reviews service="Вывоз мусора" />
 
 <Faq items={faq} />
 

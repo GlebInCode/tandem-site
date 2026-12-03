@@ -1,8 +1,9 @@
 ---
 // First screen of an inner page: crumbs, H1, lead, facts, main button; right slot «side» (price card).
 import Crumbs, { type Crumb } from './Crumbs.astro';
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; cta?: string }
-const { crumbs, h1, lead, facts = [], cta = 'Рассчитать стоимость' } = Astro.props;
+// order: what the dialog shows as the position; defaults to the H1 without the region tail.
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; cta?: string; order?: string }
+const { crumbs, h1, lead, facts = [], cta = 'Рассчитать стоимость', order = h1.replace(/ (в|по) Москв.*$/, '') } = Astro.props;
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
@@ -12,6 +13,6 @@ const { crumbs, h1, lead, facts = [], cta = 'Рассчитать стоимос
     {facts.length > 0 && <p class="facts">{facts.map(f => <span>{f}</span>)}</p>}
     <slot name="after-facts" />
   </div>
-  <div class="act"><a class="btn p" href="#zayavka">{cta}</a></div>
+  <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a></div>
   <div class="prices"><slot name="side" /></div>
 </div></section>
