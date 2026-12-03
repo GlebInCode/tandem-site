@@ -23,7 +23,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u } from '../../../data/site';
 import { P, S, rub, wasteHref } from '../../../data/prices';
-import { wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
+import { licensedWaste, wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -157,12 +157,12 @@ const schema = [
     { t: 'Мусор после демонтажа: двери, окна, трубы, обои, линолеум' },
     { t: 'Хлам из квартиры, гаража, кладовки и с дачи' },
     { t: 'Старая мебель и техника:', gap: 'waste-bulky', draft: 'разбираем на месте' },
+    { t: licensedWaste },
   ]}
   no={[
     { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
     { t: 'Грунт — Газелью не возим, только самосвалами:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
     { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
-    { t: 'Также:', gap: 'waste-not-accepted', draft: 'шины, краски, ртутные лампы, шифер' },
   ]} />
 
 <Examples title="Сколько стоит вывоз: примеры"

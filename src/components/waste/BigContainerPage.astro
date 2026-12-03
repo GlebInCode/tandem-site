@@ -12,6 +12,7 @@ import OtherServices from '../OtherServices.astro';
 import LeadForm from '../LeadForm.astro';
 import OrderDialog from '../OrderDialog.astro';
 import Works from '../Works.astro';
+import { licensedWaste } from '../../data/waste';
 import Towns from '../Towns.astro';
 import Specs from './Specs.astro';
 import PriceRows from './PriceRows.astro';
@@ -152,12 +153,11 @@ const others = [
 </InfoTiles>
 
 <Accepts title={`Что можно класть в контейнер ${vol}`}
-  yes={c.yes}
+  yes={[...c.yes, { t: licensedWaste }]}
   no={[
     { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
     { t: 'Грунт — вывозим отдельно самосвалами:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
     { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
-    { t: 'Также:', gap: 'waste-not-accepted', draft: 'шины, краски, ртутные лампы, асбест и шифер' },
   ]} />
 
 <InfoTiles id="dokumenty" title="Документы для компаний" cols={4}

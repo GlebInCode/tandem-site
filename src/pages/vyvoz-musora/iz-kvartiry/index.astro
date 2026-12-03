@@ -24,7 +24,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u } from '../../../data/site';
 import { P, S, rub, wasteHref } from '../../../data/prices';
-import { wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
+import { licensedWaste, wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -109,11 +109,11 @@ const schema = [
     { t: 'Мусор после демонтажа: старые двери, окна, ванна, раковина, трубы, батареи' },
     { t: 'Хлам и старые вещи: коробки, одежда, книги, всё с балкона и антресолей' },
     { t: 'Старая мебель и техника:', link: { text: 'вывоз мебели', href: wasteHref.furniture } },
+    { t: licensedWaste },
   ]}
   no={[
     { t: 'Пищевой и бытовой мусор (ТКО) — его вывозит региональный оператор' },
-    { t: 'Ртутные лампы, краски, аккумуляторы — отдельно:', link: { text: 'утилизация опасных отходов', href: hazard } },
-    { t: 'Также:', gap: 'waste-not-accepted', draft: 'шины и шифер' },
+    { t: 'Аккумуляторы и другие опасные отходы — отдельно:', link: { text: 'утилизация опасных отходов', href: hazard } },
   ]} />
 
 <PriceRows title="Цена вывоза мусора из квартиры"

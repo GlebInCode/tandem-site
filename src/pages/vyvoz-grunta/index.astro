@@ -13,7 +13,6 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import OrderDialog from '../../components/OrderDialog.astro';
-import Works from '../../components/Works.astro';
 import Towns from '../../components/Towns.astro';
 import Specs from '../../components/waste/Specs.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
@@ -147,7 +146,7 @@ const schema = [
 <Specs title="Вывоз грунта самосвалами с погрузкой"
   sub="Грузим своим экскаватором и вывозим самосвалами. Если грузите сами — подадим пустые самосвалы под вашу технику."
   draw="dump-truck-30" caption={`Самосвал ${S.dump30} м³ сбоку, по типовым размерам`}
-  photo={{ src: '/img/work-soil-backhoe.jpg', alt: 'Экскаватор-погрузчик на площадке с рыжим глинистым грунтом' }}
+  photo={{ src: '/img/work-soil-loading.jpg', alt: 'Экскаватор грузит глинистый грунт в самосвал' }}
   rows={[
     { k: 'Самосвалы', v: soilTrucks.map(t => `${t.size}`).join(' и ') + `${nb}м³` },
     { k: `Грунта в самосвал ${S.dump20} м³`, gap: 'soil-truck', v: `≈ ${t20}` },
@@ -202,11 +201,7 @@ const schema = [
   <p class="sub" style="margin-top:20px">Центр Москвы и ночные рейсы: <Gap id="soil-pass">{D.pass}</Gap>.</p>
 </InfoTiles>
 
-<Works items={[
-  ['work-soil-loading.jpg', 'Экскаватор грузит глинистый грунт в самосвал'],
-  ['work-soil-backhoe.jpg', 'Экскаватор-погрузчик на площадке с глиной'],
-  ['work-soil-screening.jpg', 'Грохот и экскаватор на площадке переработки грунта'],
-]} />
+{/* «Наши работы» hidden until the client sends soil photos (2026-12-03: backhoe photo is slurry, screening photo is a concrete crusher). */}
 
 <Faq items={faq} />
 

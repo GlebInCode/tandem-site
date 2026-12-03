@@ -63,3 +63,7 @@ export const heavyDensity = [1.6, 2] as const;
 export const bagsPerM3 = [15, 20] as const;
 // Heavy construction bags (plaster, tile, brick): 30–40 kg each — the vehicle hits its weight limit before its volume.
 export const heavyBagKg = [30, 40] as const;
+
+// Client 2026-12-03: tyres, paints, mercury lamps and slate are taken under the waste licence (transport + disposal).
+export const licensedWaste = 'Шины, краски, ртутные лампы, шифер — по лицензии на транспортировку и утилизацию отходов';
+export const licenceFact = 'Лицензия на транспортировку и утилизацию отходов';
