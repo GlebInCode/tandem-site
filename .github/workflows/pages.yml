@@ -1,7 +1,8 @@
 # Trial preview on GitHub Pages: every push to main rebuilds the site. Always noindex (PUBLIC_INDEXABLE is not set).
-# Two versions in one Pages site:
-#   /<repo>/            — client version: only approved pages (npm run build:client, scripts/prune-client.mjs)
-#   /<repo>/test-7q4m/  — test version: every page, gap marks visible. Do not send this link to the client.
+# Two URLs in one Pages site, same full build (D-75: the client sees what the test version shows):
+#   /<repo>/            — client link: every page, yellow gap marks, /probely/
+#   /<repo>/test-7q4m/  — old test link, kept so it does not break
+# `npm run build:client` (quiet gaps, pruned pages) is kept for later but not used here.
 name: Preview on GitHub Pages
 
 on:
@@ -28,7 +29,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build:client
+      - run: npm run build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}/
