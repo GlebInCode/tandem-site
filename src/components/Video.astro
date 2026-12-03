@@ -1,0 +1,43 @@
+---
+// Client video as a «Наши работы» card (docs/site/media-plan.md, D-74). Files: public/video/<name>.mp4 + <name>.webp poster.
+// Default: click-to-play, preload="none", controls appear after the click; the box takes the clip's own ratio while playing.
+// loop: muted autoplay loop only while on screen (home V04); with prefers-reduced-motion it falls back to click-to-play.
+import { u } from '../data/site';
+interface Props { name: string; caption: string; w: number; h: number; loop?: boolean; class?: string }
+const { name, caption, w, h, loop = false, class: cls = '' } = Astro.props;
+const src = u('/video/' + name + '.mp4');
+const poster = u('/video/' + name + '.webp');
+---
+<figure class:list={['card', 'vid', cls]} data-loop={loop ? '' : undefined} style={`--vr:${w}/${h}`}>
+  <div class="vid-box">
+    <video src={src} poster={poster} width={w} height={h} preload="none" muted playsinline loop={loop} aria-label={caption}></video>
+    <button type="button" class="vid-play" aria-label={'Смотреть видео: ' + caption} hidden={loop}>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = (fig: HTMLElement, v: HTMLVideoElement) => {
+    fig.classList.add('on');
+    v.controls = true;
+    v.loop = false;
+    v.play().catch(() => {});
+  };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    for (const e of es) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }
+  }, { threshold: 0.4 }) : null;
+  document.querySelectorAll<HTMLElement>('figure.vid').forEach(fig => {
+    const v = fig.querySelector('video')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.vid-play')!;
+    if (fig.hasAttribute('data-loop') && !reduce && io) { io.observe(v); return; }
+    v.loop = false;
+    btn.hidden = false;
+    btn.addEventListener('click', () => start(fig, v));
+  });
+</script>

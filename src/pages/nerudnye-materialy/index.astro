@@ -13,6 +13,7 @@ import LeadForm from '../../components/LeadForm.astro';
 import { u } from '../../data/site';
 import { catalog, catalogSize, groupMin, priceLines, sections, pricesDate, rub, P } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
+import Video from '../../components/Video.astro';
 import { gravelTowns } from '../../data/towns';
 
 const M = '/nerudnye-materialy/';
@@ -77,10 +78,9 @@ const schema = [
     mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
+// «Откуда материал», 2 rows of 3: rail → base → crusher → customer (media-plan.md, D-74). work-gravel-rail.jpg gave way to the rail videos.
 const works = [
-  ['work-gravel-site.jpg', 'Выгрузка щебня у заказчика'],
   ['work-loader-kamaz.jpg', 'Погрузчик загружает щебень, рядом КАМАЗ под погрузку'],
-  ['work-gravel-rail.jpg', 'Щебень на площадке у железной дороги'],
   ['work-crusher-concrete.jpg', 'Дробилка перерабатывает бой бетона во вторичный щебень'],
 ];
 ---
@@ -179,7 +179,11 @@ const works = [
   <h2><span class="or">Откуда</span> материал</h2>
   <p class="sub"><Gap id="mat-source" /></p>
   <div class="works">
+    <Video name="rail-unload" w={464} h={848} caption="Разгрузка щебня из железнодорожных вагонов" />
+    <Video name="rail-loader" w={848} h={464} caption="Погрузчик у вагонов, кучи щебня, самосвал под погрузку" />
     {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
+    <Video name="crusher-concrete" w={1024} h={576} caption="Дробилка в работе: бой бетона становится вторичным щебнем" />
+    <figure class="card"><img src={u('/img/work-gravel-site.jpg')} alt="Выгрузка щебня у заказчика" loading="lazy"><figcaption>Выгрузка щебня у заказчика</figcaption></figure>
   </div>
 </div></section>
 

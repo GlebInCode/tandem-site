@@ -11,6 +11,7 @@ import Reviews from '../../components/Reviews.astro';
 import Partners from '../../components/Partners.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import Video from '../../components/Video.astro';
 import { u } from '../../data/site';
 
 const H = '/utilizaciya-opasnyh-othodov/';
@@ -68,7 +69,6 @@ const works = [
   ['work-drums-workshop.jpg', 'Бочки с отходами погружены в машину прямо в цехе'],
   ['work-ibc-site.jpg', 'Еврокубы с отходами на площадке'],
   ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
-  ['work-slurry-backhoe.jpg', 'Экскаватор-погрузчик на площадке со шламом'],
 ];
 ---
 <Base orderCall="перезвоним, уточним вид отходов, объём и тару"
@@ -137,6 +137,7 @@ const works = [
   <p class="sub"><Gap id="haz-objects" /></p>
   <div class="works">
     {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
+    <Video name="slurry-site" w={384} h={686} caption="Площадка со шламом: экскаватор-погрузчик и биг-бэги" />
   </div>
 </div></section>
 

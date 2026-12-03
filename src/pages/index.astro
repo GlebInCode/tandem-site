@@ -10,6 +10,7 @@ import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Partners from '../components/Partners.astro';
 import Reviews from '../components/Reviews.astro';
+import Video from '../components/Video.astro';
 
 const M = '/nerudnye-materialy/', V = '/vyvoz-musora/', H = '/utilizaciya-opasnyh-othodov/';
 const steps: [string, string][] = [
@@ -126,7 +127,7 @@ const works = [
   <h2><span class="or">Почему</span> ТАНДЕМ</h2>
   <p class="sub">Коротко о том, что важно заказчикам на стройке и на производстве.</p>
   <div class="why">
-    <figure class="card"><img src={u('/img/yard.jpg')} alt="Площадка с техникой: самосвалы, краны, погрузчик" loading="lazy"><figcaption>Наша площадка с техникой <Gap id="base-address" /></figcaption></figure>
+    <Video name="loader-kamaz" w={1024} h={576} loop caption="Своя техника: погрузчик загружает щебень в самосвал" />
     <div class="tiles">
       <div class="card"><span class="num">24/7</span><b>Круглосуточно</b><p>Принимаем заявки и выезжаем в выходные и праздники.</p></div>
       <div class="card"><span class="num"><Gap id="fleet-size" /></span><b>Машин в парке</b><p>Самосвалы, контейнеровозы, погрузчики.</p></div>

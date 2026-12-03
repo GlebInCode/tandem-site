@@ -12,6 +12,7 @@ import Reviews from '../Reviews.astro';
 import OtherServices from '../OtherServices.astro';
 import LeadForm from '../LeadForm.astro';
 import Works from '../Works.astro';
+import Video from '../Video.astro';
 import { licensedWaste } from '../../data/waste';
 import Towns from '../Towns.astro';
 import Specs from './Specs.astro';
@@ -178,7 +179,9 @@ const others = [
 
 <Steps title="заказать контейнер" steps={steps} />
 
-<Works items={c.works} />
+<Works items={c.works}>
+  <Video name="hooklift-village" w={464} h={832} caption="Мультилифт проезжает по грунтовке в дачном посёлке" />
+</Works>
 
 <Reviews service="Вывоз мусора" />
 
