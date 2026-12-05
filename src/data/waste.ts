@@ -1,6 +1,6 @@
 // Shared data for waste-type pages (template docs/pages/waste-type.md): the ways to remove waste, compared on every
 // type page («8 м³ или другое?») and linked in «Другие способы». Prices and sizes come from prices.ts only (D-46).
-import { P, S, rub, wasteHref } from './prices';
+import { P, S, N, rub, wasteHref } from './prices';
 
 export type WasteWayId = 'gazel' | 'container8' | 'container20' | 'container27' | 'dump';
 export type WasteWay = {
@@ -31,16 +31,19 @@ export const wasteWay = (id: WasteWayId) => wasteWays.find(w => w.id === id)!;
 
 // Drafts shown inside <Gap> marks until the client answers (market norm from the page briefs, [hyp]).
 // When the client confirms a number, move it to docs/project/prices.md → prices.ts and delete it here.
+// Meeting 2026-12-03: confirmed values below are built from prices.ts (P / N) and shown without a gap mark.
+const extraDay = `от ${rub(P.containerExtraDay)} ₽ в сутки`;
 export const wasteDrafts = {
-  container8: { dims: '≈ 3,4 × 1,9 × 1,4 м', tonnes: 'до 5 т', extraDay: 'от 1 000 ₽ в сутки' },
+  container8: { dims: '≈ 3,4 × 1,9 × 1,4 м', tonnes: `до ${N.container8T} т`, extraDay, days: `${N.containerDays} суток у объекта входят в цену` },
   // Газель: body after the drawing and the van on photo P07; loading / floor / wait = market (brief §3–4).
-  gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: 'до 1,5 т', tonnesKg: 1500, height: 'около 2,9 м',
-    loading: 'от 2 000 ₽', floor: 'от 1 000 ₽ за этаж', wait: 'час погрузки — в цене рейса',
-    pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда' },
+  gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: `до ${N.gazelT} т`, tonnesKg: N.gazelT * 1000, height: 'около 2,9 м',
+    loading: `от ${rub(P.gazelLoading)} ₽`, floor: 'от 1 000 ₽ за этаж', wait: 'час погрузки — в цене рейса',
+    pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
+    partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
-  container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: 'до 10 т', tonnesNum: 10, extraDay: 'от 1 000 ₽ в сутки' },
-  container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: 'до 12 т', tonnesNum: 12, extraDay: 'от 1 000 ₽ в сутки' },
+  container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: 'до 10 т', tonnesNum: 10, extraDay },
+  container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: 'до 12 т', tonnesNum: 12, extraDay },
   bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуск в ЦАО',
     heavy: 'по цене рейса, если не тяжелее допустимого веса' },
   // Apartment page (brief iz-kvartiry.md §6, §9): carrying out, lift, packing, clutter; market norm until the client answers.
@@ -52,7 +55,8 @@ export const wasteDrafts = {
     places: 'офисы, склады, подвалы, чердаки, гаражи' },
   // Furniture / bulky page (brief krupnogabaritnyj.md §4, §6, §9): small order (market 3 000–6 000 ₽ per sofa), appliances;
   // market norm until the client answers.
-  bulky: { item: 'от 3 500 ₽', dismantle: 'разбираем на месте своим инструментом',
+  bulky: { item: `от ${rub(P.furniture)} ₽`, dismantlePrice: 'демонтаж мебели — отдельно, по площади',
+    office: 'вывозим офисную мебель с демонтажом и утилизацией', dismantle: 'разбираем на месте своим инструментом',
     appliances: 'технику, ванны и пианино вывозим, ванну демонтируем', piano: '4 грузчика, доплата по фото' },
 } as const;
 

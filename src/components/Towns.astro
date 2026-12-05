@@ -1,16 +1,19 @@
 ---
-// Town links block (docs/market/cities.md). Town pages are not built yet: links open the 404 «в работе».
+// Town block (docs/market/cities.md). A town links to its page only once the page exists (hasPage), plain text before.
 import { u } from '../data/site';
 import { towns as wasteTowns } from '../data/towns';
+import { hasPage } from '../data/pages';
 interface Props { title: string; sub?: string; towns?: { name: string; href: string }[] }
-const { title, sub = 'Работаем по Москве и всей области. Для городов ниже — отдельные страницы с ценами и сроками.', towns = wasteTowns } = Astro.props;
+const { title, sub, towns = wasteTowns } = Astro.props;
+const linked = towns.some(t => hasPage(t.href));
+const lead = sub ?? (linked ? 'Работаем по Москве и всей области. Для городов ниже — отдельные страницы с ценами и сроками.' : 'Работаем по Москве и всей Московской области, в том числе:');
 const [first, ...rest] = title.split(' ');
 ---
 <section class="s"><div class="in">
   <div class="card geo">
     <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
-    <p class="sub">{sub}</p>
-    <ul class="towns">{towns.map(t => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
-    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем.</p>
+    <p class="sub">{lead}</p>
+    <ul class="towns">{towns.map(t => <li>{hasPage(t.href) ? <a href={u(t.href)}>{t.name}</a> : t.name}</li>)}</ul>
+    <p class="note">Не нашли свой город — назовите адрес, рассчитаем.</p>
   </div>
 </div></section>

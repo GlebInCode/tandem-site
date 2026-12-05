@@ -3,7 +3,8 @@
 // client gap (draft shown in yellow). Optional id for anchors, cols = tiles per row on desktop (2–4).
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
-export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?: string };
+// order: a tile with a price that has no page of its own gets «Заказать» (M23, user 2026-12-04).
+export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?: string; order?: { title: string; price: string } };
 interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string }
 const { title, sub, items, cols = 3, id } = Astro.props;
 const [first, ...rest] = title.split(' ');
@@ -17,6 +18,7 @@ const [first, ...rest] = title.split(' ');
         {it.k && <span class="k">{it.k}</span>}
         <b>{it.t}</b>
         <p>{it.p}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>
+        {it.order && <button class="row-go tile-go" type="button" data-order={it.order.title} data-price={it.order.price}>Заказать</button>}
       </div>
     ))}
   </div>

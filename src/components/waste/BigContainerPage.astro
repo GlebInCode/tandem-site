@@ -22,7 +22,7 @@ import InfoTiles from './InfoTiles.astro';
 import Accepts from './Accepts.astro';
 import Examples from './Examples.astro';
 import { u } from '../../data/site';
-import { P, S, rub, wasteHref } from '../../data/prices';
+import { P, S, N, rub, wasteHref, ot } from '../../data/prices';
 import { wasteDrafts, wasteWays, heavyDensity } from '../../data/waste';
 import { bigContainer, heavyM3, type BigContainerId } from '../../data/bigContainers';
 import { faqSchema, serviceSchema } from '../../data/schema';
@@ -55,10 +55,12 @@ const faq: FaqItem[] = [
   { q: `Какие размеры у контейнера ${vol}?`, a: 'Длина, ширина и высота борта:', gap: 'bigcont-size', draft: `${D.dims}. Чертёж — в разделе «Размеры и вес».` },
   { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: c.faqDiff },
   { q: `Можно ли грузить бетон и кирпич в контейнер ${vol}?`, ...c.faqHeavy },
-  { q: 'Сколько дней контейнер стоит у объекта и сколько стоит лишний день?', gap: 'container-rent', draft: `Сутки у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
-  { q: 'Какой подъезд нужен мультилифту и можно ли поставить контейнер во дворе жилого дома?', a: 'Во дворе многоквартирного дома место согласуйте с управляющей компанией, на улице в Москве нужен ордер ОАТИ. Мультилифту нужна', gap: 'bigcont-size', draft: `${B.site}.` },
+  { q: 'Сколько дней контейнер стоит у объекта и сколько стоит лишний день?', a: `От одного до двух суток у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
+  { q: 'Нужно ли разрешение, чтобы поставить контейнер?', a: 'Нет, разрешение не нужно.' },
+  { q: 'Как быстро привезёте контейнер?', a: 'День в день, обычно за 60 минут. Заявки принимаем круглосуточно.' },
+  { q: 'Какой подъезд нужен мультилифту и можно ли поставить контейнер во дворе жилого дома?', a: 'Во дворе многоквартирного дома место согласуйте с управляющей компанией, разрешение не нужно. Мультилифту нужна', gap: 'bigcont-size', draft: `${B.site}.` },
   { q: 'Сколько кубов мусора получается после демонтажа или расчистки участка?', a: c.faqVolume },
-  { q: 'Работаете с юрлицами: договор, НДС, талоны?', a: 'Да: договор, талоны и акты полигона, с которым у нас договор.', gap: 'waste-vat', draft: 'Безнал с НДС и без, закрывающие документы.' },
+  { q: 'Работаете с юрлицами: договор, НДС, талоны?', a: 'Да: договор, безнал, закрывающие документы, талоны и акты полигона. Все цены — с НДС.' },
   { q: `Что дешевле: контейнер ${vol} или самосвал?`, a: `Самосвал ${S.dump20}${nb}м³ — от ${rub(P.dump20)} ₽, контейнер ${vol} — ${price}.`, gap: 'bigcont-price', draft: 'Самосвал грузят сразу, пока он стоит у объекта, — нужна погрузка. Контейнер стоит у объекта, и вы заполняете его в своём темпе.' },
 ];
 
@@ -71,6 +73,8 @@ const others = [
   ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: `${w.when} ${w.price}.` })),
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт в контейнер не берём — вывозим самосвалами, от ${rub(P.soil)} ₽/м³.` },
 ];
+// One order for the price table and the first-screen card (M23, 2026-12-04).
+const order = { title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` };
 ---
 <Base orderCall="перезвоним, уточним адрес, подъезд и время подачи" title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
 <main>
@@ -78,18 +82,18 @@ const others = [
   <p class="facts" slot="after-facts">
     <span>{c.use}</span>
     <span>Грузим <Gap id="bigcont-size">{D.tonnes}</Gap></span>
-    <span>Подача <Gap id="waste-leadtime">в день заявки</Gap></span>
-    <span><Gap id="container-rent">Сутки у объекта — в цене</Gap></span>
+    <span>Подача за 60 минут</span>
+    <span>{N.containerDays} суток у объекта — в цене</span>
   </p>
   <div class="pc" slot="side">
-    <h2>Цена от</h2>
+    <h2>Цена</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
-      <li><span>{name}</span><b class="n">{rub(P[id])} ₽</b></li>
+      <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P[id])} ₽</b></li>
       <li><span>Бетон и кирпич</span><b><Gap id="heavy-waste">{c.heavyCard}</Gap></b></li>
-      <li><span>Лишние сутки</span><b><Gap id="container-rent">{D.extraDay}</Gap></b></li>
+      <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
     </ul>
-    <div class="foot"><span>Договор, талоны и акты</span><a class="more" href="#ceny">Подробнее →</a></div>
+    <div class="foot"><span>Договор, талоны и акты</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
 </PageHero>
 
@@ -108,14 +112,14 @@ const others = [
 
 <PriceRows title={`Цена вывоза контейнером ${vol}`}
   sub="Цена — за рейс: подадим контейнер, заберём полный и утилизируем мусор на полигоне с талоном."
-  order={{ title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` }}
+  order={order}
   rows={[
     { name: `Рейс: ${name}`, note: 'подача, вывоз, утилизация на полигоне', price },
     { name: 'Бетон, кирпич, бой', note: c.heavyNote, gap: 'heavy-waste', draft: B.heavy },
-    { name: 'Погрузка', note: 'если грузить мусор некому', gap: 'loading-price' },
-    { name: 'Простой сверх срока', note: 'сутки у объекта входят в цену', gap: 'container-rent', draft: D.extraDay },
+    { name: 'Погрузка', note: 'экскаватором или погрузчиком, если грузить мусор некому', price: `от ${rub(P.machineLoading)} ₽` },
+    { name: 'Лишние сутки', note: `${N.containerDays} суток у объекта входят в цену`, price: D.extraDay },
     { name: 'Адрес в области', gap: 'waste-oblast' },
-    { name: 'Оплата для юрлиц', gap: 'waste-vat' },
+    { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
   ]}>
   Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Грузить некому — <a class="ln" href={u(wasteHref.loaders)}>бригада грузчиков</a>. Цена от {rub(P[id])}&nbsp;₽ <Gap id="bigcont-price">актуальна на сегодня</Gap>.
 </PriceRows>
@@ -147,7 +151,7 @@ const others = [
   items={[
     { t: 'Участок или стройплощадка', p: 'Без согласований: ставим на участок, у ворот или на площадку, на землю или твёрдое покрытие.' },
     { t: 'Двор многоквартирного дома', p: 'Место согласуйте с управляющей компанией: так контейнер не помешает проезду и мусоровозу.' },
-    { t: 'Улица, тротуар, дорога', p: 'В Москве нужен ордер ОАТИ на размещение контейнера.', gap: 'container-permit', draft: 'Поможем с оформлением' },
+    { t: 'Разрешение', p: 'Не нужно: привезём и поставим контейнер на согласованное место.' },
     { t: 'Подъезд для мультилифта', p: 'Нужна', gap: 'bigcont-size', draft: B.site },
   ]}>
   <p class="sub" style="margin-top:20px">Центр Москвы и ночная подача: <Gap id="bigcont-pass">{B.pass}</Gap>.</p>
@@ -166,7 +170,7 @@ const others = [
   items={[
     { t: 'Договор', p: 'С компаниями, ИП и частными заказчиками. Разовый вывоз или регулярный.' },
     { t: 'Талоны и акты', p: 'Подтверждают, что мусор принят на полигоне.' },
-    { t: 'Безнал для юрлиц', gap: 'waste-vat' },
+    { t: 'Безнал для юрлиц', p: 'Договор, закрывающие документы, цены с НДС.' },
     { t: 'Для строек', p: 'Замена контейнера:', gap: 'container-swap' },
   ]}>
   <p class="sub" style="margin-top:20px">Стройкам в Москве: <Gap id="waste-ossig">учёт вывоза в АИС ОССиГ</Gap>.</p>

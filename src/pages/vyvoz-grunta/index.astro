@@ -20,7 +20,7 @@ import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Accepts from '../../components/waste/Accepts.astro';
 import Examples from '../../components/waste/Examples.astro';
 import { u } from '../../data/site';
-import { P, S, rub } from '../../data/prices';
+import { P, S, N, rub, ot } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, soilExample, soilTrucks, range, looseK } from '../../data/soil';
 import { soilTowns } from '../../data/towns';
 import { faqSchema, serviceSchema } from '../../data/schema';
@@ -28,8 +28,8 @@ import { faqSchema, serviceSchema } from '../../data/schema';
 const nb = ' ';
 const name = 'Вывоз грунта';
 const crumbs = [{ name: 'Главная', href: '/' }, { name, href: soilHref }];
-const perM3 = `${rub(P.soil)} ₽/м³`;
-const price = `от ${perM3}`;
+const perM3 = `от ${rub(P.soil)} ₽/м³`;
+const price = perM3;
 const haz = '/utilizaciya-opasnyh-othodov/', hub = '/vyvoz-musora/', dumpHub = '/vyvoz-musora/#samosval';
 const M = '/nerudnye-materialy/';
 const t20 = range(D.perTruck.dump20, `${nb}м³`), t30 = range(D.perTruck.dump30, `${nb}м³`);
@@ -59,7 +59,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Сколько стоит вывоз 1 м³ грунта с погрузкой?', a: `Вывоз и утилизация на полигоне — ${price}. Погрузка своим экскаватором —`, gap: 'soil-price-incl', draft: `${D.loading}. Итог зависит от типа грунта, объёма и адреса.` },
+  { q: 'Сколько стоит вывоз 1 м³ грунта с погрузкой?', a: `Вывоз и утилизация на полигоне — ${price}. Погрузка своим экскаватором — от ${rub(P.machineLoading)} ₽. Итог зависит от типа грунта, объёма и адреса.` },
   { q: `Сколько кубов грунта входит в самосвал ${S.dump20} и ${S.dump30}${nb}м³?`, a: `Меньше, чем объём кузова: грунт тяжёлый, и машина упирается в допустимый вес раньше, чем заполнится кузов. В самосвал ${S.dump20}${nb}м³ входит`, gap: 'soil-truck', draft: `${t20} грунта, в ${S.dump30}${nb}м³ — ${t30}.` },
   { q: 'Почему из котлована вывозят больше кубов, чем по его размерам?', a: `Выкопанный грунт разрыхляется и занимает больше места, чем в земле: в ${kAll} раза в зависимости от типа. Например, котлован ${big.dims} — это ${big.dense}${nb}м³ в плотном теле и около ${big.loose}${nb}м³ рыхлого грунта в кузовах.` },
   { q: 'Куда вывозится грунт и как это подтвердить?', a: 'На лицензированные полигоны, с которыми у нас договоры. По каждому рейсу отдаём талон полигона, по итогам работ — акт утилизации: их можно показать заказчику, технадзору или проверке.' },
@@ -76,9 +76,11 @@ const schema = [
     'Вывоз грунта, земли и глины самосвалами с участков, котлованов и строек в Москве и Московской области: погрузка экскаватором, утилизация на полигоне, талоны и акты.'),
   faqSchema(faq),
 ];
+// One order for the price table and the first-screen card (M23, 2026-12-04).
+const order = { title: 'Вывоз грунта', price: `${price}, вывоз и утилизация` };
 ---
 <Base orderCall="перезвоним, уточним адрес, объём и подъезд"
-  title={`Вывоз грунта в Москве и МО — от ${perM3}, с погрузкой экскаватором | ТАНДЕМ`}
+  title={`Вывоз грунта в Москве и МО — ${perM3}, с погрузкой экскаватором | ТАНДЕМ`}
   description="Вывоз грунта, земли и глины самосвалами: погрузка своим экскаватором, утилизация на полигоне, талоны и акты. С участка, из котлована и со стройки, 24/7."
   crumbs={crumbs} schema={schema}>
 <main>
@@ -92,29 +94,29 @@ const schema = [
     <span>Круглосуточно</span>
   </p>
   <div class="pc" slot="side">
-    <h2>Цена от</h2>
+    <h2>Цена</h2>
     <span class="date">за м³, вывоз и утилизация на полигоне</span>
     <ul>
-      <li><span>Вывоз грунта</span><b class="n">{perM3}</b></li>
-      <li><span>Погрузка экскаватором</span><b><Gap id="soil-price-incl">{D.loading}</Gap></b></li>
+      <li><span>Вывоз грунта</span><b class="n" set:html={ot(perM3)} /></li>
+      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
       <li><span>Глина, мокрый, с мусором</span><b><Gap id="soil-types">{D.types}</Gap></b></li>
     </ul>
-    <div class="foot"><span>Талоны и акты утилизации</span><a class="more" href="#ceny">Подробнее →</a></div>
+    <div class="foot"><span>Талоны и акты утилизации</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
 </PageHero>
 
 <PriceRows title="Цена вывоза грунта за м³"
   sub="Считаем за кубометр вывезенного грунта: рейсы самосвалов, утилизация на полигоне и талоны включены. Погрузку и сложный грунт считаем отдельно."
-  order={{ title: 'Вывоз грунта', price: `${price}, вывоз и утилизация` }}
+  order={order}
   rows={[
     { name: 'Вывоз и утилизация грунта', note: `самосвалы ${S.dump20} и ${S.dump30} м³, полигон, талоны`, price },
-    { name: 'Погрузка экскаватором', note: 'экскаватор-погрузчик; на большой котлован — посменно', gap: 'soil-price-incl', draft: D.loading },
+    { name: 'Погрузка экскаватором', note: 'экскаватор или погрузчик; на большой котлован — посменно', price: `от ${rub(P.machineLoading)} ₽` },
     { name: 'Глина, мокрый грунт, с корнями', note: 'тяжелее и хуже грузится', gap: 'soil-types', draft: D.types },
     { name: 'Грунт с бетоном, кирпичом, мусором', note: 'после сноса и благоустройства', gap: 'soil-types', draft: D.types },
     { name: 'Загрязнённый грунт', note: 'нефтепродукты, химия — по лицензии', gap: 'soil-contaminated', draft: D.contaminated },
     { name: 'Центр Москвы: ТТК, Садовое', gap: 'soil-pass', draft: D.center },
-    { name: 'Большой объём', note: 'стройки, котлованы, регулярный вывоз', gap: 'volume-discount', draft: 'скидка от объёма' },
-    { name: 'Оплата для юрлиц', gap: 'waste-vat' },
+    { name: 'Большой объём', note: 'стройки, котлованы, регулярный вывоз', price: `скидка от ${N.wasteDiscountM3} м³` },
+    { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
   ]}>
   Тип грунта, погрузку и подъезд посчитаем по фото и адресу.
 </PriceRows>
@@ -181,12 +183,12 @@ const schema = [
 <InfoTiles id="dokumenty" title="Утилизация грунта и документы" cols={4}
   sub="Грунт не выгружаем где придётся: везём на полигон, который его принимает, и подтверждаем каждый рейс документами."
   items={[
-    { t: 'Лицензия', p: 'На транспортировку и утилизацию отходов, номер —', gap: 'licence-no' },
+    { t: 'Лицензия', p: 'На транспортировку и утилизацию отходов.' },
     { t: 'Полигоны', p: 'Грунт принимают', gap: 'waste-landfills', draft: D.landfills },
     { t: 'Талоны и акты', p: 'Талон полигона на каждый рейс, акт утилизации по итогам работ. Договор — с частными заказчиками и компаниями.' },
     { t: 'Для строек в Москве', p: 'Учёт вывоза грунта:', gap: 'waste-ossig', draft: 'оформляем в АИС ОССиГ' },
   ]}>
-  <p class="sub" style="margin-top:20px">Безнал для юрлиц: <Gap id="waste-vat" />.</p>
+  <p class="sub" style="margin-top:20px">Безнал для юрлиц: договор и закрывающие документы, цены с НДС.</p>
 </InfoTiles>
 
 <Steps title="заказать вывоз грунта" steps={steps} />

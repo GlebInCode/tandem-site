@@ -1,7 +1,10 @@
 ---
-// Snow removal. Layout: docs/pages/waste-type.md (row «Snow»); plan: docs/project/build-step-1.md.
-// Queries (Wordstat, docs/services/waste.md): вывоз снега 3 115 in Nov (~19 600 in Jan), в москве 561, уборка и вывоз снега 441, с погрузкой 274, цена 196, с территории 154.
-// Client facts not known yet are <Gap> marks (data/gaps.ts). Sizes only from data/prices.ts (D-46).
+// Snow removal: one page for all removal queries (D-81). Brief: docs/pages/briefs/vyvoz-snega.md; blocks reuse the
+// waste-type components (components/waste/). Snow is priced per m³, loaded by a loader into dump trucks.
+// Queries (Wordstat Nov 2026): вывоз снега 4 721 (Jan 2026 19 611), в москве 767, уборка и вывоз 464, с погрузкой 400 + 251,
+// цена ≈ 1 000, с территории 210, утилизация 414, договор 93, самосвалами 87, контейнером 80, с участка 47.
+// Snow clearing (уборка / расчистка трактором) gets its own page only if the client clears snow (gap snow-cleaning).
+// Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts). Prices and sizes only from prices.ts (D-46).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
@@ -10,22 +13,33 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { S } from '../../data/prices';
+import PriceRows from '../../components/waste/PriceRows.astro';
+import InfoTiles from '../../components/waste/InfoTiles.astro';
+import { P, S, N, rub, ot } from '../../data/prices';
+import { faqSchema, serviceSchema } from '../../data/schema';
 
+const nb = ' ';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз снега', href: '/vyvoz-snega/' }];
+const perM3 = `от ${rub(P.snow)} ₽/м³`;
+// Market drafts (brief §4): no-loading discount, centre / night surcharge.
+const D = { centre: '+50…150 ₽/м³' };
 
-// Worked example (D-50): volume by geometry only, no prices until the client gives them.
+// Worked example (D-50): volume by geometry, cost = volume × P.snow (client, meeting 2026-12-03, M42).
 const ex = { w: 50, l: 40, depth: 0.3 };
 const area = ex.w * ex.l;
 const volume = Math.round(area * ex.depth);
 const trips20 = Math.ceil(volume / S.dump20);
 const trips30 = Math.ceil(volume / S.dump30);
 
+// Towns with the most snow queries (brief §1); no town pages for snow (D-28, D-81), plain text.
+const snowTowns = ['Красногорск', 'Химки', 'Подольск', 'Домодедово', 'Раменское', 'Мытищи', 'Истра', 'Чехов', 'Люберцы'];
+
 const places = [
   ['Предприятия и склады', 'Подъезды, площадки разгрузки, внутренние проезды — чтобы не вставали фуры.'],
   ['Парковки', 'Парковки торговых центров, офисов, жилых комплексов. Удобнее ночью, когда машин нет.'],
-  ['Дворы и УК', 'Вывоз снежных валов после уборки дворниками и техникой.'],
-  ['Частные участки и СНТ', 'Подъезд к дому, площадка у ворот, проезды в посёлке.'],
+  ['Дворы и УК', 'Вывоз снежных валов с придомовой территории после уборки дворниками и техникой.'],
+  ['Стройплощадки', 'Проезды и площадки складирования: снег мешает технике и завозу материалов.'],
+  ['Частные участки и СНТ', 'Подъезд к дому, площадка у ворот, проезды в посёлке. Вывезем даже один самосвал.'],
 ];
 
 const steps: Step[] = [
@@ -37,48 +51,69 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Сколько стоит вывоз снега?', a: 'Цена считается за рейс самосвала с погрузкой:', gap: 'snow-price' },
-  { q: 'Сколько снега помещается в самосвал?', a: `Кузов самосвала — ${S.dump20} или ${S.dump30} м³. Площадка 1 000 м² со слоем снега 30 см — это около 300 м³, то есть ${Math.ceil(300 / S.dump20)} рейсов самосвала ${S.dump20} м³ по объёму кузова. Точное число рейсов назовём по фото или после осмотра.` },
+  { q: 'Сколько стоит вывоз снега?', a: `От ${rub(P.snow)} ₽ за кубометр снега с погрузкой. Итог зависит от объёма, подъезда к площадке и расстояния до пункта приёма.` },
+  { q: 'Как вы считаете кубометры снега?', a: `По объёму кузова: число рейсов × ${S.dump20} или ${S.dump30} м³. Число рейсов называем заранее — по площади, высоте слоя и фото.` },
+  { q: 'Сколько снега помещается в самосвал?', a: `Кузов самосвала — ${S.dump20} или ${S.dump30} м³. Площадка 1 000 м² со слоем снега 30 см — это около 300 м³, то есть ${Math.ceil(300 / S.dump20)} рейсов самосвала ${S.dump20} м³ по объёму кузова. Мокрый и слежавшийся снег в 3–4 раза тяжелее свежего, его кузов везёт меньше. Точное число рейсов назовём по фото или после осмотра.` },
   { q: 'Можно заключить договор на всю зиму?', a: 'Да, для предприятий, управляющих компаний и ТСЖ работаем по договору на сезон: вывоз по вызову или по графику. Условия:', gap: 'snow-season' },
   { q: 'Работаете ночью и в выходные?', a: 'Да, принимаем заявки и выезжаем круглосуточно, в том числе в выходные и праздники. Ночью вывоз идёт быстрее: свободные дороги и парковки.' },
   { q: 'Куда вы вывозите снег?', a: 'Вывозим на пункты приёма снега:', gap: 'snow-dump' },
+  { q: 'Какие документы я получу?', a: 'Договор, акт выполненных работ и счёт. Для компаний — безнал, цены с НДС, закрывающие документы для бухгалтерии.' },
+  { q: 'Можно вывезти снег на соседний пустырь или в лес?', a: 'Нет: снег с дорог и площадок грязный — в нём песок, реагенты и мусор. За его выгрузку где придётся штрафуют и заказчика, и перевозчика. Снег сдают на пункты приёма, так и делаем.' },
   { q: 'Вы сами расчищаете территорию или только вывозите?', gap: 'snow-cleaning' },
   { q: 'Как быстро приедете после заявки?', a: 'Обычно через', gap: 'snow-leadtime' },
   { q: 'Какой минимальный заказ?', gap: 'snow-min' },
+  { q: 'Вывозите снег с дачного участка и из СНТ?', a: 'Да. Самосвалу нужен проезд шириной от 3,5 м без низких проводов и место у ворот для погрузчика. Пришлите фото подъезда — скажем, проедет ли техника.' },
 ];
 
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Service', name: 'Вывоз снега с погрузкой', serviceType: 'Вывоз снега',
-    areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  serviceSchema('Вывоз снега с погрузкой', 'Вывоз снега', [{ name: 'Вывоз снега с погрузкой', price: P.snow, unit: 'м³' }],
+    'Погрузка и вывоз снега самосвалами с территорий предприятий, парковок, дворов и участков в Москве и Московской области, круглосуточно.'),
+  faqSchema(faq),
 ];
+// One order for the price table and the first-screen card (M23, 2026-12-04).
+const order = { title: 'Вывоз снега', price: `${perM3}, с погрузкой` };
 ---
 <Base orderCall="перезвоним, уточним адрес, объём снега и время"
-  title={`Вывоз снега с погрузкой в Москве и МО — самосвалы ${S.dump20} и ${S.dump30} м³, круглосуточно | ТАНДЕМ`}
-  description={`Вывоз снега с погрузкой с территорий предприятий, парковок и участков в Москве и области. Самосвалы ${S.dump20} и ${S.dump30} м³, работаем ночью, договор на сезон.`}
+  title={`Вывоз снега с погрузкой в Москве и МО — ${perM3}, круглосуточно | ТАНДЕМ`}
+  description="Погрузка и вывоз снега самосвалами с территорий, парковок и участков. Пункты приёма снега, договор на сезон, документы с НДС. Круглосуточно."
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
   h1="Вывоз снега с погрузкой в Москве и Московской области"
   lead="Грузим и вывозим снег с территорий предприятий, парковок, дворов и частных участков. Разово после снегопада или по договору на весь сезон."
-  facts={['Погрузка своей техникой', 'Работаем ночью и в выходные', 'Договор на сезон']}>
+  facts={['Погрузка своей техникой', 'Круглосуточно, ночью и в выходные', 'Договор на сезон, цены с НДС']}
+  cta="Заказать вывоз снега">
   <div class="pc" slot="side">
-    <h2>Цены от</h2>
-    <span class="date">за рейс с погрузкой</span>
+    <h2>Цены</h2>
+    <span class="date">за кубометр снега, с НДС</span>
     <ul>
-      <li><span>Самосвал {S.dump20} м³</span><b class="n"><Gap id="snow-price" /></b></li>
-      <li><span>Самосвал {S.dump30} м³</span><b class="n"><Gap id="snow-price" /></b></li>
+      <li><span>Вывоз снега с погрузкой</span><b class="n" set:html={ot(perM3)} /></li>
+      <li><span>Самосвалы</span><b class="n">{S.dump20} и {S.dump30} м³</b></li>
       <li><span>Договор на сезон</span><b><Gap id="snow-season" /></b></li>
     </ul>
-    <p class="note">Стоимость зависит от объёма снега, подъезда к площадке и расстояния до пункта приёма.</p>
+    <div class="foot"><span>Скидка от {N.wasteDiscountM3} м³</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
 </PageHero>
 
-<section class="s"><div class="in">
+<PriceRows title="Цена вывоза снега за м³"
+  sub="Считаем за кубометр вывезенного снега по объёму кузова: погрузка, рейсы и сдача снега на пункт приёма."
+  order={order}
+  rows={[
+    { name: 'Вывоз снега с погрузкой', note: `погрузчик, самосвалы ${S.dump20} и ${S.dump30} м³`, price: perM3 },
+    { name: 'Вывоз без погрузки', note: 'снег уже в куче, грузите своей техникой', gap: 'snow-price-tiers' },
+    { name: `Контейнер ${S.container8}, ${S.container20} или ${S.container27} м³ под снег`, note: 'двор или парковка, снег грузят дворники', gap: 'snow-container' },
+    { name: 'Центр Москвы: ТТК, Садовое; ночью', gap: 'snow-price-tiers', draft: D.centre },
+    { name: 'Большой объём', note: 'территории предприятий, ЖК, парковки ТЦ', price: `скидка от ${N.wasteDiscountM3} м³` },
+    { name: 'Договор на сезон', note: 'по вызову или по графику', gap: 'snow-season' },
+    { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
+  ]}>
+  Объём, подъезд и зону посчитаем по адресу и фото.
+</PriceRows>
+
+<section class="s" id="otkuda"><div class="in">
   <h2><span class="or">Откуда</span> вывозим снег</h2>
-  <p class="sub">Вывозим снег с любых площадок, куда может заехать самосвал и погрузчик.</p>
-  <div class="grid" style="--c:4">
+  <p class="sub">Вывозим снег с любых площадок, куда может заехать самосвал и погрузчик, по Москве и области: {snowTowns.join(', ')} и другие города.</p>
+  <div class="grid" style="--c:5">
     {places.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
   </div>
 </div></section>
@@ -98,7 +133,7 @@ const schema = [
     <div>
       <h3>Сколько рейсов нужно: пример</h3>
       <p>Число рейсов считаем по объёму снега: площадь × высота слоя. Пришлите адрес и фото — посчитаем точно.</p>
-      <p class="note">Расчёт по объёму кузова. Плотный и слежавшийся снег занимает меньше места — рейсов может понадобиться меньше.</p>
+      <p class="note">Расчёт по объёму кузова. Свежий снег лёгкий — 0,1–0,2 т в кубометре, самосвал заполняется по объёму. Слежавшийся (0,3–0,5 т) и мокрый (0,6–0,8 т) снег тяжелее и плотнее: рейсов может понадобиться меньше, но машина упирается в допустимый вес.</p>
     </div>
     <ol>
       <li><span>Парковка {ex.w} × {ex.l} м</span><b class="n">{area.toLocaleString('ru-RU')} м²</b></li>
@@ -106,17 +141,26 @@ const schema = [
       <li><span>Объём снега</span><b class="n">≈ {volume} м³</b></li>
       <li><span>Самосвал {S.dump20} м³</span><b class="n">{trips20} рейсов</b></li>
       <li><span>Самосвал {S.dump30} м³</span><b class="n">{trips30} рейсов</b></li>
-      <li><span>Стоимость</span><b><Gap id="snow-price">рейсы × цена рейса</Gap></b></li>
+      <li><span>Стоимость, от {rub(P.snow)} ₽/м³</span><b class="n">от {rub(volume * P.snow)} ₽</b></li>
     </ol>
   </div>
 </div></section>
 
+<InfoTiles id="dokumenty" title="Утилизация снега и документы" cols={4}
+  sub="Снег с дорог и площадок нельзя сваливать на пустырь или в овраг: в нём песок, реагенты и мусор. Сдаём его на пункты приёма снега."
+  items={[
+    { t: 'Пункты приёма', p: 'Вывозим снег', gap: 'snow-dump' },
+    { t: 'На каждый рейс', p: 'Талон или отметка пункта приёма:', gap: 'snow-dump', draft: 'талоны пункта приёма' },
+    { t: 'Договор и акт', p: 'Договор, акт выполненных работ и счёт по итогам вывоза.' },
+    { t: 'Для компаний', p: 'Безнал, цены с НДС, закрывающие документы для бухгалтерии.' },
+  ]} />
+
 <section class="s"><div class="in">
   <h2><span class="or">Условия</span> работы</h2>
   <div class="grid" style="margin-top:32px">
-    <div class="card tile"><b>Куда вывозим</b><p><Gap id="snow-dump" /></p></div>
     <div class="card tile"><b>Время подачи</b><p>Заявки принимаем круглосуточно. Подача — через <Gap id="snow-leadtime" /> после заявки.</p></div>
     <div class="card tile"><b>Разово или на сезон</b><p>Разовый вывоз после снегопада или договор на зиму с вывозом по вызову или графику: <Gap id="snow-season" />.</p></div>
+    <div class="card tile"><b>Уборка территории</b><p>Сгребать снег заранее не нужно: грузим из валов и куч. Расчистка территории техникой: <Gap id="snow-cleaning" />.</p></div>
   </div>
 </div></section>
 
@@ -137,6 +181,7 @@ const schema = [
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Самосвалами с площадок и котлованов.' },
 ]} />
 
-<LeadForm service="Вывоз снега" title="вывоз снега" text="Оставьте телефон и адрес — перезвоним, уточним площадь и слой снега и назовём число рейсов и цену." />
+<LeadForm service="Вывоз снега" comment="Вывоз снега: адрес, площадь, высота слоя, нужна ли погрузка" title="вывоз снега"
+  text="Оставьте телефон и адрес — перезвоним, уточним площадь и слой снега и назовём число рейсов и цену. Фото можно прислать в мессенджер." />
 </main>
 </Base>

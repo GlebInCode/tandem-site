@@ -2,7 +2,7 @@
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
 import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
-import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize, wasteHref } from '../data/prices';
+import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
 import { towns } from '../data/towns';
 import Gap from '../components/Gap.astro';
 import VehicleTable from '../components/VehicleTable.astro';
@@ -21,10 +21,16 @@ const steps: [string, string][] = [
   ['Документы', 'Акты, талоны, утилизационные документы'],
 ];
 const works = [
+  ['work-limestone-truck.jpg', 'Доставка известнякового щебня самосвалом'], // P01, client caption (meeting 2026-12-03, M12)
   ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
   ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
   ['work-gravel-fence.jpg', 'Щебень на объекте: выгрузили за ограждение стройки'],
 ];
+// First-screen price card: every row orders right away (M23, user 2026-12-04). Materials «+ доставка», waste «за рейс».
+const heroOrder = (group: string, r: { name: string; price: string }): [string, string] =>
+  group.startsWith('Нерудные') ? [r.name, `${r.price} + доставка`]
+  : r.name === 'Грунт' ? ['Вывоз грунта', `${r.price}, вывоз и утилизация`]
+  : [`Вывоз мусора: ${r.name}`, `${r.price} за рейс`];
 ---
 <Base title="ТАНДЕМ — нерудные материалы с доставкой, вывоз мусора и утилизация опасных отходов в Москве и МО" description="Щебень, песок, чернозём с доставкой, вывоз мусора контейнерами и самосвалами, утилизация опасных отходов 3–5 класса по лицензии. Своя техника, работаем 24/7.">
 <main id="top">
@@ -44,11 +50,11 @@ const works = [
     </ul>
   </div>
   <div class="prices"><div class="pc">
-    <h2>Цены от</h2>
-    <span class="date">Прайс от {pricesDate}</span>
+    <h2>Цены</h2>
+    <span class="date">Прайс от {pricesDate}, цены с НДС</span>
     {heroGroups.map(g => (<>
       <h3>{g.title}</h3>
-      <ul>{g.rows.map(r => <li><a href={u(r.href!)}>{r.name}</a><b class="n">{r.price}</b></li>)}</ul>
+      <ul>{g.rows.map(r => { const [o, p] = heroOrder(g.title, r); return <li class="ord"><a href={u(r.href!)}>{r.name}</a><b class="n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={o} data-price={p} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></li>; })}</ul>
     </>))}
     <div class="foot"><span>Опасные отходы 3–5 класса — по&nbsp;заявке</span><a class="more" href="#ceny">Все цены →</a></div>
   </div></div>
@@ -61,7 +67,7 @@ const works = [
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-loader-gravel.jpg')} alt="Погрузчик набирает щебень на площадке" loading="lazy"></div>
       <div class="body">
-        <h3><a href={u(M)}>Нерудные материалы</a></h3><span class="pr n">от {rub(minMaterial)} ₽/т</span>
+        <h3><a href={u(M)}>Нерудные материалы</a></h3><span class="pr n"><span class="ot">от</span> {rub(minMaterial)} ₽/т</span>
         <ul>
           <li><a class="ln" href={u(M + 'shcheben/')}>Щебень</a> <a class="ln" href={u(M + 'shcheben/granitnyj/')}>гранитный</a>, <a class="ln" href={u(M + 'shcheben/gravijnyj/')}>гравийный</a>, <a class="ln" href={u(M + 'shcheben/izvestnyakovyj/')}>известняковый</a></li>
           <li><a class="ln" href={u(M + 'pesok/')}>Песок</a> <a class="ln" href={u(M + 'pesok/karernyj/')}>карьерный</a> и <a class="ln" href={u(M + 'pesok/mytyj/')}>мытый</a></li>
@@ -70,13 +76,13 @@ const works = [
           <li><a class="ln" href={u(M + 'tehnicheskaya-sol/')}>Техническая соль</a> и <a class="ln" href={u(M + 'peskosol/')}>пескосоль</a></li>
         </ul>
         <p class="lic">Известняковый щебень напрямую с&nbsp;карьера: навалом, тонарами и&nbsp;большегрузами</p>
-        <a class="btn soft" href={u(M)}>Подробнее</a>
+        <div class="dir-go"><a class="btn soft" href={u(M)}>Подробнее</a><button class="btn p" type="button" data-order="Нерудные материалы" data-price={`от ${rub(minMaterial)} ₽/т + доставка`}>Заказать</button></div>
       </div>
     </article>
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-skip-bags.jpg')} alt="Бункер с мешками строительного мусора во дворе жилого дома" loading="lazy"></div>
       <div class="body">
-        <h3><a href={u(V)}>Вывоз мусора и грунта</a></h3><span class="pr n">от {rub(minWaste)} ₽</span>
+        <h3><a href={u(V)}>Вывоз мусора и грунта</a></h3><span class="pr n"><span class="ot">от</span> {rub(minWaste)} ₽</span>
         <ul>
           <li><a class="ln" href={u(V + 'gazel/')}>Газель</a> до {S.gazel} м³</li>
           <li>Контейнеры <a class="ln" href={u(V + 'kontejner-8-m3/')}>{S.container8}&nbsp;м³</a>, <a class="ln" href={u(V + 'kontejner-20-m3/')}>{S.container20}&nbsp;м³</a> и <a class="ln" href={u(V + 'kontejner-27-m3/')}>{S.container27}&nbsp;м³</a></li>
@@ -85,7 +91,7 @@ const works = [
           <li><a class="ln" href={u('/vyvoz-grunta/')}>Вывоз грунта</a> — от {rub(P.soil)} ₽ за м³</li>
           <li><a class="ln" href={u('/vyvoz-snega/')}>Вывоз снега</a></li>
         </ul>
-        <a class="btn soft" href={u(V)}>Подробнее</a>
+        <div class="dir-go"><a class="btn soft" href={u(V)}>Подробнее</a><button class="btn p" type="button" data-order="Вывоз мусора" data-price={`от ${rub(minWaste)} ₽ за рейс`}>Заказать</button></div>
       </div>
     </article>
     <article class="card dir">
@@ -95,31 +101,31 @@ const works = [
         <ul>
           <li><a class="ln" href={u(H + 'promyshlennye-othody/')}>Промышленные отходы</a></li>
           <li>Отходы <a class="ln" href={u(H + '3-klass/')}>3 класса</a>, <a class="ln" href={u(H + '4-klass/')}>4 класса</a>, <a class="ln" href={u(H + '5-klass/')}>5 класса</a></li>
-          <li><a class="ln" href={u(H + 'zachistka-rezervuarov/')}>Зачистка резервуаров</a></li>
-          <li>Нефтешламы, кислоты, лакокрасочные</li>
+          <li>Нефтешламы, кислоты и щёлочи, гальваношламы</li>
+          <li>Лакокрасочные отходы, загрязнённый грунт</li>
         </ul>
-        <p class="lic">Лицензия на транспортировку и&nbsp;утилизацию отходов <Gap id="licence-no" /></p>
+        <p class="lic">Лицензия на транспортировку и&nbsp;утилизацию отходов</p>
         <a class="btn soft" href={u(H)}>Подробнее</a>
       </div>
     </article>
   </div>
   <div class="card season">
-    <div><b>Вывоз снега — сезон с декабря по март</b><p>Самосвалы с погрузкой, ночью и в выходные. Договор для УК и предприятий.</p></div>
+    <div><b set:html={ot(`Вывоз снега от ${rub(P.snow)} ₽/м³ — сезон с декабря по март`)} /><p>Самосвалы с погрузкой, ночью и в выходные. Договор для УК и предприятий.</p></div>
     <a class="more" href={u('/vyvoz-snega/')}>Вывоз снега →</a>
   </div>
 </div></section>
 
 <section class="s" id="ceny"><div class="in">
   <h2><span class="or">Цены</span> на материалы и вывоз</h2>
-  <p class="sub">Прайс от {pricesDate}. Итоговая стоимость зависит от объёма, адреса и условий подъезда.</p>
+  <p class="sub">Прайс от {pricesDate}. Цены с НДС. Итоговая стоимость зависит от объёма, адреса и условий подъезда.</p>
   <div class="tables">
     <div class="card tbl">
       <h3>Нерудные материалы</h3>
-      <div class="th"><span>Материал</span><span>от, ₽ за тонну <Gap id="vat" /></span></div>
-      {materials.map(r => <div class="tr"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n">{r.price}</span></div>)}
-      <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href={u(M)}>Весь прайс, {catalogSize} позиций →</a></div>
+      <div class="th"><span>Материал</span><span>Цена</span></div>
+      {materials.map(r => <div class="tr ord"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={r.name} data-price={`${r.price} + доставка`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
+      <div class="foot"><span>Доставка в любую точку Москвы, области и ближайшие города, есть пропуск в центр. {deliveryNote}.</span><a class="more" href={u(M)}>Весь прайс, {positions(catalogSize)} →</a></div>
     </div>
-    <VehicleTable><span>Вывоз и утилизация включены. Погрузка — <Gap id="loading-price" />. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
+    <VehicleTable><span>Вывоз и утилизация включены, подача за 60 минут. Погрузка техникой — от {rub(P.machineLoading)} ₽, грузчиками в Газель — от {rub(P.gazelLoading)} ₽. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
   </div>
 </div></section>
 
@@ -127,11 +133,13 @@ const works = [
   <h2><span class="or">Почему</span> ТАНДЕМ</h2>
   <p class="sub">Коротко о том, что важно заказчикам на стройке и на производстве.</p>
   <div class="why">
-    <Video name="loader-kamaz" w={1024} h={576} loop caption="Своя техника: погрузчик загружает щебень в самосвал" />
+    <Video name="rail-loader" w={848} h={464} loop caption="Щебень приходит вагонами: погрузчик у состава, кучи щебня на площадке" />
     <div class="tiles">
       <div class="card"><span class="num">24/7</span><b>Круглосуточно</b><p>Принимаем заявки и выезжаем в выходные и праздники.</p></div>
-      <div class="card"><span class="num"><Gap id="fleet-size" /></span><b>Машин в парке</b><p>Самосвалы, контейнеровозы, погрузчики.</p></div>
-      <div class="card"><span class="num">3–5</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация опасных отходов 3–5 класса. <Gap id="licence-no">№ лицензии</Gap></p></div>
+      <div class="card"><span class="num">Автопарк</span><b>Своя техника</b><p>Самосвалы 3- и 4-осные, тонары, контейнеровозы, погрузчики.</p></div>
+      <div class="card"><span class="num">3–5</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация опасных отходов 3–5 класса.</p></div>
+      <div class="card"><span class="num">0</span><b>Посредников</b><p>Прямые поставки с карьеров, без перекупщиков.</p></div>
+      <div class="card"><span class="num">60</span><b>Минут на подачу</b><p>Машину для вывоза мусора подаём день в день.</p></div>
       <div class="card"><span class="num">1</span><b>Договор на всё</b><p>Талоны и утилизационные акты для отчётности.</p></div>
     </div>
   </div>

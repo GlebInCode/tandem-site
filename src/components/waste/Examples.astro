@@ -1,4 +1,5 @@
 ---
+import { ot } from '../../data/prices';
 // Worked cost examples (D-50) for waste-type pages: each card = a job, its volume and the resulting trip price.
 // Always marked as an estimate: volumes are typical, not measured.
 export type Example = { t: string; rows: [string, string][]; total: string; totalLabel?: string };
@@ -15,8 +16,8 @@ const [first, ...rest] = title.split(' ');
         <span class="k">Пример расчёта</span>
         <b>{e.t}</b>
         <ol>
-          {e.rows.map(([k, v]) => <li><span>{k}</span><b class="n">{v}</b></li>)}
-          <li class="tot"><span>{e.totalLabel ?? 'Стоимость'}</span><b class="n">{e.total}</b></li>
+          {e.rows.map(([k, v]) => <li><span>{k}</span><b class="n" set:html={ot(v)} /></li>)}
+          <li class="tot"><span>{e.totalLabel ?? 'Стоимость'}</span><b class="n" set:html={ot(e.total)} /></li>
         </ol>
       </div>
     ))}

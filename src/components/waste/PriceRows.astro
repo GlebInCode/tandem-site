@@ -1,12 +1,14 @@
 ---
+import { ot } from '../../data/prices';
 // Waste-type block 3 «Цена»: what the trip includes and what is extra. The first row is the main price (button
-// «Заказать» opens OrderDialog); other rows may be client gaps with a market draft. Slot: the table foot.
+// «Заказать» opens OrderDialog; every row with a price has its own button, meeting 2026-12-03 M23); other rows may be client gaps with a market draft. Slot: the table foot.
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
 export type PriceRow = { name: string; note?: string; price?: string; gap?: GapId; draft?: string };
 interface Props { title: string; sub?: string; rows: PriceRow[]; order: { title: string; price: string } }
 const { title, sub, rows, order } = Astro.props;
 const [first, ...rest] = title.split(' ');
+const priced = (r: PriceRow) => !!r.price && /\d/.test(r.price); // «в цене» rows get no button
 ---
 <section class="s" id="ceny"><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
@@ -14,12 +16,13 @@ const [first, ...rest] = title.split(' ');
   <div class="card tbl prow">
     <div class="th"><span>Что входит</span><span>Цена</span></div>
     {rows.map((r, i) => (
-      <div class={i === 0 ? 'tr main' : 'tr'}>
+      <div class={['tr', i === 0 && 'main', priced(r) && 'ord'].filter(Boolean).join(' ')}>
         <span class="name">{r.name}{r.note && <small>{r.note}</small>}</span>
         <span class="pr">
-          {r.price && <span class="n">{r.price}</span>}
+          {r.price && <span class="n" set:html={ot(r.price)} />}
           {r.gap && (r.draft ? <Gap id={r.gap}>{r.draft}</Gap> : <Gap id={r.gap} />)}
         </span>
+        {priced(r) && <button class="row-go" type="button" data-order={i === 0 ? order.title : `${order.title}: ${r.name.toLowerCase()}`} data-price={r.price} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button>}
       </div>
     ))}
     <div class="foot"><span><slot /></span><button class="btn p" type="button" data-order={order.title} data-price={order.price}>Заказать</button></div>

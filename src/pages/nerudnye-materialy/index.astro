@@ -11,12 +11,14 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u } from '../../data/site';
-import { catalog, catalogSize, groupMin, priceLines, sections, pricesDate, rub, P } from '../../data/prices';
+import { catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
-import { gravelTowns } from '../../data/towns';
+import { gravelTowns, deliveryTowns } from '../../data/towns';
+import { hasPage } from '../../data/pages';
 
 const M = '/nerudnye-materialy/';
+const GV = { w: 464, h: 820 }; // V02 gravel-truck (meeting 2026-12-03, M32): replaced work-gravel-site.jpg
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }];
 
 // Two explicit columns (D-58 fix): first k groups left, the rest right — order kept for phones; k balances heights
@@ -39,7 +41,8 @@ const cats = [
   { name: 'ПГС', href: `${M}pgs/`, price: t(groupMin('pgs')) },
   { name: 'ЩПС', href: `${M}shchps/`, price: t(groupMin('shchps')) },
   { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')) },
-  { name: 'Чернозём и грунт', href: `${M}chernozem/`, price: 'по запросу' },
+  { name: 'Чернозём', href: `${M}chernozem/`, price: `от ${rub(groupMin('chernozem'))} ₽/м³` },
+  { name: 'Грунт', href: `${M}plodorodnyj-grunt/`, price: `от ${rub(groupMin('grunt'))} ₽/м³` },
   { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг` },
   { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')) },
 ];
@@ -48,24 +51,24 @@ const cats = [
 const ex = { w: 10, l: 10, layer: 0.15, density: 1.4 };
 const exVolume = ex.w * ex.l * ex.layer;
 const exTonnes = Math.round(exVolume * ex.density);
-const exPrice = exTonnes * P.gravelGranite;
 
 const steps: Step[] = [
   ['Заявка', 'Материал, фракция, объём и адрес объекта'],
   ['Расчёт', 'Цена материала и доставки до вашего адреса'],
   ['Счёт или договор', 'Для частных заказчиков и организаций'],
   ['Доставка', 'Самосвалом в согласованное время'],
-  ['Документы', 'Накладная и документы на материал'],
+  ['Документы', 'Паспорт качества на материал'],
 ];
 
 const faq: FaqItem[] = [
   { q: 'Сколько тонн в кубе щебня и песка?', a: 'Ориентир по насыпной плотности: щебень — около 1,3–1,5 т в м³, песок — около 1,5–1,6 т, ПГС — около 1,6–1,7 т. Точный вес зависит от фракции и влажности и указан в паспорте материала.' },
   { q: 'Какой щебень выбрать?', a: 'Для бетона и фундамента обычно берут гранитный щебень 5–20 или 20–40 мм. Для отсыпки дорог и площадок — 20–40 и 40–70 мм; гравийный и известняковый дешевле гранитного и подходят для подсыпки и дренажа.' },
-  { q: 'Цены указаны с НДС?', gap: 'vat' },
-  { q: 'Какой минимальный заказ?', gap: 'mat-min' },
-  { q: 'Как быстро привезёте?', gap: 'mat-leadtime' },
-  { q: 'Можно забрать самовывозом?', gap: 'mat-pickup' },
-  { q: 'Какие документы на материал вы даёте?', gap: 'mat-docs' },
+  { q: 'Цены указаны с НДС?', a: 'Да, все цены в прайсе — с НДС.' },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн или ${N.matMinM3} м³ — это один самосвал.` },
+  { q: 'Как быстро привезёте?', a: 'День в день. Заказы принимаем круглосуточно.' },
+  { q: 'Можно забрать самовывозом?', a: 'Нет, самовывоза нет — только доставка нашими самосвалами.' },
+  { q: 'Какие документы на материал вы даёте?', a: 'Паспорт качества на материал. Для компаний — договор, счёт и закрывающие документы, цены с НДС.' },
+  { q: 'Сколько стоит доставка?', a: `${deliveryNote}: зависит от адреса, объёма и машины. От ${N.matDiscountT} тонн — скидка.` },
 ];
 
 const schema = [
@@ -78,10 +81,9 @@ const schema = [
     mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
-// «Откуда материал», 2 rows of 3: rail → base → crusher → customer (media-plan.md, D-74). work-gravel-rail.jpg gave way to the rail videos.
+// «Откуда материал»: rail → base → crusher → customer (media-plan.md, D-74). rail-loader lives on the home page only (M8, 2026-12-04), no repeats.
 const works = [
   ['work-loader-kamaz.jpg', 'Погрузчик загружает щебень, рядом КАМАЗ под погрузку'],
-  ['work-crusher-concrete.jpg', 'Дробилка перерабатывает бой бетона во вторичный щебень'],
 ];
 ---
 <Base orderCall="перезвоним и посчитаем доставку"
@@ -92,22 +94,22 @@ const works = [
 <PageHero crumbs={crumbs}
   h1="Нерудные материалы с доставкой по Москве и Московской области"
   lead="Щебень, песок, ПГС, чернозём, плодородный грунт и другие материалы для стройки, благоустройства и участка. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
-  facts={['Доставка самосвалами', 'Частные и оптовые заказы']}
+  facts={['Прямые поставки с карьера', 'Есть пропуск в Москву и центр', 'Доставка день в день']}
   cta="Рассчитать с доставкой">
-  <p class="facts lic" slot="after-facts">Приём заказов: <Gap id="mat-hours" /></p>
+  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Доставка в любую точку Москвы, области и ближайшие города</p>
   <div class="pc" slot="side">
-    <h2>Цены от</h2>
-    <span class="date">Прайс от {pricesDate}, за тонну <Gap id="vat" /></span>
+    <h2>Цены</h2>
+    <span class="date">Прайс от {pricesDate}, цены с НДС</span>
     <ul class="cats">
-      {cats.map(c => <li><a href={u(c.href)}><span class="nm">{c.name}</span><b class="n">{c.price.replace('от ', '')}</b></a></li>)}
+      {cats.map(c => <li class="ord"><a href={u(c.href)}><span class="nm">{c.name}</span><b class="n" set:html={ot(c.price)} /></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
     </ul>
-    <div class="foot"><span>Доставка — <Gap id="delivery-price" /></span><a class="more" href="#prajs">Весь прайс →</a></div>
+    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#prajs">Весь прайс →</a></div>
   </div>
 </PageHero>
 
 <section class="s" id="prajs"><div class="in">
   <h2><span class="or">Прайс</span> на нерудные материалы</h2>
-  <p class="sub">Прайс от {pricesDate}, {catalogSize} позиций. Цены — от, без доставки; итог зависит от объёма, наличия и условий доставки. НДС: <Gap id="vat" /></p>
+  <p class="sub">Прайс от {pricesDate}, {positions(catalogSize)}. Цены с НДС, без доставки. Щебень, песок и смеси продаём навалом, самосвалами. {deliveryNote}. От {N.matDiscountT} тонн — скидка.</p>
   <nav class="pl-jump" aria-label="Разделы прайса">
     {sections.map(sec => <a class="ln" href={`#pl-s-${sec.id}`}>{sec.name}</a>)}
   </nav>
@@ -116,7 +118,7 @@ const works = [
     <div class="pl-grid">
       {splitCols(catalog.filter(g => g.section === sec.id)).map(col => <div class="pl-col">{col.map(g => {
         const lines = priceLines(g);
-        const per = lines[0].unit === 'т' ? 'тонну' : 'биг-бэг';
+        const per = { 'т': 'тонну', 'м³': 'кубометр', 'биг-бэг': 'биг-бэг' }[lines[0].unit];
         const priceText = (l: typeof lines[number]) => l.price === null ? 'цена по запросу' : `от ${rub(l.price)} ₽ за ${per}`;
         return (
           <article class="card pl" id={`pl-${g.id}`}>
@@ -134,8 +136,8 @@ const works = [
                     aria-label={`Заказать: ${l.title}, ${priceText(l)}`}>
                   <span class="pl-k"><b>{l.label[0].toUpperCase() + l.label.slice(1)}</b>{l.tags.length > 0 && <small>{l.tags.join(', ')}</small>}</span>
                   {l.price === null
-                    ? <span class="pl-pr"><b><Gap id="soil-prices" /></b><small>с доставкой</small></span>
-                    : <span class="pl-pr"><b class="n">{rub(l.price)} ₽</b><small>за {per}</small></span>}
+                    ? <span class="pl-pr"><b><Gap id="recycled-price" /></b><small>за тонну</small></span>
+                    : <span class="pl-pr"><b class="n"><span class="ot">от</span> {rub(l.price)} ₽</b><small>за {per}</small></span>}
                   <span class="pl-go" aria-hidden="true">Заказать</span>
                 </button></li>
               ))}
@@ -149,11 +151,11 @@ const works = [
 
 <section class="s" id="dostavka"><div class="in">
   <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={u('/dostavka/')}>Доставка и цены по зонам →</a></div>
-  <p class="sub">Возим по Москве, Московской области и ближайшим городам. Машину подбираем по материалу, объёму и подъезду к объекту.</p>
+  <p class="sub">Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. {deliveryNote}.</p>
   <div class="grid">
-    <div class="card tile"><b>Самосвалы</b><p><Gap id="mat-trucks" /></p></div>
-    <div class="card tile"><b>Минимальный заказ</b><p><Gap id="mat-min" /></p></div>
-    <div class="card tile"><b>Самовывоз</b><p><Gap id="mat-pickup" /></p></div>
+    <div class="card tile"><b>Самосвалы</b><p>От {N.matTripMin} до {N.matTripMax} тонн за рейс: 3- и 4-осные самосвалы и тонары.</p></div>
+    <div class="card tile"><b>Минимальный заказ</b><p>От {N.matMinT} тонн или {N.matMinM3} м³.</p></div>
+    <div class="card tile"><b>Скидка за объём</b><p>При заказе от {N.matDiscountT} тонн.</p></div>
   </div>
 </div></section>
 
@@ -162,13 +164,11 @@ const works = [
     <div>
       <h3>Сколько материала нужно: пример</h3>
       <p>Объём считаем по площади и толщине слоя, вес — по насыпной плотности материала. Пришлите размеры — посчитаем точно, вместе с доставкой.</p>
-      <p class="note">Плотность — ориентир для гранитного щебня; точный вес указан в паспорте материала. Цена — без доставки.</p>
+      <p class="note">Плотность — ориентир для гранитного щебня; точный вес указан в паспорте качества.</p>
     </div>
     <ol>
       <li><span>Площадка {ex.w} × {ex.l} м, слой {ex.layer * 100} см</span><b class="n">{exVolume} м³</b></li>
       <li><span>Щебень гранитный 20–40, ≈&nbsp;{String(ex.density).replace('.', ',')} т/м³</span><b class="n">≈ {exTonnes} т</b></li>
-      <li><span>Цена от {rub(P.gravelGranite)} ₽/т</span><b class="n">≈ {rub(exPrice)} ₽</b></li>
-      <li><span>Доставка</span><b><Gap id="delivery-price" /></b></li>
     </ol>
   </div>
 </div></section>
@@ -177,22 +177,21 @@ const works = [
 
 <section class="s"><div class="in">
   <h2><span class="or">Откуда</span> материал</h2>
-  <p class="sub"><Gap id="mat-source" /></p>
+  <p class="sub">Прямые поставки с карьеров, без посредников: щебень приходит вагонами на площадку и сразу уходит самосвалами к заказчику. Карьеры: <Gap id="mat-source" /></p>
   <div class="works">
     <Video name="rail-unload" w={464} h={848} caption="Разгрузка щебня из железнодорожных вагонов" />
-    <Video name="rail-loader" w={848} h={464} caption="Погрузчик у вагонов, кучи щебня, самосвал под погрузку" />
     {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
     <Video name="crusher-concrete" w={1024} h={576} caption="Дробилка в работе: бой бетона становится вторичным щебнем" />
-    <figure class="card"><img src={u('/img/work-gravel-site.jpg')} alt="Выгрузка щебня у заказчика" loading="lazy"><figcaption>Выгрузка щебня у заказчика</figcaption></figure>
+    <Video name="gravel-truck" w={GV.w} h={GV.h} caption="Крупный щебень в кузове самосвала" />
   </div>
 </div></section>
 
 <section class="s"><div class="in">
   <div class="card geo">
-    <h2><span class="or">Щебень</span> с доставкой по области</h2>
-    <p class="sub">Для городов ниже — отдельные страницы с ценой доставки и сроками.</p>
-    <ul class="towns">{gravelTowns.map(t => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
-    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем доставку.</p>
+    <h2><span class="or">География</span> доставки</h2>
+    <p class="sub">Доставляем в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
+    <ul class="towns">{deliveryTowns.map(name => { const t = gravelTowns.find(g => g.name === name); return <li>{t && hasPage(t.href) ? <a href={u(t.href)}>{name}</a> : name}</li>; })}</ul>
+    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
   </div>
 </div></section>
 

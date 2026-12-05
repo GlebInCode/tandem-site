@@ -6,7 +6,6 @@ import { P, S, rub } from './prices';
 export const soilHref = '/vyvoz-grunta/';
 
 export const soilDrafts = {
-  loading: '+200 ₽/м³',        // gap soil-price-incl: market «с погрузкой» 600–900 vs «без» 300–700 ₽/м³
   types: '+50…150 ₽/м³',                       // gap soil-types: глина, мокрый, с корнями / бетоном / мусором (market 650–900)
   contaminated: 'по анализу пробы',            // gap soil-contaminated
   center: '+50…70 ₽/м³',                       // gap soil-pass: ТТК / Садовое surcharge (mct-rent)
