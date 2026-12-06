@@ -9,7 +9,7 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 import { catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
@@ -100,7 +100,7 @@ const works = [
     <h2>Цены</h2>
     <span class="date">Прайс от {pricesDate}, цены с НДС</span>
     <ul class="cats">
-      {cats.map(c => <li class="ord"><a href={u(c.href)}><span class="nm">{c.name}</span><b class="n" set:html={ot(c.price)} /></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
+      {cats.map(c => <li class="ord"><a href={link(c.href)}><span class="nm">{c.name}</span><b class="n" set:html={ot(c.price)} /></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
     </ul>
     <div class="foot"><span>{deliveryNote}</span><a class="more" href="#prajs">Весь прайс →</a></div>
   </div>
@@ -124,8 +124,8 @@ const works = [
             <header class="pl-head">
               <MatThumb group={g} />
               <div class="pl-ttl">
-                <h4><a href={u(g.href)}>{g.name}</a></h4>
-                <p class="pl-use">{g.use}. <a class="more" href={u(g.href)}>Подробнее&nbsp;→</a></p>
+                <h4><a href={link(g.href)}>{g.name}</a></h4>
+                <p class="pl-use">{g.use}. <a class="more" href={link(g.href)}>Подробнее&nbsp;→</a></p>
               </div>
             </header>
             <ul class="pl-rows">
@@ -149,7 +149,7 @@ const works = [
 </div></section>
 
 <section class="s" id="dostavka"><div class="in">
-  <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={u('/dostavka/')}>Доставка и цены по зонам →</a></div>
+  <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={link('/dostavka/')}>Доставка и цены по зонам →</a></div>
   <p class="sub">Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. {deliveryNote}.</p>
   <div class="grid">
     <div class="card tile"><b>Самосвалы</b><p>От {N.matTripMin} до {N.matTripMax} тонн за рейс: 3- и 4-осные самосвалы и тонары.</p></div>
@@ -189,7 +189,7 @@ const works = [
   <div class="card geo">
     <h2><span class="or">География</span> доставки</h2>
     <p class="sub">Доставляем в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(name => { const t = gravelTowns.find(g => g.name === name); return <li>{t && hasPage(t.href) ? <a href={u(t.href)}>{name}</a> : name}</li>; })}</ul>
+    <ul class="towns">{deliveryTowns.map(name => { const t = gravelTowns.find(g => g.name === name); return <li>{t && hasPage(t.href) ? <a href={link(t.href)}>{name}</a> : name}</li>; })}</ul>
     <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
   </div>
 </div></section>

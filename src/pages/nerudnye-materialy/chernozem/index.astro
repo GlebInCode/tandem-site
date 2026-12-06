@@ -13,7 +13,7 @@ import LeadForm from '../../../components/LeadForm.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { catalog, rub, P, N, ot, deliveryNote, groupMin } from '../../../data/prices';
 import { gravelTowns, deliveryTowns } from '../../../data/towns';
 import { hasPage } from '../../../data/pages';
@@ -104,7 +104,7 @@ const schema = [
     { k: 'Слой 20–30 см', t: 'Клумбы и сад', p: 'Цветники, приствольные круги, посадка кустов и деревьев.' },
     { k: 'Слой 10–15 см', t: 'Газон', p: 'Под посев и рулонный газон. Дешевле — плодородный или газонный грунт.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Чернозём сеяный: без камней и корней, рассыпчатый. Для газона и общего слоя дешевле <a class="ln" href={u(`${M}plodorodnyj-grunt/`)}>плодородный грунт</a> — <span set:html={ot(`от ${rub(fertMin)} ₽/м³`)} />.</p>
+  <p class="sub" style="margin-top:20px">Чернозём сеяный: без камней и корней, рассыпчатый. Для газона и общего слоя дешевле <a class="ln" href={link(`${M}plodorodnyj-grunt/`)}>плодородный грунт</a> — <span set:html={ot(`от ${rub(fertMin)} ₽/м³`)} />.</p>
 </InfoTiles>
 
 <section class="s" id="skolko-nuzhno"><div class="in">
@@ -151,7 +151,7 @@ const schema = [
   <div class="card geo">
     <h2><span class="or">География</span> доставки</h2>
     <p class="sub">Доставляем чернозём в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => { const t = gravelTowns.find(g => g.name === n); return <li>{t && hasPage(t.href) ? <a href={u(t.href)}>{n}</a> : n}</li>; })}</ul>
+    <ul class="towns">{deliveryTowns.map(n => { const t = gravelTowns.find(g => g.name === n); return <li>{t && hasPage(t.href) ? <a href={link(t.href)}>{n}</a> : n}</li>; })}</ul>
     <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
   </div>
 </div></section>

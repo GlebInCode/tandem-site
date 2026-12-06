@@ -13,7 +13,7 @@ import Partners from '../../components/Partners.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Video from '../../components/Video.astro';
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 
 const H = '/utilizaciya-opasnyh-othodov/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Утилизация опасных отходов', href: H }];
@@ -86,10 +86,10 @@ const works = [
     <h2>Стоимость</h2>
     <span class="date">считаем по виду и объёму отхода</span>
     <ul>
-      <li><a href={u(`${H}3-klass/`)}>Отходы 3 класса</a><b>по заявке</b></li>
-      <li><a href={u(`${H}4-klass/`)}>Отходы 4 класса</a><b>по заявке</b></li>
-      <li><a href={u(`${H}5-klass/`)}>Отходы 5 класса</a><b>по заявке</b></li>
-      <li><a href={u(`${H}promyshlennye-othody/`)}>Промышленные отходы</a><b>по заявке</b></li>
+      <li><a href={link(`${H}3-klass/`)}>Отходы 3 класса</a><b>по заявке</b></li>
+      <li><a href={link(`${H}4-klass/`)}>Отходы 4 класса</a><b>по заявке</b></li>
+      <li><a href={link(`${H}5-klass/`)}>Отходы 5 класса</a><b>по заявке</b></li>
+      <li><a href={link(`${H}promyshlennye-othody/`)}>Промышленные отходы</a><b>по заявке</b></li>
     </ul>
     <p class="note">Для расчёта нужны вид отхода, объём и, если есть, паспорт отхода.</p>
   </div>
@@ -99,7 +99,7 @@ const works = [
   <h2><span class="or">Классы</span> опасности, которые мы принимаем</h2>
   <p class="sub">Работаем с отходами 3–5 класса и промышленными отходами: 3 и 4 класс — по лицензии, 5 класс лицензии не требует. Отходы 1–2 класса и медицинские не принимаем.</p>
   <div class="xlinks ways">
-    {classes.map(c => <a class="card" href={u(c.href)}><b>{c.name} →</b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
+    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
   </div>
 </div></section>
 
@@ -116,7 +116,7 @@ const works = [
   <div class="grid" style="margin-top:32px">
     {services.map(([t, d, g]) => <div class="card tile"><b>{t}</b><p>{d}</p>{g && <p><Gap id={g} /></p>}</div>)}
   </div>
-  <p class="sub" style="margin:20px 0 0">Грунт с нефтепродуктами и химией тоже вывозим — см. <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+  <p class="sub" style="margin:20px 0 0">Грунт с нефтепродуктами и химией тоже вывозим — см. <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
 </div></section>
 
 <section class="s"><div class="in">

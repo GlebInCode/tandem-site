@@ -1,10 +1,10 @@
 ---
 // Breadcrumbs; the last item is the current page (no link). JSON-LD BreadcrumbList is built by Base from the same list.
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 export type Crumb = { name: string; href: string };
 interface Props { items: Crumb[] }
 const { items } = Astro.props;
 ---
 <nav class="crumbs" aria-label="Навигация по разделам"><ol>
-  {items.map((c, i) => <li>{i < items.length - 1 ? <a href={u(c.href)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+  {items.map((c, i) => <li>{i < items.length - 1 ? <a href={link(c.href)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
 </ol></nav>

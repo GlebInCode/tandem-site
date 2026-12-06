@@ -1,6 +1,6 @@
 ---
 // Town block (docs/market/cities.md). A town links to its page only once the page exists (hasPage), plain text before.
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 import { towns as wasteTowns } from '../data/towns';
 import { hasPage } from '../data/pages';
 interface Props { title: string; sub?: string; towns?: { name: string; href: string }[] }
@@ -13,7 +13,7 @@ const [first, ...rest] = title.split(' ');
   <div class="card geo">
     <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
     <p class="sub">{lead}</p>
-    <ul class="towns">{towns.map(t => <li>{hasPage(t.href) ? <a href={u(t.href)}>{t.name}</a> : t.name}</li>)}</ul>
+    <ul class="towns">{towns.map(t => <li>{hasPage(t.href) ? <a href={link(t.href)}>{t.name}</a> : t.name}</li>)}</ul>
     <p class="note">Не нашли свой город — назовите адрес, рассчитаем.</p>
   </div>
 </div></section>

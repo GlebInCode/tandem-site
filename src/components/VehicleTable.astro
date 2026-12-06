@@ -1,7 +1,7 @@
 ---
 // Waste removal prices per vehicle with line-drawing minis (D-44), one scale for all rows. Rows from data/prices.ts.
 // Slot: the table foot (loading, surcharges). Every row has «Заказать» (meeting 2026-12-03, M23).
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 import { vehicles, ot } from '../data/prices';
 import { mini } from '../data/drawings';
 interface Props { title?: string }
@@ -10,6 +10,6 @@ const { title = 'Вывоз мусора' } = Astro.props;
 <div class="card tbl">
   <h3>{title}</h3>
   <div class="th ord"><span>Машина</span><span>Цена</span><span></span></div>
-  {vehicles.map(r => <div class="tr veh ord">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={`Вывоз мусора: ${r.name}`} data-price={`${r.price} за рейс`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
+  {vehicles.map(r => <div class="tr veh ord">{r.draw && <span class="mini" set:html={mini(r.draw)} />}<span class="name">{r.href ? <a href={link(r.href)}>{r.name}</a> : r.name}{r.note && <small>{r.note}</small>}</span><span class="pr n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={`Вывоз мусора: ${r.name}`} data-price={`${r.price} за рейс`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
   <div class="foot"><slot /></div>
 </div>

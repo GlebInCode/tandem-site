@@ -21,7 +21,7 @@ import Compare from './Compare.astro';
 import InfoTiles from './InfoTiles.astro';
 import Accepts from './Accepts.astro';
 import Examples from './Examples.astro';
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 import { P, S, N, rub, wasteHref, ot } from '../../data/prices';
 import { wasteDrafts, wasteWays, heavyDensity } from '../../data/waste';
 import { bigContainer, heavyM3, type BigContainerId } from '../../data/bigContainers';
@@ -107,7 +107,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { k: 'Бетона и кирпича по весу', v: `≈ ${h[0]}–${h[1]}${nb}м³` },
     { k: 'Машина', v: 'мультилифт (крюковой захват)' },
   ]}>
-  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят {dens}&nbsp;т в кубометре: полный контейнер такого мусора тяжелее допустимого. Грузите их не больше {h[1]}&nbsp;м³ или берите <a class="ln" href={u(dumpHref)}>самосвал</a>. {overloadNote}
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят {dens}&nbsp;т в кубометре: полный контейнер такого мусора тяжелее допустимого. Грузите их не больше {h[1]}&nbsp;м³ или берите <a class="ln" href={link(dumpHref)}>самосвал</a>. {overloadNote}
 </Specs>
 
 <PriceRows title={`Цена вывоза контейнером ${vol}`}
@@ -121,11 +121,11 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { name: 'Адрес в области', note: 'одна цена по Москве и области', price: 'та же цена' },
     { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
   ]}>
-  Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Грузить некому — <a class="ln" href={u(wasteHref.loaders)}>бригада грузчиков</a>. Цена от {rub(P[id])}&nbsp;₽ актуальна на сегодня.
+  Не знаете, хватит ли {vol}, — пришлите фото мусора, подскажем. Грузить некому — <a class="ln" href={link(wasteHref.loaders)}>бригада грузчиков</a>. Цена от {rub(P[id])}&nbsp;₽ актуальна на сегодня.
 </PriceRows>
 
 <InfoTiles id="dlya-rabot" title={c.jobs.title} sub={c.jobs.sub} items={c.jobs.items} cols={c.jobs.items.length}>
-  <p class="sub" style="margin-top:20px">{c.jobs.other[0]} <a class="ln" href={u(wasteHref[c.other])}>контейнер {otherVol}</a>{c.jobs.other[1]}</p>
+  <p class="sub" style="margin-top:20px">{c.jobs.other[0]} <a class="ln" href={link(wasteHref[c.other])}>контейнер {otherVol}</a>{c.jobs.other[1]}</p>
 </InfoTiles>
 
 <Compare title={`Контейнер ${vol} или другой способ?`}
@@ -142,7 +142,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
       { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
       { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Полный кузов боя бетона или кирпича дешевле вывезти самосвалом ${S.dump20} или ${S.dump30}${nb}м³ с погрузкой экскаватором.` },
     ]}>
-    <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={u(dumpHref)}>вывоз мусора самосвалом</a>. Грунт в контейнер не берём: <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+    <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={link(dumpHref)}>вывоз мусора самосвалом</a>. Грунт в контейнер не берём: <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
   </InfoTiles>
 )}
 

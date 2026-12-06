@@ -19,7 +19,7 @@ import PriceRows from '../../../components/waste/PriceRows.astro';
 import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { P, S, N, rub, wasteHref } from '../../../data/prices';
 import { wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
@@ -142,7 +142,7 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     gazel: `${G.tonnes[0].toUpperCase()}${G.tonnes.slice(1)}: мешки, мебель, хлам из гаража. Бригада выносит и грузит, машина уезжает одним рейсом.`,
     container8: `Больше ${heavy[1]} тяжёлых мешков — Газели это уже тяжело. Стяжка, кирпич, плитка: бригада заполняет бункер за один заход.`,
   }}>
-  <span>От {heavy[1]} тяжёлых мешков выгоднее контейнер, чем два рейса Газели. Демонтаж и стройка — <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.</span>
+  <span>От {heavy[1]} тяжёлых мешков выгоднее контейнер, чем два рейса Газели. Демонтаж и стройка — <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.</span>
 </Compare>
 
 <InfoTiles id="stroitelnyj" title="Строительный мусор с грузчиками" cols={3}
@@ -152,7 +152,7 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     { t: 'После демонтажа', p: 'Перегородки, старые полы, двери, окна. Бригада выносит обломки и грузит в контейнер у объекта.' },
     { t: 'Сантехника и батареи', p: 'Ванны, унитазы, чугунные радиаторы — тяжёлое носим вдвоём или втроём.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Ремонт в квартире — подробно про вынос с этажа и лифт: <a class="ln" href={u(wasteHref.flat)}>вывоз мусора из квартиры</a>.</p>
+  <p class="sub" style="margin-top:20px">Ремонт в квартире — подробно про вынос с этажа и лифт: <a class="ln" href={link(wasteHref.flat)}>вывоз мусора из квартиры</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="otkuda" title="Откуда выносим мусор" cols={3}
@@ -165,7 +165,7 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     { t: 'Дача', p: 'Хлам из дома и сарая, старая мебель, доски. Грузим в Газель или контейнер у участка.' },
     { t: 'Стройка', p: 'Бригада на день: заполняет контейнер, пока идут работы.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Подробнее: <a class="ln" href={u(wasteHref.flat)}>вывоз мусора из квартиры</a>, <a class="ln" href={u(wasteHref.furniture)}>вывоз старой мебели</a>, <a class="ln" href={u(wasteHref.container27)}>контейнер {S.container27}&nbsp;м³ для расчистки участка</a>.</p>
+  <p class="sub" style="margin-top:20px">Подробнее: <a class="ln" href={link(wasteHref.flat)}>вывоз мусора из квартиры</a>, <a class="ln" href={link(wasteHref.furniture)}>вывоз старой мебели</a>, <a class="ln" href={link(wasteHref.container27)}>контейнер {S.container27}&nbsp;м³ для расчистки участка</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="pogruzka" title="Вывоз мусора с погрузкой" cols={3}

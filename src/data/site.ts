@@ -16,3 +16,19 @@ export const clientPreview = import.meta.env.PUBLIC_CLIENT === 'true';
 
 // Builds a link that works both at the domain root and under the GitHub Pages sub-path.
 export const u = (path: string) => (import.meta.env.BASE_URL.replace(/\/$/, '') + path);
+
+// Pages that exist in this build, from src/pages ('/x/index.astro' and '/x.astro' → '/x/'). 404 is not a page to link to.
+const pages = new Set(Object.keys(import.meta.glob('/src/pages/**/*.astro'))
+  .map(f => f.replace(/^\/src\/pages/, '').replace(/\.astro$/, '').replace(/\/index$/, '') + '/')
+  .filter(p => p !== '/404/'));
+// A link to a site page that is not built yet is switched off (user 2026-12-06, D-109): link() then returns undefined,
+// so <a href={link(p)}> renders without href (plain text, not clickable). It comes back by itself once the page exists.
+export const live = (path: string) => pages.has(path.split(/[#?]/)[0] || '/');
+export const link = (path: string) => (!path.startsWith('/') || live(path) ? u(path) : undefined);
+
+// Messenger links as on the live Tilda site (docs/site/tilda-vs-new.md).
+export const messengers = [
+  { name: 'Telegram', icon: 'tg', href: 'https://t.me/+79150033156' },
+  { name: 'MAX', icon: 'max', href: 'https://max.ru/u/f9LHodD0cOK-bfAoAhrQ5gbfmUVuORiv1BLZsmTpSldIjFzBt09FaGCBAZc' },
+  { name: 'WhatsApp', icon: 'wa', href: 'https://wa.me/79854474100' },
+];

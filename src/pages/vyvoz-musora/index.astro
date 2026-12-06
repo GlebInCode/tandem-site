@@ -15,7 +15,7 @@ import Works from '../../components/Works.astro';
 import Towns from '../../components/Towns.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { faqSchema } from '../../data/schema';
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 import { P, S, N, rub, vehicles, minWaste, wasteHref, ot } from '../../data/prices';
 import { licenceFact, licensedWaste } from '../../data/waste';
 
@@ -90,7 +90,7 @@ const works: [string, string][] = [
   <div class="pc" slot="side">
     <h2>Цены</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>{vehicles.map(v => <li class="ord">{v.href ? <a href={u(v.href)}>{v.name}</a> : <span>{v.name}</span>}<b class="n" set:html={ot(v.price)} /><button class="row-go" type="button" data-order={`Вывоз мусора: ${v.name}`} data-price={`${v.price} за рейс`} aria-label={`Заказать: ${v.name}, ${v.price}`}>Заказать</button></li>)}</ul>
+    <ul>{vehicles.map(v => <li class="ord">{v.href ? <a href={link(v.href)}>{v.name}</a> : <span>{v.name}</span>}<b class="n" set:html={ot(v.price)} /><button class="row-go" type="button" data-order={`Вывоз мусора: ${v.name}`} data-price={`${v.price} за рейс`} aria-label={`Заказать: ${v.name}, ${v.price}`}>Заказать</button></li>)}</ul>
     <div class="foot"><span>Погрузка техникой — от {rub(P.machineLoading)} ₽</span><a class="more" href="#ceny">Подробнее →</a></div>
   </div>
 </PageHero>
@@ -100,8 +100,8 @@ const works: [string, string][] = [
   <p class="sub">Выберите способ — на его странице размеры, цены и условия.</p>
   <div class="xlinks ways">
     {ways.map(w => (
-      <a class="card" href={w.href.startsWith('#') ? w.href : u(w.href)} data-order={'order' in w ? w.order : undefined} data-price={'order' in w ? w.price : undefined}>
-        <b>{w.name} →</b>
+      <a class="card" href={w.href.startsWith('#') ? w.href : link(w.href)} data-order={'order' in w ? w.order : undefined} data-price={'order' in w ? w.price : undefined}>
+        <b>{w.name}<span class="arr"> →</span></b>
         <span>{w.text}</span>
         {'price' in w && <i class="n" set:html={ot(w.price)} />}
         {'gap' in w && <i><Gap id={w.gap} /></i>}
@@ -134,7 +134,7 @@ const works: [string, string][] = [
     { k: `от ${rub(P.dump30)} ₽ за рейс`, order: { title: `Вывоз мусора: самосвал ${S.dump30}\u00a0м³`, price: `от ${rub(P.dump30)} ₽ за рейс` }, t: `Самосвал ${S.dump30}\u00a0м³`, p: 'Большой разовый объём: снос строения, расчистка участка.' },
     { k: `от ${rub(P.machineLoading)} ₽`, t: 'Погрузка экскаватором или погрузчиком', p: 'Грузим мусор техникой, пока самосвал стоит у объекта.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Мусор копится несколько дней — удобнее <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе. Грунт — <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+  <p class="sub" style="margin-top:20px">Мусор копится несколько дней — удобнее <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе. Грунт — <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
 </InfoTiles>
 
 <section class="s"><div class="in">
@@ -147,7 +147,7 @@ const works: [string, string][] = [
         <li>Мусор после ремонта квартир, офисов, домов</li>
         <li>Дерево, двери, окна, старая мебель</li>
         <li>Мусор после демонтажа и расчистки участков</li>
-        <li><a class="ln" href={u('/vyvoz-grunta/')}>Грунт</a> и <a class="ln" href={u('/vyvoz-snega/')}>снег</a></li>
+        <li><a class="ln" href={link('/vyvoz-grunta/')}>Грунт</a> и <a class="ln" href={link('/vyvoz-snega/')}>снег</a></li>
         <li>{licensedWaste}</li>
       </ul>
     </div>
@@ -156,7 +156,7 @@ const works: [string, string][] = [
       <ul class="list">
         <li>Бытовые отходы (ТКО) — их вывозит региональный оператор</li>
         <li>Медицинские отходы</li>
-        <li>Опасные и промышленные отходы — вывозим отдельно, по лицензии: <a class="ln" href={u('/utilizaciya-opasnyh-othodov/')}>утилизация опасных отходов</a></li>
+        <li>Опасные и промышленные отходы — вывозим отдельно, по лицензии: <a class="ln" href={link('/utilizaciya-opasnyh-othodov/')}>утилизация опасных отходов</a></li>
       </ul>
     </div>
   </div>

@@ -1,6 +1,6 @@
 ---
 // Price-list group photo (D-58): real client photo if present, otherwise nothing (photos declined for now, D-107).
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 import { matThumbs } from '../data/photos';
 import type { CatGroup } from '../data/prices';
 interface Props { group: CatGroup }
@@ -8,5 +8,5 @@ const { group } = Astro.props;
 const src = matThumbs[group.id];
 ---
 {src
-  ? <a class="pl-ph" href={u(group.href)} tabindex="-1" aria-hidden="true"><img src={u(src)} alt="" width="128" height="96" loading="lazy" decoding="async"></a>
+  ? <a class="pl-ph" href={link(group.href)} tabindex="-1" aria-hidden="true"><img src={u(src)} alt="" width="128" height="96" loading="lazy" decoding="async"></a>
   : null}

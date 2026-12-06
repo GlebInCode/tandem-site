@@ -1,6 +1,6 @@
 ---
 // Cross-links block «Другие услуги» (structure.md → Internal linking).
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 export type Link = { name: string; href: string; text: string };
 interface Props { items: Link[]; title?: string }
 const { items, title = 'услуги' } = Astro.props;
@@ -8,6 +8,6 @@ const { items, title = 'услуги' } = Astro.props;
 <section class="s"><div class="in">
   <h2><span class="or">Другие</span> {title}</h2>
   <div class="xlinks">
-    {items.map(l => <a class="card" href={u(l.href)}><b>{l.name} →</b><span>{l.text}</span></a>)}
+    {items.map(l => <a class="card" href={link(l.href)}><b>{l.name}<span class="arr"> →</span></b><span>{l.text}</span></a>)}
   </div>
 </div></section>

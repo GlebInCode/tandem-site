@@ -23,7 +23,7 @@ import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { P, S, N, rub, wasteHref } from '../../../data/prices';
 import { licensedWaste, wasteDrafts } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
@@ -159,7 +159,7 @@ const order = { title: 'Вывоз старой мебели', price: `${price} 
     { t: 'Погрузят', p: 'Крупное — вниз, мелкое — в пустоты: так всё входит за один рейс.' },
     { t: 'Отвезут на утилизацию', p: 'Мебель принимает лицензированный полигон, а не обочина за городом.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Сколько нужно грузчиков и что ещё они умеют — <a class="ln" href={u(wasteHref.loaders)}>вывоз мусора с грузчиками</a>.</p>
+  <p class="sub" style="margin-top:20px">Сколько нужно грузчиков и что ещё они умеют — <a class="ln" href={link(wasteHref.loaders)}>вывоз мусора с грузчиками</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="besplatno" title="Почему платно, если город вывозит мебель бесплатно" cols={3}
@@ -185,7 +185,7 @@ const order = { title: 'Вывоз старой мебели', price: `${price} 
     container8: 'Мебель вместе с тяжёлым мусором после ремонта: плитка, штукатурка, старая сантехника.',
     container27: 'Дом, дача, офис целиком: много лёгкой объёмной мебели, хлама, досок.',
   }}>
-  <span>Квартиру освобождаете целиком, с хламом и мусором — <a class="ln" href={u(wasteHref.flat)}>вывоз мусора из квартиры</a>.</span>
+  <span>Квартиру освобождаете целиком, с хламом и мусором — <a class="ln" href={link(wasteHref.flat)}>вывоз мусора из квартиры</a>.</span>
 </Compare>
 
 <InfoTiles id="osvobodit" title="Освободить квартиру, дом, дачу или офис" cols={3}
@@ -195,7 +195,7 @@ const order = { title: 'Вывоз старой мебели', price: `${price} 
     { t: 'Дом и дача', p: `Старая мебель, окна, доски, хлам из сарая. Большой объём — контейнер ${c27} у участка.` },
     { t: 'Офисная мебель', p: `Столы, кресла, шкафы, стеллажи, перегородки: ${B.office}. Работаем ${L.office}.` },
   ]}>
-  <p class="sub" style="margin-top:20px">Подробнее: <a class="ln" href={u(wasteHref.flat)}>вывоз хлама и мусора из квартиры</a>, <a class="ln" href={u(wasteHref.loaders)}>вывоз с грузчиками из офиса и склада</a>, <a class="ln" href={u(wasteHref.container27)}>контейнер {S.container27}&nbsp;м³</a>.</p>
+  <p class="sub" style="margin-top:20px">Подробнее: <a class="ln" href={link(wasteHref.flat)}>вывоз хлама и мусора из квартиры</a>, <a class="ln" href={link(wasteHref.loaders)}>вывоз с грузчиками из офиса и склада</a>, <a class="ln" href={link(wasteHref.container27)}>контейнер {S.container27}&nbsp;м³</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="u-doma" title="Можно ли выбросить мебель у дома?" cols={3}

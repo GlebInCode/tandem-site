@@ -2,7 +2,7 @@
 import { ot } from '../../data/prices';
 // Waste-type block 4 «… или другое?»: all ways from data/waste.ts with one-scale drawings, the current page marked.
 // Routes wrong-size visitors to sibling pages. Slot: tips under the table (e.g. «полупустой бункер стоит так же»).
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 import { mini } from '../../data/drawings';
 import { wasteWays, type WasteWayId } from '../../data/waste';
 interface Props { title: string; sub?: string; current?: WasteWayId; when?: Partial<Record<WasteWayId, string>> }
@@ -17,7 +17,7 @@ const [first, ...rest] = title.split(' ');
     {wasteWays.map(w => (
       <div class={w.id === current ? 'tr veh cur' : 'tr veh'}>
         <span class="mini" set:html={mini(w.draw)} />
-        <span class="name">{w.id === current || !w.href ? w.name : <a href={u(w.href)}>{w.name}</a>}<small>{w.id === current ? 'эта страница' : w.size}</small></span>
+        <span class="name">{w.id === current || !w.href ? w.name : <a href={link(w.href)}>{w.name}</a>}<small>{w.id === current ? 'эта страница' : w.size}</small></span>
         <span class="why-txt">{when[w.id] ?? w.when}</span>
         <span class="pr n" set:html={ot(w.price)} />
         <button class="row-go" type="button" data-order={`Вывоз мусора: ${w.name}`} data-price={`${w.price} за рейс`} aria-label={`Заказать: ${w.name}, ${w.price}`}>Заказать</button>

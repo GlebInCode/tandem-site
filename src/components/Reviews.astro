@@ -4,7 +4,7 @@
 // later it goes to the lead server and to moderation in Telegram, approved reviews rebuild the site).
 import { services } from './LeadForm.astro';
 import { reviews, type Review } from '../data/reviews';
-import { u } from '../data/site';
+import { u, link } from '../data/site';
 interface Props { service?: Review['service']; title?: string }
 const { service, title = 'клиентов' } = Astro.props;
 const list = reviews.filter(r => !service || r.service === service).slice(0, 3);
@@ -39,7 +39,7 @@ const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice
     <label>Отзыв<textarea name="text" required></textarea></label>
     <label><span>Телефон <i>— не публикуем</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>
     <button class="btn p" type="submit">Отправить отзыв</button>
-    <small class="odlg-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={u('/privacy/')}>обработкой персональных данных</a>.</small>
+    <small class="odlg-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={link('/privacy/')}>обработкой персональных данных</a>.</small>
   </form>
 </dialog>
 

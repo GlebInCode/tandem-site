@@ -18,7 +18,7 @@ import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Accepts from '../../components/waste/Accepts.astro';
 import Examples from '../../components/waste/Examples.astro';
-import { u } from '../../data/site';
+import { u, link } from '../../data/site';
 import { P, S, N, rub, ot } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, soilExample, soilTrucks, range, looseK } from '../../data/soil';
 import { soilTowns } from '../../data/towns';
@@ -154,7 +154,7 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     { k: 'Погрузка', v: 'экскаватор-погрузчик' },
     { k: 'Котлованы', v: 'полноповоротный экскаватор' },
   ]}>
-  <b>Предел — вес, а не кузов.</b> Кубометр грунта весит {tAll}, поэтому самосвал везёт меньше кубов, чем вмещает кузов. Мусор без грунта — <a class="ln" href={u(dumpHub)}>самосвалом с погрузкой</a>.
+  <b>Предел — вес, а не кузов.</b> Кубометр грунта весит {tAll}, поэтому самосвал везёт меньше кубов, чем вмещает кузов. Мусор без грунта — <a class="ln" href={link(dumpHub)}>самосвалом с погрузкой</a>.
 </Specs>
 
 <section class="s" id="skolko-mashin"><div class="in">

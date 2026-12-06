@@ -21,7 +21,7 @@ import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
 import { licensedWaste, wasteDrafts } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
@@ -115,7 +115,7 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     { k: 'Грузоподъёмность', v: D.tonnes },
     { k: 'Мешков по 20 кг', v: `≈ ${bags}` },
   ]}>
-  <b>Тяжёлый мусор.</b> Кирпич, плитка и стяжка упираются в вес раньше, чем заполнят кузов. Если такого мусора много, дешевле <a class="ln" href={u(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>.
+  <b>Тяжёлый мусор.</b> Кирпич, плитка и стяжка упираются в вес раньше, чем заполнят кузов. Если такого мусора много, дешевле <a class="ln" href={link(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>.
 </Specs>
 
 <PriceRows title="Цена вывоза мусора Газелью"
@@ -139,7 +139,7 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     { t: 'Погрузка в кузов', p: `Укладываем плотно, чтобы в Газель вошло больше. Погрузка — ${D.loading}.` },
     { t: 'Грузите сами', p: `Водитель ждёт у подъезда, пока вы загружаете мусор: ${D.wait}` },
   ]}>
-  <p class="sub" style="margin-top:20px">Много мусора и нужна бригада — <a class="ln" href={u(loaders)}>вывоз мусора с грузчиками</a>. Освободить квартиру целиком, от мешков до мебели, — <a class="ln" href={u(flat)}>вывоз мусора из квартиры</a>.</p>
+  <p class="sub" style="margin-top:20px">Много мусора и нужна бригада — <a class="ln" href={link(loaders)}>вывоз мусора с грузчиками</a>. Освободить квартиру целиком, от мешков до мебели, — <a class="ln" href={link(flat)}>вывоз мусора из квартиры</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="meshki" title="Сколько мешков входит в Газель" cols={3}
@@ -153,7 +153,7 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
 <Compare title={`Газель или контейнер ${S.container8} м³?`}
   sub={`Газель — самый дешёвый рейс, если мусор лёгкий или уже в мешках. Для тяжёлого мусора и больших объёмов есть контейнеры ${S.container8}, ${S.container20} и ${S.container27} м³ и самосвалы.`}
   current="gazel">
-  <span>Мешки с кирпичом и стяжкой — в <a class="ln" href={u(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе.</span>
+  <span>Мешки с кирпичом и стяжкой — в <a class="ln" href={link(wasteHref.container8)}>контейнер {S.container8}&nbsp;м³</a>: он стоит у объекта, грузите в своём темпе.</span>
   <span>Мусора на {tripsDump} Газели и больше — проще один самосвал {S.dump30}&nbsp;м³ с погрузкой экскаватором.</span>
 </Compare>
 

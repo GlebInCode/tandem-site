@@ -20,7 +20,7 @@ import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
 import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
@@ -104,7 +104,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { k: 'Грузоподъёмность', v: D.tonnes },
     { k: 'Мешков по 50–60 л', v: `≈ ${bags[0]}–${bags[1]}` },
   ]}>
-  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. {overloadNote}
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. {overloadNote}
 </Specs>
 
 <PriceRows title={`Цена вывоза контейнером ${S.container8}\u00a0м³`}
@@ -117,7 +117,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { name: 'Адрес в области', note: 'одна цена по Москве и области', price: 'та же цена' },
     { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
   ]}>
-  Не знаете, хватит ли {S.container8}&nbsp;м³, — пришлите фото мусора, подскажем. Нужен вынос с этажа — <a class="ln" href={u(wasteHref.gazel)}>Газель с погрузкой</a>. Грузить некому — <a class="ln" href={u(wasteHref.loaders)}>контейнер с ручной погрузкой</a>.
+  Не знаете, хватит ли {S.container8}&nbsp;м³, — пришлите фото мусора, подскажем. Нужен вынос с этажа — <a class="ln" href={link(wasteHref.gazel)}>Газель с погрузкой</a>. Грузить некому — <a class="ln" href={link(wasteHref.loaders)}>контейнер с ручной погрузкой</a>.
 </PriceRows>
 
 <Compare title={`Контейнер ${S.container8}\u00a0м³ или другой способ?`}

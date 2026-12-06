@@ -21,7 +21,7 @@ import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u } from '../../../data/site';
+import { u, link } from '../../../data/site';
 import { P, S, N, rub, wasteHref } from '../../../data/prices';
 import { licensedWaste, wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
@@ -139,7 +139,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
     { t: 'Не испачкаем подъезд', p: `Мешки носим целыми, не волоком, ${F.lift}.` },
     { t: 'Погрузим и увезём', p: `Укладываем плотно, чтобы всё вошло за один рейс. Погрузка — ${G.loading}.` },
   ]}>
-  <p class="sub" style="margin-top:20px">Нужна бригада для офиса, дачи или гаража — <a class="ln" href={u(wasteHref.loaders)}>вывоз мусора с грузчиками</a>. Вынесете мешки сами — водитель подождёт у подъезда: {G.wait}.</p>
+  <p class="sub" style="margin-top:20px">Нужна бригада для офиса, дачи или гаража — <a class="ln" href={link(wasteHref.loaders)}>вывоз мусора с грузчиками</a>. Вынесете мешки сами — водитель подождёт у подъезда: {G.wait}.</p>
 </InfoTiles>
 
 <InfoTiles id="meshki" title="Сколько мусора после ремонта" cols={3}
@@ -156,7 +156,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
     gazel: 'Мусор уже в мешках или вещи, вынос с этажа, узкий двор. Грузим и увозим за одну поездку.',
     container8: 'Ремонт идёт несколько дней, много тяжёлого: стяжка, кирпич, плитка. Место у подъезда согласуйте с управляющей компанией.',
   }}>
-  <span>Расселяете коммуналку или ремонтируете большую квартиру — берите <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.</span>
+  <span>Расселяете коммуналку или ремонтируете большую квартиру — берите <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.</span>
 </Compare>
 
 <InfoTiles id="hlam" title="Вывоз хлама из квартиры" cols={3}
@@ -166,7 +166,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
     { t: 'После жильцов или пожилых родственников', p: 'Старые вещи, коробки, банки, мебель — за один-два рейса.' },
     { t: 'Цена по фото', p: `Захламлённую квартиру считаем ${F.clutterPrice}: пришлите фото комнат и метраж.` },
   ]}>
-  <p class="sub" style="margin-top:20px">Нужно вывезти только мебель или технику — <a class="ln" href={u(wasteHref.furniture)}>вывоз старой мебели</a>.</p>
+  <p class="sub" style="margin-top:20px">Нужно вывезти только мебель или технику — <a class="ln" href={link(wasteHref.furniture)}>вывоз старой мебели</a>.</p>
 </InfoTiles>
 
 <InfoTiles id="kontejner-u-doma" title="Можно ли выбросить строительный мусор в контейнер у дома?" cols={3}

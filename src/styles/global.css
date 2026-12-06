@@ -461,7 +461,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .odlg-f .btn{width:100%}
 .odlg-m{display:flex;align-items:center;gap:4px;margin-top:16px;font-size:14px;color:var(--ink2)}
 .odlg-m a{width:44px;height:44px;display:grid;place-items:center}
-.odlg-m img{width:24px;height:24px}
+.odlg-m img{width:32px;height:32px}
 .odlg-m span{margin-left:8px}
 @media (max-width:560px){
   .odlg{margin:auto 0 0;width:100%;max-width:none;border-radius:8px 8px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -569,3 +569,9 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .dir .dir-go .btn{margin-top:0}
 .tile .tile-go{display:inline-flex;margin-top:14px;padding:0 16px}
 @media (max-width:560px){.pc ul.cats li.ord a{flex-direction:column;align-items:flex-start;gap:2px;min-height:0}}
+
+/* links to pages not built yet render without href (D-109): plain text, no link affordance */
+a:not([href]){cursor:auto;text-decoration:none;border-bottom-color:transparent}
+.pc li a:not([href]):hover,.tbl .name a:not([href]):hover,.tbl h3 a:not([href]):hover,.pl-head h4 a:not([href]):hover,.crumbs a:not([href]):hover{color:inherit}
+.towns a:not([href]):hover{border-color:var(--line2)}.xlinks a:not([href]):hover{border-color:transparent}
+a:not([href]) .arr,a.more:not([href]){display:none}
