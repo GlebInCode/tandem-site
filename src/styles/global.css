@@ -35,9 +35,10 @@ img{display:block;max-width:100%}
 
 /* header 72 / 60 */
 .hdr{background:var(--card);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-.hdr .in{height:72px;display:flex;align-items:center;gap:36px}
+.hdr .in{height:72px;display:flex;align-items:center;gap:28px}
 .logo img{height:40px;width:auto}
-.hdr nav{display:flex;gap:28px;font-size:15px;color:var(--ink2);white-space:nowrap}
+.hdr .logo{flex-shrink:0} /* logo never squeezed by the nav (user 2026-12-06) */
+.hdr nav{display:flex;gap:22px;font-size:15px;color:var(--ink2);white-space:nowrap}
 .hdr nav a{text-decoration:none}
 .hdr nav a:hover{color:var(--ink)}
 .hdr nav a.hot{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:6px} /* season item: snowflake, no orange (budget) */
@@ -50,7 +51,8 @@ img{display:block;max-width:100%}
 .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
 .burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0}
 @media (max-width:1239px){.hdr .in{gap:24px}.hdr nav{gap:20px}.hdr .msg{display:none}}
-@media (max-width:1100px){.hdr .in{gap:20px}.hdr nav{gap:16px;font-size:14px}.hdr nav .opt,.hdr .msg{display:none}.hdr .right{gap:10px}} /* 6 nav items with snow (2026-12-06): messengers hide, phone stays */
+@media (max-width:1100px){.hdr .in{gap:20px}.hdr nav{gap:16px;font-size:14px}.hdr nav .opt{display:none}.hdr .right{gap:10px}} /* snow nav item (2026-12-06): messengers hide below 1240, phone and logo stay */
+@media (max-width:1000px){.hdr .in{gap:16px}.hdr nav{gap:12px;font-size:13px}.hdr nav a.hot{gap:4px}.tel{font-size:17px}}
 @media (max-width:900px){.hdr nav,.msg{display:none}.burger{display:block}.hdr .in{height:60px;gap:12px}.logo img{height:32px}.tel{font-size:16px}.tel small{font-size:11px}.hdr .right{gap:8px}}
 
 /* hero: grey, text left, white price card right; on phones prices go right after the lead */
