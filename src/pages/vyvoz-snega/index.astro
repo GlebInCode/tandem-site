@@ -17,6 +17,7 @@ import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { P, S, N, rub, ot } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
+import { u } from '../../data/site';
 
 const nb = ' ';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз снега', href: '/vyvoz-snega/' }];
@@ -40,6 +41,16 @@ const places = [
   ['Дворы и УК', 'Вывоз снежных валов с придомовой территории после уборки дворниками и техникой.'],
   ['Стройплощадки', 'Проезды и площадки складирования: снег мешает технике и завозу материалов.'],
   ['Частные участки и СНТ', 'Подъезд к дому, площадка у ворот, проезды в посёлке. Вывезем даже один самосвал.'],
+];
+
+// Client snow photos 2026-12-04 (media-catalog P38–P43), originals in client-materials/foto/sneg-2026-12-04/.
+const works: [string, string][] = [
+  ['snow-loading.jpg', 'Погрузчик грузит снег в самосвал'],
+  ['snow-truck.jpg', 'Самосвал, гружёный снегом'],
+  ['snow-jcb-yard.jpg', 'Экскаватор-погрузчик JCB убирает снег во дворе'],
+  ['snow-cab.jpg', 'Погрузка снега в узком проезде, вид из кабины'],
+  ['snow-lot-after.jpg', 'Площадка после уборки: снег собран в кучу'],
+  ['snow-yard-after.jpg', 'Двор после уборки, снег собран для вывоза'],
 ];
 
 const steps: Step[] = [
@@ -110,6 +121,14 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
   Объём, подъезд и зону посчитаем по адресу и фото.
 </PriceRows>
 
+<section class="s" id="raboty"><div class="in">
+  <h2><span class="or">Наши</span> работы по вывозу снега</h2>
+  <p class="sub">Фото с наших объектов этой зимы: погрузка, вывоз и площадки после уборки. Объекты: <Gap id="snow-objects" /></p>
+  <div class="works">
+    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy" width="1200" height="900"><figcaption>{cap}</figcaption></figure>)}
+  </div>
+</div></section>
+
 <section class="s" id="otkuda"><div class="in">
   <h2><span class="or">Откуда</span> вывозим снег</h2>
   <p class="sub">Вывозим снег с любых площадок, куда может заехать самосвал и погрузчик, по Москве и области: {snowTowns.join(', ')} и другие города.</p>
@@ -166,10 +185,6 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
 
 <Steps title="заказать вывоз снега" steps={steps} />
 
-<section class="s"><div class="in">
-  <h2><span class="or">Наши</span> объекты</h2>
-  <p class="sub"><Gap id="snow-objects" /></p>
-</div></section>
 
 <Reviews service="Вывоз снега" />
 

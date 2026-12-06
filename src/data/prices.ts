@@ -74,6 +74,7 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
     { name: `Газель, до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/` },
     { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href },
     { name: 'Грунт', price: `от ${rub(P.soil)} ₽/м³`, href: '/vyvoz-grunta/' },
+    { name: 'Снег', price: `от ${rub(P.snow)} ₽/м³`, href: '/vyvoz-snega/' },
   ]},
 ];
 

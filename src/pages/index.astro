@@ -30,6 +30,7 @@ const works = [
 const heroOrder = (group: string, r: { name: string; price: string }): [string, string] =>
   group.startsWith('Нерудные') ? [r.name, `${r.price} + доставка`]
   : r.name === 'Грунт' ? ['Вывоз грунта', `${r.price}, вывоз и утилизация`]
+  : r.name === 'Снег' ? ['Вывоз снега', `${r.price}, с погрузкой`]
   : [`Вывоз мусора: ${r.name}`, `${r.price} за рейс`];
 ---
 <Base title="ТАНДЕМ — нерудные материалы с доставкой, вывоз мусора и утилизация опасных отходов в Москве и МО" description="Щебень, песок, чернозём с доставкой, вывоз мусора контейнерами и самосвалами, утилизация опасных отходов 3–5 класса по лицензии. Своя техника, работаем 24/7.">
@@ -46,6 +47,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <ul class="dirlinks">
       <li><a class="more" href={u(M)}>Каталог материалов →</a></li>
       <li><a class="more" href={u(V)}>Вывоз мусора →</a></li>
+      <li><a class="more" href={u('/vyvoz-snega/')}>Вывоз снега →</a></li>
       <li><a class="more" href={u(H)}>Утилизация опасных отходов →</a></li>
     </ul>
   </div>
@@ -109,10 +111,30 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
       </div>
     </article>
   </div>
-  <div class="card season">
-    <div><b set:html={ot(`Вывоз снега от ${rub(P.snow)} ₽/м³ — сезон с декабря по март`)} /><p>Самосвалы с погрузкой, ночью и в выходные. Договор для УК и предприятий.</p></div>
-    <a class="more" href={u('/vyvoz-snega/')}>Вывоз снега →</a>
-  </div>
+</div></section>
+
+<!-- Snow season block (user 2026-12-06: one line was not enough in season). Dec–Mar; replace by the old one-line strip in spring. -->
+<section class="s" id="sneg"><div class="in">
+  <h2><span class="or">Вывоз снега</span> — сезон с декабря по март</h2>
+  <p class="sub">Грузим и вывозим снег с территорий предприятий, парковок, дворов и участков. Разово после снегопада или по договору на всю зиму.</p>
+  <article class="card snow">
+    <div class="ph">
+      <img class="main" src={u('/img/snow-loading.jpg')} alt="Погрузчик грузит снег в самосвал ночью" loading="lazy" width="1157" height="780">
+      <img src={u('/img/snow-jcb-yard.jpg')} alt="Экскаватор-погрузчик JCB убирает снег во дворе" loading="lazy" width="1200" height="1200">
+      <img src={u('/img/snow-truck.jpg')} alt="Самосвал, гружёный снегом" loading="lazy" width="960" height="1280">
+    </div>
+    <div class="body">
+      <h3><a href={u('/vyvoz-snega/')}>Вывоз снега с погрузкой</a></h3>
+      <span class="pr n"><span class="ot">от</span> {rub(P.snow)} ₽/м³</span>
+      <ul>
+        <li><b>Погрузка своей техникой</b> — погрузчик и самосвалы {S.dump20} и {S.dump30} м³</li>
+        <li><b>Круглосуточно</b> — ночью, в выходные и праздники, пока парковки свободны</li>
+        <li><b>Договор на сезон</b> — для УК, ТСЖ и предприятий: по вызову или по графику</li>
+        <li><b>Сдаём на пункты приёма</b> — акт и закрывающие документы, цены с НДС</li>
+      </ul>
+      <div class="dir-go"><a class="btn soft" href={u('/vyvoz-snega/')}>Подробнее</a><button class="btn p" type="button" data-order="Вывоз снега" data-price={`от ${rub(P.snow)} ₽/м³, с погрузкой`}>Заказать</button></div>
+    </div>
+  </article>
 </div></section>
 
 <section class="s" id="ceny"><div class="in">
