@@ -47,13 +47,24 @@ img{display:block;max-width:100%}
 .tel small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .msg{display:flex;padding-left:8px;border-left:1px solid var(--line)}
 .msg a{width:44px;height:44px;display:grid;place-items:center}
-.msg img{width:24px;height:24px}
+.msg img{width:32px;height:32px} /* svg glyph sits in a 32 box with padding; 24 looked tiny (user 2026-12-06) */
 .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
-.burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0}
-@media (max-width:1239px){.hdr .in{gap:24px}.hdr nav{gap:20px}.hdr .msg{display:none}}
-@media (max-width:1100px){.hdr .in{gap:20px}.hdr nav{gap:16px;font-size:14px}.hdr nav .opt{display:none}.hdr .right{gap:10px}} /* snow nav item (2026-12-06): messengers hide below 1240, phone and logo stay */
-@media (max-width:1000px){.hdr .in{gap:16px}.hdr nav{gap:12px;font-size:13px}.hdr nav a.hot{gap:4px}.tel{font-size:17px}}
-@media (max-width:900px){.hdr nav,.msg{display:none}.burger{display:block}.hdr .in{height:60px;gap:12px}.logo img{height:32px}.tel{font-size:16px}.tel small{font-size:11px}.hdr .right{gap:8px}}
+.burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0;transition:transform .2s,opacity .2s}
+.hdr.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hdr.open .burger span:nth-child(2){opacity:0}
+.hdr.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* mobile menu panel under the header */
+.mnav{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:8px max(20px,env(safe-area-inset-left,0px)) 16px}
+.mnav[hidden]{display:none}
+.mnav nav{display:flex;flex-direction:column}
+.mnav nav a{display:flex;align-items:center;min-height:52px;font-size:17px;text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav nav a.hot{font-weight:500}
+.mnav .msg{display:flex;border:0;padding:12px 0 0;margin-left:-6px}
+@media (min-width:901px){.mnav{display:none}}
+@media (max-width:1239px){.hdr .in{gap:24px}.hdr .in nav{gap:20px}.hdr .in .msg{display:none}}
+@media (max-width:1100px){.hdr .in{gap:20px}.hdr .in nav{gap:16px;font-size:14px}.hdr .in nav .opt{display:none}.hdr .right{gap:10px}} /* snow nav item (2026-12-06): messengers hide below 1240, phone and logo stay */
+@media (max-width:1000px){.hdr .in{gap:16px}.hdr .in nav{gap:12px;font-size:13px}.hdr .in nav a.hot{gap:4px}.tel{font-size:17px}}
+@media (max-width:900px){.hdr .in nav,.hdr .in .msg{display:none}.burger{display:block}.hdr .in{height:60px;gap:12px}.logo img{height:32px}.tel{font-size:16px}.tel small{font-size:11px}.hdr .right{gap:8px}}
 
 /* hero: grey, text left, white price card right; on phones prices go right after the lead */
 .hero .in{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"text prices" "act prices";column-gap:64px;padding-block:64px 80px;align-items:start;align-content:start;grid-template-rows:auto 1fr}
@@ -283,7 +294,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
   .dock a{height:52px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
   .dock .call{background:var(--a);color:#fff;font:600 15px var(--f);letter-spacing:.04em;text-transform:uppercase}
   .dock .ic{background:var(--card);border:1px solid var(--line)}
-  .dock .ic img{width:24px;height:24px}
+  .dock .ic img{width:32px;height:32px}
 }
 
 /* 404 */

@@ -53,9 +53,32 @@ const messengers = [
   <div class="right">
     <a class="tel n" href={company.phoneHref}>{company.phone}<small>{company.hours}</small></a>
     <div class="msg">{messengers.map(m => <a href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
-    <button class="burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
+</div>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Меню">{nav.map(n => <a class={n.hot ? 'hot' : undefined} href={u(n.href)}>{n.text}</a>)}</nav>
+  <div class="msg">{messengers.map(m => <a href={u('/kontakty/')} aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
 </div></header>
+<script>
+  // Mobile menu (≤900px): burger toggles the panel under the header; closes on link, Esc, outside tap, or widening.
+  const hdr = document.querySelector<HTMLElement>('.hdr');
+  const btn = hdr?.querySelector<HTMLButtonElement>('.burger');
+  const panel = document.getElementById('mnav');
+  if (hdr && btn && panel) {
+    const set = (open: boolean) => {
+      panel.hidden = !open;
+      hdr.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+    btn.addEventListener('click', () => set(panel.hidden));
+    panel.addEventListener('click', e => { if ((e.target as Element).closest('a')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (!panel.hidden && !hdr.contains(e.target as Node)) set(false); });
+    matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) set(false); });
+  }
+</script>
 
 <slot />
 <OrderDialog callText={orderCall} />
