@@ -3,14 +3,16 @@
 export type Step = [title: string, text: string];
 interface Props { title?: string; intro?: string; steps: Step[] }
 const { title = 'мы работаем', intro, steps } = Astro.props;
+const rows = Math.ceil(steps.length / 2);
 ---
 <section class="s"><div class="in">
   <div class="card how">
     <h2><span class="or">Как</span> {title}</h2>
     {intro && <p>{intro}</p>}
-    <ol class="steps">
+    {/* --n = steps in one row (desktop); --rows = rows per column in the two-column tablet layout */}
+    <ol class="steps" style={`--n:${steps.length};--rows:${rows}`}>
       {steps.map(([t, d], i) => (
-        <li><b>{t}</b><span>{d}</span>{i < steps.length - 1 && <svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}</li>
+        <li class={i === rows - 1 ? 'ce' : undefined}><b>{t}</b><span>{d}</span></li>
       ))}
     </ol>
   </div>
