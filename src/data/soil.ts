@@ -1,7 +1,7 @@
 // Data for the soil-removal page /vyvoz-grunta/ (brief docs/pages/briefs/vyvoz-grunta.md, D-65).
 // Price and truck sizes come from prices.ts only (D-46). Drafts below are market norms from the brief (§4, §6, §9) shown
 // inside <Gap> marks until the client answers; when a number is confirmed, move it to prices.md → prices.ts and delete it here.
-import { P, S, rub } from './prices';
+import { P, S, rub, soilPerTruck } from './prices';
 
 export const soilHref = '/vyvoz-grunta/';
 
@@ -10,12 +10,12 @@ export const soilDrafts = {
   contaminated: 'по анализу пробы',            // gap soil-contaminated
   center: '+50…70 ₽/м³',                       // gap soil-pass: ТТК / Садовое surcharge (mct-rent)
   pass: 'работаем ночью, есть пропуска в центр',
-  perTruck: { dump20: [12, 15], dump30: [18, 20] } as Record<'dump20' | 'dump30', [number, number]>, // gap soil-truck, м³ of soil
+  perTruck: soilPerTruck,                       // confirmed 2026-12-06 (batch Q30), prices.ts
   minOrder: 'от одного самосвала',             // gap soil-volume
   access: 'проезд от 3,5 м, без низких проводов, ровная площадка под экскаватор',
   trucksPerDay: 'до 10 самосвалов в день на объект',
-  landfills: 'лицензированные полигоны в Московской области',
-  pits: 'Копаем котлованы сами: выкопаем под фундамент или подвал и сразу вывезем грунт.',
+  landfills: 'лицензированные полигоны в Московской области', // names not shown (batch Q33, 2026-12-06)
+  pits: 'Копаем котлованы сами: выкопаем под фундамент или подвал и сразу вывезем грунт.', // confirmed (batch Q31)
 } as const;
 
 // Reference data (norms, marked «примерно» on the page): bulk density in the ground, т/м³, and the loosening factor

@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import { company, u } from '../data/site';
 import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
 import { towns } from '../data/towns';
-import Gap from '../components/Gap.astro';
 import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
@@ -21,7 +20,8 @@ const steps: [string, string][] = [
   ['Документы', 'Акты, талоны, утилизационные документы'],
 ];
 const works = [
-  ['work-limestone-truck.jpg', 'Доставка известнякового щебня самосвалом'], // P01, client caption (meeting 2026-12-03, M12)
+  // Captions confirmed by the client 2026-12-06 (batch Q5, Q13); P01 caption from the meeting (M12).
+  ['work-limestone-truck.jpg', 'Доставка известнякового щебня самосвалом'],
   ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
   ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
   ['work-gravel-fence.jpg', 'Щебень на объекте: выгрузили за ограждение стройки'],
@@ -121,7 +121,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
   <div class="tables">
     <div class="card tbl">
       <h3>Нерудные материалы</h3>
-      <div class="th"><span>Материал</span><span>Цена</span></div>
+      <div class="th ord"><span>Материал</span><span>Цена</span><span></span></div>
       {materials.map(r => <div class="tr ord"><span class="name"><a href={u(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={r.name} data-price={`${r.price} + доставка`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
       <div class="foot"><span>Доставка в любую точку Москвы, области и ближайшие города, есть пропуск в центр. {deliveryNote}.</span><a class="more" href={u(M)}>Весь прайс, {positions(catalogSize)} →</a></div>
     </div>
@@ -147,7 +147,6 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 
 <section class="s" id="raboty"><div class="in">
   <div class="rowhead"><h2><span class="or">Наши</span> работы</h2><a class="more" href={u('/obekty/')}>Все объекты →</a></div>
-  <p class="sub"><Gap id="work-captions" /></p>
   <div class="works">
     {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
   </div>

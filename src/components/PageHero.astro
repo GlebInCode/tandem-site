@@ -1,15 +1,17 @@
 ---
 // First screen of an inner page: crumbs, H1, lead, facts, main button; right slot «side» (price card).
 import Crumbs, { type Crumb } from './Crumbs.astro';
+// points: short lines under the lead, [bold start, rest] (user 2026-12-06: Gazelle lead was a wall of text).
 // order: what the dialog shows as the position; defaults to the H1 without the region tail.
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; cta?: string; order?: string }
-const { crumbs, h1, lead, facts = [], cta = 'Рассчитать стоимость', order = h1.replace(/ (в|по) Москв.*$/, '') } = Astro.props;
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; points?: [string, string][]; cta?: string; order?: string }
+const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = h1.replace(/ (в|по) Москв.*$/, '') } = Astro.props;
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
     <Crumbs items={crumbs} />
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
+    {points.length > 0 && <ul class="pts">{points.map(([b, t]) => <li><b>{b}</b>{t}</li>)}</ul>}
     {facts.length > 0 && <p class="facts">{facts.map(f => <span>{f}</span>)}</p>}
     <slot name="after-facts" />
   </div>

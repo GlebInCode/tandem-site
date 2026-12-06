@@ -14,7 +14,7 @@ const priced = (r: PriceRow) => !!r.price && /\d/.test(r.price); // «в цен�
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="card tbl prow">
-    <div class="th"><span>Что входит</span><span>Цена</span></div>
+    <div class="th ord"><span>Что входит</span><span>Цена</span><span></span></div>
     {rows.map((r, i) => (
       <div class={['tr', i === 0 && 'main', priced(r) && 'ord'].filter(Boolean).join(' ')}>
         <span class="name">{r.name}{r.note && <small>{r.note}</small>}</span>

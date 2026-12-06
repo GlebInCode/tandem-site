@@ -9,6 +9,7 @@ export const P = {
   soil: 900, parking: 5000,
   // Meeting 2026-12-03 (prices.md → «Waste removal», «Soil and surcharges»).
   containerExtraDay: 2000, machineLoading: 22000, gazelLoading: 4000, furniture: 8000, floorDemolition: 1000, snow: 500,
+  floorCarry: 1000, // per floor without a lift (batch Q14, 2026-12-06)
 } as const;
 
 // Vehicle and container sizes, m³.
@@ -16,10 +17,12 @@ export const S = { gazel: 12, container8: 8, container20: 20, container27: 27, d
 
 // Other numbers from the meeting 2026-12-03: payloads (t), days, order limits, discounts.
 export const N = {
-  gazelT: 1, container8T: 3, gazelBags: '25–30', lowParkingH: '2,1', containerDays: '1–2',
+  gazelT: 1, container8T: 3, container20T: 10, container27T: 12, gazelBags: '25–30', lowParkingH: '2,1', containerDays: '1–2',
   matTripMin: 10, matTripMax: 30, matMinT: 10, matMinM3: 20, matDiscountT: 500, wasteDiscountM3: 30,
 } as const;
 // Fixed client wording (no numbers).
+// Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).
+export const soilPerTruck = { dump20: [12, 15], dump30: [18, 20] } as const;
 export const deliveryNote = 'Стоимость доставки рассчитывается индивидуально';
 
 // 12000 → «12 000» with a no-break space.

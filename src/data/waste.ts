@@ -36,14 +36,16 @@ const extraDay = `от ${rub(P.containerExtraDay)} ₽ в сутки`;
 export const wasteDrafts = {
   container8: { dims: '≈ 3,4 × 1,9 × 1,4 м', tonnes: `до ${N.container8T} т`, extraDay, days: `${N.containerDays} суток у объекта входят в цену` },
   // Газель: body after the drawing and the van on photo P07; loading / floor / wait = market (brief §3–4).
-  gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: `до ${N.gazelT} т`, tonnesKg: N.gazelT * 1000, height: 'около 2,9 м',
-    loading: `от ${rub(P.gazelLoading)} ₽`, floor: 'от 1 000 ₽ за этаж', wait: 'час погрузки — в цене рейса',
+  gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: `до ${N.gazelT} т`, tonnesKg: N.gazelT * 1000, height: 'около 2,9 м', pass: 'есть: ТТК и Садовое кольцо',
+    // body, dims, height: market norm shown as fact (user 2026-12-06, batch Q20); pass: all vehicles have one (Q26).
+    loading: `от ${rub(P.gazelLoading)} ₽`, floor: `от ${rub(P.floorCarry)} ₽ за этаж`, wait: 'час на погрузку — в цене рейса', // floor, wait confirmed 2026-12-06 (batch Q14, Q21)
     pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
     partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
-  container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: 'до 10 т', tonnesNum: 10, extraDay },
-  container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: 'до 12 т', tonnesNum: 12, extraDay },
+  // Payload confirmed 2026-12-06 (batch Q3) → prices.ts N; dims still a draft (gap bigcont-size).
+  container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: `до ${N.container20T} т`, tonnesNum: N.container20T, extraDay },
+  container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: `до ${N.container27T} т`, tonnesNum: N.container27T, extraDay },
   bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуск в ЦАО',
     heavy: 'по цене рейса, если не тяжелее допустимого веса' },
   // Apartment page (brief iz-kvartiry.md §6, §9): carrying out, lift, packing, clutter; market norm until the client answers.
