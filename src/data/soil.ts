@@ -6,7 +6,6 @@ import { P, S, N, rub, soilPerTruck } from './prices';
 export const soilHref = '/vyvoz-grunta/';
 
 export const soilDrafts = {
-  types: '+50…150 ₽/м³',                       // gap soil-types: глина, мокрый, с корнями / бетоном / мусором (market 650–900)
   // Client answers 2026-12-06 (answers 3, 5, 6): contaminated soil, centre, minimum, access, daily volume.
   contaminated: 'по биотестированию пробы, цена зависит от класса опасности',
   center: 'по договорённости',

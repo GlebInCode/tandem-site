@@ -3,13 +3,12 @@
 // D-67: also targets «из квартиры с грузчиками», «вынос мусора (с этажа, за мешок)», «после ремонта», «хлам из квартиры».
 // Generic «с грузчиками» stays on /s-gruzchikami/ (D-68), furniture on /mebel/ (D-69), Gazelle / bags on /gazel/ (D-63).
 // Queries: вывоз мусора из квартиры 1 416, вынос мусора из квартиры 368, с грузчиками 350, вывоз хлама из квартиры 292,
-// строительного мусора из квартиры 265, после ремонта 148. Client facts not known yet are <Gap> marks with market drafts
-// (data/gaps.ts, data/waste.ts → wasteDrafts). Prices and sizes only from data/prices.ts (D-46).
+// строительного мусора из квартиры 265, после ремонта 148. Facts from data/waste.ts → wasteDrafts
+// (sorting things with the owner declined for now, D-107). Prices and sizes only from data/prices.ts (D-46).
 // Fine for construction waste in ТКО bins: amount not confirmed from the official text (sources say 2–3 or 2–4 thousand ₽,
 // КоАП amended in 2026) → page names no amount and no article.
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import Gap from '../../../components/Gap.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
 import Reviews from '../../../components/Reviews.astro';
@@ -165,9 +164,8 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
   items={[
     { t: 'Перед продажей или сдачей', p: 'Вывезем вещи прежних хозяев и мусор, чтобы квартиру можно было показывать.' },
     { t: 'После жильцов или пожилых родственников', p: 'Старые вещи, коробки, банки, мебель — за один-два рейса.' },
-    { t: 'Ценное не выбросим', p: 'Разбираем вещи при вас:', gap: 'apt-clutter', draft: F.clutter },
+    { t: 'Цена по фото', p: `Захламлённую квартиру считаем ${F.clutterPrice}: пришлите фото комнат и метраж.` },
   ]}>
-  <p class="sub" style="margin-top:20px">Цену за захламлённую квартиру считаем {F.clutterPrice}: пришлите фото комнат и метраж.</p>
   <p class="sub" style="margin-top:20px">Нужно вывезти только мебель или технику — <a class="ln" href={u(wasteHref.furniture)}>вывоз старой мебели</a>.</p>
 </InfoTiles>
 
@@ -195,7 +193,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
     { t: 'Оплата', p: `Частным заказчикам: ${G.pay}.` },
   ]} />
 
-<Works items={[
+<Works sub="Фото с наших объектов: мусор после ремонта, вынос и погрузка." items={[
   ['work-skip-yard-bags.jpg', 'Мешки со строительным мусором во дворе пятиэтажки'],
   ['work-night-loading.jpg', 'Грузчики загружают мусор в машину ночью в центре Москвы'],
   ['work-skip-boards.jpg', 'Старая мебель, доски и коробки в бункере у жилого дома'],

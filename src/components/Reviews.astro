@@ -1,35 +1,29 @@
 ---
 // «Отзывы» block + «Оставить отзыв» dialog (D-72). Cards come from data/reviews.ts filtered by service;
-// while there are none, three draft cards marked as a client gap. Trial build: the form is not sent yet (D-41:
+// while there are none, only the invitation and the «Оставить отзыв» button (user 2026-12-06, D-107: no draft cards, no review links). Trial build: the form is not sent yet (D-41:
 // later it goes to the lead server and to moderation in Telegram, approved reviews rebuild the site).
-import Gap from './Gap.astro';
 import { services } from './LeadForm.astro';
 import { reviews, type Review } from '../data/reviews';
 import { u } from '../data/site';
 interface Props { service?: Review['service']; title?: string }
 const { service, title = 'клиентов' } = Astro.props;
 const list = reviews.filter(r => !service || r.service === service).slice(0, 3);
-const drafts = ['Частный заказчик', 'Строительная компания', 'Управляющая компания'];
 const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
 ---
 <section class="s" id="otzyvy"><div class="in">
-  <div class="rowhead"><h2><span class="or">Отзывы</span> {title}</h2><button class="more rv-open" type="button" data-review={service ?? ''}>Оставить отзыв →</button></div>
-  <p class="sub">Отзывы на картах и площадках: <Gap id="reviews-links" /></p>
-  <div class="grid reviews">
-    {list.length
-      ? list.map(r => (
+  {list.length
+    ? <div class="rowhead"><h2><span class="or">Отзывы</span> {title}</h2><button class="more rv-open" type="button" data-review={service ?? ''}>Оставить отзыв →</button></div>
+    : <div class="rowhead"><h2><span class="or">Отзыв</span> о нашей работе</h2><button class="more rv-open" type="button" data-review={service ?? ''}>Оставить отзыв →</button></div>}
+  {list.length
+    ? <div class="grid reviews">
+      {list.map(r => (
         <figure class="card tile rv">
           {r.rating && <span class="rv-s" aria-label={`Оценка ${r.rating} из 5`}>{stars(r.rating)}</span>}
           <blockquote>{r.text}</blockquote>
           <figcaption><b>{r.name}</b><span>{[r.place, r.date].filter(Boolean).join(', ')}</span>{r.source && <a class="ln" href={r.source.href} rel="nofollow noopener" target="_blank">{r.source.name}</a>}</figcaption>
-        </figure>))
-      : drafts.map(d => (
-        <figure class="card tile rv">
-          <span class="rv-s" aria-hidden="true">{stars()}</span>
-          <blockquote><Gap id="reviews">текст отзыва — от клиента</Gap></blockquote>
-          <figcaption><b>{d}</b><span>город, месяц</span></figcaption>
         </figure>))}
-  </div>
+    </div>
+    : <p class="sub">Заказывали у нас? Расскажите, как всё прошло, — опубликуем отзыв после проверки.</p>}
 </div></section>
 
 <dialog class="odlg rdlg" aria-labelledby="rdlg-t">

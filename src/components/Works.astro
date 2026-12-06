@@ -1,14 +1,15 @@
 ---
-// «Наши работы»: 2–3 client photos (+ optional <Video> in the slot, 4th card), 4:3, plates and faces blurred (media-plan.md). Captions wait for the client (gap).
+// «Наши работы»: 2–3 client photos (+ optional <Video> in the slot, 4th card), 4:3, plates and faces blurred (media-plan.md).
+// `sub` = plain intro text; without it the intro is a gap mark (object descriptions wait for the client).
 import Gap from './Gap.astro';
 import type { GapId } from '../data/gaps';
 import { u } from '../data/site';
-interface Props { items: [file: string, caption: string][]; gap?: GapId; title?: string }
-const { items, gap = 'waste-objects', title = 'работы' } = Astro.props;
+interface Props { items: [file: string, caption: string][]; gap?: GapId; title?: string; sub?: string }
+const { items, gap = 'waste-objects', title = 'работы', sub } = Astro.props;
 ---
 <section class="s" id="raboty"><div class="in">
   <h2><span class="or">Наши</span> {title}</h2>
-  <p class="sub"><Gap id={gap} /></p>
+  <p class="sub">{sub ?? <Gap id={gap} />}</p>
   <div class="works">
     {items.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>)}
     <slot />

@@ -51,9 +51,9 @@ export const wasteDrafts = {
   bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуска в ТТК и Садовое кольцо',
     heavy: 'по цене рейса, если не тяжелее допустимого веса' },
   // Apartment page (brief iz-kvartiry.md §6, §9). lift, pack, packPrice, clutterPrice confirmed 2026-12-06 (client answers 7, 8, 13);
-  // clutter (sorting things with the owner) is still a draft (gap apt-clutter).
+  // Sorting things with the owner: no answer, declined for now (D-107) — not shown.
   flat: { lift: 'защищаем лифт и пол, убираем за собой', pack: 'соберём россыпь в мешки', packPrice: `от ${rub(P.loaderHour)} ₽ в час за грузчика`,
-    clutter: 'ценное и документы отложим по вашему списку', clutterPrice: 'по фото и площади квартиры' },
+    clutterPrice: 'по фото и площади квартиры' },
   // Loaders page (brief s-gruzchikami.md §6, §9). crew, hour confirmed 2026-12-06 (client answers 9, 13); dismantle, office, places still drafts.
   loaders: { crew: `бригаду собираем под объём, на большой объект — до ${N.loadersMax} грузчиков и больше`, hour: `от ${rub(P.loaderHour)} ₽ в час за грузчика`,
     dismantle: 'разберём шкафы и кровати своим инструментом', office: 'вечером и в выходные, чтобы не мешать работе',
@@ -73,8 +73,9 @@ export const bagsPerM3 = [15, 20] as const;
 // Heavy construction bags (plaster, tile, brick): 30–40 kg each — the vehicle hits its weight limit before its volume.
 export const heavyBagKg = [30, 40] as const;
 
-// Client 2026-12-03: tyres, paints, mercury lamps and slate are taken under the waste licence (transport + disposal).
-export const licensedWaste = 'Шины, краски, ртутные лампы, шифер — по лицензии на транспортировку и утилизацию отходов';
+// Client 2026-12-06: the licence covers hazard classes 3 and 4; this group goes under the licence and a contract, price by contract.
+// Mercury lamps (class I) are not mentioned: the site lists only what is taken under the licence (user 2026-12-06).
+export const licensedWaste = 'Шины, краски, шифер — отходы 3–4 класса, по лицензии и договору, цена по запросу';
 export const licenceFact = 'Лицензия на транспортировку и утилизацию отходов';
 // Client 2026-12-06 (answer 0): overload «по договорённости, но особо не возим».
 export const overloadNote = 'Перегруженный контейнер везём только по договорённости и неохотно: лучше пришлите фото мусора заранее — подберём машину по весу.';
