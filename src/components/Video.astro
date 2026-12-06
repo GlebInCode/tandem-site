@@ -1,43 +1,54 @@
 ---
 // Client video as a «Наши работы» card (docs/site/media-plan.md, D-74). Files: public/video/<name>.mp4 + <name>.webp poster.
-// Default: click-to-play, preload="none", controls appear after the click; the box takes the clip's own ratio while playing.
-// loop: muted autoplay loop only while on screen (home V04); with prefers-reduced-motion it falls back to click-to-play.
+// The card never changes size (D-108): a fixed 4:3 frame (or the .why tile) with the poster as a real <img>, a play mark
+// and the clip length; a click opens the clip in the lightbox (Lightbox.astro) at its own ratio. The <img> poster also
+// fixes Safari's black frame on <video preload="none">.
+// loop: a muted inline loop plays while on screen (home V04); the poster stays on top until the first frame is painted.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { u } from '../data/site';
 interface Props { name: string; caption: string; w: number; h: number; loop?: boolean; class?: string }
 const { name, caption, w, h, loop = false, class: cls = '' } = Astro.props;
 const src = u('/video/' + name + '.mp4');
 const poster = u('/video/' + name + '.webp');
+
+// Clip length from the mp4 «mvhd» box, so the card can show it (no ffprobe needed at build time).
+const length = (() => {
+  try {
+    const b = readFileSync(join(process.cwd(), 'public/video', name + '.mp4'));
+    const i = b.indexOf('mvhd');
+    const v1 = b[i + 4] === 1;
+    const ts = b.readUInt32BE(i + (v1 ? 24 : 16));
+    const d = v1 ? Number(b.readBigUInt64BE(i + 28)) : b.readUInt32BE(i + 20);
+    const s = Math.round(d / ts);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  } catch { return ''; }
+})();
 ---
-<figure class:list={['card', 'vid', cls]} data-loop={loop ? '' : undefined} style={`--vr:${w}/${h}`}>
-  <div class="vid-box">
-    <video src={src} poster={poster} width={w} height={h} preload="none" muted playsinline loop={loop} aria-label={caption}></video>
-    <button type="button" class="vid-play" aria-label={'Смотреть видео: ' + caption} hidden={loop}>
-      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-    </button>
-  </div>
+<figure class:list={['card', 'vid', cls]} data-loop={loop ? '' : undefined}>
+  <button type="button" class="vid-box" aria-label={'Смотреть видео: ' + caption}
+    data-lb-video={src} data-lb-poster={poster} data-lb-w={w} data-lb-h={h} data-lb-cap={caption}>
+    {loop && <video src={src} width={w} height={h} preload="none" muted playsinline loop aria-hidden="true" tabindex="-1"></video>}
+    <img src={poster} alt="" width={w} height={h} loading="lazy" decoding="async">
+    {!loop && <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>}
+    {length && <span class="vid-dur" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>{length}</span>}
+  </button>
   <figcaption>{caption}</figcaption>
 </figure>
 
 <script>
+  // Inline loops (home): play only while on screen; reveal the video once a frame is actually painted.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = (fig: HTMLElement, v: HTMLVideoElement) => {
-    fig.classList.add('on');
-    v.controls = true;
-    v.loop = false;
-    v.play().catch(() => {});
-  };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  const io = !reduce && 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const e of es) {
       const v = e.target as HTMLVideoElement;
       if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
     }
   }, { threshold: 0.4 }) : null;
-  document.querySelectorAll<HTMLElement>('figure.vid').forEach(fig => {
-    const v = fig.querySelector('video')!;
-    const btn = fig.querySelector<HTMLButtonElement>('.vid-play')!;
-    if (fig.hasAttribute('data-loop') && !reduce && io) { io.observe(v); return; }
-    v.loop = false;
-    btn.hidden = false;
-    btn.addEventListener('click', () => start(fig, v));
+  document.querySelectorAll<HTMLElement>('figure.vid[data-loop]').forEach(fig => {
+    const v = fig.querySelector('video');
+    if (!v || !io) return;
+    v.addEventListener('playing', () => fig.classList.add('live'), { once: true });
+    io.observe(v);
   });
 </script>

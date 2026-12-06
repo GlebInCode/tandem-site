@@ -195,8 +195,8 @@ section.s+section.s{padding-top:0}
 .why p{font-size:14px;color:var(--ink2)}
 .why figure{display:flex;flex-direction:column}
 .why figure img{flex:1}
-.why .vid-box{flex:1;display:flex}.why .vid video{height:auto;min-height:300px;aspect-ratio:auto;flex:1}
-@media (max-width:900px){.why{grid-template-columns:1fr;gap:12px}.why figure img{min-height:0;aspect-ratio:16/9}.why .vid video{min-height:0;aspect-ratio:16/9}.why .tiles{gap:12px}.why .tiles .card{padding:16px}.why .num{font-size:26px}.why b{font-size:15px;margin-top:8px}.why p{font-size:13px}}
+.why .vid-box{flex:1;aspect-ratio:auto;min-height:300px}
+@media (max-width:900px){.why{grid-template-columns:1fr;gap:12px}.why figure img{min-height:0;aspect-ratio:16/9}.why .vid-box{min-height:0;aspect-ratio:16/9}.why .tiles{gap:12px}.why .tiles .card{padding:16px}.why .num{font-size:26px}.why b{font-size:15px;margin-top:8px}.why p{font-size:13px}}
 
 /* works */
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -208,14 +208,32 @@ section.s+section.s{padding-top:0}
 
 /* video card (Video.astro): same box as a works photo; poster 4:3, own ratio while playing */
 .vid{margin:0;overflow:hidden}
-.vid-box{position:relative;background:#111}
-.vid video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#111}
-.vid.on video{aspect-ratio:var(--vr);object-fit:contain;max-height:85vh}
-.works:has(.vid.on){align-items:start}
-.vid-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;padding:0 0 0 3px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
-.vid-play:hover{background:rgba(0,0,0,.75)}
-.vid-play:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.vid-play[hidden],.vid.on .vid-play{display:none}
+/* video card: fixed 4:3 frame, never resizes (D-108); poster <img> on top until a frame is painted */
+.vid-box{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden;color:#fff}
+.vid .vid-box video,.vid .vid-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .vid-box img{transition:opacity .3s}
+.vid.live .vid-box img{opacity:0}
+.vid-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;padding-left:3px;background:rgba(0,0,0,.55);display:grid;place-items:center;transition:background .15s,transform .15s}
+.vid-box:hover .vid-play{background:rgba(0,0,0,.75);transform:scale(1.06)}
+.vid-box:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+.vid-dur{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:4px;background:rgba(0,0,0,.6);font:500 13px/1 var(--f);font-variant-numeric:tabular-nums}
+/* photos in work grids open in the same lightbox */
+.works figure:not(.vid)>img{cursor:zoom-in}
+.works figure:not(.vid)>img:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+
+/* lightbox (D-108): media at its own ratio, fitted to the screen */
+.lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;color:#fff}
+.lb[open]{display:block}
+.lb::backdrop{background:rgba(12,12,12,.94)}
+.lb-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.lb-frame{--r:4/3;position:relative;aspect-ratio:var(--r);width:min(100%,1200px,calc((100dvh - 160px) * var(--r)));background:#000;border-radius:4px;overflow:hidden}
+.lb-frame video,.lb-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.lb-frame img{pointer-events:none;transition:opacity .2s}
+.lb-frame.live video+img{opacity:0}
+.lb-cap{max-width:720px;text-align:center;font-size:15px;line-height:1.4;color:rgba(255,255,255,.85)}
+.lb-x{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-x:hover{background:rgba(255,255,255,.24)}
+.lb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* how we work: text left, steps right, no button (the form is two blocks below) */
 .how{padding:40px}

@@ -1,0 +1,65 @@
+---
+// One viewer for all photo and video cards (D-108). Opened by any [data-lb-video] button (Video.astro) and by
+// photos inside .works grids. Video plays at its own ratio, fitted to the screen; the poster <img> covers the
+// <video> until the first frame is painted (Safari black-frame fix). Closes on ×, Esc or a tap outside the media.
+---
+<dialog class="lb" aria-label="Просмотр">
+  <button class="lb-x" type="button" aria-label="Закрыть">×</button>
+  <div class="lb-in">
+    <div class="lb-frame"></div>
+    <p class="lb-cap"></p>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
+  if (dlg) {
+    const frame = dlg.querySelector<HTMLElement>('.lb-frame')!;
+    const cap = dlg.querySelector<HTMLElement>('.lb-cap')!;
+    let back: HTMLElement | null = null;
+
+    const show = (w: number, h: number, text: string, opener: HTMLElement) => {
+      frame.style.setProperty('--r', `${w}/${h}`);
+      frame.classList.remove('live');
+      cap.textContent = text;
+      back = opener;
+      dlg.showModal();
+    };
+    const openVideo = (b: HTMLElement) => {
+      const d = b.dataset;
+      const img = new Image();
+      img.src = d.lbPoster!; img.alt = '';
+      const v = document.createElement('video');
+      Object.assign(v, { src: d.lbVideo!, poster: d.lbPoster!, controls: true, muted: true, playsInline: true, preload: 'auto' });
+      v.setAttribute('playsinline', '');
+      v.addEventListener('playing', () => frame.classList.add('live'), { once: true });
+      frame.replaceChildren(v, img);
+      show(+d.lbW!, +d.lbH!, d.lbCap!, b);
+      v.play().catch(() => frame.classList.add('live')); // autoplay refused: show the native play button
+    };
+    const openPhoto = (p: HTMLImageElement) => {
+      const img = new Image();
+      img.src = p.currentSrc || p.src; img.alt = p.alt;
+      frame.replaceChildren(img);
+      frame.classList.add('live');
+      show(p.naturalWidth || 4, p.naturalHeight || 3, p.alt, p);
+    };
+
+    document.addEventListener('click', e => {
+      const t = e.target as Element;
+      const b = t.closest<HTMLElement>('[data-lb-video]');
+      if (b) return openVideo(b);
+      const p = t.closest<HTMLImageElement>('.works figure:not(.vid) > img');
+      if (p) openPhoto(p);
+    });
+    // Photos are plain <img>: make them reachable from the keyboard too.
+    document.querySelectorAll<HTMLImageElement>('.works figure:not(.vid) > img').forEach(p => {
+      p.tabIndex = 0; p.setAttribute('role', 'button');
+      p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(p); } });
+    });
+
+    dlg.querySelector('.lb-x')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { const t = e.target as Element; if (t === dlg || t.classList.contains('lb-in')) dlg.close(); });
+    dlg.addEventListener('close', () => { frame.querySelector('video')?.pause(); frame.replaceChildren(); back?.focus(); });
+  }
+</script>

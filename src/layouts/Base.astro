@@ -7,6 +7,7 @@ import '@fontsource/golos-text/600.css';
 import '../styles/global.css';
 import { company, indexable, u } from '../data/site';
 import OrderDialog from '../components/OrderDialog.astro';
+import Lightbox from '../components/Lightbox.astro';
 import type { Crumb } from '../components/Crumbs.astro';
 
 // schema: page JSON-LD objects (Service, FAQPage…); crumbs add BreadcrumbList. Organization is on every page (D-51).
@@ -82,6 +83,7 @@ const messengers = [
 
 <slot />
 <OrderDialog callText={orderCall} />
+<Lightbox />
 
 <footer id="kontakty">
   <div class="in cols">
