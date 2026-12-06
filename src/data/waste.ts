@@ -39,20 +39,23 @@ export const wasteDrafts = {
   gazel: { body: 'фургон-будка', dims: '≈ 3,2 × 2,0 × 1,9 м', tonnes: `до ${N.gazelT} т`, tonnesKg: N.gazelT * 1000, height: 'около 2,9 м', pass: 'есть: ТТК и Садовое кольцо',
     // body, dims, height: market norm shown as fact (user 2026-12-06, batch Q20); pass: all vehicles have one (Q26).
     loading: `от ${rub(P.gazelLoading)} ₽`, floor: `от ${rub(P.floorCarry)} ₽ за этаж`, wait: 'час на погрузку — в цене рейса', // floor, wait confirmed 2026-12-06 (batch Q14, Q21)
-    pay: 'после вывоза, наличными или переводом', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
+    // pay confirmed: all options (client 2026-12-06, answer 1).
+    pay: 'до или после вывоза, наличными или переводом — как удобно', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
     partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
   // Payload confirmed 2026-12-06 (batch Q3) → prices.ts N; dims still a draft (gap bigcont-size).
   container20: { dims: '≈ 6,2 × 2,5 × 1,9 м', tonnes: `до ${N.container20T} т`, tonnesNum: N.container20T, extraDay },
   container27: { dims: '≈ 6,2 × 2,5 × 2,5 м', tonnes: `до ${N.container27T} т`, tonnesNum: N.container27T, extraDay },
-  bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуск в ЦАО',
+  // pass, heavy confirmed 2026-12-06 (client answers 2, 6; heavy = «в любую машину», price of the trip within payload — user).
+  bigcont: { site: 'ровная площадка ≈ 15 × 3,5 м, проезд от 3,5 м, без низких проводов и арок', pass: 'работаем ночью, есть пропуска в ТТК и Садовое кольцо',
     heavy: 'по цене рейса, если не тяжелее допустимого веса' },
-  // Apartment page (brief iz-kvartiry.md §6, §9): carrying out, lift, packing, clutter; market norm until the client answers.
-  flat: { lift: 'защищаем лифт и пол плёнкой, подметаем за собой', pack: 'соберём россыпь в мешки', packPrice: 'от 150 ₽ за мешок',
-    clutter: 'ценное и документы отложим по вашему списку' },
-  // Loaders page (brief s-gruzchikami.md §6, §9): crew, hourly, scope; market norm until the client answers.
-  loaders: { crew: 'бригада из 2 грузчиков, на большие объёмы — 3–4', hour: 'от 600 ₽ в час за грузчика, минимум 2 часа',
+  // Apartment page (brief iz-kvartiry.md §6, §9). lift, pack, packPrice, clutterPrice confirmed 2026-12-06 (client answers 7, 8, 13);
+  // clutter (sorting things with the owner) is still a draft (gap apt-clutter).
+  flat: { lift: 'защищаем лифт и пол, убираем за собой', pack: 'соберём россыпь в мешки', packPrice: `от ${rub(P.loaderHour)} ₽ в час за грузчика`,
+    clutter: 'ценное и документы отложим по вашему списку', clutterPrice: 'по фото и площади квартиры' },
+  // Loaders page (brief s-gruzchikami.md §6, §9). crew, hour confirmed 2026-12-06 (client answers 9, 13); dismantle, office, places still drafts.
+  loaders: { crew: `бригаду собираем под объём, на большой объект — до ${N.loadersMax} грузчиков и больше`, hour: `от ${rub(P.loaderHour)} ₽ в час за грузчика`,
     dismantle: 'разберём шкафы и кровати своим инструментом', office: 'вечером и в выходные, чтобы не мешать работе',
     places: 'офисы, склады, подвалы, чердаки, гаражи' },
   // Furniture / bulky page (brief krupnogabaritnyj.md §4, §6, §9): small order (market 3 000–6 000 ₽ per sofa), appliances;
@@ -73,3 +76,5 @@ export const heavyBagKg = [30, 40] as const;
 // Client 2026-12-03: tyres, paints, mercury lamps and slate are taken under the waste licence (transport + disposal).
 export const licensedWaste = 'Шины, краски, ртутные лампы, шифер — по лицензии на транспортировку и утилизацию отходов';
 export const licenceFact = 'Лицензия на транспортировку и утилизацию отходов';
+// Client 2026-12-06 (answer 0): overload «по договорённости, но особо не возим».
+export const overloadNote = 'Перегруженный контейнер везём только по договорённости и неохотно: лучше пришлите фото мусора заранее — подберём машину по весу.';

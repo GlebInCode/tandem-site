@@ -13,7 +13,7 @@ import OtherServices from '../OtherServices.astro';
 import LeadForm from '../LeadForm.astro';
 import Works from '../Works.astro';
 import Video from '../Video.astro';
-import { licensedWaste } from '../../data/waste';
+import { licensedWaste, overloadNote } from '../../data/waste';
 import Towns from '../Towns.astro';
 import Specs from './Specs.astro';
 import PriceRows from './PriceRows.astro';
@@ -90,7 +90,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
       <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P[id])} ₽</b></li>
-      <li><span>Бетон и кирпич</span><b><Gap id="heavy-waste">{c.heavyCard}</Gap></b></li>
+      <li><span>Бетон и кирпич</span><b>{c.heavyCard}</b></li>
       <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
     </ul>
     <div class="foot"><span>Договор, талоны и акты</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
@@ -107,7 +107,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { k: 'Бетона и кирпича по весу', v: `≈ ${h[0]}–${h[1]}${nb}м³` },
     { k: 'Машина', v: 'мультилифт (крюковой захват)' },
   ]}>
-  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят {dens}&nbsp;т в кубометре: полный контейнер такого мусора тяжелее допустимого. Грузите их не больше {h[1]}&nbsp;м³ или берите <a class="ln" href={u(dumpHref)}>самосвал</a>.
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят {dens}&nbsp;т в кубометре: полный контейнер такого мусора тяжелее допустимого. Грузите их не больше {h[1]}&nbsp;м³ или берите <a class="ln" href={u(dumpHref)}>самосвал</a>. {overloadNote}
 </Specs>
 
 <PriceRows title={`Цена вывоза контейнером ${vol}`}
@@ -115,7 +115,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
   order={order}
   rows={[
     { name: `Рейс: ${name}`, note: 'подача, вывоз, утилизация на полигоне', price },
-    { name: 'Бетон, кирпич, бой', note: c.heavyNote, gap: 'heavy-waste', draft: B.heavy },
+    { name: 'Бетон, кирпич, бой', note: c.heavyNote, price: B.heavy },
     { name: 'Погрузка', note: 'экскаватором или погрузчиком, если грузить мусор некому', price: `от ${rub(P.machineLoading)} ₽` },
     { name: 'Лишние сутки', note: `${N.containerDays} суток у объекта входят в цену`, price: D.extraDay },
     { name: 'Адрес в области', note: 'одна цена по Москве и области', price: 'та же цена' },
@@ -139,7 +139,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     sub={`Тяжёлый мусор упирается в вес раньше, чем заполнит объём. Считаем по весу, а не по кубам.`}
     items={[
       { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
-      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: 'Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку.', gap: 'heavy-waste', draft: B.heavy },
+      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
       { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Полный кузов боя бетона или кирпича дешевле вывезти самосвалом ${S.dump20} или ${S.dump30}${nb}м³ с погрузкой экскаватором.` },
     ]}>
     <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={u(dumpHref)}>вывоз мусора самосвалом</a>. Грунт в контейнер не берём: <a class="ln" href={u('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
@@ -173,7 +173,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { t: 'Безнал для юрлиц', p: 'Договор, закрывающие документы, цены с НДС.' },
     { t: 'Для строек', p: 'Замена контейнера по графику, для регулярного вывоза — скидка.' },
   ]}>
-  <p class="sub" style="margin-top:20px">Стройкам в Москве: <Gap id="waste-ossig">учёт вывоза в АИС ОССиГ</Gap>.</p>
+  <p class="sub" style="margin-top:20px">Стройкам в Москве оформляем вывоз через АИС ОССиГ — для отчёта компании.</p>
 </InfoTiles>
 
 <Examples title="Сколько стоит вывоз: примеры"

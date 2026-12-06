@@ -28,9 +28,9 @@ const ways = [
   { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, price: `от ${rub(P.container8)} ₽`, text: 'Ставим у объекта, вы заполняете в своём темпе, забираем полный.' },
   { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, price: `от ${rub(P.container20)} ₽`, text: 'Для строек, демонтажа и тяжёлого мусора: бетон, кирпич.' },
   { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, price: `от ${rub(P.container27)} ₽`, text: 'Для объёмного лёгкого мусора: дерево, мебель, расчистка участка.' },
-  // Meeting 2026-12-03: flat / loaders prices still to come (M40); furniture от 8 000 ₽ + dismantling by area (M39); floors (M41); snow (M42).
-  { name: 'Из квартиры', href: wasteHref.flat, gap: 'waste-loaders', text: 'Мусор после ремонта и хлам с любого этажа: вынесем, погрузим, вывезем.' },
-  { name: 'С грузчиками', href: wasteHref.loaders, gap: 'waste-loaders', text: 'Бригада для офиса, подвала, гаража или стройки: вынос и погрузка.' },
+  // Meeting 2026-12-03: furniture + dismantling by area (M39); floors (M41); snow (M42). Loader per hour: client 2026-12-06.
+  { name: 'Из квартиры', href: wasteHref.flat, price: `от ${rub(P.gazel)} ₽`, text: 'Мусор после ремонта и хлам с любого этажа: вынесем, погрузим, вывезем.' },
+  { name: 'С грузчиками', href: wasteHref.loaders, price: `от ${rub(P.loaderHour)} ₽ в час`, text: 'Бригада для офиса, подвала, гаража или стройки: вынос и погрузка.' },
   { name: 'Старая мебель и КГМ', href: wasteHref.furniture, price: `от ${rub(P.furniture)} ₽`, text: 'Шкафы, диваны, техника, офисная мебель. Демонтаж мебели считаем отдельно, по площади.' },
   { name: 'Демонтаж полов с вывозом', href: '#zayavka', order: 'Демонтаж полов с вывозом и утилизацией', price: `от ${rub(P.floorDemolition)} ₽ за м²`, text: 'Снимем покрытие и стяжку, вывезем и утилизируем мусор.' },
   { name: 'Из подземного паркинга', href: `${V}iz-parkinga/`, price: `+${rub(P.parking)} ₽ к рейсу`, text: `Подбираем машину под низкий въезд, высотой ${N.lowParkingH} м.` },

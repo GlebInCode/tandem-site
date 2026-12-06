@@ -23,7 +23,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u } from '../../../data/site';
 import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
-import { licensedWaste, wasteDrafts, bagsPerM3 } from '../../../data/waste';
+import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -49,7 +49,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: `Сколько тонн мусора входит в контейнер ${S.container8}\u00a0м³?`, a: `Бетон, кирпич и плитка весят 1,6–2 т в кубометре, поэтому такого мусора кладите не больше половины бункера. Грузоподъёмность бункера — ${D.tonnes}.` },
+  { q: `Сколько тонн мусора входит в контейнер ${S.container8}\u00a0м³?`, a: `Бетон, кирпич и плитка весят 1,6–2 т в кубометре, поэтому такого мусора кладите не больше половины бункера. Грузоподъёмность бункера — ${D.tonnes}. ${overloadNote}` },
   { q: `Какие размеры у контейнера ${S.container8}\u00a0м³?`, a: 'Длина по верху, ширина и высота борта:', gap: 'container-size', draft: `${D.dims}. Чертёж — в разделе «Размеры и вес».` },
   { q: 'Сколько дней может стоять контейнер и сколько стоит лишний день?', a: `От одного до двух суток у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
   { q: 'Нужно ли разрешение, чтобы поставить контейнер во дворе или на улице?', a: 'Нет, разрешение не нужно. Во дворе многоквартирного дома место лучше согласовать с управляющей компанией, чтобы бункер не мешал проезду.' },
@@ -105,7 +105,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { k: 'Грузоподъёмность', v: D.tonnes },
     { k: 'Мешков по 50–60 л', v: `≈ ${bags[0]}–${bags[1]}` },
   ]}>
-  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={u(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. {overloadNote}
 </Specs>
 
 <PriceRows title={`Цена вывоза контейнером ${S.container8}\u00a0м³`}
