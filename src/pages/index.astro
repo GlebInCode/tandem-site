@@ -91,6 +91,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
           <li>Самосвалы {S.dump20} и {S.dump30} м³</li>
           <li>Вывоз <a class="ln" href={link(wasteHref.flat)}>из квартиры</a>, <a class="ln" href={link(wasteHref.loaders)}>с грузчиками</a> и <a class="ln" href={link(wasteHref.furniture)}>старой мебели</a></li>
           <li><a class="ln" href={link('/vyvoz-grunta/')}>Вывоз грунта</a> — от {rub(P.soil)} ₽ за м³</li>
+          <li><a class="ln" href={link('/razrabotka-kotlovana/')}>Разработка котлована</a> с вывозом грунта</li>
           <li><a class="ln" href={link('/vyvoz-snega/')}>Вывоз снега</a></li>
         </ul>
         <div class="dir-go"><a class="btn soft" href={link(V)}>Подробнее</a><button class="btn p" type="button" data-order="Вывоз мусора" data-price={`от ${rub(minWaste)} ₽ за рейс`}>Заказать</button></div>

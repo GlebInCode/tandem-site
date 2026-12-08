@@ -3,7 +3,7 @@
 // waste-type components (components/waste/). Soil is priced per m³ and loaded by excavator into dump trucks.
 // Queries: вывоз грунта 2 254, вывоз земли 283, утилизация грунта 577, вывоз грунта цена / м3 ≈ 600, с участка 113,
 // самосвалом 112, с погрузкой 98, котлован вывоз грунта 93, вывоз глины ≈ 110, тринити / талоны / ОССиГ ≈ 300.
-// Pit digging («разработка котлована») gets its own page only if the client digs (confirmed 2026-12-06, batch Q31); this page works either way.
+// Pit digging has its own page /razrabotka-kotlovana/ (D-120 / D-121); this page links to it from «Откуда вывозим» and «Другие услуги».
 // Facts from data/soil.ts; price by soil type not given (declined for now, D-107) → «по фото». Prices and sizes only from prices.ts (D-46).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -18,7 +18,8 @@ import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Accepts from '../../components/waste/Accepts.astro';
 import Examples from '../../components/waste/Examples.astro';
-import { u, link } from '../../data/site';
+import { u, link, live } from '../../data/site';
+import { KT } from '../../data/kotlovan';
 import { P, S, N, rub, ot } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, soilExample, soilTrucks, range, looseK } from '../../data/soil';
 import { soilTowns } from '../../data/towns';
@@ -126,7 +127,9 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     { k: 'Фундамент и подвал', t: 'Из котлована', p: `Вывозим грунт из котлована под фундамент, подвал или бассейн, грузим своим экскаватором. ${D.pits}` },
     { k: 'Компаниям', t: 'Со стройплощадки', p: 'Самосвалы по графику, вывоз строительного грунта с объекта, талоны и акты для отчёта.' },
     { k: 'Город', t: 'Благоустройство и снос', p: 'Старый грунт с корнями, асфальтом и бетоном после демонтажа, замены газона и дорожек.' },
-  ]} />
+  ]}>
+  {live(KT) && <p class="sub" style="margin-top:20px">Котлован выкопаем сами и сразу вывезем грунт: <a class="ln" href={link(KT)}>разработка котлована</a> — цена, расчёт объёма, откосы и сроки.</p>}
+</InfoTiles>
 
 <Accepts title="Какой грунт вывозим" yesTitle="Вывозим" noTitle="Отдельно"
   sub="Вывозим грунт любого типа. Цена зависит от того, насколько он тяжёлый и что в нём есть."
@@ -210,6 +213,7 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
 <Towns title="Вывоз грунта по Московской области" towns={soilTowns} />
 
 <OtherServices items={[
+  { name: 'Разработка котлована', href: KT, text: 'Выкопаем котлован под фундамент, подвал, бассейн или септик и сразу вывезем грунт.' },
   { name: 'Вывоз мусора самосвалом', href: dumpHub, text: `Самосвалы ${S.dump20} и ${S.dump30} м³ с погрузкой — от ${rub(P.dump20)} ₽ за рейс.` },
   { name: 'Утилизация опасных отходов', href: haz, text: 'Загрязнённый грунт, нефтешламы, отходы 3–5 класса.' },
   { name: 'Вывоз строительного мусора', href: hub, text: `Газель, контейнеры ${S.container8}–${S.container27} м³ и самосвалы.` },
