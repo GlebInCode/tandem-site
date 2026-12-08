@@ -1,0 +1,204 @@
+---
+// Quarry sand, type page (client item M4, D-116 / D-117). Brief: docs/pages/briefs/pesok-karernyj-mytyj.md.
+// Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
+// сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
+// and truck loads are drafts (data/pesok.ts) inside gaps snd-specs, lm-truck.
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import Steps, { type Step } from '../../../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../../../components/Faq.astro';
+import Reviews from '../../../../components/Reviews.astro';
+import OtherServices from '../../../../components/OtherServices.astro';
+import LeadForm from '../../../../components/LeadForm.astro';
+import InfoTiles from '../../../../components/waste/InfoTiles.astro';
+import Specs from '../../../../components/waste/Specs.astro';
+import Calc from '../../../../components/materials/Calc.astro';
+import Gap from '../../../../components/Gap.astro';
+import { link } from '../../../../data/site';
+import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
+import { deliveryTowns } from '../../../../data/towns';
+import { faqSchema } from '../../../../data/schema';
+import { perM3, fmt1 } from '../../../../data/shcheben';
+import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, sandTrips, cube20T } from '../../../../data/pesok';
+
+const nb = ' ';
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Песок', href: PS }, { name: 'Карьерный', href: KR }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const sand = sandTypes.find(s => s.id === 'snd_quarry')!;
+const p = sandPrice('snd_quarry');
+const pw = sandPrice('snd_washed');
+const m3 = perM3(p, sandDensity);
+const name = 'Песок карьерный';
+
+const cube20 = { t: cube20T };
+const trips = sandTrips().map(x => ({ ...x, sum: x.t * p }));
+
+// Uses with layer thickness (brief §4.5).
+const uses: [string, string][] = [
+  ['Подушка под фундамент', 'Слой 20–30 см слоями по 10 см с трамбовкой и проливкой водой. Под ленту, плиту и отмостку.'],
+  ['Обратная засыпка', 'Траншеи под трубы и кабели, пазухи фундамента, котлованы после стройки.'],
+  ['Подъём и выравнивание участка', 'Засыпка низин и ям, подъём уровня. Сверху — 10–20 см плодородного грунта.'],
+  ['Основание под плитку и дорожки', 'Слой 5–10 см по уплотнённому щебню, под тротуарную плитку и брусчатку.'],
+  ['Дороги и площадки', 'Песчаный слой под щебень на подъездах, парковках и временных дорогах.'],
+  ['Засыпка коммуникаций', 'Песок вокруг труб водопровода и канализации: не повреждает трубы.'],
+];
+// Examples for «сколько нужно» (brief §4.7): computed from the density draft.
+const ex = [
+  { what: 'Подушка под дом 10 × 10 м, слой 30 см', m3: 10 * 10 * 0.3 },
+  { what: 'Засыпка траншеи 20 м × 0,6 м, глубина 1 м', m3: 20 * 0.6 * 1 },
+].map(e => ({ ...e, t: Math.round(e.m3 * sandDensity) }));
+
+const steps: Step[] = [
+  ['Заявка', 'Сколько тонн или размеры площадки, адрес. Круглосуточно'],
+  ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
+  ['Доставка', 'Самосвалом в согласованное время, день в день'],
+  ['Документы', 'Паспорт качества на песок, накладная с весом'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько тонн в кубе карьерного песка?', a: `Примерно ${sandDRange}${nb}т в 1 м³ насыпью; влажный песок тяжелее. В 1 тонне — около ${fmt1(1 / sandDensity)}${nb}м³. Точный вес партии — в накладной.` },
+  { q: 'Сколько карьерного песка в КамАЗе?', a: `Самосвал с кузовом 20 м³ везёт около ${cube20.t}${nb}т — это от ${rub(cube20.t * p)} ₽ за песок. ${deliveryNote}.` },
+  { q: 'Подходит ли карьерный песок для бетона?', a: 'Для бетона и раствора — нет: глина и пыль ослабляют бетон, стяжка трескается. Для бетона берите мытый песок. Карьерный — для подсыпки, засыпки и подушки.' },
+  { q: 'Карьерный и строительный песок — одно и то же?', a: 'Да, строительным называют любой песок для стройки по ГОСТ 8736. Карьерный без промывки ещё называют рядовым или овражным.' },
+  { q: 'Какой песок взять под фундамент?', a: 'Для подушки под фундамент — карьерный, слоем 20–30 см с трамбовкой. Для бетона самого фундамента — мытый.' },
+  { q: 'Какой класс у карьерного песка?', gap: 'snd-specs', draft: 'Обычно II класс по ГОСТ 8736, мелкий или средний. Класс и модуль крупности партии — в паспорте качества.' },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, самовывоза нет.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name,
+    description: 'Карьерный (строительный) песок навалом для подсыпки, засыпки и подушки под фундамент с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'Offer', price: p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: p, priceCurrency: 'RUB', unitText: 'т' } } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`Песок карьерный с доставкой — цена от ${rub(p)} ₽/т, за куб и машину | ТАНДЕМ`}
+  description={`Карьерный (строительный) песок навалом для подсыпки, засыпки и подушки под фундамент. Цена за тонну и м³, сколько песка в самосвале, доставка от ${N.matMinT} т по Москве и МО.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Песок карьерный"
+  lead="Самый недорогой песок для подсыпки, обратной засыпки, подушки под фундамент и подъёма участка. Привозим самосвалами напрямую с карьеров и считаем, сколько тонн нужно."
+  facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Цены с НДС', 'Доставка день в день']}
+  cta="Рассчитать машину">
+  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+  <div class="pc" slot="side">
+    <h2>Цена</h2>
+    <span class="date">Прайс от {pricesDate}, с НДС</span>
+    <ul class="cats">
+      <li class="ord"><a href="#ceny"><span class="nm">За тонну</span><b class="n" set:html={ot(t(p))} /></a><button class="row-go" type="button" data-order={name} data-price={`${t(p)} + доставка`} aria-label={`Заказать: ${name}, ${t(p)}`}>Заказать</button></li>
+      <li class="ord"><a href="#ceny"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽</b></a><button class="row-go" type="button" data-order={name} data-price={`${t(p)} + доставка`} aria-label={`Заказать: ${name}`}>Заказать</button></li>
+      <li class="ord"><a href="#ceny"><span class="nm">Машина 20 м³</span><b class="n" set:html={ot(`от ${rub(cube20.t * p)} ₽`)} /></a><button class="row-go" type="button" data-order={`${name}, машина 20 м³`} data-price={`от ${rub(cube20.t * p)} ₽ + доставка`} aria-label={`Заказать: ${name}, машина 20 м³`}>Заказать</button></li>
+    </ul>
+    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#ceny">Все машины →</a></div>
+  </div>
+</PageHero>
+
+<section class="s" id="ceny"><div class="in">
+  <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
+  <p class="sub">Продаём на вес, за тонну, навалом: <b set:html={ot(t(p))} />, за куб — ≈ {rub(m3)} ₽ (≈ {sandDRange}{nb}т в 1 м³). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
+  <div class="card tbl m3">
+    <div class="th"><span>Машина</span><span>Песка</span><span>Материал</span><span></span></div>
+    {trips.map(x => (
+      <div class="tr ord">
+        <span class="name">{x.name}</span>
+        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.pre}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">от {rub(x.sum)} ₽</span>
+        <button class="row-go" type="button" data-order={`${name}, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
+      </div>
+    ))}
+    <div class="foot"><span>Цены с НДС, без доставки. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="chto-eto"><div class="in">
+  <h2><span class="or">Что такое</span> карьерный песок</h2>
+  <p class="sub">Карьерный песок добывают открытым способом в песчаных карьерах и продают без промывки. В нём остаются глина и пыль, поэтому он жёлтый или рыжеватый и хорошо уплотняется. Его ещё называют строительным, рядовым или овражным. Карьерный песок дешевле мытого на {rub(pw - p)} ₽ за тонну.</p>
+</div></section>
+
+<section class="s" id="harakteristiki"><div class="in">
+  <h2><span class="or">Характеристики</span> карьерного песка</h2>
+  <p class="sub">Природный песок по ГОСТ 8736-2025. Значения ниже — типичные для карьерного песка; для вашей партии — по паспорту качества.</p>
+  <div class="card tbl kv">
+    {quarrySpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="snd-specs">{v}</Gap>}</span></div>)}
+    <div class="foot"><span>Что значат класс и модуль крупности — на странице <a class="ln" href={`${link(PS) ?? PS}#gost`}>песок по ГОСТ 8736</a>.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="dlya-chego"><div class="in">
+  <h2><span class="or">Для чего</span> нужен карьерный песок</h2>
+  <p class="sub">Карьерный песок берут там, где песок держит нагрузку или заполняет объём, а не работает в растворе.</p>
+  <div class="grid" style="--c:3">
+    {uses.map(([h, d]) => <div class="card tile"><b>{h}</b><p>{d}</p></div>)}
+  </div>
+</div></section>
+
+<section class="s" id="kogda-mytyj"><div class="in">
+  <h2><span class="or">Когда</span> нужен мытый песок</h2>
+  <p class="sub">Глина и пыль в карьерном песке ослабляют цемент. Для этих работ берите <a class="ln" href={link(MY) ?? MY}>мытый песок</a> — {t(pw)}:</p>
+  <div class="card tile"><ul class="list">
+    <li>бетон для фундамента, отмостки, дорожек;</li>
+    <li>цементная и полусухая стяжка пола;</li>
+    <li>кладочный и штукатурный раствор;</li>
+    <li>дренаж и фильтрующий слой;</li>
+    <li>детские песочницы.</li>
+  </ul></div>
+</div></section>
+
+<Calc title="Сколько песка нужно" items={[{ label: name, price: p, density: sandDensity }]} selected={0}
+  sub="Введите размеры и толщину слоя — посчитаем объём, примерный вес и цену песка."
+  note={`Примеры: ${ex.map(e => `${e.what.toLowerCase()} = ${e.m3} м³ ≈ ${e.t} т`).join('; ')}. Вес — по примерной плотности ${sandDRange} т/м³. После трамбовки песок садится на 10–15 %. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<Specs title="Доставка карьерного песка"
+  sub="Привозим песок своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
+  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
+  rows={[
+    { k: 'Самосвалы', v: `${N.matTripMin}–${N.matTripMax} т за рейс` },
+    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
+    { k: 'Москва и центр', v: 'есть пропуск' },
+    { k: 'Срок', v: 'день в день' },
+    { k: 'Самовывоз', v: 'нет' },
+  ]}>
+  <b>Подушку и подсыпку</b> под дорогу делают из песка и щебня — <a class="ln" href={link(`${M}shcheben/`) ?? `${M}shcheben/`}>щебень</a> привезём в тот же день. {deliveryNote}.
+</Specs>
+
+<InfoTiles id="dokumenty" title="Документы и оплата" cols={3}
+  items={[
+    { t: 'Паспорт качества', p: 'На песок по ГОСТ 8736: класс, модуль крупности, пыль и глина, радиоактивность.' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+    { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
+  ]} />
+
+<Steps title="заказать песок" steps={steps} />
+
+<section class="s"><div class="in">
+  <div class="card geo">
+    <h2><span class="or">География</span> доставки</h2>
+    <p class="sub">Доставляем карьерный песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
+    <ul class="towns">{deliveryTowns.map(n => <li>{n}</li>)}</ul>
+    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
+  </div>
+</div></section>
+
+<Reviews service="Нерудные материалы" />
+
+<Faq items={faq} />
+
+<OtherServices title="материалы и услуги" items={[
+  { name: 'Мытый песок', href: MY, text: `Для бетона, стяжки и раствора — от ${rub(pw)} ₽/т.` },
+  { name: 'Все виды песка', href: PS, text: `Карьерный и мытый, цена машины, ГОСТ — от ${rub(groupMin('pesok'))} ₽/т.` },
+  { name: 'ПГС', href: `${M}pgs/`, text: `Песчано-гравийная смесь для засыпки и подсыпки — от ${rub(groupMin('pgs'))} ₽/т.` },
+  { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и укладки плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+  { name: 'Щебень', href: `${M}shcheben/`, text: 'Гранитный, гравийный, известняковый — для подушки и дорог.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
+]} />
+
+<LeadForm service="Нерудные материалы" comment="Песок карьерный: сколько тонн или размеры площадки, адрес" title="карьерный песок с доставкой"
+  text="Оставьте телефон и адрес — перезвоним, посчитаем объём и назовём цену машины с доставкой." />
+</main>
+</Base>

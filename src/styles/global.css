@@ -602,6 +602,11 @@ a:not([href]) .arr,a.more:not([href]){display:none}
   .tbl.rk .th,.tbl.rk .tr{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:8px}
   .tbl.m3 .th,.tbl.m3 .tr{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
 }
+/* Sand pages (D-117): 2-column comparison, ГОСТ tables with 3 columns */
+.tbl.rk.two .th,.tbl.rk.two .tr{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))}
+.tbl.g3 .th,.tbl.g3 .tr{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+.tbl.g3 .pr{text-align:left;font-size:15px;font-weight:500}
+@media (max-width:700px){.tbl.rk.two .th,.tbl.rk.two .tr{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));gap:8px}.tbl.g3 .th,.tbl.g3 .tr{gap:8px}.tbl.g3 .pr{font-size:14px}}
 .tile.vt .pl-ph{display:block;width:100%;aspect-ratio:4/3;margin-bottom:14px}
 .tbl.rk .pr.cur{font-weight:600}
 @media (max-width:700px){
