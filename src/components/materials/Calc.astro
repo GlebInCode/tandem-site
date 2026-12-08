@@ -3,13 +3,15 @@
 // tonnes by bulk density (market reference, marked «≈») → number of trips (largest trip N.matTripMax) → material cost at the
 // «от» price. Delivery is not included (prices.ts deliveryNote). Items come from the page, prices from prices.ts only.
 import { N, rub } from '../../data/prices';
-export type CalcItem = { label: string; price: number; density: number };
+// k = compaction factor (asphalt crumb, D-119): volume after rolling × k = loose volume to bring; weight from the loose volume.
+export type CalcItem = { label: string; price: number; density: number; k?: number };
 interface Props { title: string; sub?: string; items: CalcItem[]; selected?: number; note: string }
 const { title, sub, items, selected = 0, note } = Astro.props;
 const [first, ...rest] = title.split(' ');
 const ex = { l: 10, w: 10, cm: 20 };
 const it = items[selected];
-const m3 = ex.l * ex.w * ex.cm / 100, t = m3 * it.density;
+const hasK = items.some(x => x.k);
+const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.density;
 ---
 <section class="s" id="kalkulyator"><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
@@ -27,7 +29,8 @@ const m3 = ex.l * ex.w * ex.cm / 100, t = m3 * it.density;
       <p class="note">{note}</p>
     </div>
     <ol aria-live="polite">
-      <li><span>Объём</span><b class="n" data-o="m3">{m3} м³</b></li>
+      <li><span>{hasK ? 'Объём после укатки' : 'Объём'}</span><b class="n" data-o="m3">{m3} м³</b></li>
+      {hasK && <li><span>Завезти насыпью, примерно</span><b class="n" data-o="loose">≈ {Math.round(loose * 10) / 10} м³</b></li>}
       <li><span>Вес, примерно</span><b class="n" data-o="t">≈ {Math.round(t)} т</b></li>
       <li><span>Рейсов самосвала до {N.matTripMax} т</span><b class="n" data-o="trips">{Math.ceil(t / N.matTripMax)}</b></li>
       <li><span>Материал без доставки</span><b class="n" data-o="cost">≈ {rub(Math.round(t * it.price / 100) * 100)} ₽</b></li>
@@ -49,14 +52,16 @@ const m3 = ex.l * ex.w * ex.cm / 100, t = m3 * it.density;
   const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
   document.querySelectorAll<HTMLElement>('.scalc').forEach(box => {
-    const items = JSON.parse(box.dataset.items!) as { price: number; density: number }[];
+    const items = JSON.parse(box.dataset.items!) as { price: number; density: number; k?: number }[];
     const trip = Number(box.dataset.trip), min = Number(box.dataset.min);
     const val = (n: string) => Math.max(0, parseFloat((box.querySelector<HTMLInputElement>(`[name=${n}]`)!.value || '0').replace(',', '.')) || 0);
     const out = (k: string) => box.querySelector<HTMLElement>(`[data-o=${k}]`)!;
     const run = () => {
       const it = items[Number(box.querySelector<HTMLSelectElement>('[name=item]')!.value)];
-      const m3 = val('l') * val('w') * val('cm') / 100, t = m3 * it.density;
+      const m3 = val('l') * val('w') * val('cm') / 100, loose = m3 * (it.k ?? 1), t = loose * it.density;
       out('m3').textContent = `${dec(m3)} м³`;
+      const lo = box.querySelector<HTMLElement>('[data-o=loose]');
+      if (lo) lo.textContent = `≈ ${dec(loose)} м³`;
       out('t').textContent = `≈ ${dec(t)} т`;
       out('trips').textContent = t > 0 ? String(Math.ceil(t / trip)) : '—';
       out('cost').textContent = `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;

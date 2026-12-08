@@ -1,0 +1,51 @@
+// Data for the asphalt crumb page /nerudnye-materialy/asfaltnaya-kroshka/ (brief docs/pages/briefs/asfaltnaya-kroshka.md;
+// D-118 / D-119). Price only from prices.ts (D-46): catalog row asph (per tonne in the client price list; unit is gap asph-unit).
+// Density, compaction factor, specs and layer norms are market drafts (competitor teardown
+// research/materials-2026-12/asfaltnaya-kroshka/competitor-pages-2026-12-08.md) shown inside <Gap> marks until the client answers
+// (gaps asph-specs, asph-type, lm-truck). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+import { priceOf, trucksT } from './shcheben';
+
+export const KR = '/nerudnye-materialy/asfaltnaya-kroshka/';
+export const crumbPrice = () => priceOf('asph');
+
+// Bulk density draft (т/м³), loose: market 1,3–1,5 (gmr 1,3; ecomostorf ≈ 1,4; эко-щебень 1,3). Compaction factor draft:
+// эко-щебень 1,5, ecomostorf «0,15 м³ на 1 м²» at 10 см = 1,5; laying contractors 1,25–1,3 → 1,3 (middle of the honest range).
+export const crumbDensity = 1.4;
+export const crumbDRange = '1,3–1,5';
+export const crumbK = 1.3;
+export const crumbKRange = '1,25–1,5';
+
+// «Typical» values (drafts, gap asph-specs).
+export const crumbSpecs: [string, string][] = [
+  ['Что это', 'срезка старого асфальтобетона дорожной фрезой или дроблёный асфальт'],
+  ['Фракция', 'обычно 0–20 или 0–40 мм'],
+  ['Битум в составе', '3–7 %'],
+  ['Насыпная плотность', `${crumbDRange} т/м³`],
+  ['Коэффициент уплотнения', crumbKRange],
+  ['Стандарт', 'ГОСТ Р 55052-2012 — гранулят старого асфальтобетона'],
+];
+
+// Uses (brief §7.4) with the usual compacted layer.
+export const crumbUses: [string, string][] = [
+  ['Дорога в СНТ и к даче', 'Слой 10–15 см по щебёночному основанию. Держит легковые машины и сезонную технику.'],
+  ['Парковка и площадка у дома', 'Слой 10–15 см, пролить эмульсией. После укатки почти не пылит.'],
+  ['Подъезд к складу, временная дорога', 'Два слоя по 8–10 см для грузовиков на стройке и у ангара.'],
+  ['Отсыпка обочин и ремонт ям', 'Засыпка ям и колеи на грунтовке, обочины у асфальта.'],
+  ['Основание под асфальт', 'Слой под будущий асфальт на подъездах и площадках.'],
+];
+
+// Layer table for «Как уложить» (market norms, asfaltsneg / эко-щебень; [hyp] until asph-laying).
+export const crumbLayers: [string, string, string][] = [
+  ['Садовая дорожка', '5–7 см', 'песок 10 см'],
+  ['Подъезд и парковка для легковых', '10–15 см', 'щебень 20-40, 15 см'],
+  ['Дорога для грузовиков', '2 слоя по 8–10 см', 'щебень 20-40, 20–30 см'],
+];
+
+// Worked examples for «сколько нужно» (brief §7.5): compacted volume × k = loose volume → tonnes by density.
+export const crumbExamples = [
+  { what: 'Дорога на даче 3 × 50 м, слой 10 см', m3: 3 * 50 * 0.1 },
+  { what: 'Парковка 10 × 12 м, слой 15 см', m3: 10 * 12 * 0.15 },
+].map(e => { const loose = Math.round(e.m3 * crumbK * 10) / 10; return { ...e, loose, t: Math.round(loose * crumbDensity) }; });
+
+// Trucks for «цена машины»: tonnes from trucksT (gap lm-truck), m³ from the density draft.
+export const crumbTrips = () => trucksT.map(x => ({ ...x, m3: Math.round(x.t / crumbDensity) }));
