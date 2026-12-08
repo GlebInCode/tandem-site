@@ -6,6 +6,7 @@ import { catalog, N } from './prices';
 
 export const SH = '/nerudnye-materialy/shcheben/';
 export const LM = `${SH}izvestnyakovyj/`;
+export const GV = `${SH}gravijnyj/`;
 
 export const priceOf = (id: string) => catalog.flatMap(g => g.rows).find(r => r.id === id)!.price!;
 
@@ -14,7 +15,7 @@ export type Rock = { id: 'shchebenGranite' | 'shchebenGravel' | 'shchebenLimesto
 export const rocks: Rock[] = [
   { id: 'shchebenGranite', short: 'Гранит', name: 'Гранитный', href: `${SH}granitnyj/`, density: 1.4, dRange: '1,35–1,45', strength: 'М1200–М1400', frost: 'F300–F400',
     use: 'Самый прочный. Бетон для фундаментов и перекрытий, дороги под грузовики' },
-  { id: 'shchebenGravel', short: 'Гравий', name: 'Гравийный', href: `${SH}gravijnyj/`, density: 1.4, dRange: '1,35–1,45', strength: 'М800–М1000', frost: 'F150–F300',
+  { id: 'shchebenGravel', short: 'Гравий', name: 'Гравийный', href: `${SH}gravijnyj/`, density: 1.4, dRange: '1,35–1,45', strength: 'М800–М1000', frost: 'F150–F200',
     use: 'Дешевле гранитного. Бетон для частного дома, подсыпка, дренаж' },
   { id: 'shchebenLimestone', short: 'Известняк', name: 'Известняковый', href: LM, density: 1.3, dRange: '1,25–1,35', strength: 'М400–М800', frost: 'F50–F150',
     use: 'Самый недорогой. Отсыпка дорог, площадок и парковок, засыпка ям' },
@@ -58,6 +59,30 @@ export const lmSpecs: [string, string][] = [
   ['Лещадность', 'до 15–25 %, группа II–III'],
   ['Морозостойкость', 'F50–F150'],
   ['Насыпная плотность', '1,25–1,35 т/м³'],
+  ['Класс радиоактивности', '1, без ограничений'],
+];
+
+// Gravel fractions (D-114, brief shcheben-gravij.md): client sells three; 5-20 and 20-40 have own sub-pages, 40-70 is an anchor.
+// Other fractions asked in gap gv-fractions.
+export const gvFractions = [
+  { id: 'gv5_20', frac: '5-20', label: '5–20 мм', anchor: '5-20', page: true,
+    use: 'Бетон для фундамента частного дома, стяжки и отмостки, дорожки',
+    uses: ['бетон М200–М300: фундамент дома, стяжка, отмостка', 'дорожки и верхний слой площадок', 'расклинцовка слоя 20–40', 'дренаж вокруг трубы'] },
+  { id: 'gv20_40', frac: '20-40', label: '20–40 мм', anchor: '20-40', page: true,
+    use: 'Основание дорог и площадок, подушка под фундамент, дренаж',
+    uses: ['основной слой дороги и площадки', 'подушка под фундамент и плиту', 'дренажные траншеи и колодцы', 'бетон для массивных конструкций'] },
+  { id: 'gv40_70', frac: '40-70', label: '40–70 мм', anchor: '40-70', page: false,
+    use: 'Нижний слой дорог, засыпка ям, дренаж, габионы',
+    uses: ['нижний несущий слой дороги', 'засыпка ям и сырых мест', 'дренаж и ливнёвки', 'габионы и откосы'] },
+] as const;
+
+// Gravel passport values: market ranges (draft) until the client sends the passport (gap gv-specs); «мытый» — gap gv-washed.
+export const gvSpecs: [string, string][] = [
+  ['Стандарт', 'ГОСТ 8267-93'],
+  ['Марка по дробимости', 'М800–М1000'],
+  ['Лещадность', 'до 15–25 %, группа II–III'],
+  ['Морозостойкость', 'F150–F200'],
+  ['Насыпная плотность', '1,35–1,45 т/м³'],
   ['Класс радиоактивности', '1, без ограничений'],
 ];
 

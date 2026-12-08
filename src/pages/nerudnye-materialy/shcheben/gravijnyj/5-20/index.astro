@@ -1,0 +1,173 @@
+---
+// Gravel crushed stone 5-20, fraction sub-page (D-114). Brief: docs/pages/briefs/shcheben-gravij.md §6–7.
+// Queries (Москва и область, Nov 2026): щебень гравийный 5 20 327 + «гравий 5 20» 366 (of it «сколько / самосвалом / тонна» ≈ 500),
+// фракция 5 20 72, купить 51, вес 21 + 11 + 8; «для бетона» 17 + «бетон на гравийном щебне» 33. All Yandex top-10 = 5-20 pages.
+// Price gv5_20 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gaps gv-specs, gv-washed, lm-truck).
+// Concrete proportions = common reference table for cement М500 by weight [hyp], marked «примерные» on the page.
+import Base from '../../../../../layouts/Base.astro';
+import PageHero from '../../../../../components/PageHero.astro';
+import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
+import Reviews from '../../../../../components/Reviews.astro';
+import OtherServices from '../../../../../components/OtherServices.astro';
+import LeadForm from '../../../../../components/LeadForm.astro';
+import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
+import Calc from '../../../../../components/materials/Calc.astro';
+import Gap from '../../../../../components/Gap.astro';
+import { link } from '../../../../../data/site';
+import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { faqSchema } from '../../../../../data/schema';
+import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../../data/shcheben';
+
+const nb = ' ';
+const M = '/nerudnye-materialy/';
+const href = `${GV}5-20/`;
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Щебень', href: SH },
+  { name: 'Гравийный', href: GV }, { name: '5–20 мм', href }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const grav = rock('shchebenGravel');
+const p = priceOf('gv5_20'), m3 = perM3(p, grav.density);
+const price = t(p);
+const order = { title: 'Щебень гравийный 5–20 мм', price: `${price} + доставка` };
+const trips = [{ name: 'Минимальный заказ', t: N.matMinT, draft: false }, ...trucksT]
+  .map(x => ({ ...x, m3: Math.round(x.t / grav.density), sum: x.t * p }));
+const others = gvFractions.filter(x => x.id !== 'gv5_20').map(x => ({ ...x, p: priceOf(x.id), href: x.page ? link(`${GV}${x.anchor}/`) : link(`${GV}#${x.anchor}`) }));
+
+// Concrete on gravel 5–20 (cement М500, by weight): reference proportions, ≈ 1,2 t of crushed stone per 1 m³ of concrete.
+const perConcreteT = 1.2;
+const concrete: [string, string, string, string][] = [
+  ['М200', '1 : 2,8 : 4,8', `≈ ${fmt1(perConcreteT)} т`, 'дорожки, отмостка, подготовка под фундамент'],
+  ['М250', '1 : 2,1 : 3,9', `≈ ${fmt1(perConcreteT)} т`, 'ленточный фундамент частного дома, стяжка'],
+  ['М300', '1 : 1,9 : 3,7', `≈ ${fmt1(perConcreteT)} т`, 'фундаментная плита, площадки под машины'],
+];
+const ex = { m3c: 10 }; // example: 10 m³ of concrete
+const exT = ex.m3c * perConcreteT;
+
+const faq: FaqItem[] = [
+  { q: 'Сколько весит куб гравийного щебня 5–20?', a: `Примерно ${grav.dRange}${nb}т. Точный вес партии — в паспорте качества и накладной.` },
+  { q: 'Для бетона какой марки подходит гравий 5–20?', a: 'Для бетона М200–М300: фундамент частного дома, стяжка, отмостка, дорожки, площадки. Для бетона М350 и выше берут гранитный щебень.' },
+  { q: 'Сколько щебня нужно на 1 куб бетона?', a: `Около ${fmt1(perConcreteT)}${nb}т щебня 5–20 на 1 м³ бетона. На фундамент ${ex.m3c} м³ — примерно ${fmt1(exT)}${nb}т, это одна машина: минимальный заказ ${N.matMinT}${nb}т.` },
+  { q: 'Щебень мытый?', gap: 'gv-washed', draft: 'Уточняйте при заказе — подскажем по текущей партии.' },
+  { q: 'Сколько тонн гравия 5–20 в самосвале?', a: `Привозим от ${N.matMinT} до ${N.matTripMax}${nb}т за рейс — 3- и 4-осными самосвалами и тонарами. Сколько тонн и кубов в каждой машине и сколько стоит материал — в таблице «Цена за тонну, куб и машину» выше.` },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — от ${rub(N.matMinT * p)} ₽ за материал. ${deliveryNote}. Самовывоза нет.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'Щебень гравийный 5–20 мм',
+    description: 'Гравийный щебень фракции 5–20 мм для бетона, стяжки и дорожек навалом с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'Offer', price: p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: p, priceCurrency: 'RUB', unitText: 'т' } } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`Щебень гравийный 5-20 для бетона — цена от ${rub(p)} ₽/т с доставкой по Москве и МО`}
+  description={`Гравийный щебень 5-20 для бетона, стяжки и дорожек: цена за тонну и м³, вес куба, доставка от ${N.matMinT} т по Москве и МО в день заказа.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Щебень гравийный фракции 5–20"
+  lead="Мелкий гравийный щебень для бетона: фундамент частного дома, стяжка, отмостка, дорожки. Камни от 5 до 20 мм с острыми гранями хорошо держатся в растворе. Привозим самосвалом в день заказа."
+  facts={[`от ${N.matMinT} т`, 'Для бетона М200–М300', 'Доставка день в день']}
+  cta="Рассчитать машину" order={order.title}>
+  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+  <div class="pc" slot="side">
+    <h2>Цена</h2>
+    <span class="date">Прайс от {pricesDate}, с НДС</span>
+    <ul class="cats">
+      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n" set:html={ot(price)} /></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽/м³</b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+    </ul>
+    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#beton">Щебень для бетона →</a></div>
+  </div>
+</PageHero>
+
+<section class="s" id="beton"><div class="in">
+  <h2><span class="or">Гравий 5–20</span> для бетона</h2>
+  <p class="sub">Примерные пропорции на цементе М500 по весу: цемент : песок : щебень. На 1 м³ бетона уходит около {fmt1(perConcreteT)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {fmt1(exT)}{nb}т, одна машина.</p>
+  <div class="card tbl rk">
+    <div class="th"><span>Бетон</span><span>Цемент : песок : щебень</span><span>Щебня на 1 м³</span><span>Для чего</span></div>
+    {concrete.map(([mark, mix, need, use]) => <div class="tr"><span class="name">{mark}</span><span class="pr">{mix}</span><span class="pr">{need}</span><span class="pr">{use}</span></div>)}
+    <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}>от {rub(groupMin('pesok'))} ₽/т</a>.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="cena"><div class="in">
+  <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
+  <p class="sub">Щебень гравийный 5–20 — {price}, с НДС, без доставки. Куб — примерно {rub(m3)} ₽: в 1 м³ ≈ {grav.dRange}{nb}т. От {N.matDiscountT} тонн — скидка.</p>
+  <div class="card tbl m3">
+    <div class="th"><span>Сколько</span><span>Щебня</span><span>Материал</span><span></span></div>
+    {trips.map(x => (
+      <div class="tr ord">
+        <span class="name">{x.name}</span>
+        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.name === 'Тонар' ? 'до ' : ''}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">от {rub(x.sum)} ₽</span>
+        <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
+      </div>
+    ))}
+    <div class="foot"><span>{deliveryNote}: зависит от адреса и объёма.</span></div>
+  </div>
+</div></section>
+
+<InfoTiles id="dlya-chego" title="Для чего берут гравий 5–20" cols={3}
+  sub="Мелкая фракция: заполняет форму без пустот и даёт ровную поверхность."
+  items={[
+    { t: 'Фундамент частного дома', p: 'Бетон М250–М300 для ленты и плиты. Гравий дешевле гранита, прочности хватает.' },
+    { t: 'Стяжка и отмостка', p: 'Бетон М200–М250, слой 5–15 см: крупный камень в такой слой не ложится.' },
+    { t: 'Дорожки и площадки', p: 'Верхний слой 5–10 см или бетон для дорожек.' },
+    { t: 'Расклинцовка', p: 'Заполняет щели в слое 20–40 на дороге и парковке, слой после катка не расползается.' },
+    { t: 'Дренаж', p: 'Обсыпка дренажной трубы в геотекстиле.' },
+    { t: 'Цена', p: `${price}, ≈ ${rub(m3)} ₽ за м³. Цены с НДС.`, order },
+  ]} />
+
+<section class="s" id="harakteristiki"><div class="in">
+  <h2><span class="or">Характеристики</span> щебня 5–20</h2>
+  <p class="sub">Гравийный щебень 5–20 — дроблёный гравий, камни от 5 до 20 мм.</p>
+  <div class="card tbl kv">
+    <div class="tr"><span class="name">Фракция</span><span class="pr">5–20 мм</span></div>
+    {gvSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="gv-specs">{v}</Gap>}</span></div>)}
+    <div class="tr"><span class="name">Мытый</span><span class="pr"><Gap id="gv-washed">уточняйте при заказе</Gap></span></div>
+    <div class="foot"><span>Значения — по паспорту качества на партию.</span></div>
+  </div>
+</div></section>
+
+<Calc title="Сколько щебня 5–20 нужно" items={[{ label: 'Гравийный 5–20', price: p, density: grav.density }]}
+  sub="Для подсыпки введите размеры и толщину слоя. Для бетона: умножьте объём бетона на 1,2 — получите тонны щебня."
+  note={`Вес — по примерной плотности ${grav.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<InfoTiles id="dostavka" title="Доставка щебня 5–20" cols={4}
+  items={[
+    { t: 'Самосвалы', p: `${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.` },
+    { t: 'Срок', p: 'День в день, заказы принимаем круглосуточно.' },
+    { t: 'Москва и область', p: 'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.' },
+    { t: 'Документы', p: 'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.' },
+  ]} />
+
+<section class="s" id="frakcii"><div class="in">
+  <h2><span class="or">Другие</span> фракции гравия</h2>
+  <div class="grid" style="--c:2">
+    {others.map(x => (
+      <div class="card tile">
+        <span class="k" set:html={ot(t(x.p))} />
+        <b><a href={x.href}>Щебень гравийный {x.label}</a></b>
+        <p>{x.use}.</p>
+        <button class="row-go tile-go" type="button" data-order={`Щебень гравийный ${x.label}`} data-price={`${t(x.p)} + доставка`}>Заказать</button>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<Reviews service="Нерудные материалы" />
+
+<Faq items={faq} />
+
+<OtherServices title="материалы" items={[
+  { name: 'Гравийный щебень', href: GV, text: `Все фракции, характеристики, сравнение с гранитом — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
+  { name: 'Песок', href: `${M}pesok/`, text: `Для бетона и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
+  { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
+]} />
+
+<LeadForm service="Нерудные материалы" comment="Щебень гравийный 5–20: сколько тонн или объём бетона, адрес" title="гравий 5–20 с доставкой"
+  text="Оставьте телефон и адрес — перезвоним, посчитаем щебень под ваш бетон и назовём цену машины с доставкой." />
+</main>
+</Base>
