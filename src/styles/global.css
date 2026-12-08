@@ -583,3 +583,30 @@ a:not([href]){cursor:auto;text-decoration:none;border-bottom-color:transparent}
 .pc li a:not([href]):hover,.tbl .name a:not([href]):hover,.tbl h3 a:not([href]):hover,.pl-head h4 a:not([href]):hover,.crumbs a:not([href]):hover{color:inherit}
 .towns a:not([href]):hover{border-color:var(--line2)}.xlinks a:not([href]):hover{border-color:transparent}
 a:not([href]) .arr,a.more:not([href]){display:none}
+/* Crushed stone pages (D-112): fraction × rock matrix, comparison, specs tables */
+.tbl.mx .th,.tbl.mx .tr{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 104px}
+.tbl.mx .pr{text-align:left}
+.tbl.mx .pr.na{color:var(--mut);font-weight:400;font-size:15px}
+.tbl.mx .name a,.tbl.rk .name a{text-decoration:underline;text-decoration-color:var(--line2)}
+.tbl.rk .th,.tbl.rk .tr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
+.tbl.rk .pr{text-align:left;font-size:15px;font-weight:500}
+.tbl.rk .tr.cur{background:#fffaf5}
+.tbl.kv .tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tbl.kv .pr{text-align:left;font-size:16px;font-weight:500}
+.tbl.m3 .th,.tbl.m3 .tr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 104px}
+.tbl.m3 .pr{text-align:left}
+@media (max-width:700px){
+  .tbl.mx .th,.tbl.mx .tr{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:8px}
+  .tbl.mx .row-go,.tbl.mx .th>span:last-child,.tbl.m3 .row-go,.tbl.m3 .th>span:last-child{display:none}
+  .tbl.mx .pr,.tbl.rk .pr{font-size:14px}
+  .tbl.rk .th,.tbl.rk .tr{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:8px}
+  .tbl.m3 .th,.tbl.m3 .tr{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+}
+.tile.vt .pl-ph{display:block;width:100%;aspect-ratio:4/3;margin-bottom:14px}
+.tbl.rk .pr.cur{font-weight:600}
+@media (max-width:700px){
+  .tbl.rk .th,.tbl.rk .tr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}
+  .tbl.rk .th>span:first-child{display:none}
+  .tbl.rk .tr .name{grid-column:1/-1;font-size:14px;color:var(--mut);font-weight:500}
+  .tbl.rk .tr{padding-block:12px}
+}

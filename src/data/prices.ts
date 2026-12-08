@@ -66,7 +66,7 @@ export const vehicles: Row[] = [
 // Lowest prices for «от …» labels.
 export const minMaterial = Math.min(P.sandQuarry, P.sandWashed, P.gravelGranite, P.gravelGravel, P.gravelLimestone, P.pgs, P.screening);
 export const minWaste = Math.min(P.gazel, P.container8, P.container20, P.container27, P.dump20, P.dump30);
-const minGravel = Math.min(P.gravelGranite, P.gravelGravel, P.gravelLimestone);
+export const minGravel = Math.min(P.gravelGranite, P.gravelGravel, P.gravelLimestone);
 
 // First screen card: two groups, units in the group title.
 export const heroGroups: { title: string; rows: Row[] }[] = [

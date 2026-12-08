@@ -1,0 +1,68 @@
+---
+// Crushed stone calculator (briefs shcheben-category.md §3.6, shcheben-izvestnyak.md §7.7): length × width × layer → m³ →
+// tonnes by bulk density (market reference, marked «≈») → number of trips (largest trip N.matTripMax) → material cost at the
+// «от» price. Delivery is not included (prices.ts deliveryNote). Items come from the page, prices from prices.ts only.
+import { N, rub } from '../../data/prices';
+export type CalcItem = { label: string; price: number; density: number };
+interface Props { title: string; sub?: string; items: CalcItem[]; selected?: number; note: string }
+const { title, sub, items, selected = 0, note } = Astro.props;
+const [first, ...rest] = title.split(' ');
+const ex = { l: 10, w: 10, cm: 20 };
+const it = items[selected];
+const m3 = ex.l * ex.w * ex.cm / 100, t = m3 * it.density;
+---
+<section class="s" id="kalkulyator"><div class="in">
+  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  {sub && <p class="sub">{sub}</p>}
+  <div class="card calc scalc" data-items={JSON.stringify(items)} data-trip={N.matTripMax} data-min={N.matMinT}>
+    <div>
+      <div class="sc-f">
+        <label class="sc-wide">Материал
+          <select name="item">{items.map((x, i) => <option value={i} selected={i === selected}>{x.label}, от {rub(x.price)} ₽/т</option>)}</select>
+        </label>
+        <label>Длина, м<input name="l" type="number" inputmode="decimal" min="0" step="0.5" value={ex.l}></label>
+        <label>Ширина, м<input name="w" type="number" inputmode="decimal" min="0" step="0.5" value={ex.w}></label>
+        <label>Слой, см<input name="cm" type="number" inputmode="decimal" min="0" step="5" value={ex.cm}></label>
+      </div>
+      <p class="note">{note}</p>
+    </div>
+    <ol aria-live="polite">
+      <li><span>Объём</span><b class="n" data-o="m3">{m3} м³</b></li>
+      <li><span>Вес, примерно</span><b class="n" data-o="t">≈ {Math.round(t)} т</b></li>
+      <li><span>Рейсов самосвала до {N.matTripMax} т</span><b class="n" data-o="trips">{Math.ceil(t / N.matTripMax)}</b></li>
+      <li><span>Материал без доставки</span><b class="n" data-o="cost">≈ {rub(Math.round(t * it.price / 100) * 100)} ₽</b></li>
+    </ol>
+    <p class="sc-min" data-o="min" hidden>Минимальный заказ — {N.matMinT} т: посчитаем по минимальной машине.</p>
+  </div>
+</div></section>
+
+<style>
+  .sc-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sc-f label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+  .sc-f .sc-wide{grid-column:1/-1}
+  .sc-f input,.sc-f select{width:100%;min-width:0}
+  .sc-min{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink2)}
+  @media (max-width:560px){.sc-f{grid-template-columns:1fr 1fr}.sc-f label:last-child{grid-column:1/-1}}
+</style>
+
+<script>
+  const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
+  const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
+  document.querySelectorAll<HTMLElement>('.scalc').forEach(box => {
+    const items = JSON.parse(box.dataset.items!) as { price: number; density: number }[];
+    const trip = Number(box.dataset.trip), min = Number(box.dataset.min);
+    const val = (n: string) => Math.max(0, parseFloat((box.querySelector<HTMLInputElement>(`[name=${n}]`)!.value || '0').replace(',', '.')) || 0);
+    const out = (k: string) => box.querySelector<HTMLElement>(`[data-o=${k}]`)!;
+    const run = () => {
+      const it = items[Number(box.querySelector<HTMLSelectElement>('[name=item]')!.value)];
+      const m3 = val('l') * val('w') * val('cm') / 100, t = m3 * it.density;
+      out('m3').textContent = `${dec(m3)} м³`;
+      out('t').textContent = `≈ ${dec(t)} т`;
+      out('trips').textContent = t > 0 ? String(Math.ceil(t / trip)) : '—';
+      out('cost').textContent = `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;
+      out('min').hidden = !(t > 0 && t < min);
+    };
+    box.addEventListener('input', run);
+    run();
+  });
+</script>
