@@ -3,6 +3,7 @@
 // Queries (Wordstat, Москва и область, Nov 2026): щебень 58 182, купить щебень 8 043, куб щебня 3 417, щебень цена 2 728,
 // с доставкой 1 583; fractions without a rock: щебень 20 40 4 115, 5 20 2 746, 40 70 989. Fraction pages /shcheben/20-40/ — wave 2.
 // Prices only from prices.ts (catalog IDs); densities are market references from data/shcheben.ts (marked «≈»).
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -16,7 +17,6 @@ import Calc from '../../../components/materials/Calc.astro';
 import { matThumbs } from '../../../data/photos';
 import { u, link } from '../../../data/site';
 import { catalog, rub, P, N, ot, deliveryNote, groupMin, minGravel, pricesDate } from '../../../data/prices';
-import { gravelTowns, deliveryTowns } from '../../../data/towns';
 import { hasPage } from '../../../data/pages';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 import { SH, rocks, rock, fractionMatrix, priceOf, perM3, fmt1 } from '../../../data/shcheben';
@@ -208,14 +208,8 @@ const schema = [
 
 <Steps title="заказать щебень" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => { const tw = gravelTowns.find(g => g.name === n); return <li>{tw && hasPage(tw.href) ? <a href={link(tw.href)}>{n}</a> : n}</li>; })}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка щебня по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
+  sub="Доставляем щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

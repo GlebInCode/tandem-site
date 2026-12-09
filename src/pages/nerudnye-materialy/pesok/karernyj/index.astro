@@ -3,6 +3,7 @@
 // Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
 // сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
 // and truck loads are drafts (data/pesok.ts) inside gaps snd-specs, lm-truck.
+import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../../components/Steps.astro';
@@ -17,7 +18,6 @@ import Gap from '../../../../components/Gap.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
-import { deliveryTowns } from '../../../../data/towns';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, sandTrips, cube20T } from '../../../../data/pesok';
@@ -180,14 +180,8 @@ const schema = [
 
 <Steps title="заказать песок" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем карьерный песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => <li>{n}</li>)}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка карьерного песка по Москве и Московской области"
+  sub="Доставляем карьерный песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

@@ -4,6 +4,7 @@
 // выкопать котлован под фундамент 149, котлован под дом 109 / под плиту 109, вывоз грунта с котлованов 74; траншеи 1 440 (block #transhei).
 // Removal prices from prices.ts (soil, soilPerTruck, soilMinM3, soilDayM3); digging price, machines, scope, speed, trenches,
 // documents = client gaps pit-* (yellow). Slopes: СНиП 12-04-2002 (data/kotlovan.ts). Objects block hidden until pit-objects.
+import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
@@ -11,7 +12,6 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import Towns from '../../components/Towns.astro';
 import Gap from '../../components/Gap.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
@@ -23,7 +23,6 @@ import { u, link } from '../../data/site';
 import { P, S, N, rub, ot } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, range } from '../../data/soil';
 import { KT, pitUses, slopes, slopeDepths, slopeText, vertical, pitExample, trenchUses } from '../../data/kotlovan';
-import { soilTowns } from '../../data/towns';
 import { faqSchema, serviceSchema } from '../../data/schema';
 
 const nb = ' ';
@@ -220,7 +219,7 @@ const order = { title: name, price: `копка по размерам, выво�
 
 <Faq items={faq} />
 
-<Towns title="Разработка котлованов по Московской области" towns={soilTowns} />
+<GeoBlock title="Разработка котлованов по Москве и Московской области" base="/vyvoz-grunta/" />
 
 <OtherServices items={[
   { name: 'Вывоз грунта', href: soilHref, text: `Вывоз и утилизация грунта, земли и глины — ${removal}, талоны и акты.` },

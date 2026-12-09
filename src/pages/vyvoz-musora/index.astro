@@ -2,6 +2,7 @@
 // Waste removal hub (replaces Tilda /vyvoz-musora-i-grunta, 301 later). Layout: docs/pages/waste-hub.md; plan: docs/project/build-step-1.md.
 // Queries (docs/pages/waste-hub.md): вывоз строительного мусора 8 697, … в москве 1 232, … цена 471, заказать 419, … подмосковье 639, м3 248, сколько стоит 236.
 // Client facts not known yet are <Gap> marks (data/gaps.ts). Prices and sizes only from data/prices.ts (D-46).
+import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
@@ -12,7 +13,6 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Works from '../../components/Works.astro';
-import Towns from '../../components/Towns.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { faqSchema } from '../../data/schema';
 import { u, link } from '../../data/site';
@@ -176,7 +176,7 @@ const works: [string, string][] = [
 
 <Works items={works} />
 
-<Towns title="Вывоз мусора по Московской области" />
+<GeoBlock title="Вывоз мусора по Москве и Московской области" base="/vyvoz-musora/" />
 
 <Reviews service="Вывоз мусора" />
 

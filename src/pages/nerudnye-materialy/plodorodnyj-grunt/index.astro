@@ -5,6 +5,7 @@
 // are H2 blocks + price rows here (D-79); own /planirovochnyj-grunt/ page only later. Price per m³.
 // Client 2026-12-06: from 10 m³ (N.matMinM3); fertile soil sieved, fill soil = unsieved ordinary topsoil. Origin, lawn-soil mix,
 // price per truck, photos declined for now (D-107). Prices only from prices.ts.
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -17,8 +18,6 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import { u, link } from '../../../data/site';
 import { catalog, rub, P, N, ot, deliveryNote, groupMin } from '../../../data/prices';
-import { gravelTowns, deliveryTowns } from '../../../data/towns';
-import { hasPage } from '../../../data/pages';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const nb = ' ';
@@ -179,14 +178,8 @@ const schema = [
 
 <Steps title="заказать грунт" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем грунт в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => { const t = gravelTowns.find(g => g.name === n); return <li>{t && hasPage(t.href) ? <a href={link(t.href)}>{n}</a> : n}</li>; })}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка грунта по Москве и Московской области"
+  sub="Доставляем грунт в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

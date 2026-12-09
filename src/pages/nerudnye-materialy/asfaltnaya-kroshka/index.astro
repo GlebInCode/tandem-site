@@ -4,6 +4,7 @@
 // укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
 // Price from prices.ts row asph (unit = gap asph-unit); density, compaction factor, specs and truck loads are drafts
 // (data/kroshka.ts) inside gaps asph-specs, asph-type, lm-truck. Laying service only after gap asph-laying.
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -18,7 +19,6 @@ import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import { link, u } from '../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../data/prices';
-import { deliveryTowns } from '../../../data/towns';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
 import { PS } from '../../../data/pesok';
@@ -34,9 +34,6 @@ const lm = priceOf('lm20_40');
 const name = 'Асфальтная крошка';
 const trips = crumbTrips().map(x => ({ ...x, sum: x.t * p }));
 const big = trips[trips.length - 1];
-// Towns from Wordstat «асфальтная крошка + город» (brief §1) first, then the shared list.
-const crumbTowns = ['Раменское', 'Домодедово', 'Истра', 'Серпухов', 'Дмитров', 'Солнечногорск', 'Подольск', 'Воскресенск'];
-const towns = [...crumbTowns, ...deliveryTowns.filter(n => !crumbTowns.includes(n))];
 
 const howTo: Step[] = [
   ['Корыто', 'Снять дёрн и грунт на 20–30 см, выровнять дно с уклоном для воды'],
@@ -201,14 +198,8 @@ const schema = [
 
 <Steps title="заказать крошку" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем асфальтную крошку в любую точку Москвы и Московской области и в ближайшие города: в СНТ, коттеджные посёлки, на стройки и склады. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{towns.map(n => <li>{n}</li>)}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка асфальтной крошки по Москве и Московской области"
+  sub="Доставляем асфальтную крошку в любую точку Москвы и Московской области и в ближайшие города: в СНТ, коттеджные посёлки, на стройки и склады. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

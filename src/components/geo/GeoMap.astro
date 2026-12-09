@@ -1,0 +1,29 @@
+---
+// Interactive service area map with towns grouped by direction (/geografiya/, D-131). Towns are text until their page exists,
+// then a chip link and a filled dot. Moscow is one row: all districts, Zelenograd, New Moscow.
+import { dirs } from '../../data/geo';
+import { townHref, townLinks } from '../../data/geo-links';
+const groups = dirs.map(d => ({ ...d, towns: d.towns.map(t => ({ name: t.name, href: townHref(t.slug) })) }));
+const half = 3;
+---
+<div class="card gm" data-geomap="full" data-links={JSON.stringify(townLinks())}>
+  <div class="gm-legend">
+    <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#171717" stroke-width="1.75"/></svg>город</span>
+    {Object.keys(townLinks()).length > 0 && <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#171717"/></svg>есть страница города</span>}
+    <span><svg width="22" height="10" aria-hidden="true"><path d="M3 5h16" stroke="#b9b9b9" stroke-width="2.5" stroke-linecap="round"/></svg>шоссе</span>
+    <span>наведите на шоссе или город, чтобы выделить направление</span>
+  </div>
+  <nav class="gm-dirs" aria-label="Направления">{dirs.map(d => <a href={`#gm-${d.id}`} data-d={d.id}>{d.name}</a>)}</nav>
+  <div class="gm-fig"><svg role="img" aria-label="Карта Московской области: направления, шоссе и города"></svg></div>
+  <div class="gm-list">
+    <div>
+      <div class="gm-grp"><div class="nm">Москва<small>внутри МКАД и за ним</small></div><ul class="gm-t"><li><em>все округа</em></li><li><em>Зеленоград</em></li><li><em>Новая Москва</em></li></ul></div>
+      {groups.slice(0, half).map(d => <div class="gm-grp" id={`gm-${d.id}`} data-d={d.id}><div class="nm">{d.name}<small>{d.hw}</small></div><ul class="gm-t">{d.towns.map(t => t.href ? <li><a href={t.href}>{t.name}</a></li> : <li><em>{t.name}</em></li>)}</ul></div>)}
+    </div>
+    <div>
+      {groups.slice(half).map(d => <div class="gm-grp" id={`gm-${d.id}`} data-d={d.id}><div class="nm">{d.name}<small>{d.hw}</small></div><ul class="gm-t">{d.towns.map(t => t.href ? <li><a href={t.href}>{t.name}</a></li> : <li><em>{t.name}</em></li>)}</ul></div>)}
+    </div>
+  </div>
+  <p class="note">Нет вашего города в списке — всё равно приедем, назовите адрес.</p>
+</div>
+<script>import '../../scripts/geomap';</script>

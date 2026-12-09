@@ -4,6 +4,7 @@
 // щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
 // blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs, density and
 // truck loads are market drafts (data/shcheben.ts) inside gaps lm-specs, lm-truck, lm-fractions.
+import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../../components/Steps.astro';
@@ -18,8 +19,6 @@ import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import Gap from '../../../../components/Gap.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
-import { gravelTowns, deliveryTowns } from '../../../../data/towns';
-import { hasPage } from '../../../../data/pages';
 import { faqSchema } from '../../../../data/schema';
 import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../data/shcheben';
 
@@ -194,14 +193,8 @@ const schema = [
 
 <Steps title="заказать щебень" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем известняковый щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => { const tw = gravelTowns.find(g => g.name === n); return <li>{tw && hasPage(tw.href) ? <a href={link(tw.href)}>{n}</a> : n}</li>; })}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка известнякового щебня по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
+  sub="Доставляем известняковый щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

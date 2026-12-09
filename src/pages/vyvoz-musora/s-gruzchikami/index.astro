@@ -5,6 +5,7 @@
 // Gazelle + loaders on /gazel/ (D-63), sized containers on their pages (D-62), furniture on /mebel/ (D-69) — link, don't repeat.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46). Crew sizes and hours below are market estimates (brief §6.4), marked so.
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Gap from '../../../components/Gap.astro';
@@ -14,7 +15,6 @@ import Reviews from '../../../components/Reviews.astro';
 import OtherServices from '../../../components/OtherServices.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import Works from '../../../components/Works.astro';
-import Towns from '../../../components/Towns.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
@@ -202,7 +202,7 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
 
 <Faq items={faq} />
 
-<Towns title="Вывоз мусора с грузчиками по Московской области" />
+<GeoBlock title="Вывоз мусора с грузчиками по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
   { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${body}, один рейс — ${price}.` },

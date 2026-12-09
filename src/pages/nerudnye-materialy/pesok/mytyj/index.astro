@@ -4,6 +4,7 @@
 // карьерный 130, цена 104, м³ 96, фракции 92, для стяжки 37; hub: песок для бетона 777, для стяжки 847. «Мытый мелкий» (19) =
 // anchor #melkij. Prices from prices.ts rows snd_washed / snd_washed_fine; specs, density and truck loads are drafts
 // (data/pesok.ts) inside gaps snd-specs, snd-sandbox, lm-truck. Photo: client P35 (washing plant), meeting 2026-12-03 M19.
+import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../../components/Steps.astro';
@@ -18,7 +19,6 @@ import Gap from '../../../../components/Gap.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link, u } from '../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
-import { deliveryTowns } from '../../../../data/towns';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, washedSpecs, sandTrips, cube20T } from '../../../../data/pesok';
@@ -211,14 +211,8 @@ const schema = [
 
 <Steps title="заказать песок" steps={steps} />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем мытый песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(n => <li>{n}</li>)}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка мытого песка по Москве и Московской области"
+  sub="Доставляем мытый песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

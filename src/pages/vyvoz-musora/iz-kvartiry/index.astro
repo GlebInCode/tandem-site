@@ -7,6 +7,7 @@
 // (sorting things with the owner declined for now, D-107). Prices and sizes only from data/prices.ts (D-46).
 // Fine for construction waste in ТКО bins: amount not confirmed from the official text (sources say 2–3 or 2–4 thousand ₽,
 // КоАП amended in 2026) → page names no amount and no article.
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -15,7 +16,6 @@ import Reviews from '../../../components/Reviews.astro';
 import OtherServices from '../../../components/OtherServices.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import Works from '../../../components/Works.astro';
-import Towns from '../../../components/Towns.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
@@ -203,7 +203,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
 
 <Faq items={faq} />
 
-<Towns title="Вывоз мусора из квартиры по Московской области" />
+<GeoBlock title="Вывоз мусора из квартиры по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
   { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${body}, мешки и вещи — ${price}.` },

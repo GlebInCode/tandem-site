@@ -3,6 +3,7 @@
 // Brief: docs/pages/briefs/kontejner-20-27-m3.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46).
+import GeoBlock from '../geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import Gap from '../Gap.astro';
@@ -14,7 +15,6 @@ import LeadForm from '../LeadForm.astro';
 import Works from '../Works.astro';
 import Video from '../Video.astro';
 import { licensedWaste, overloadNote } from '../../data/waste';
-import Towns from '../Towns.astro';
 import Specs from './Specs.astro';
 import PriceRows from './PriceRows.astro';
 import Compare from './Compare.astro';
@@ -191,7 +191,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
 
 <Faq items={faq} />
 
-<Towns title={`Контейнер ${vol} по Московской области`} />
+<GeoBlock title={`Контейнер ${vol} по Москве и Московской области`} base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={others} />
 

@@ -31,7 +31,7 @@ const nav = ([
 ] as { href: string; text: string; hot?: boolean; opt?: boolean }[]).filter(n => live(n.href)); // unbuilt pages stay out of the menu (D-109)
 const companyLinks = [
   { href: '/obekty/', text: 'Объекты' }, { href: '/o-kompanii/', text: 'О компании' },
-  { href: '/dostavka/', text: 'Доставка' }, { href: '/kontakty/', text: 'Контакты' },
+  { href: '/dostavka/', text: 'Доставка' }, { href: '/geografiya/', text: 'География работ' }, { href: '/kontakty/', text: 'Контакты' },
 ].filter(c => live(c.href)); // footer column appears once one of these pages is built (D-109)
 ---
 <!doctype html>

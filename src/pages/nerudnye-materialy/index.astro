@@ -2,6 +2,7 @@
 // Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
 // Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
 // Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Unanswered client items (recycled price, quarries, photos) declined for now, D-107.
+import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
@@ -13,8 +14,6 @@ import { u, link } from '../../data/site';
 import { catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
-import { gravelTowns, deliveryTowns } from '../../data/towns';
-import { hasPage } from '../../data/pages';
 
 const M = '/nerudnye-materialy/';
 const GV = { w: 464, h: 820 }; // V02 gravel-truck (meeting 2026-12-03, M32): replaced work-gravel-site.jpg
@@ -185,14 +184,8 @@ const works = [
   </div>
 </div></section>
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">География</span> доставки</h2>
-    <p class="sub">Доставляем в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр.</p>
-    <ul class="towns">{deliveryTowns.map(name => { const t = gravelTowns.find(g => g.name === name); return <li>{t && hasPage(t.href) ? <a href={link(t.href)}>{name}</a> : name}</li>; })}</ul>
-    <p class="note">Не нашли свой город — назовите адрес, рассчитаем доставку.</p>
-  </div>
-</div></section>
+<GeoBlock title="Доставка нерудных материалов по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
+  sub="Доставляем в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
 
 <Reviews service="Нерудные материалы" />
 

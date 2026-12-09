@@ -1,9 +1,9 @@
 ---
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
+import GeoBlock from '../components/geo/GeoBlock.astro';
 import Base from '../layouts/Base.astro';
 import { company, u, link } from '../data/site';
 import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
-import { towns } from '../data/towns';
 import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
@@ -181,14 +181,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 
 <Reviews />
 
-<section class="s"><div class="in">
-  <div class="card geo">
-    <h2><span class="or">Работаем</span> по Москве и области</h2>
-    <p class="sub">У каждого города своя страница с ценами на вывоз и доставку.</p>
-    <ul class="towns">{towns.map(t => <li><a href={link(t.href)}>{t.name}</a></li>)}</ul>
-    <p class="note">Городские страницы в работе. Не нашли город — назовите адрес, рассчитаем.</p>
-  </div>
-</div></section>
+<GeoBlock title="Работаем по Москве и Московской области" sub="Привозим материалы и вывозим мусор и грунт по всей области. Стоимость зависит от адреса и услуги — назовите адрес, рассчитаем." />
 
 <LeadForm />
 </main>
