@@ -2,7 +2,7 @@
 // the interactive map on /geografiya/ ([data-geomap="full"]) and the static mini-map in service blocks ([data-geomap="mini"]).
 // Projection: km from the Moscow centre with a soft fisheye r' = Rm·(r/Rm)^K, so towns near МКАД get room.
 // Contours: Douglas-Peucker + Chaikin smoothing (shape is recognisable, not exact — user 2026-12-09).
-import { outline, dirs, neighbours, keyTowns } from '../data/geo';
+import { outline, dirs, neighbours, keyTowns, objectClusters, objectsSpread } from '../data/geo';
 
 type P = [number, number];
 const C: P = [55.7558, 37.6173], CS = Math.cos(C[0] * Math.PI / 180), Rm = 175, K = 0.6;
@@ -53,6 +53,29 @@ const RD: P[][][] = dirs.map(d => d.roads.map(r => {
   if (inside(e, OB)) { let t = 0; while (t < 120 && inside([e[0] + v[0] * t, e[1] + v[1] * t], OB)) t += 1; t += 5; out.push([e[0] + v[0] * t, e[1] + v[1] * t]); }
   return out;
 }));
+
+// Object dots: seeded random (same picture on every load), Gaussian clusters + scattered single points; a minimum gap
+// between dots keeps them from clumping, the randomness keeps them off any visible grid.
+const OBJ: P[] = (() => {
+  let seed = 20261209;
+  const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  const out: P[] = [], gap = 2.6; // map km
+  const tryAdd = (la: number, lo: number) => {
+    const q = pj(la, lo);
+    if (!(inside(q, OB) || inside(q, MO) || inside(q, MK)) || out.some(o => Math.hypot(o[0] - q[0], o[1] - q[1]) < gap)) return false;
+    out.push(q); return true;
+  };
+  for (const [la, lo, sd, n] of objectClusters) {
+    let got = 0;
+    for (let i = 0; i < n * 40 && got < n; i++) if (tryAdd(la + gauss() * sd / 110.57, lo + gauss() * sd / (111.32 * CS))) got++;
+  }
+  for (let got = 0, i = 0; got < objectsSpread && i < 2000; i++) {
+    const a = rnd() * 2 * Math.PI, r = 35 + rnd() * 95; // km from the centre
+    if (tryAdd(C[0] + r * Math.sin(a) / 110.57, C[1] + r * Math.cos(a) / (111.32 * CS))) got++;
+  }
+  return out;
+})();
 const bx = [Math.min(...OB.map(p => p[0])), Math.max(...OB.map(p => p[0])), Math.min(...OB.map(p => p[1])), Math.max(...OB.map(p => p[1]))];
 const cv = document.createElement('canvas').getContext('2d')!;
 const tw = (t: string, f: number, wt?: number) => { cv.font = `${wt || 400} ${f}px "Golos Text",sans-serif`; return cv.measureText(t).width; };
@@ -132,6 +155,9 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   // inside МКАД the roads sit under a light veil: the city reads first, the radials still show through
   s += `<path d="${ring(M(MK))}" fill="#e6e6e6" fill-opacity="${cmp ? .9 : .7}" stroke="#6b6b6b" stroke-width="${cmp ? 1.1 : 1.4}"/>` + hits;
   if (showT) s += `<circle cx="${f1(c0[0])}" cy="${f1(c0[1])}" r="${f1(rT)}" fill="#e2e2e2" stroke="#a8a8a8" stroke-width="1"/>`;
+  // objects: small orange dots over roads and city, under towns and labels (user 2026-12-09, D-132)
+  const orr = cmp ? 1.6 : phone ? (act ? 2.6 : 2) : 2.4;
+  s += `<g fill="#e85d2a" fill-opacity="${act ? .45 : .85}" pointer-events="none">` + OBJ.map(q => `<circle cx="${f1(X(q))}" cy="${f1(Y(q))}" r="${orr}"/>`).join('') + '</g>';
   let dots = '', labels = '';
   const mfs = cmp ? (W < 480 ? 13 : 15) : phone ? 13 : 18;
   labels += place([['Москва', mfs, 600, '#171717']], c0[0], c0[1] + mfs * 0.36, [[0, 0, 'middle']], true);

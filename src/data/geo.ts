@@ -42,3 +42,27 @@ export const neighbours: [string, number, number][] = [['Тверская обл
 export const keyTowns = ['Подольск', 'Одинцово', 'Раменское', 'Химки', 'Мытищи', 'Клин', 'Сергиев Посад', 'Коломна', 'Серпухов'];
 export const allTowns = dirs.flatMap(d => d.towns);
 
+
+// Object dots (user 2026-12-09, D-132) [hyp]: the client has worked on many objects, real addresses not given yet (gap geo-objects).
+// Until then the map shows an illustrative scatter: clusters [lat, lon, spread km, count], denser in new districts with fresh
+// construction (Новая Москва, Некрасовка, Павшино, Бутово…), sparse over the oblast. Replace with real points when the client sends them.
+export const objectClusters: [number, number, number, number][] = [
+  [55.75, 37.62, 7.5, 30],  // Moscow inside МКАД
+  [55.565, 37.47, 4, 14],   // Коммунарка, Сосенское
+  [55.61, 37.33, 4, 10],    // Московский, Внуково
+  [55.48, 37.30, 4, 5],     // Троицк
+  [55.69, 37.92, 3, 9],     // Некрасовка, Люберцы
+  [55.64, 37.86, 3, 5],     // Котельники, Дзержинский
+  [55.82, 37.33, 3, 8],     // Красногорск, Павшинская пойма
+  [55.90, 37.40, 4, 6],     // Химки, Сходня
+  [55.92, 37.74, 3, 7],     // Мытищи
+  [55.80, 37.96, 4, 7],     // Балашиха
+  [55.56, 37.68, 4, 8],     // Видное, Бутово
+  [55.68, 37.27, 4, 6],     // Одинцово
+  [55.43, 37.55, 4, 5],     // Подольск
+  [55.94, 37.51, 3, 4],     // Долгопрудный
+  [55.75, 37.86, 3, 4],     // Реутов, Новокосино
+  [55.44, 37.77, 4, 3],     // Домодедово
+  [55.57, 38.23, 5, 3],     // Раменское
+];
+export const objectsSpread = 18; // single points across the rest of the oblast

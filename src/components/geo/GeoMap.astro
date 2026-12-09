@@ -14,7 +14,8 @@ const half = 3;
     <span>наведите на шоссе или город, чтобы выделить направление</span>
   </div>
   <nav class="gm-dirs" aria-label="Направления">{dirs.map(d => <a href={`#gm-${d.id}`} data-d={d.id}>{d.name}</a>)}</nav>
-  <div class="gm-fig"><svg role="img" aria-label="Карта Московской области: направления, шоссе и города"></svg></div>
+  <div class="gm-fig"><svg role="img" aria-label="Карта Московской области: направления, шоссе, города и объекты, где мы работали"></svg></div>
+  <p class="gm-cap"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3.5" fill="#e85d2a"/></svg>объекты, где мы работали</p>
   <div class="gm-list">
     <div>
       <div class="gm-grp"><div class="nm">Москва<small>внутри МКАД и за ним</small></div><ul class="gm-t"><li><em>все округа</em></li><li><em>Зеленоград</em></li><li><em>Новая Москва</em></li></ul></div>

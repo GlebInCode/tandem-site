@@ -19,8 +19,11 @@ const more = allTowns.length - key.length;
       <a class="more" href={link('/geografiya/')}>Вся география работ →</a>
       <p class="note">Не нашли свой город — назовите адрес, рассчитаем.</p>
     </div>
-    <div class="gm-fig gm-mini" data-geomap="mini" data-links={JSON.stringify(townLinks(base))}>
-      <svg role="img" aria-label="Карта: Москва, Московская область, шоссе и основные города"></svg>
+    <div>
+      <div class="gm-fig gm-mini" data-geomap="mini" data-links={JSON.stringify(townLinks(base))}>
+        <svg role="img" aria-label="Карта: Москва, Московская область, шоссе, основные города и объекты, где мы работали"></svg>
+      </div>
+      <p class="gm-cap"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3.5" fill="#e85d2a"/></svg>объекты, где мы работали</p>
     </div>
   </div>
 </div></section>
