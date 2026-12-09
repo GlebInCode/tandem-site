@@ -278,8 +278,10 @@ section.s ~ section.s{padding-top:0}  /* any section.s after another one among s
 .formw .intro p{color:var(--ink2);margin-top:12px}
 .formw .ph{margin-top:24px;font-size:22px;font-weight:600;text-decoration:none;display:inline-block}
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink2)}
+label{display:grid;align-content:start;gap:6px;font-size:14px;font-weight:500;color:var(--ink2)}
 label i{font-style:normal;font-weight:400;color:var(--mut)}
+/* hint under a field (user 2026-12-09): on the label line it pushed the field down next to its neighbour */
+label .hint{font-size:12px;line-height:1.3;margin-top:-2px}
 input,select,textarea{height:52px;border:1px solid var(--line2);border-radius:4px;padding:0 14px;font:400 16px var(--f);color:var(--ink);background:var(--card)}
 textarea{height:96px;padding-top:12px;resize:vertical}
 label.wide{grid-column:1/-1}
