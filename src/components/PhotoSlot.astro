@@ -1,0 +1,30 @@
+---
+// Place for a client photo that does not exist yet (D-127). Shows a dashed frame with a camera icon and what to shoot,
+// so the client sees the page waits for a photo. Each slot is a gap in data/gaps.ts (section «Фотографии») and is listed
+// on /probely/. When the photo arrives: put it in public/img/, replace <PhotoSlot> with <figure><img></figure>, delete the gap.
+// Plan of all slots: docs/site/photo-slots.md.
+import { gaps, type GapId } from '../data/gaps';
+import { clientPreview } from '../data/site';
+interface Props { id: GapId; ratio?: '4:3' | '3:2' | '16:9'; caption?: string; class?: string }
+const { id, ratio = '4:3', caption, class: cls = '' } = Astro.props;
+const g = gaps[id];
+if (!g) throw new Error(`Unknown gap «${id}» — add it to src/data/gaps.ts`);
+const ar = ratio.replace(':', ' / ');
+---
+<figure class:list={['pslot', cls]} data-gap={clientPreview ? undefined : id} title={clientPreview ? undefined : `Уточнить у клиента: ${g.q}`}>
+  <div class="pslot-box" style={`aspect-ratio:${ar}`}>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+    <span class="pslot-t">Здесь будет фото</span>
+    <span class:list={['pslot-d', { gap: !clientPreview }]}>{g.draft}</span>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .pslot{margin:0}
+  .pslot-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;
+    background:#fff;border:1.5px dashed var(--line2);border-radius:8px;color:var(--mut);max-height:420px;width:100%}
+  .pslot-t{font-size:15px;font-weight:500;color:var(--ink2)}
+  .pslot-d{font-size:14px;line-height:1.45;max-width:30em}
+  .pslot figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+  :global(.card) .pslot-box{background:#f4f4f4}
+</style>

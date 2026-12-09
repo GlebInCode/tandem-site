@@ -1,0 +1,22 @@
+---
+// Reference table that is needed for search but heavy to read (ГОСТ tables, slopes, specs) — D-126.
+// A white card with a short visible summary; the table opens on click. Content stays in the HTML, so search engines read it.
+interface Props { summary: string; open?: string; close?: string }
+const { summary, open = 'Показать таблицу', close = 'Скрыть таблицу' } = Astro.props;
+---
+<details class="card refb">
+  <summary><span class="refb-s">{summary}</span><span class="refb-o" data-open={open} data-close={close}></span></summary>
+  <div class="refb-c"><slot /></div>
+</details>
+<style>
+  .refb{padding:0;overflow:hidden}
+  .refb summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;min-height:56px}
+  .refb summary::-webkit-details-marker{display:none}
+  .refb-s{font-size:16px;color:var(--ink2)}
+  .refb-o{flex:none;font-size:16px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line2);white-space:nowrap}
+  .refb-o::before{content:attr(data-open) " ↓"}
+  .refb[open] .refb-o::before{content:attr(data-close) " ↑"}
+  .refb summary:hover .refb-o{color:var(--accent-text,#b8461c);border-color:currentColor}
+  .refb-c{border-top:1px solid var(--line)}
+  @media (max-width:560px){.refb summary{flex-direction:column;align-items:flex-start;padding:16px 20px}}
+</style>
