@@ -14,6 +14,7 @@ import LeadForm from '../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
+import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import Gap from '../../../../components/Gap.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
@@ -80,7 +81,7 @@ const schema = [
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
-  h1="Известняковый щебень с доставкой по Москве и области"
+  h1="Известняковый щебень с доставкой по Москве и Московской области"
   lead="Известняковый щебень — самый недорогой: им отсыпают дороги, площадки и парковки, засыпают ямы. Привозим самосвалами напрямую с карьеров и считаем, сколько тонн нужно."
   facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Напрямую с карьеров', 'Доставка день в день']}
   cta="Рассчитать машину">
@@ -147,9 +148,12 @@ const schema = [
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> известнякового щебня</h2>
   <p class="sub">Известняк мягче гранита: щебень из него легче, дешевле и хорошо уплотняется катком. Для бетона высокой марки и дорог под грузовики он не годится — там нужен гранит.</p>
+  <div class="split">
   <div class="card tbl kv">
     {lmSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="lm-specs">{v}</Gap>}</span></div>)}
     <div class="foot"><span>Значения — по паспорту качества на партию.</span></div>
+  </div>
+  <PhotoSlot id="ph-lm-hand" />
   </div>
 </div></section>
 
@@ -216,3 +220,11 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой." />
 </main>
 </Base>
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .dph{margin:0;overflow:hidden}
+  .dph img{display:block;width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+  .dph figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+  @media (max-width:900px){.split,.split.wide{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>

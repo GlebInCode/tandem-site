@@ -16,6 +16,8 @@ import Gap from '../../components/Gap.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Examples from '../../components/waste/Examples.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import RefBlock from '../../components/RefBlock.astro';
 import PitCalc from '../../components/soil/PitCalc.astro';
 import { u, link } from '../../data/site';
 import { P, S, N, rub, ot } from '../../data/prices';
@@ -98,7 +100,7 @@ const order = { title: name, price: `копка по размерам, выво�
 
 <PriceRows title="Цена разработки котлована"
   sub="Копку считаем по объёму котлована в плотном теле, вывоз — по рыхлому грунту в кузовах самосвалов. Цены с НДС."
-  order={order}
+  order={order} footLink="Прислать размеры и фото →"
   rows={[
     { name: 'Вывоз и утилизация грунта', note: `самосвалы ${S.dump20} и ${S.dump30} м³, полигон, талоны`, price: removal },
     { name: 'Копка котлована экскаватором', note: 'за м³ по размерам котлована', gap: 'pit-price' },
@@ -113,7 +115,8 @@ const order = { title: name, price: `копка по размерам, выво�
 <section class="s" id="chto-vhodit"><div class="in">
   <h2><span class="or">Что</span> входит в работу</h2>
   <p class="sub">Копаем и вывозим одной командой: заказчику не нужно искать отдельно экскаватор, самосвалы и полигон.</p>
-  <div class="grid" style="--c:2">
+  <div class="split">
+  <div class="stack">
     <div class="card tile acc ok">
       <b>Делаем всегда</b>
       <ul class="list">
@@ -136,6 +139,11 @@ const order = { title: name, price: `копка по размерам, выво�
       </ul>
     </div>
   </div>
+  <figure class="card pit-ph">
+    <img src={u('/img/work-soil-loading.jpg')} alt="Экскаватор грузит глинистый грунт в самосвал" loading="lazy" width="800" height="600">
+    <figcaption>Подъезд: {D.access}.</figcaption>
+  </figure>
+  </div>
 </div></section>
 
 <InfoTiles id="pod-chto" title="Под что копаем котлован" cols={3}
@@ -150,18 +158,18 @@ const order = { title: name, price: `копка по размерам, выво�
   items={examples}
   note={`Пример расчёта: стенки без откосов, суглинок с разрыхлением до 1,28, ${t20} грунта в самосвал ${S.dump20} м³. Копка, доставка техники и центр Москвы — отдельно.`} />
 
-<InfoTiles id="tehnika" title="Техника для котлована" cols={3}
-  sub="Подбираем машину под котлован и подъезд: на дачный участок — компактный экскаватор-погрузчик, на большой котлован — полноповоротный экскаватор."
-  items={[
-    { k: 'Участки и траншеи', t: 'Экскаватор-погрузчик', p: 'Котлованы под баню, септик, бассейн, траншеи под фундамент и коммуникации. Проходит в узкие проезды СНТ.', gap: 'pit-machines' },
-    { k: 'Котлованы', t: 'Полноповоротный экскаватор', p: 'Котлованы под дом с подвалом и на стройплощадках: копает быстрее и глубже, сразу грузит самосвалы.', gap: 'pit-machines' },
-    { k: 'Вывоз', t: `Самосвалы ${S.dump20} и ${S.dump30} м³`, p: `Идут потоком, пока экскаватор копает: ${D.trucksPerDay}.` },
-  ]}>
-  <figure class="card pit-ph">
-    <img src={u('/img/work-soil-loading.jpg')} alt="Экскаватор грузит глинистый грунт в самосвал" loading="lazy" width="800" height="600">
-    <figcaption>Подъезд: {D.access}.</figcaption>
-  </figure>
-</InfoTiles>
+<section class="s" id="tehnika"><div class="in">
+  <h2><span class="or">Техника</span> для котлована</h2>
+  <p class="sub">Подбираем машину под котлован и подъезд: на дачный участок — компактный экскаватор-погрузчик, на большой котлован — полноповоротный экскаватор.</p>
+  <div class="split">
+    <div class="stack">
+      <div class="card tile"><span class="k">Участки и траншеи</span><b>Экскаватор-погрузчик</b><p>Котлованы под баню, септик, бассейн, траншеи под фундамент и коммуникации. Проходит в узкие проезды СНТ. <Gap id="pit-machines" /></p></div>
+      <div class="card tile"><span class="k">Котлованы</span><b>Полноповоротный экскаватор</b><p>Котлованы под дом с подвалом и на стройплощадках: копает быстрее и глубже, сразу грузит самосвалы. <Gap id="pit-machines" /></p></div>
+      <div class="card tile"><span class="k">Вывоз</span><b>Самосвалы {S.dump20} и {S.dump30} м³</b><p>Идут потоком, пока экскаватор копает: {D.trucksPerDay}.</p></div>
+    </div>
+    <PhotoSlot id="ph-pit-excavator" caption="Техника для котлована" />
+  </div>
+</div></section>
 
 <InfoTiles id="sroki" title="Сроки работы" cols={3}
   items={[
@@ -178,17 +186,25 @@ const order = { title: name, price: `копка по размерам, выво�
 
 <section class="s" id="otkosy"><div class="in">
   <h2><span class="or">Откосы</span> и грунтовая вода</h2>
-  <p class="sub">Чтобы стенки не обрушились, котлован копают с откосами. Наибольшая крутизна откоса без крепления — по СНиП 12‑04‑2002 (высота : заложение). При напластовании грунтов берут самый неустойчивый.</p>
-  <div class="card tbl slopew">
+  <div class="split">
+    <div>
+      <p class="sub">Чтобы стенки не обрушились, котлован копают с откосами. Наибольшая крутизна откоса без крепления — по СНиП 12‑04‑2002 (высота : заложение). При напластовании грунтов берут самый неустойчивый.</p>
+      <p class="sub" style="margin-top:14px">Отвесные стенки без крепления — только выше грунтовых вод и не глубже: {vertical.map(([n, d]) => `${dec(d)} м — ${n}`).join(', ')}. Котлован глубже 5 м, мокрые откосы и плывун — по проекту: откачка воды, шпунт, иглофильтры.</p>
+    </div>
+    <PhotoSlot id="ph-pit-done" caption="Откосы" />
+  </div>
+  <div style="margin-top:20px"><RefBlock summary="Крутизна откоса по грунту и глубине до 1,5, 3 и 5 м (СНиП 12‑04‑2002)" open="Показать таблицу" close="Скрыть таблицу">
+  <div class="tbl slopew">
     <div class="th"><span>Грунт</span>{slopeDepths.map(d => <span>до {dec(d)} м</span>)}</div>
     {slopes.map(s => (
       <div class="tr"><span class="name">{s.name}</span>{s.m.map(m => <span class="pr n">{slopeText(m)}</span>)}</div>
     ))}
-    <div class="foot"><span>Насыпной — неслежавшийся грунт: песчаный отсыпан менее 2 лет назад, глинистый — менее 5 лет. Отвесные стенки без крепления — только выше грунтовых вод и не глубже: {vertical.map(([n, d]) => `${dec(d)} м — ${n}`).join(', ')}. Котлован глубже 5 м, мокрые откосы и плывун — по проекту: откачка воды, шпунт, иглофильтры.</span></div>
+    <div class="foot"><span>Насыпной — неслежавшийся грунт: песчаный отсыпан менее 2 лет назад, глинистый — менее 5 лет.</span></div>
   </div>
+  </RefBlock></div>
 </div></section>
 
-<InfoTiles id="dokumenty" title="Документы" cols={3}
+<InfoTiles id="dokumenty" title="Документы на вывоз грунта" cols={3}
   sub="Грунт из котлована везём только на полигон, который его принимает, и подтверждаем каждый рейс."
   items={[
     { k: 'Частному заказчику', t: 'Договор, талоны, акт', p: 'Договор, талоны полигона на каждый рейс и акт утилизации грунта.' },
@@ -221,9 +237,13 @@ const order = { title: name, price: `копка по размерам, выво�
 </Base>
 
 <style>
-  .pit-ph{margin-top:20px;overflow:hidden;padding:0;max-width:800px}
-  .pit-ph img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:20px}
+  .stack{display:grid;gap:20px}
+  .split>.sub:first-child,.split>div>.sub:first-child{margin-top:0}
+  .pit-ph{margin:0;overflow:hidden;padding:0}
+  .pit-ph img{display:block;width:100%;aspect-ratio:4/3;height:auto;max-height:420px;object-fit:cover}
   .pit-ph figcaption{padding:14px 20px;font-size:14px;color:var(--ink2)}
+  @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:12px}.stack{gap:12px}}
   .tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
   .tbl.slopew .pr{text-align:left}
   @media (max-width:560px){.tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;padding-inline:14px}.tbl.slopew .pr{font-size:14px}.tbl.slopew .name{font-size:14px}}

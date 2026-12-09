@@ -5,8 +5,9 @@ import { ot } from '../../data/prices';
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
 export type PriceRow = { name: string; note?: string; price?: string; gap?: GapId; draft?: string };
-interface Props { title: string; sub?: string; rows: PriceRow[]; order: { title: string; price: string } }
-const { title, sub, rows, order } = Astro.props;
+// footLink: tertiary text link instead of the orange footer button (D-124 / review #10), opens the same order dialog.
+interface Props { title: string; sub?: string; rows: PriceRow[]; order: { title: string; price: string }; footLink?: string }
+const { title, sub, rows, order, footLink } = Astro.props;
 const [first, ...rest] = title.split(' ');
 const priced = (r: PriceRow) => !!r.price && /\d/.test(r.price); // «в цене» rows get no button
 ---
@@ -25,6 +26,11 @@ const priced = (r: PriceRow) => !!r.price && /\d/.test(r.price); // «в цен�
         {priced(r) && <button class="row-go" type="button" data-order={i === 0 ? order.title : `${order.title}: ${r.name.toLowerCase()}`} data-price={r.price} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button>}
       </div>
     ))}
-    <div class="foot"><span><slot /></span><button class="btn p" type="button" data-order={order.title} data-price={order.price}>Заказать</button></div>
+    <div class="foot"><span><slot /></span>{footLink
+      ? <button class="more foot-link" type="button" data-order={order.title} data-price={order.price}>{footLink}</button>
+      : <button class="btn p" type="button" data-order={order.title} data-price={order.price}>Заказать</button>}</div>
   </div>
 </div></section>
+<style>
+  .foot-link{background:none;border-top:0;border-inline:0;padding:0 0 1px;font-family:inherit;color:var(--ink);cursor:pointer;white-space:nowrap}
+</style>

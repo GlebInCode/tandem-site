@@ -14,6 +14,7 @@ import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import Gap from '../../../../components/Gap.astro';
+import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { deliveryTowns } from '../../../../data/towns';
@@ -118,7 +119,10 @@ const schema = [
 
 <section class="s" id="chto-eto"><div class="in">
   <h2><span class="or">Что такое</span> карьерный песок</h2>
+  <div class="split">
   <p class="sub">Карьерный песок добывают открытым способом в песчаных карьерах и продают без промывки. В нём остаются глина и пыль, поэтому он жёлтый или рыжеватый и хорошо уплотняется. Его ещё называют строительным, рядовым или овражным. Карьерный песок дешевле мытого на {rub(pw - p)} ₽ за тонну.</p>
+  <PhotoSlot id="ph-snd-quarry" />
+  </div>
 </div></section>
 
 <section class="s" id="harakteristiki"><div class="in">
@@ -202,3 +206,14 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним, посчитаем объём и назовём цену машины с доставкой." />
 </main>
 </Base>
+
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:center}
+  .split .sub{margin:0 0 12px}
+  .split .sub:last-child{margin-bottom:0}
+  .split>.card{margin:0}
+  .pic{margin:0;overflow:hidden}
+  .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover;object-position:50% 50%}
+  .pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+  @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>

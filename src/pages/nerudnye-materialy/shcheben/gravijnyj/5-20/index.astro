@@ -12,8 +12,9 @@ import OtherServices from '../../../../../components/OtherServices.astro';
 import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
+import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import Gap from '../../../../../components/Gap.astro';
-import { link } from '../../../../../data/site';
+import { u, link } from '../../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../../data/shcheben';
@@ -85,10 +86,13 @@ const schema = [
 <section class="s" id="beton"><div class="in">
   <h2><span class="or">Гравий 5–20</span> для бетона</h2>
   <p class="sub">Примерные пропорции на цементе М500 по весу: цемент : песок : щебень. На 1 м³ бетона уходит около {fmt1(perConcreteT)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {fmt1(exT)}{nb}т, одна машина.</p>
+  <div class="split beton">
   <div class="card tbl rk">
     <div class="th"><span>Бетон</span><span>Цемент : песок : щебень</span><span>Щебня на 1 м³</span><span>Для чего</span></div>
     {concrete.map(([mark, mix, need, use]) => <div class="tr"><span class="name">{mark}</span><span class="pr">{mix}</span><span class="pr">{need}</span><span class="pr">{use}</span></div>)}
     <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}>от {rub(groupMin('pesok'))} ₽/т</a>.</span></div>
+  </div>
+  <PhotoSlot id="ph-gv-520" />
   </div>
 </div></section>
 
@@ -117,7 +121,6 @@ const schema = [
     { t: 'Дорожки и площадки', p: 'Верхний слой 5–10 см или бетон для дорожек.' },
     { t: 'Расклинцовка', p: 'Заполняет щели в слое 20–40 на дороге и парковке, слой после катка не расползается.' },
     { t: 'Дренаж', p: 'Обсыпка дренажной трубы в геотекстиле.' },
-    { t: 'Цена', p: `${price}, ≈ ${rub(m3)} ₽ за м³. Цены с НДС.`, order },
   ]} />
 
 <section class="s" id="harakteristiki"><div class="in">
@@ -135,13 +138,18 @@ const schema = [
   sub="Для подсыпки введите размеры и толщину слоя. Для бетона: умножьте объём бетона на 1,2 — получите тонны щебня."
   note={`Вес — по примерной плотности ${grav.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<InfoTiles id="dostavka" title="Доставка щебня 5–20" cols={4}
-  items={[
-    { t: 'Самосвалы', p: `${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.` },
-    { t: 'Срок', p: 'День в день, заказы принимаем круглосуточно.' },
-    { t: 'Москва и область', p: 'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.' },
-    { t: 'Документы', p: 'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.' },
-  ]} />
+<section class="s" id="dostavka"><div class="in">
+  <h2><span class="or">Доставка</span> щебня 5–20</h2>
+  <div class="split wide" style="margin-top:20px">
+    <div class="grid" style="--c:2">
+      <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
+      <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
+      <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.'}</p></div>
+      <div class="card tile"><b>Документы</b><p>{'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.'}</p></div>
+    </div>
+    <figure class="card dph"><img src={u('/img/work-gravel-delivery.jpg')} alt="Доставка гравийного щебня самосвалом" width="900" height="674" loading="lazy" decoding="async"><figcaption>Доставка гравийного щебня самосвалом</figcaption></figure>
+  </div>
+</div></section>
 
 <section class="s" id="frakcii"><div class="in">
   <h2><span class="or">Другие</span> фракции гравия</h2>
@@ -171,3 +179,15 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним, посчитаем щебень под ваш бетон и назовём цену машины с доставкой." />
 </main>
 </Base>
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .split.beton{grid-template-columns:minmax(0,7fr) minmax(0,3fr)}
+  .dph{margin:0;overflow:hidden}
+  .dph img{display:block;width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+  .dph figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+  @media (max-width:900px){.split,.split.wide,.split.beton{grid-template-columns:minmax(0,1fr);gap:12px}}
+  /* 5 use tiles: 3 + 2 on desktop, last tile full width on 2 columns */
+  @media (min-width:901px){:global(#dlya-chego .grid){grid-template-columns:repeat(6,minmax(0,1fr))}:global(#dlya-chego .grid .card){grid-column:span 2}:global(#dlya-chego .grid .card:nth-child(n+4)){grid-column:span 3}}
+  @media (max-width:900px) and (min-width:561px){:global(#dlya-chego .grid .card:last-child:nth-child(odd)){grid-column:1/-1}}
+</style>

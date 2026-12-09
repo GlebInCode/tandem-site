@@ -11,8 +11,9 @@ import OtherServices from '../../../../../components/OtherServices.astro';
 import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
+import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import Gap from '../../../../../components/Gap.astro';
-import { link } from '../../../../../data/site';
+import { u, link } from '../../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, LM, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
@@ -99,15 +100,18 @@ const schema = [
 
 <InfoTiles id="dlya-chego" title="Для чего берут щебень 20–40" cols={3}
   sub="Средняя фракция: камни достаточно крупные, чтобы держать нагрузку, и достаточно мелкие, чтобы плотно лечь под катком."
-  items={[...uses, { t: 'Цена', p: `${price}, ≈ ${rub(m3)} ₽ за м³. Цены с НДС.`, order }]} />
+  items={uses} />
 
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> щебня 20–40</h2>
   <p class="sub">Известняковый щебень 20–40 — дроблёный известняк, камни от 20 до 40 мм.</p>
+  <div class="split">
   <div class="card tbl kv">
     <div class="tr"><span class="name">Фракция</span><span class="pr">20–40 мм</span></div>
     {lmSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="lm-specs">{v}</Gap>}</span></div>)}
     <div class="foot"><span>Значения — по паспорту качества на партию.</span></div>
+  </div>
+  <PhotoSlot id="ph-lm-2040" />
   </div>
 </div></section>
 
@@ -115,13 +119,18 @@ const schema = [
   sub="Введите размеры площадки и толщину слоя: дорожка 10–15 см, площадка и парковка 15–20 см, дорога 20–30 см."
   note={`Вес — по примерной плотности ${lime.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<InfoTiles id="dostavka" title="Доставка щебня 20–40" cols={4}
-  items={[
-    { t: 'Самосвалы', p: `${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.` },
-    { t: 'Срок', p: 'День в день, заказы принимаем круглосуточно.' },
-    { t: 'Москва и область', p: 'Есть пропуск в Москву и центр. Самовывоза нет.' },
-    { t: 'Документы', p: 'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.' },
-  ]} />
+<section class="s" id="dostavka"><div class="in">
+  <h2><span class="or">Доставка</span> щебня 20–40</h2>
+  <div class="split wide" style="margin-top:20px">
+    <div class="grid" style="--c:2">
+      <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
+      <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
+      <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Самовывоза нет.'}</p></div>
+      <div class="card tile"><b>Документы</b><p>{'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.'}</p></div>
+    </div>
+    <figure class="card dph"><img src={u('/img/work-limestone-truck.jpg')} alt="Самосвал выгружает известняковый щебень на объекте" width="900" height="674" loading="lazy" decoding="async"><figcaption>Самосвал выгружает известняковый щебень на объекте</figcaption></figure>
+  </div>
+</div></section>
 
 <section class="s" id="frakcii"><div class="in">
   <h2><span class="or">Другие</span> фракции известняка</h2>
@@ -151,3 +160,14 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним и назовём цену машины с доставкой." />
 </main>
 </Base>
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .dph{margin:0;overflow:hidden}
+  .dph img{display:block;width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+  .dph figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+  @media (max-width:900px){.split,.split.wide{grid-template-columns:minmax(0,1fr);gap:12px}}
+  /* 5 use tiles: 3 + 2 on desktop, last tile full width on 2 columns */
+  @media (min-width:901px){:global(#dlya-chego .grid){grid-template-columns:repeat(6,minmax(0,1fr))}:global(#dlya-chego .grid .card){grid-column:span 2}:global(#dlya-chego .grid .card:nth-child(n+4)){grid-column:span 3}}
+  @media (max-width:900px) and (min-width:561px){:global(#dlya-chego .grid .card:last-child:nth-child(odd)){grid-column:1/-1}}
+</style>

@@ -14,6 +14,7 @@ import LeadForm from '../../../components/LeadForm.astro';
 import Gap from '../../../components/Gap.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import PhotoSlot from '../../../components/PhotoSlot.astro';
 import { u, link } from '../../../data/site';
 import { P, S, N, rub, ot } from '../../../data/prices';
 import { soilHref, soilDrafts as D } from '../../../data/soil';
@@ -90,7 +91,7 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
 
 <PriceRows title="Цена утилизации загрязнённого грунта"
   sub="Цена зависит от класса опасности, поэтому сначала анализ пробы, потом цена. Цены с НДС."
-  order={order}
+  order={order} footLink="Прислать протокол или фото грунта →"
   rows={[
     { name: 'Вывоз и утилизация грунта 4 класса', note: 'нефтепродукты меньше 15 %, насыпной грунт с мусором', gap: 'zg-price' },
     { name: 'Вывоз и утилизация грунта 3 класса', note: 'нефтепродукты 15 % и больше', gap: 'zg-price' },
@@ -102,6 +103,17 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
 </PriceRows>
 
 <Steps title="определяем класс и вывозим грунт" steps={steps} />
+
+<section class="s" id="klass"><div class="in">
+  <h2><span class="or">Как</span> определяем класс</h2>
+  <div class="split">
+    <div>
+      <p class="sub">Класс опасности задаёт анализ пробы: биотестирование показывает, насколько грунт токсичен, а при нефтепродуктах ещё меряют их долю. Пробу отберём сами на объекте.</p>
+      <p class="sub" style="margin-top:14px">Грунт с нефтепродуктами — 4 класс, если их меньше 15 %, и 3 класс, если 15 % и больше. По протоколу составляют паспорт отхода. Есть свой протокол — пришлите, посчитаем по нему.</p>
+    </div>
+    <PhotoSlot id="ph-zg-sample" caption="Отбор пробы грунта" />
+  </div>
+</div></section>
 
 <section class="s" id="fkko"><div class="in">
   <h2><span class="or">Коды</span> ФККО для грунта</h2>
@@ -119,14 +131,19 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
   <p class="sub" style="margin-top:20px">На отходы 1–4 класса составляется паспорт отхода (89-ФЗ, ст. 14). Если вид отхода есть в ФККО, подтверждать класс в Росприроднадзоре не нужно.</p>
 </div></section>
 
-<InfoTiles id="dokumenty" title="Документы и лицензия" cols={4}
-  sub="Подтверждаем, что грунт вывезен и утилизирован законно, — для отчёта компании и проверок."
-  items={[
-    { t: 'Лицензия', p: 'На транспортирование и утилизацию отходов 3 и 4 класса опасности.', gap: 'zg-licence' },
-    { t: 'Договор', p: 'С компаниями и частными заказчиками. Безнал, цены с НДС, закрывающие документы.' },
-    { t: 'Талоны и акты', p: 'Талоны на каждый рейс, акты утилизации по итогам работ.', gap: 'zg-docs' },
-    { t: 'АИС ОССиГ', p: 'Оформляем вывоз грунта в АИС ОССиГ — для строек в Москве.' },
-  ]} />
+<section class="s" id="dokumenty"><div class="in">
+  <h2><span class="or">Документы</span> и лицензия</h2>
+  <p class="sub">Подтверждаем, что грунт вывезен и утилизирован законно, — для отчёта компании и проверок.</p>
+  <div class="split">
+    <div class="grid" style="--c:2">
+      <div class="card tile"><b>Лицензия</b><p>На транспортирование и утилизацию отходов 3 и 4 класса опасности. <Gap id="zg-licence" /></p></div>
+      <div class="card tile"><b>Договор</b><p>С компаниями и частными заказчиками. Безнал, цены с НДС, закрывающие документы.</p></div>
+      <div class="card tile"><b>Талоны и акты</b><p>Талоны на каждый рейс, акты утилизации по итогам работ. <Gap id="zg-docs" /></p></div>
+      <div class="card tile"><b>АИС ОССиГ</b><p>Оформляем вывоз грунта в АИС ОССиГ — для строек в Москве.</p></div>
+    </div>
+    <PhotoSlot id="ph-zg-docs" caption="Документы и лицензия" />
+  </div>
+</div></section>
 
 <InfoTiles id="kak-vyvozim" title="Как вывозим" cols={3}
   items={[
@@ -157,6 +174,9 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
 </Base>
 
 <style>
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:20px}
+  .split>div>.sub:first-child{margin-top:0}
+  @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:12px}}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
   .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
   .tbl.fkkow .th,.tbl.fkkow .tr{grid-template-columns:150px minmax(0,1fr) 140px}

@@ -12,6 +12,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--f
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 p{margin:0}
+b,strong{font-weight:600}  /* Golos 700 is not loaded: avoid synthetic bold; explicit weights on classes still win by specificity */
 img{display:block;max-width:100%}
 .in{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (max-width:400px){.in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
@@ -80,7 +81,7 @@ img{display:block;max-width:100%}
 .hero .pts{list-style:none;margin:16px 0 0;padding:0;max-width:560px;font-size:17px;line-height:1.45;color:var(--ink2)}
 .hero .pts li{position:relative;padding-left:22px}
 .hero .pts li+li{margin-top:8px}
-.hero .pts li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--a)}
+.hero .pts li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
 .hero .pts b{color:var(--ink);font-weight:600}
 .facts{margin-top:16px;font-size:14px;color:var(--ink2)}
 .facts span+span::before{content:"·";margin:0 8px;color:var(--mut)}
@@ -126,7 +127,7 @@ img{display:block;max-width:100%}
 
 /* sections: same rhythm everywhere */
 section.s{padding-block:80px;scroll-margin-top:72px}
-section.s+section.s{padding-top:0}
+section.s ~ section.s{padding-top:0}  /* any section.s after another one among siblings; <script>/<style>/<dialog> between them must not restore the 80px */
 .s h2{font-size:36px;line-height:1.15;margin-bottom:12px}
 .s .sub{color:var(--ink2);font-size:16px;margin-bottom:32px;max-width:640px}
 .s .rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}

@@ -15,6 +15,7 @@ import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import Gap from '../../../../components/Gap.astro';
+import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link, u } from '../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { deliveryTowns } from '../../../../data/towns';
@@ -134,12 +135,12 @@ const schema = [
 
 <section class="s" id="chto-eto"><div class="in">
   <h2><span class="or">Что такое</span> мытый песок</h2>
-  <div class="grid" style="--c:2">
+  <div class="split">
     <div>
       <p class="sub">Мытый песок — <Gap id="snd-specs">карьерный песок, промытый водой</Gap> на грохотах и в мойках. Вода уносит глину, пыль и мелкую органику, остаётся чистое зерно. Поэтому мытый песок не мешает цементу схватываться: бетон и стяжка набирают прочность и не трескаются.</p>
       <p class="sub">Цвет — от серого до бежевого, зависит от карьера и на качество не влияет.</p>
     </div>
-    <figure class="card spec-photo"><img src={u('/img/work-sand-washing.jpg')} alt="Промывка песка на карьере: конвейеры и куча мытого песка" loading="lazy" decoding="async" width="960" height="720"><figcaption>Промывка песка на карьере</figcaption></figure>
+    <figure class="card pic"><img src={u('/img/work-sand-washing.jpg')} alt="Промывка песка на карьере: конвейеры и куча мытого песка" loading="lazy" decoding="async" width="960" height="720"><figcaption>Промывка песка на карьере</figcaption></figure>
   </div>
 </div></section>
 
@@ -151,9 +152,12 @@ const schema = [
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> мытого песка</h2>
   <p class="sub">Природный песок по ГОСТ 8736-2025. Значения ниже — типичные для мытого песка; для вашей партии — по паспорту качества.</p>
-  <div class="card tbl kv">
-    {washedSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="snd-specs">{v}</Gap>}</span></div>)}
-    <div class="foot"><span>Что значат класс и модуль крупности — на странице <a class="ln" href={`${link(PS) ?? PS}#gost`}>песок по ГОСТ 8736</a>.</span></div>
+  <div class="split spec">
+    <div class="card tbl kv">
+      {washedSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="snd-specs">{v}</Gap>}</span></div>)}
+      <div class="foot"><span>Что значат класс и модуль крупности — на странице <a class="ln" href={`${link(PS) ?? PS}#gost`}>песок по ГОСТ 8736</a>.</span></div>
+    </div>
+    <PhotoSlot id="ph-snd-washed" />
   </div>
 </div></section>
 
@@ -233,3 +237,15 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним, подберём песок и назовём цену машины с доставкой." />
 </main>
 </Base>
+
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+  .split .sub{margin:0 0 12px}
+  .split .sub:last-child{margin-bottom:0}
+  .split>.card{margin:0}
+  .pic{margin:0;overflow:hidden}
+  .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover;object-position:50% 55%}
+  .pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+  @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+  .split.spec{align-items:start}
+</style>
