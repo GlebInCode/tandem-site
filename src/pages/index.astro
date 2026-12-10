@@ -3,7 +3,7 @@
 import GeoBlock from '../components/geo/GeoBlock.astro';
 import Base from '../layouts/Base.astro';
 import { company, u, link } from '../data/site';
-import { pricesDate, heroGroups, materials, P, S, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
+import { pricesDate, heroGroups, materials, P, S, N, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
 import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
@@ -159,7 +159,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <Video name="rail-loader" w={848} h={464} loop caption="Щебень приходит вагонами: погрузчик у состава, кучи щебня на площадке" />
     <div class="tiles">
       <div class="card"><span class="num">24/7</span><b>Круглосуточно</b><p>Принимаем заявки и выезжаем в выходные и праздники.</p></div>
-      <div class="card"><span class="num">Автопарк</span><b>Своя техника</b><p>Самосвалы 3- и 4-осные, тонары, контейнеровозы, погрузчики.</p></div>
+      <div class="card"><span class="num">Автопарк</span><b>Своя техника</b><p>Машина {S.matTruckM3} м³ · тонар от {N.tonarMinT} т, контейнеровозы, погрузчики.</p></div>
       <div class="card"><span class="num">3–4</span><b>Лицензия на отходы</b><p>Транспортировка и утилизация отходов 3 и 4 класса. Отходы 5 класса принимаем, лицензия на них не нужна.</p></div>
       <div class="card"><span class="num">0</span><b>Посредников</b><p>Прямые поставки с карьеров, без перекупщиков.</p></div>
       <div class="card"><span class="num">60</span><b>Минут на подачу</b><p>Машину для вывоза мусора подаём день в день.</p></div>

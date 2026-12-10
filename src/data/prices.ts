@@ -22,7 +22,7 @@ export const S = { gazel: 12, container8: 8, container20: 20, container27: 27, d
 // Other numbers from the meeting 2026-12-03: payloads (t), days, order limits, discounts.
 export const N = {
   gazelT: 1, container8T: 3, container20T: 10, container27T: 12, gazelBags: '25–30', lowParkingH: '2,1', containerDays: '1–2',
-  matTripMin: 10, matTripMax: 30, matMinT: 10, matMinM3: 10, matDiscountT: 500, wasteDiscountM3: 30,
+  matTripMax: 30, matMinT: 10, matMinM3: 10, matDiscountT: 500, wasteDiscountM3: 30,
   // Client 2026-12-06: soil minimum and daily volume, loaders per site, disassembled furniture per Gazelle.
   soilMinM3: 20, soilDayM3: 1000, loadersMax: 10, gazelFurnitureM3: 8,
   // Client answers to batch 2026-12-06: matMinM3 = chernozem / soil sale «от 10 кубов» (was 20); snow minimum.

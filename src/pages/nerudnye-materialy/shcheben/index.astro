@@ -16,7 +16,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import { matThumbs } from '../../../data/photos';
 import { u, link } from '../../../data/site';
-import { catalog, rub, P, N, ot, deliveryNote, groupMin, minGravel, pricesDate } from '../../../data/prices';
+import { catalog, rub, P, N, ot, deliveryNote, groupMin, minGravel, pricesDate, S } from '../../../data/prices';
 import { hasPage } from '../../../data/pages';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 import { SH, rocks, rock, fractionMatrix, priceOf, perM3, fmt1 } from '../../../data/shcheben';
@@ -81,13 +81,13 @@ const schema = [
 ---
 <Base orderCall="перезвоним и посчитаем машину с доставкой"
   title={`Щебень купить с доставкой в Москве и МО — цена от ${rub(minGravel)} ₽ за тонну и куб | ТАНДЕМ`}
-  description={`Гранитный, гравийный и известняковый щебень фракций 5-20, 20-40, 40-70 и других. Цена за тонну и за куб, доставка самосвалами ${N.matTripMin}–${N.matTripMax} т, паспорт качества, цены с НДС.`}
+  description={`Гранитный, гравийный и известняковый щебень фракций 5-20, 20-40, 40-70 и других. Цена за тонну и за куб, доставка машинами ${S.matTruckM3} м³ и тонарами от ${N.tonarMinT} т, паспорт качества, цены с НДС.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
   h1="Щебень с доставкой по Москве и Московской области"
   lead="Гранитный, гравийный и известняковый щебень навалом. Привозим самосвалами на объект, считаем, сколько тонн нужно, и называем цену машины с доставкой."
-  facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Прямые поставки с карьеров', 'Доставка день в день']}
+  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Прямые поставки с карьеров', 'Доставка день в день']}
   cta="Рассчитать машину">
   <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
   <div class="pc" slot="side">
@@ -189,7 +189,7 @@ const schema = [
   draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   photo={{ src: '/img/work-limestone-truck.jpg', alt: 'Доставка известнякового щебня самосвалом' }}
   rows={[
-    { k: 'Самосвалы', v: `${N.matTripMin}–${N.matTripMax} т за рейс` },
+    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
     { k: 'Машины', v: '3- и 4-осные самосвалы, тонары' },
     { k: 'Минимальный заказ', v: `${N.matMinT} т` },
     { k: 'Москва и центр', v: 'есть пропуск' },
@@ -197,6 +197,7 @@ const schema = [
     { k: 'Самовывоз', v: 'нет' },
   ]}>
   <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
+  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}

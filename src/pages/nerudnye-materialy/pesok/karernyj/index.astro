@@ -16,7 +16,7 @@ import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link } from '../../../../data/site';
-import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
+import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, quarryTrips } from '../../../../data/pesok';
@@ -84,7 +84,7 @@ const schema = [
 <PageHero crumbs={crumbs}
   h1="Песок карьерный"
   lead="Самый недорогой песок для подсыпки, обратной засыпки, подушки под фундамент и подъёма участка. Привозим самосвалами напрямую с карьеров и считаем, сколько тонн нужно."
-  facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Цены с НДС', 'Доставка день в день']}
+  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Цены с НДС', 'Доставка день в день']}
   cta="Рассчитать машину">
   <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
   <div class="pc" slot="side">
@@ -161,13 +161,14 @@ const schema = [
   sub="Привозим песок своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
   draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   rows={[
-    { k: 'Самосвалы', v: `${N.matTripMin}–${N.matTripMax} т за рейс` },
+    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
     { k: 'Минимальный заказ', v: `${N.matMinT} т` },
     { k: 'Москва и центр', v: 'есть пропуск' },
     { k: 'Срок', v: 'день в день' },
     { k: 'Самовывоз', v: 'нет' },
   ]}>
   <b>Подушку и подсыпку</b> под дорогу делают из песка и щебня — <a class="ln" href={link(`${M}shcheben/`) ?? `${M}shcheben/`}>щебень</a> привезём в тот же день. {deliveryNote}.
+  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}

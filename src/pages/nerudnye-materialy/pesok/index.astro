@@ -19,7 +19,7 @@ import Calc from '../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import RefBlock from '../../../components/RefBlock.astro';
 import { link } from '../../../data/site';
-import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../data/prices';
+import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 import { perM3, fmt1 } from '../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, sandChoose, gostGroups, gostLimits, quarryTrips, washedTrips } from '../../../data/pesok';
@@ -79,7 +79,7 @@ const schema = [
 <PageHero crumbs={crumbs}
   h1="Песок с доставкой по Москве и Московской области"
   lead="Карьерный песок для подсыпки, засыпки и подушки под фундамент, мытый — для бетона, стяжки и раствора. Привозим самосвалами напрямую с карьеров, считаем тонны и машины."
-  facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Напрямую с карьеров', 'Доставка день в день']}
+  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Напрямую с карьеров', 'Доставка день в день']}
   cta="Рассчитать машину">
   <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
   <div class="pc" slot="side">
@@ -174,7 +174,7 @@ const schema = [
   draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   photo={{ src: '/img/work-sand-washing.jpg', alt: 'Промывка песка на карьере' }}
   rows={[
-    { k: 'Самосвалы', v: `${N.matTripMin}–${N.matTripMax} т за рейс` },
+    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
     { k: 'Машины', v: '3- и 4-осные самосвалы, тонары' },
     { k: 'Минимальный заказ', v: `${N.matMinT} т` },
     { k: 'Москва и центр', v: 'есть пропуск' },
@@ -182,6 +182,7 @@ const schema = [
     { k: 'Самовывоз', v: 'нет' },
   ]}>
   <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
+  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}

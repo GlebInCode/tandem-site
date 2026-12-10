@@ -1,5 +1,5 @@
 ---
-// Compact service area block on service pages (D-130): text + five key towns + link to /geografiya/ + static mini-map.
+// Compact service area block on service pages (D-130): text + five key towns + link to /dostavka/#karta + static mini-map.
 // title: H2, first word orange. base: the service section for town links (/vyvoz-musora/ → /vyvoz-musora/podolsk/ once built).
 import { u, link } from '../../data/site';
 import { allTowns, keyTowns } from '../../data/geo';
@@ -16,7 +16,7 @@ const more = allTowns.length - key.length;
       <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
       <p class="sub">{sub}</p>
       <p class="gm-key">{key.map((t, i) => <>{i ? ', ' : ''}{t.href ? <a href={t.href}>{t.name}</a> : t.name}</>)} и ещё {Math.floor(more / 10) * 10}+ городов</p>
-      <a class="more" href={link('/geografiya/')}>Вся география работ →</a>
+      <a class="more" href={link('/dostavka/#karta')}>Доставка и города →</a>
       <p class="note">Не нашли свой город — назовите адрес, рассчитаем.</p>
     </div>
     <div>

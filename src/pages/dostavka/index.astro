@@ -1,0 +1,286 @@
+---
+// Delivery section (D-143, built from the geography page D-131). Brief: docs/pages/briefs/dostavka.md; map: briefs/geografiya.md.
+// Map: components/geo/GeoMap.astro + scripts/geomap.ts; town pages appear in the list and on the map by themselves (hasPage).
+// Delivery cost is individual (prices.md → Delivery): no delivery prices or zones until the client answers.
+// Прицеп-тонар has no own page (Wordstat 2026-12-10): section #tonar.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq, { type FaqItem } from '../../components/Faq.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import GeoMap from '../../components/geo/GeoMap.astro';
+import Gap from '../../components/Gap.astro';
+import { faqSchema } from '../../data/schema';
+import { allTowns } from '../../data/geo';
+import { drawing } from '../../data/drawings';
+import { link } from '../../data/site';
+import { P, S, N, rub, ot, deliveryNote, groupMin, minGravel, minWaste } from '../../data/prices';
+import { rocks } from '../../data/shcheben';
+import { sandDensity } from '../../data/pesok';
+import { crumbDensity } from '../../data/kroshka';
+
+const nb = ' ';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Доставка', href: '/dostavka/' }];
+const M = '/nerudnye-materialy/';
+const perT = (n: number) => `от ${rub(n)}${nb}₽/т`;
+const perM3 = (n: number) => `от ${rub(n)}${nb}₽/м³`;
+const per = (n: number) => `от ${rub(n)}${nb}₽`;
+
+// Block «Что привезём и вывезем»: name, link, price text, schema price + unit.
+type Card = { name: string; href: string; price: string; note: string; value?: number; unit?: string };
+const bring: Card[] = [
+  { name: 'Щебень', href: `${M}shcheben/`, price: perT(minGravel), value: minGravel, unit: 'т', note: 'гранитный, гравийный, известняковый' },
+  { name: 'Песок', href: `${M}pesok/`, price: perT(P.sandQuarry), value: P.sandQuarry, unit: 'т', note: 'карьерный и мытый' },
+  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: perT(groupMin('asfalt')), value: groupMin('asfalt'), unit: 'т', note: 'для дорог, площадок и парковок' },
+  { name: 'Чернозём', href: `${M}chernozem/`, price: perM3(groupMin('chernozem')), value: groupMin('chernozem'), unit: 'м³', note: 'для огорода, сада и газона' },
+  { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, price: perM3(groupMin('grunt')), value: groupMin('grunt'), unit: 'м³', note: 'для планировки и подсыпки участка' },
+];
+const take: Card[] = [
+  { name: 'Мусор', href: '/vyvoz-musora/', price: per(minWaste), value: minWaste, unit: 'рейс', note: 'Газель, контейнеры, самосвалы' },
+  { name: 'Грунт', href: '/vyvoz-grunta/', price: perM3(P.soil), value: P.soil, unit: 'м³', note: 'с талонами и актами утилизации' },
+  { name: 'Загрязнённый грунт', href: '/vyvoz-grunta/zagryaznennyj/', price: 'по паспорту отхода', note: 'нефтепродукты, химия' },
+  { name: 'Снег', href: '/vyvoz-snega/', price: perM3(P.snow), value: P.snow, unit: 'м³', note: 'с погрузкой' },
+  { name: 'Разработка котлована', href: '/razrabotka-kotlovana/', price: `копка ${perM3(P.pitDig)}`, value: P.pitDig, unit: 'м³', note: 'копаем и сразу вывозим грунт' },
+];
+
+// Truck cards. One drawing scale for all (design-system → drawings); тонар takes two columns.
+const loads: [string, number][] = [
+  ['щебень', N.truck20Shcheben], ['песок карьерный', N.truck20SandQuarry], ['песок мытый', N.truck20SandWashed], ['асфальтная крошка', N.truck20Crumb],
+];
+const trucks = [
+  { name: `Самосвал ${S.matTruckM3}${nb}м³`, k: 'Материалы', draw: 'dump-truck', text: `За рейс: ${loads.map(([n, t]) => `${n} ≈${nb}${t}${nb}т`).join(', ')}.` },
+  { name: 'Тонар', k: 'Материалы, большие объёмы', draw: 'tonar', wide: true, text: `От ${N.tonarMinT}${nb}т за рейс. Прицеп-самосвал для щебня, песка и крошки.`, href: '#tonar', more: 'Когда выгоднее →' },
+  { name: `Самосвалы ${S.dump20} и ${S.dump30}${nb}м³`, k: 'Вывоз', draw: 'dump-truck-30', text: 'Грунт, строительный мусор и снег, с погрузкой.' },
+  { name: `Контейнеры ${S.container8}, ${S.container20} и ${S.container27}${nb}м³`, k: 'Вывоз мусора', draw: 'container-20', text: `Ставим под загрузку и увозим. До ${N.container8T}, ${N.container20T} и ${N.container27T}${nb}т.` },
+  { name: 'Газель', k: 'Небольшие объёмы', draw: 'gazelle', text: `Кузов до ${S.gazel}${nb}м³, до ${N.gazelT}${nb}т: мебель, бытовой и строительный мусор.` },
+];
+const K = 0.3; // px per drawing unit
+const art = (name: string) => {
+  const svg = drawing(name).replace(/\s*<title>.*?<\/title>/, '');
+  const w = Number(svg.match(/viewBox="([^"]+)"/)![1].split(/\s+/)[2]);
+  return svg.replace(/<svg([^>]*) style="[^"]*"/, `<svg$1 aria-hidden="true" style="width:${Math.round(w * K)}px;max-width:100%;height:auto"`);
+};
+
+// Тонар table: load of the 20 м³ truck (client) and the тонар volume from the same bulk densities as the material pages.
+const limestone = rocks.find(r => r.id === 'shchebenLimestone')!.density;
+const loadRows = [
+  { name: 'Щебень известняковый', truck: N.truck20Shcheben, d: limestone },
+  { name: 'Песок карьерный', truck: N.truck20SandQuarry, d: sandDensity },
+  { name: 'Песок мытый', truck: N.truck20SandWashed, d: sandDensity },
+  { name: 'Асфальтная крошка', truck: N.truck20Crumb, d: crumbDensity },
+].map(x => ({ ...x, tonar: Math.round(N.tonarMinT / x.d) }));
+
+// Icons: 24×24 line drawings, ink stroke (design-system.md → icons).
+const how: [string, string, string][] = [
+  ['Адрес', 'Расстояние от площадки до вашего объекта.', 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
+  ['Услуга и объём', 'Что привезти или вывезти и сколько: от этого зависит машина — самосвал, тонар, контейнер или Газель.', 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1'],
+  ['Подъезд', 'Узкий проезд, шлагбаум, пропуск в Москву — подберём машину, которая проедет.', 'M4 20V9M20 20V9M4 12h16M8 12v8M12 12v8M16 12v8M4 9l8-5 8 5'],
+  ['Дата и время', 'Заказы принимаем круглосуточно; день и время подачи согласуем при расчёте.', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3'],
+];
+
+const loadsText = loads.map(([n, t]) => `${n} — около ${t}${nb}т`).join(', ');
+const faq: FaqItem[] = [
+  { q: 'Сколько стоит доставка?', a: `${deliveryNote}: она зависит от адреса, услуги и объёма. Назовите адрес и объём — посчитаем и назовём цену до выезда машины.` },
+  { q: 'Какие машины у вас есть?', a: `Для материалов — самосвалы с кузовом ${S.matTruckM3}${nb}м³ и тонары от ${N.tonarMinT}${nb}т. Для вывоза — самосвалы ${S.dump20} и ${S.dump30}${nb}м³, контейнеры ${S.container8}, ${S.container20} и ${S.container27}${nb}м³ и Газель.` },
+  { q: 'Сколько тонн щебня или песка в одной машине?', a: `В самосвале с кузовом ${S.matTruckM3}${nb}м³: ${loadsText}. Тонаром — от ${N.tonarMinT}${nb}т за рейс.` },
+  { q: 'Когда выгоднее тонар?', a: `Когда нужно от ${N.tonarMinT}${nb}т: дорога, площадка, отсыпка участка. Тонар не пройдёт по узкому проезду, где негде развернуться или низко висят провода.` },
+  { q: 'Какой минимальный заказ?', a: `Материалы — от ${N.matMinT}${nb}т, чернозём и грунт — от ${N.matMinM3}${nb}м³. Вывоз грунта — от ${N.soilMinM3}${nb}м³, загрязнённого грунта — от ${N.zgMinM3}${nb}м³, котлован — от ${N.pitMinM3}${nb}м³.` },
+  { q: 'Как быстро привезёте?', gap: 'geo-lead-time' },
+  { q: 'Нужен ли пропуск для въезда в Москву?', a: 'Для доставки материалов пропуск в Москву и центр у нас есть. Если на ваш объект нужен пропуск на территорию, есть шлагбаум или ограничение по высоте — скажите при заказе, подберём машину.' },
+  { q: 'Сколько времени на разгрузку?', gap: 'dlv-unload' },
+  { q: 'Привезёте в СНТ, деревню или коттеджный посёлок?', a: 'Да, если к участку может подъехать машина. Пришлите фото подъезда или опишите его: ширину проезда, ворота, низкие провода — подберём технику.' },
+  { q: 'Как оплатить, работаете с НДС?', a: 'Цены указаны с НДС. Оплата:', gap: 'dlv-pay' },
+];
+
+const catalogOf = (name: string, cards: Card[]) => ({
+  '@type': 'OfferCatalog', name,
+  itemListElement: cards.map(c => ({
+    '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name },
+    ...(c.value && { priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'RUB', minPrice: c.value, unitText: c.unit } }),
+  })),
+});
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: 'Доставка нерудных материалов, вывоз мусора и грунта',
+    provider: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    areaServed: [
+      { '@type': 'City', name: 'Москва' }, { '@type': 'AdministrativeArea', name: 'Московская область' },
+      ...allTowns.map(t => ({ '@type': 'City', name: t.name })),
+    ],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Доставка и вывоз', itemListElement: [catalogOf('Привезём', bring), catalogOf('Вывезем', take)] },
+  },
+  faqSchema(faq),
+];
+const order = 'Расчёт стоимости доставки';
+---
+<Base orderCall="перезвоним, уточним адрес и услугу и назовём стоимость"
+  title="Доставка щебня, песка и грунта самосвалами и тонарами по Москве и МО | ТАНДЕМ"
+  description={`Привозим нерудные материалы машинами ${S.matTruckM3} м³ и тонарами от ${N.tonarMinT} т, вывозим мусор и грунт. Москва и вся область, заявки круглосуточно, стоимость по адресу.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Доставка по Москве и Московской области"
+  lead={`Привозим щебень, песок, грунт и крошку и вывозим мусор и грунт — своими машинами. ${deliveryNote}: она зависит от адреса и услуги.`}
+  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Москва и вся область', 'Заявки круглосуточно']}
+  cta="Рассчитать доставку" order={order} />
+
+<section class="s" id="uslugi"><div class="in">
+  <h2><span class="or">Что</span> привезём и вывезем</h2>
+  <p class="sub">Все услуги в одном месте. Цены «от», с НДС, без доставки материалов.</p>
+  <div class="dl-two">
+    {[['Привезём', bring], ['Вывезем', take]].map(([t, cards]) => (
+      <div>
+        <h3>{t as string}</h3>
+        <ul class="card dl-list">
+          {(cards as Card[]).map(c => <li><a href={link(c.href)}><span><b>{c.name}</b><small>{c.note}</small></span><span class="dl-pr n" set:html={ot(c.price)} /></a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<section class="s" id="mashiny"><div class="in">
+  <h2><span class="or">Какие</span> машины</h2>
+  <p class="sub">Машину подбираем под объём и подъезд. Чертежи — в одном масштабе, по типовым размерам.</p>
+  <div class="dl-trucks">
+    {trucks.map(v => (
+      <article class:list={['card', { wide: v.wide }]}>
+        <div class="dl-art" set:html={art(v.draw)} />
+        <span class="k">{v.k}</span>
+        <h3>{v.name}</h3>
+        <p>{v.text}</p>
+        {v.href && <a class="more" href={v.href}>{v.more}</a>}
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<section class="s" id="tonar"><div class="in">
+  <h2><span class="or">Тонар:</span> когда выгоднее</h2>
+  <p class="sub">Тонар везёт от {N.tonarMinT}{nb}т за рейс — на больших объёмах это дешевле за тонну, чем несколько самосвалов. Известняковый щебень возим именно тонарами — напрямую с карьера.</p>
+  <div class="dl-two">
+    <div class="tbl card dl-load">
+      <h3>Сколько тонн и кубов в машине и тонаре</h3>
+      <div class="th"><span>Материал</span><span>Самосвал {S.matTruckM3}{nb}м³</span><span>Тонар {N.tonarMinT}{nb}т</span></div>
+      {loadRows.map(r => <div class="tr"><span class="name">{r.name}</span><span class="pr n">≈ {r.truck} т</span><span class="pr n">≈ {r.tonar} м³</span></div>)}
+      <div class="foot"><span>Объём в тонаре — по насыпной плотности, ориентир. Точный вес зависит от влажности и фракции.</span></div>
+    </div>
+    <div class="card tile">
+      <b>Что нужно тонару на объекте</b>
+      <ul class="list">
+        <li>широкий въезд и место для разворота;</li>
+        <li>нет низких проводов и веток там, где будет подниматься кузов;</li>
+        <li>твёрдый грунт без ям и крутых уклонов.</li>
+      </ul>
+      <p>Размеры проезда: <Gap id="dlv-tonar-limits" />.</p>
+      <p>Цена тонара: <Gap id="dlv-tonar-price" />.</p>
+      <p><a class="ln" href={link(`${M}shcheben/izvestnyakovyj/`)}>Известняковый щебень тонаром</a> — <span set:html={ot(perT(P.gravelLimestone))} />.</p>
+      <button class="row-go tile-go" type="button" data-order="Тонар с доставкой">Заказать тонар</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="stoimost"><div class="in">
+  <h2><span class="or">Как</span> считаем стоимость</h2>
+  <p class="sub">{deliveryNote}. Она зависит от четырёх вещей:</p>
+  <div class="gm-how">
+    {how.map(([t, p, d]) => <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg><b>{t}</b><p>{p}</p></div>)}
+  </div>
+  <p class="note" style="margin-top:16px">Откуда поедет машина: <Gap id="geo-bases" />. Дальность: <Gap id="geo-price-distance" />.</p>
+</div></section>
+
+<section class="s" id="karta"><div class="in">
+  <h2><span class="or">Где</span> работаем</h2>
+  <p class="sub">Москва — все округа, Зеленоград и Новая Москва. По области — все направления; на карте основные города.</p>
+  <GeoMap />
+</div></section>
+
+<section class="s" id="minimum"><div class="in">
+  <h2><span class="or">Минимальный</span> заказ</h2>
+  <div style="height:20px"></div>
+  <div class="grid" style="--c:3">
+    <div class="card tile"><b>Материалы</b><p>От {N.matMinT}{nb}т, чернозём и грунт — от {N.matMinM3}{nb}м³.</p></div>
+    <div class="card tile"><b>Вывоз грунта и снега</b><p>Грунт — от {N.soilMinM3}{nb}м³, загрязнённый — от {N.zgMinM3}{nb}м³, снег — от {N.snowMinM3}{nb}м³.</p></div>
+    <div class="card tile"><b>Котлован</b><p>Разработка — от {N.pitMinM3}{nb}м³.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="priemka"><div class="in">
+  <h2><span class="or">Как</span> подготовить приёмку</h2>
+  <p class="sub">Чтобы машина не стояла и не уехала обратно, проверьте заранее.</p>
+  <div class="dl-two">
+    <div class="card tile">
+      <b>Пришлите при заказе</b>
+      <ul class="list">
+        <li>адрес и ориентир, лучше точку на карте;</li>
+        <li>нужен ли пропуск, есть ли шлагбаум и ворота;</li>
+        <li>ширину проезда, низкие провода и ветки;</li>
+        <li>место, куда выгружать, — фото подойдёт;</li>
+        <li>телефон человека, который встретит машину.</li>
+      </ul>
+    </div>
+    <div class="card tile">
+      <b>На месте</b>
+      <p>Разгрузка: <Gap id="dlv-unload" />.</p>
+      <p>Вес и накладная: <Gap id="dlv-weigh" />.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="sroki"><div class="in">
+  <h2><span class="or">Сроки,</span> оплата и документы</h2>
+  <div style="height:20px"></div>
+  <div class="grid" style="--c:3">
+    <div class="card tile"><b>Сроки</b><p>Заявки принимаем круглосуточно.</p><p>Приезжаем: <Gap id="geo-lead-time" />.</p><p>Время подачи: <Gap id="dlv-slots" />.</p></div>
+    <div class="card tile"><b>Оплата</b><p>Цены с НДС.</p><p><Gap id="dlv-pay" /></p></div>
+    <div class="card tile"><b>Документы</b><p>Паспорт качества на материалы — по запросу.</p><p>На вывоз грунта — талоны полигона и акты утилизации.</p></div>
+  </div>
+</div></section>
+
+<Faq items={faq} />
+
+<LeadForm title="стоимость доставки" comment="Адрес объекта, что привезти или вывезти и сколько"
+  text="Оставьте телефон и адрес — перезвоним, уточним, что привезти или вывезти, и назовём стоимость с доставкой." />
+</main>
+</Base>
+
+<style>
+  .dl-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .dl-two h3{font-size:22px;font-weight:500;margin-bottom:12px}
+  .dl-list{list-style:none;margin:0;padding:0 24px}
+  .dl-list li+li{border-top:1px solid var(--line)}
+  .dl-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px 0;text-decoration:none}
+  .dl-list b{display:block;font-size:17px;font-weight:500}
+  .dl-list a:hover b{color:var(--a-text)}
+  .dl-list small{display:block;font-size:13px;color:var(--mut)}
+  .dl-pr{font-size:17px;font-weight:600;text-align:right}
+  .dl-trucks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .dl-trucks article{padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+  .dl-trucks .wide{grid-column:span 2}
+  .dl-art{align-self:stretch;height:132px;display:flex;align-items:flex-end;border-bottom:1px solid var(--ink);margin-bottom:16px}
+  .dl-art :global(svg){display:block;margin-bottom:-4px}
+  .dl-art :global(.det){stroke:#9a9a9a}
+  .dl-art :global(.ground){display:none}
+  .dl-trucks .k{font-size:13px;font-weight:500;color:var(--mut)}
+  .dl-trucks h3{font-size:20px;font-weight:500;margin:4px 0 6px}
+  .dl-trucks p{font-size:15px;color:var(--ink2)}
+  .dl-trucks .more{margin-top:12px}
+  .tbl.dl-load h3{margin:0}
+  .tbl.dl-load .th,.tbl.dl-load .tr{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+  .tbl.dl-load .pr{text-align:left}
+  .tile .list+p{margin-top:16px}
+  @media (max-width:900px){
+    /* no price card on this page: drop the empty hero slots' margins */
+    :global(.hero .act),:global(.hero .prices:empty){margin:0}
+    .dl-two{grid-template-columns:minmax(0,1fr);gap:12px}
+    .dl-list{padding:0 20px}
+    .dl-trucks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .dl-trucks article{padding:18px}
+  }
+  @media (max-width:560px){
+    .dl-trucks{grid-template-columns:minmax(0,1fr)}
+    .dl-trucks .wide{grid-column:auto}
+    .dl-art{height:auto;min-height:96px}
+    .tbl.dl-load .th,.tbl.dl-load .tr{gap:10px}
+    .tbl.dl-load .pr{font-size:15px}
+  }
+</style>

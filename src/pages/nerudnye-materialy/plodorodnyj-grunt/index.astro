@@ -17,7 +17,7 @@ import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import { u, link } from '../../../data/site';
-import { catalog, rub, P, N, ot, deliveryNote, groupMin } from '../../../data/prices';
+import { catalog, rub, P, N, ot, deliveryNote, groupMin, S } from '../../../data/prices';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const nb = ' ';
@@ -78,7 +78,7 @@ const schema = [
 <PageHero crumbs={crumbs}
   h1="Плодородный грунт с доставкой по Москве и области"
   lead="Плодородный грунт для сада и огорода, газонный грунт и грунт для подсыпки участка. Привезём самосвалом и посчитаем, сколько кубов нужно."
-  facts={[`Самосвалы ${N.matTripMin}–${N.matTripMax} т`, 'Есть пропуск в Москву и центр', 'Доставка день в день']}
+  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Есть пропуск в Москву и центр', 'Доставка день в день']}
   cta="Заказать грунт">
   <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Паспорт качества на материал</p>
   <div class="pc" slot="side">
@@ -98,7 +98,7 @@ const schema = [
     { name: 'Плодородный грунт', note: 'сеяный, для сада, огорода и газона', price },
     { name: 'Газонный грунт', note: 'под посев и рулонный газон', price: m3(lawn) },
     { name: 'Грунт для подсыпки участка', note: 'несеяный, поднять, выровнять, засыпать яму', price: m3(fill) },
-    { name: 'Доставка самосвалом', note: `${N.matTripMin}–${N.matTripMax} т за рейс`, price: 'рассчитывается индивидуально' },
+    { name: 'Доставка самосвалом', note: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, price: 'рассчитывается индивидуально' },
     { name: 'Большой объём', note: 'благоустройство, озеленение, застройщики', price: `скидка от ${N.matDiscountT} т` },
   ]}>
   Минимальный заказ — {N.matMinM3} м³. {deliveryNote}.
@@ -158,13 +158,14 @@ const schema = [
   sub="Привозим грунт своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
   draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   rows={[
-    { k: 'Самосвалы', v: `${N.matTripMin}–${N.matTripMax} т за рейс` },
+    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
     { k: 'Минимальный заказ', v: `${N.matMinM3} м³` },
     { k: 'Цена машины', v: 'объём × цена за м³ + доставка' },
     { k: 'Москва и центр', v: 'есть пропуск' },
     { k: 'Срок', v: 'день в день' },
   ]}>
   <b>Подъезд.</b> Самосвалу нужен проезд к участку: пришлите фото въезда — скажем, где лучше выгрузить. {deliveryNote}.
+  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 
 <InfoTiles id="kachestvo" title="Качество и документы" cols={3}

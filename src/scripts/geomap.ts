@@ -1,5 +1,5 @@
 // Service area map renderer (D-128…D-131; prototype design/geography.html). One function draws both maps:
-// the interactive map on /geografiya/ ([data-geomap="full"]) and the static mini-map in service blocks ([data-geomap="mini"]).
+// the interactive map on /dostavka/ ([data-geomap="full"]) and the static mini-map in service blocks ([data-geomap="mini"]).
 // Projection: km from the Moscow centre with a soft fisheye r' = Rm·(r/Rm)^K, so towns near МКАД get room.
 // Contours: Douglas-Peucker + Chaikin smoothing (shape is recognisable, not exact — user 2026-12-09).
 import { outline, dirs, neighbours, keyTowns, objectClusters, objectsSpread } from '../data/geo';
