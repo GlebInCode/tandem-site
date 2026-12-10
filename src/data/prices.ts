@@ -33,6 +33,8 @@ export const N = {
   crumbLayingMinM2: 200,
   // Client 2026-12-09 (4.1.1 / 4.1.2): minimum digging order, m³; shift = hours of work + hours of подача.
   pitMinM3: 100, excShiftH: 7, excFeedH: 1,
+  // Client 2026-12-09 (5.1.5): contaminated soil, minimum order, m³.
+  zgMinM3: 20,
 } as const;
 // Fixed client wording (no numbers).
 // Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).

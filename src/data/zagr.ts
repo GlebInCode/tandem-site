@@ -2,7 +2,8 @@
 // and the «грунт с мусором» block on /vyvoz-grunta/ (brief grunt-s-musorom.md).
 // ФККО codes and names checked on rpn.gov.ru/fkko 2026-12-08 (research/soil-2026-12/grunt-zagr-musor/fkko-soil-codes.md);
 // passport rule = 89-ФЗ ст. 14 п. 2–3 (checked 2026-12-08). Client facts: licence classes 3 and 4, class by biotesting,
-// price by class, classes 1–2 not taken (client-facts 2026-12-06). Price, lab, documents = gaps zg-* (data/gaps.ts).
+// price by class, classes 1–2 not taken (client-facts 2026-12-06). Client 2026-12-09 (5.1): price by the waste passport,
+// analysis by a laboratory (not us), all kinds of contamination taken.
 export const ZG = '/vyvoz-grunta/zagryaznennyj/';
 export const SM = '/vyvoz-grunta/#s-musorom';
 
@@ -18,11 +19,11 @@ export const fkkoSoil: FkkoRow[] = [
 export const clsName: Record<number, string> = { 3: 'умеренно опасный', 4: 'малоопасный', 5: 'практически неопасный' };
 
 // «Какой грунт принимаем»: cards follow the ФККО rows above (class = by the catalogue or by analysis).
-export const zgKinds: { k: string; t: string; p: string; gap?: 'zg-types' }[] = [
+export const zgKinds: { k: string; t: string; p: string }[] = [
   { k: '4 класс', t: 'Грунт с нефтепродуктами', p: 'Бензин, дизель, масло, мазут — меньше 15 % в грунте. Типично для АЗС, автосервисов, гаражей и стоянок.' },
   { k: '3 класс', t: 'Сильно загрязнённый нефтью', p: 'Нефтепродуктов 15 % и больше: разливы, старые резервуары, нефтебазы. Наша лицензия покрывает и 3 класс.' },
   { k: '4 класс', t: 'Насыпной грунт с мусором', p: 'Грунт с бетоном, кирпичом и асфальтом со строек и сноса. По ФККО это отдельный вид отхода 4 класса.' },
-  { k: '3–4 класс', t: 'Химия и тяжёлые металлы', p: 'Грунт с промплощадок, из-под складов и цехов — берём,', gap: 'zg-types' },
+  { k: '3–4 класс', t: 'Химия и тяжёлые металлы', p: 'Грунт с промплощадок, из-под складов и цехов. Берём всё: нефтепродукты, мазут, тяжёлые металлы, химия, мокрый грунт.' },
 ];
 
 // Typical sources (general practice, brief §7 block 8).

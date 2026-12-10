@@ -7,7 +7,7 @@ export const soilHref = '/vyvoz-grunta/';
 
 export const soilDrafts = {
   // Client answers 2026-12-06 (answers 3, 5, 6): contaminated soil, centre, minimum, access, daily volume.
-  contaminated: 'по биотестированию пробы, цена зависит от класса опасности',
+  contaminated: 'по паспорту отхода',
   center: 'по договорённости',
   pass: 'есть пропуска в ТТК и Садовое кольцо, работаем круглосуточно',
   perTruck: soilPerTruck,                       // confirmed 2026-12-06 (batch Q30), prices.ts
