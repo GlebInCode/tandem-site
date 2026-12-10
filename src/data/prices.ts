@@ -11,6 +11,7 @@ export const P = {
   containerExtraDay: 2000, machineLoading: 22000, gazelLoading: 4000, furniture: 8000, floorDemolition: 1000, snow: 500,
   floorCarry: 1000, // per floor without a lift (batch Q14, 2026-12-06)
   loaderHour: 2500, // one loader per hour: carrying, packing, hand-loading a container (client 2026-12-06)
+  crumbLaying: 500, // asphalt crumb laying, per m² (client 2026-12-09, 3.1.4)
 } as const;
 
 // Vehicle and container sizes, m³.
@@ -26,6 +27,8 @@ export const N = {
   snowMinM3: 20,
   // Client 2026-12-09 (1.1.1): tonnes in one 20 m³ material truck (matTruckM3).
   truck20Shcheben: 15, truck20SandWashed: 28, truck20SandQuarry: 15, truck20Crumb: 18,
+  // Client 2026-12-09 (3.1.4): minimum area for crumb laying, m².
+  crumbLayingMinM2: 200,
 } as const;
 // Fixed client wording (no numbers).
 // Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).
@@ -143,7 +146,7 @@ export const catalog: CatGroup[] = [
     { id: 'sps_gr', kind: 'на граните', price: 2750 },
   ]},
   { id: 'asfalt', section: 'mixes', name: 'Асфальтная крошка', item: 'Асфальтная крошка', href: `${G}asfaltnaya-kroshka/`, col1: 'Вид', use: 'Для подсыпки дорог, площадок и парковок', rows: [
-    { id: 'asph', kind: 'асфальтная крошка', price: 1650 },
+    { id: 'asph', kind: 'асфальтная крошка', price: 1550 },
   ]},
   // Soils: added on the client's request 2026-12-02 (D-60); prices per m³ from the meeting 2026-12-03 (M25).
   { id: 'chernozem', section: 'soil', name: 'Чернозём', item: 'Чернозём', href: `${G}chernozem/`, col1: 'Вид', use: 'Для огорода, клумб, сада и газона', rows: [

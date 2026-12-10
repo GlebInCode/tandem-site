@@ -1,13 +1,15 @@
 // Data for the asphalt crumb page /nerudnye-materialy/asfaltnaya-kroshka/ (brief docs/pages/briefs/asfaltnaya-kroshka.md;
-// D-118 / D-119). Price only from prices.ts (D-46): catalog row asph (per tonne in the client price list; unit is gap asph-unit).
+// D-118 / D-119). Price only from prices.ts (D-46): catalog row asph, per tonne (client 2026-12-09).
 // Density, compaction factor, specs and layer norms are market drafts (competitor teardown
 // research/materials-2026-12/asfaltnaya-kroshka/competitor-pages-2026-12-08.md) shown inside <Gap> marks until the client answers
-// (gaps asph-specs, asph-type). Density and truck load come from the client (prices.ts). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+// (gap asph-specs). Density and truck load come from the client (prices.ts). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
 import { priceOf, trucks } from './shcheben';
 import { N, S } from './prices';
 
 export const KR = '/nerudnye-materialy/asfaltnaya-kroshka/';
 export const crumbPrice = () => priceOf('asph');
+// Kinds on sale, one price (client 2026-12-09, 3.1.2).
+export const crumbKinds = 'после фрезы и дроблёная, фракции 0–20, 5–20 и 20–40 мм, а также асфальтный бой';
 
 // Bulk density, loose: the client's figure — a 20 м³ truck carries ≈ 18 т (prices.md, 2026-12-09). Compaction factor draft:
 // эко-щебень 1,5, ecomostorf «0,15 м³ на 1 м²» at 10 см = 1,5; laying contractors 1,25–1,3 → 1,3 (middle of the honest range).
@@ -36,7 +38,7 @@ export const crumbUses: [string, string][] = [
   ['Основание под асфальт', 'Слой под будущий асфальт на подъездах и площадках.'],
 ];
 
-// Layer table for «Как уложить» (market norms, asfaltsneg / эко-щебень; [hyp] until asph-laying).
+// Layer table for «Как уложить» (market norms, asfaltsneg / эко-щебень; [hyp] market values).
 export const crumbLayers: [string, string, string][] = [
   ['Садовая дорожка', '5–7 см', 'песок 10 см'],
   ['Подъезд и парковка для легковых', '10–15 см', 'щебень 20-40, 15 см'],

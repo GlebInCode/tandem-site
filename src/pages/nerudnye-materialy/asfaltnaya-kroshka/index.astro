@@ -2,8 +2,8 @@
 // Asphalt crumb (client item M3, D-118 / D-119). Brief: docs/pages/briefs/asfaltnaya-kroshka.md.
 // Queries (Москва и область, Nov 2026): асфальтная крошка 2 998, асфальтовая 2 372, купить 687 + 431, куб 279 + 149, цена 246 + 254,
 // укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
-// Price from prices.ts row asph (unit = gap asph-unit); compaction factor and specs are drafts
-// (data/kroshka.ts) inside gaps asph-specs, asph-type; density and truck load are client facts. Laying service only after gap asph-laying.
+// Price per tonne from prices.ts row asph; kinds, laying service and all-year supply are client facts (2026-12-09);
+// compaction factor and specs are drafts (data/kroshka.ts), specs inside gap asph-specs.
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -22,7 +22,7 @@ import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../data
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
 import { PS } from '../../../data/pesok';
-import { KR, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
+import { KR, crumbKinds, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -65,8 +65,8 @@ const faq: FaqItem[] = [
   { q: 'Сколько крошки нужно на 1 м²?', a: `При слое 10 см после укатки — около ${fmt1(0.1 * crumbK)} м³ насыпью: крошка садится примерно в ${fmt1(crumbK)} раза. Посчитать вашу дорогу можно в калькуляторе выше.` },
   { q: 'Чем крошка лучше щебня?', a: 'Битум в крошке на солнце и под катком связывает слой: дорога меньше пылит и не расползается под колёсами. Щебень лучше как основание под крошку.' },
   { q: 'Нужно ли проливать крошку эмульсией?', a: 'На дорогах и парковках — да, 0,3–0,7 литра битумной эмульсии на м²: слой схватывается быстрее и не размывается. На садовой дорожке можно без эмульсии.' },
-  { q: 'Можно ли укладывать крошку зимой?', gap: 'asph-stock', draft: 'Укладывают в сухую погоду при плюсовой температуре: на морозе битум не связывает слой. Есть ли крошка зимой — уточним при заказе.' },
-  { q: 'Вы укладываете крошку?', gap: 'asph-laying', draft: 'Привозим и выгружаем там, где покажете. Укладку делает ваша бригада.' },
+  { q: 'Можно ли укладывать крошку зимой?', a: 'Крошка есть круглый год. Укладывать лучше в сухую погоду при плюсовой температуре: на морозе битум не связывает слой.' },
+  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: привезём и уложим или только уложим. Укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².` },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, без мешков; самовывоза нет.` },
 ];
 
@@ -81,7 +81,7 @@ const schema = [
 ---
 <Base orderCall="перезвоним и посчитаем машину с доставкой"
   title={`Асфальтная крошка купить с доставкой — цена за тонну и куб от ${rub(p)} ₽ | ТАНДЕМ`}
-  description="Асфальтовая крошка (срезка, фрезерованный асфальт) навалом с доставкой самосвалами по Москве и области. Цена за тонну и м³, расчёт на дорогу и площадку, как уложить, НДС."
+  description={`Асфальтовая крошка (срезка, фрезерованный асфальт) с доставкой по Москве и области — от ${rub(p)} ₽ за тонну. Расчёт на дорогу и площадку, укладка своей техникой, НДС.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
@@ -104,7 +104,7 @@ const schema = [
 
 <section class="s" id="ceny"><div class="in">
   <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
-  <p class="sub">Продаём навалом: <Gap id="asph-unit"><b set:html={ot(t(p))} /></Gap>, за куб — ≈ {rub(m3)} ₽ (≈ {crumbDRange}{nb}т в 1 м³, {crumbDNote}). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
+  <p class="sub">Продаём навалом: <b set:html={ot(t(p))} />, за куб — ≈ {rub(m3)} ₽ (≈ {crumbDRange}{nb}т в 1 м³, {crumbDNote}). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
   <div class="card tbl m3">
     <div class="th"><span>Машина</span><span>Крошки</span><span>Материал</span><span></span></div>
     {trips.map(x => (
@@ -115,7 +115,7 @@ const schema = [
         <button class="row-go" type="button" data-order={`${name}, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Цены с НДС, без доставки. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т. Вид крошки: <Gap id="asph-type">срезка асфальта</Gap>.</span></div>
+    <div class="foot"><span>Цены с НДС, без доставки. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т. Цена одна для всех видов крошки.</span></div>
   </div>
 </div></section>
 
@@ -125,6 +125,7 @@ const schema = [
     <div>
       <p class="sub">Асфальтная крошка — это старый асфальт, снятый с дорог при ремонте. Дорожная фреза срезает верхний слой, получается чёрная крошка из щебня, песка и битума. Её ещё называют срезкой, фрезерованным асфальтом и асфальтовым гранулятом.</p>
       <p class="sub">Битум в крошке — главное отличие от щебня. На солнце и под катком он размягчается и склеивает слой. Через несколько недель дорога из крошки становится плотной, почти не пылит и не размывается дождём.</p>
+      <p class="sub">У нас есть крошка {crumbKinds}. Цена одна — <b set:html={ot(t(p))} />.</p>
     </div>
     <figure class="card pic"><img src={u('/img/work-asphalt-crumb-truck.jpg')} alt="Асфальтная крошка в кузове самосвала, под сеткой" loading="lazy" decoding="async" width="960" height="720"><figcaption>Асфальтная крошка в нашем самосвале</figcaption></figure>
   </div>
@@ -154,8 +155,19 @@ const schema = [
   <div class="card tbl rk two">
     <div class="th"><span>Где</span><span>Слой крошки после укатки</span><span>Основание</span></div>
     {crumbLayers.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
-    <div class="foot"><span>Грунт из корыта <a class="ln" href={link('/vyvoz-grunta/')}>вывезем</a>, <a class="ln" href={link(SH)}>щебень</a> для основания привезём в тот же день. Мы <Gap id="asph-laying">привозим и выгружаем крошку, укладывает ваша бригада</Gap>.</span></div>
+    <div class="foot"><span>Грунт из корыта <a class="ln" href={link('/vyvoz-grunta/')}>вывезем</a>, <a class="ln" href={link(SH)}>щебень</a> для основания привезём в тот же день. Не хотите укладывать сами — <a class="ln" href="#ukladka">уложим своей техникой</a>.</span></div>
   </div>
+</div></section>
+
+<section class="s" id="ukladka"><div class="in">
+  <h2><span class="or">Уложим</span> крошку своей техникой</h2>
+  <p class="sub">Участки СНТ, дачи, дороги, склады и площадки. Своя техника и своя крошка.</p>
+  <div class="grid" style="--c:3">
+    <div class="card tile"><span class="k">Цена укладки</span><b class="n" set:html={ot(`от ${rub(P.crumbLaying)} ₽/м²`)} /><p>Точную цену назовём по адресу и размерам.</p></div>
+    <div class="card tile"><span class="k">Площадь</span><b class="n" set:html={ot(`от ${N.crumbLayingMinM2} м²`)} /><p>Дорога, подъезд, парковка или площадка.</p></div>
+    <div class="card tile"><span class="k">Как заказать</span><b>С доставкой или без</b><p>Привезём крошку и уложим одним заказом или только уложим.</p></div>
+  </div>
+  <p class="lay-cta"><a class="btn p" href="#zayavka">Рассчитать укладку</a></p>
 </div></section>
 
 <section class="s" id="ili-shcheben"><div class="in">
@@ -213,7 +225,7 @@ const schema = [
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт из корыта под дорогу — от ${rub(P.soil)} ₽/м³.` },
 ]} />
 
-<LeadForm service="Нерудные материалы" comment="Асфальтная крошка: сколько тонн или размеры дороги, адрес" title="асфальтная крошка с доставкой"
+<LeadForm service="Нерудные материалы" comment="Асфальтная крошка: сколько тонн или размеры дороги, адрес, нужна ли укладка" title="асфальтная крошка с доставкой"
   text="Оставьте телефон и адрес — перезвоним, посчитаем объём с запасом на укатку и назовём цену машины с доставкой." />
 </main>
 </Base>
@@ -228,4 +240,6 @@ const schema = [
   .pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
   @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:16px}}
   .laid{margin:0 0 16px}
+  .lay-cta{margin:20px 0 0}
+  @media (max-width:560px){.lay-cta .btn{width:100%}}
 </style>
