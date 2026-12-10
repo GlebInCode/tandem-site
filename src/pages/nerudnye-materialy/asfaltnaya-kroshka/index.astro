@@ -2,8 +2,8 @@
 // Asphalt crumb (client item M3, D-118 / D-119). Brief: docs/pages/briefs/asfaltnaya-kroshka.md.
 // Queries (Москва и область, Nov 2026): асфальтная крошка 2 998, асфальтовая 2 372, купить 687 + 431, куб 279 + 149, цена 246 + 254,
 // укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
-// Price from prices.ts row asph (unit = gap asph-unit); density, compaction factor, specs and truck loads are drafts
-// (data/kroshka.ts) inside gaps asph-specs, asph-type, lm-truck. Laying service only after gap asph-laying.
+// Price from prices.ts row asph (unit = gap asph-unit); compaction factor and specs are drafts
+// (data/kroshka.ts) inside gaps asph-specs, asph-type; density and truck load are client facts. Laying service only after gap asph-laying.
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -22,7 +22,7 @@ import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../data
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
 import { PS } from '../../../data/pesok';
-import { KR, crumbPrice, crumbDensity, crumbDRange, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
+import { KR, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -33,7 +33,7 @@ const m3 = perM3(p, crumbDensity);
 const lm = priceOf('lm20_40');
 const name = 'Асфальтная крошка';
 const trips = crumbTrips().map(x => ({ ...x, sum: x.t * p }));
-const big = trips[trips.length - 1];
+const big = trips[0]; // the 20 м³ truck
 
 const howTo: Step[] = [
   ['Корыто', 'Снять дёрн и грунт на 20–30 см, выровнять дно с уклоном для воды'],
@@ -61,7 +61,7 @@ const steps: Step[] = [
 
 const faq: FaqItem[] = [
   { q: 'Асфальтная или асфальтовая крошка — есть разница?', a: 'Нет, это одно и то же: срезка старого асфальта дорожной фрезой или дроблёный асфальт. Её ещё называют фрезерованным асфальтом и асфальтовым гранулятом.' },
-  { q: 'Сколько тонн в кубе асфальтной крошки?', gap: 'asph-specs', draft: `Примерно ${crumbDRange} т в 1 м³ насыпью, в 1 тонне — около ${fmt1(1 / crumbDensity)} м³. Точный вес партии — в накладной.` },
+  { q: 'Сколько тонн в кубе асфальтной крошки?', a: `Около ${crumbDRange} т в 1 м³ насыпью (${crumbDNote}), в 1 тонне — около ${fmt1(1 / crumbDensity)} м³. Точный вес партии — в накладной.` },
   { q: 'Сколько крошки нужно на 1 м²?', a: `При слое 10 см после укатки — около ${fmt1(0.1 * crumbK)} м³ насыпью: крошка садится примерно в ${fmt1(crumbK)} раза. Посчитать вашу дорогу можно в калькуляторе выше.` },
   { q: 'Чем крошка лучше щебня?', a: 'Битум в крошке на солнце и под катком связывает слой: дорога меньше пылит и не расползается под колёсами. Щебень лучше как основание под крошку.' },
   { q: 'Нужно ли проливать крошку эмульсией?', a: 'На дорогах и парковках — да, 0,3–0,7 литра битумной эмульсии на м²: слой схватывается быстрее и не размывается. На садовой дорожке можно без эмульсии.' },
@@ -96,7 +96,7 @@ const schema = [
     <ul class="cats">
       <li class="ord"><a href="#ceny"><span class="nm">За тонну</span><b class="n" set:html={ot(t(p))} /></a><button class="row-go" type="button" data-order={name} data-price={`${t(p)} + доставка`} aria-label={`Заказать: ${name}, ${t(p)}`}>Заказать</button></li>
       <li class="ord"><a href="#ceny"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽</b></a><button class="row-go" type="button" data-order={name} data-price={`${t(p)} + доставка`} aria-label={`Заказать: ${name}`}>Заказать</button></li>
-      <li class="ord"><a href="#ceny"><span class="nm">Машина ≈ {big.m3} м³</span><b class="n" set:html={ot(`от ${rub(big.sum)} ₽`)} /></a><button class="row-go" type="button" data-order={`${name}, машина ${big.t} т`} data-price={`от ${rub(big.sum)} ₽ + доставка`} aria-label={`Заказать: ${name}, машина ${big.t} т`}>Заказать</button></li>
+      <li class="ord"><a href="#ceny"><span class="nm">{big.name}</span><b class="n" set:html={ot(`от ${rub(big.sum)} ₽`)} /></a><button class="row-go" type="button" data-order={`${name}, машина ${big.t} т`} data-price={`от ${rub(big.sum)} ₽ + доставка`} aria-label={`Заказать: ${name}, машина ${big.t} т`}>Заказать</button></li>
     </ul>
     <div class="foot"><span>{deliveryNote}</span><a class="more" href="#ceny">Все машины →</a></div>
   </div>
@@ -104,13 +104,13 @@ const schema = [
 
 <section class="s" id="ceny"><div class="in">
   <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
-  <p class="sub">Продаём навалом: <Gap id="asph-unit"><b set:html={ot(t(p))} /></Gap>, за куб — ≈ {rub(m3)} ₽ (≈ {crumbDRange}{nb}т в 1 м³). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
+  <p class="sub">Продаём навалом: <Gap id="asph-unit"><b set:html={ot(t(p))} /></Gap>, за куб — ≈ {rub(m3)} ₽ (≈ {crumbDRange}{nb}т в 1 м³, {crumbDNote}). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
   <div class="card tbl m3">
     <div class="th"><span>Машина</span><span>Крошки</span><span>Материал</span><span></span></div>
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `до ${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${name}, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
@@ -140,7 +140,7 @@ const schema = [
 
 <Calc title="Сколько крошки нужно" items={[{ label: name, price: p, density: crumbDensity, k: crumbK }]} selected={0}
   sub="Введите размеры дороги или площадки и толщину слоя после укатки — посчитаем, сколько крошки завезти насыпью, вес и цену."
-  note={`Примеры: ${crumbExamples.map(e => `${e.what.toLowerCase()} = ${fmt1(e.m3)} м³ после укатки ≈ ${fmt1(e.loose)} м³ насыпью ≈ ${e.t} т`).join('; ')}. Крошка садится при укатке примерно в ${fmt1(crumbK)} раза, вес — по примерной плотности ${crumbDRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+  note={`Примеры: ${crumbExamples.map(e => `${e.what.toLowerCase()} = ${fmt1(e.m3)} м³ после укатки ≈ ${fmt1(e.loose)} м³ насыпью ≈ ${e.t} т`).join('; ')}. Крошка садится при укатке примерно в ${fmt1(crumbK)} раза, вес — по плотности ≈ ${crumbDRange} т/м³ (${crumbDNote}). Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
 <section class="s" id="kak-ulozhit"><div class="in">
   <h2><span class="or">Как уложить</span> асфальтную крошку</h2>
@@ -172,7 +172,7 @@ const schema = [
   <h2><span class="or">Характеристики</span> асфальтной крошки</h2>
   <p class="sub">Значения ниже — типичные для асфальтной крошки; для вашей партии — по документам на поставку.</p>
   <div class="card tbl kv">
-    {crumbSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr"><Gap id="asph-specs">{v}</Gap></span></div>)}
+    {crumbSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{k === 'Насыпная плотность' ? v : <Gap id="asph-specs">{v}</Gap>}</span></div>)}
   </div>
 </div></section>
 

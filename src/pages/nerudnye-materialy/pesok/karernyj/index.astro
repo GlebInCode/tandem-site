@@ -2,7 +2,7 @@
 // Quarry sand, type page (client item M4, D-116 / D-117). Brief: docs/pages/briefs/pesok-karernyj-mytyj.md.
 // Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
 // сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
-// and truck loads are drafts (data/pesok.ts) inside gaps snd-specs, lm-truck.
+// are drafts (data/pesok.ts) inside gap snd-specs; truck loads are client facts.
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -20,7 +20,7 @@ import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
-import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, sandTrips, cube20T } from '../../../../data/pesok';
+import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, quarryTrips } from '../../../../data/pesok';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -32,8 +32,8 @@ const pw = sandPrice('snd_washed');
 const m3 = perM3(p, sandDensity);
 const name = 'Песок карьерный';
 
-const cube20 = { t: cube20T };
-const trips = sandTrips().map(x => ({ ...x, sum: x.t * p }));
+const cube20 = { t: N.truck20SandQuarry };
+const trips = quarryTrips().map(x => ({ ...x, sum: x.t * p }));
 
 // Uses with layer thickness (brief §4.5).
 const uses: [string, string][] = [
@@ -108,7 +108,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.pre}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${name}, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

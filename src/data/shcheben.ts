@@ -1,8 +1,8 @@
 // Data for the crushed stone pages: category /nerudnye-materialy/shcheben/, limestone type page and its 20-40 sub-page
 // (briefs docs/pages/briefs/shcheben-category.md, shcheben-izvestnyak.md; D-112). Prices only from prices.ts (D-46).
-// Densities, specs and truck loads below are market norms (drafts) shown inside <Gap> marks until the client answers
-// (gaps lm-specs, lm-truck). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
-import { catalog, N } from './prices';
+// Densities and specs below are market norms (drafts) shown inside <Gap> marks until the client answers
+// (gap lm-specs). Truck loads are client facts from prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+import { catalog, N, S } from './prices';
 
 export const SH = '/nerudnye-materialy/shcheben/';
 export const LM = `${SH}izvestnyakovyj/`;
@@ -86,12 +86,13 @@ export const gvSpecs: [string, string][] = [
   ['Класс радиоактивности', '1, без ограничений'],
 ];
 
-// Tonnes per dump truck (draft, gap lm-truck): 3-axle and 4-axle trucks; the largest trip is N.matTripMax (prices.ts).
-export const trucksT = [
-  { name: 'Самосвал 3-осный', t: 15, draft: true },
-  { name: 'Самосвал 4-осный', t: 25, draft: true },
-  { name: 'Тонар', t: N.matTripMax, draft: false },
+// «Цена машины» rows: the 20 м³ truck (load per material, prices.md) and the тонар (the largest trip).
+export type Truck = { name: string; t: number; pre: string; body: boolean };
+export const trucks = (load: number): Truck[] => [
+  { name: `Машина ${S.matTruckM3} м³`, t: load, pre: '≈ ', body: true },
+  { name: 'Тонар', t: N.matTripMax, pre: 'до ', body: false },
 ];
+export const trucksT = trucks(N.truck20Shcheben);
 
 const dec = (n: number) => String(n).replace('.', ',');
 export const fmt1 = (n: number) => dec(Math.round(n * 10) / 10);

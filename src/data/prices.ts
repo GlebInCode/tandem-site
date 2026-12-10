@@ -14,7 +14,7 @@ export const P = {
 } as const;
 
 // Vehicle and container sizes, m³.
-export const S = { gazel: 12, container8: 8, container20: 20, container27: 27, dump20: 20, dump30: 30 } as const;
+export const S = { gazel: 12, container8: 8, container20: 20, container27: 27, dump20: 20, dump30: 30, matTruckM3: 20 } as const;
 
 // Other numbers from the meeting 2026-12-03: payloads (t), days, order limits, discounts.
 export const N = {
@@ -24,6 +24,8 @@ export const N = {
   soilMinM3: 20, soilDayM3: 1000, loadersMax: 10, gazelFurnitureM3: 8,
   // Client answers to batch 2026-12-06: matMinM3 = chernozem / soil sale «от 10 кубов» (was 20); snow minimum.
   snowMinM3: 20,
+  // Client 2026-12-09 (1.1.1): tonnes in one 20 m³ material truck (matTruckM3).
+  truck20Shcheben: 15, truck20SandWashed: 28, truck20SandQuarry: 15, truck20Crumb: 18,
 } as const;
 // Fixed client wording (no numbers).
 // Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).

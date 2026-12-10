@@ -2,7 +2,7 @@
 // Limestone crushed stone 20-40, fraction sub-page (D-112). Brief: docs/pages/briefs/shcheben-izvestnyak.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень известняковый 20 40 236 (+ фракция / мм 84, известковый 20 40 61) ≈ 315,
 // peak ≈ 850; купить 38 + 38 + 31, цена 52, с доставкой 46 + 42. Fraction pages take 6–8 of 10 places in Yandex for these queries.
-// Price lm20_40 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gaps lm-specs, lm-truck).
+// Price lm20_40 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gap lm-specs).
 import Base from '../../../../../layouts/Base.astro';
 import PageHero from '../../../../../components/PageHero.astro';
 import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
@@ -29,8 +29,8 @@ const f = lmFractions.find(x => x.id === 'lm20_40')!;
 const p = priceOf('lm20_40'), m3 = perM3(p, lime.density);
 const price = t(p);
 const order = { title: 'Щебень известняковый 20–40 мм', price: `${price} + доставка` };
-const trips = [{ name: 'Минимальный заказ', t: N.matMinT, draft: false }, ...trucksT]
-  .map(x => ({ ...x, m3: Math.round(x.t / lime.density), sum: x.t * p }));
+const trips = [{ name: 'Минимальный заказ', t: N.matMinT, pre: '', body: false }, ...trucksT]
+  .map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / lime.density), sum: x.t * p }));
 const others = lmFractions.filter(x => x.id !== 'lm20_40').map(x => ({ ...x, p: priceOf(x.id) }));
 
 // Uses of 20–40 with a typical layer (brief §7, sub-page «для чего 20-40»).
@@ -89,7 +89,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.name === 'Тонар' ? 'до ' : ''}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

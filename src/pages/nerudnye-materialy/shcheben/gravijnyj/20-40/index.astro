@@ -2,7 +2,7 @@
 // Gravel crushed stone 20-40, fraction sub-page (D-114). Brief: docs/pages/briefs/shcheben-gravij.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень гравийный 20 40 476 + «гравий 20 40» 310 (same pages in Yandex); купить 100,
 // цена 92, «20 кубов» 65, с доставкой 46, цена за куб 43; peak Aug 2026 1 782. 8 of 10 Yandex places = 20-40 fraction pages.
-// Price gv20_40 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gaps gv-specs, lm-truck).
+// Price gv20_40 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gap gv-specs).
 import Base from '../../../../../layouts/Base.astro';
 import PageHero from '../../../../../components/PageHero.astro';
 import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
@@ -28,11 +28,10 @@ const grav = rock('shchebenGravel');
 const p = priceOf('gv20_40'), m3 = perM3(p, grav.density);
 const price = t(p);
 const order = { title: 'Щебень гравийный 20–40 мм', price: `${price} + доставка` };
-// Rows: minimum order, the asked «20 кубов» (query 65 / month), 3-/4-axle trucks (drafts, gap lm-truck), тонар.
-const cube20t = Math.round(20 * grav.density);
-const trips = [{ name: 'Минимальный заказ', t: N.matMinT, draft: false, pre: '' }, { name: '20 кубов', t: cube20t, draft: false, pre: '≈ ' },
-  ...trucksT.map(x => ({ ...x, pre: x.draft ? '' : 'до ' }))]
-  .map(x => ({ ...x, m3: Math.round(x.t / grav.density), sum: x.t * p }))
+// Rows: minimum order, the asked «20 кубов» (query 65 / month) and the тонар.
+const cube20t = N.truck20Shcheben;
+const trips = [{ name: 'Минимальный заказ', t: N.matMinT, pre: '', body: false }, ...trucksT]
+  .map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / grav.density), sum: x.t * p }))
   .sort((a, b) => a.t - b.t);
 const others = gvFractions.filter(x => x.id !== 'gv20_40').map(x => ({ ...x, p: priceOf(x.id), href: x.page ? link(`${GV}${x.anchor}/`) : link(`${GV}#${x.anchor}`) }));
 
@@ -93,7 +92,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.pre}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

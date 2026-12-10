@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): гравийный щебень 2 236, купить 314, цена 197, куб 161, доставка 120; «гравий купить» 1 189 and
 // «гравий 20 40 / 5 20» lead to the same pages → the word «гравий» is used in H2, text and FAQ. 20-40 and 5-20 have own sub-pages,
 // 40-70 is an anchored block (#40-70) until the May 2027 re-check. Prices from prices.ts IDs gv5_20 / gv20_40 / gv40_70; specs,
-// density and truck loads are market drafts (data/shcheben.ts) inside gaps gv-specs, gv-washed, gv-fractions, gv-natural, lm-truck.
+// density and truck loads are market drafts (data/shcheben.ts) inside gaps gv-specs, gv-washed, gv-fractions, gv-natural.
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -31,13 +31,10 @@ const from = groupMin('shchebenGravel');
 const fr = gvFractions.map(f => ({ ...f, p: priceOf(f.id), m3: perM3(priceOf(f.id), grav.density), href: `${GV}${f.anchor}/` }));
 const sub = (f: typeof fr[number]) => f.page ? link(f.href) : undefined;
 
-// Truck examples (brief §7.3): 20 м³ (query «20 кубов») and the fleet; 3- and 4-axle loads are drafts (gap lm-truck).
+// Truck examples (brief §7.3): 20 м³ (query «20 кубов») and the тонар.
 const p2040 = priceOf('gv20_40');
-const cube20 = { name: 'Машина 20 м³', t: Math.round(20 * grav.density), draft: false, pre: '≈ ' };
-const trips = [...trucksT.map(x => ({ ...x, pre: x.draft ? '' : 'до ' })), cube20]
-  .map(x => ({ ...x, m3: Math.round(x.t / grav.density), sum: x.t * p2040 }))
-  .sort((a, b) => a.t - b.t);
-const sum20 = cube20.t * p2040;
+const trips = trucksT.map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / grav.density), sum: x.t * p2040 }));
+const cube20 = trips[0];
 
 // Comparison with granite and limestone (brief §7.6): same fraction 20–40.
 const cheaper = rub(priceOf('gr20_40g') - p2040); // ₽ per tonne cheaper than granite 20–40
@@ -62,7 +59,7 @@ const faq: FaqItem[] = [
   { q: 'Сколько тонн в кубе гравийного щебня?', a: `Примерно ${grav.dRange}${nb}т в 1 м³ насыпью. Вес зависит от фракции и влажности; точный вес партии — в паспорте качества и накладной.` },
   { q: 'Подходит ли гравийный щебень для бетона?', a: 'Да. Фракция 5–20 — для бетона М200–М300: фундамент частного дома, стяжка, отмостка, дорожки. Для бетона М350 и выше и для мостов берут гранитный.' },
   { q: 'Какая марка прочности у гравийного щебня?', gap: 'gv-specs', draft: 'По паспорту партии. Обычно гравийный щебень — М800–М1000.' },
-  { q: 'Сколько тонн в машине 20 кубов?', a: `Около ${cube20.t}${nb}т: в 1 м³ гравийного щебня ≈ ${grav.dRange}${nb}т. Щебень 20–40 на такую машину — от ${rub(sum20)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
+  { q: 'Сколько тонн в машине 20 кубов?', a: `Около ${cube20.t}${nb}т. Щебень 20–40 на такую машину — от ${rub(cube20.sum)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, самовывоза нет, привозим своими машинами.` },
   { q: 'Какие документы даёте?', a: 'Паспорт качества на щебень и накладную. Для компаний — договор, счёт и закрывающие документы, цены с НДС.' },
 ];
@@ -123,7 +120,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.pre}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`Щебень гравийный 20–40 мм, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

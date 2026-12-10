@@ -1,9 +1,10 @@
 // Data for the sand pages: hub /nerudnye-materialy/pesok/, /pesok/karernyj/, /pesok/mytyj/ (briefs docs/pages/briefs/pesok.md,
 // pesok-karernyj-mytyj.md; D-116 / D-117). Prices only from prices.ts (D-46): catalog rows snd_quarry, snd_washed, snd_washed_fine.
 // ГОСТ values are checked against ГОСТ 8736-2025 (in force from 01.06.2026; research/materials-2026-12/pesok/gost-8736-2025.md).
-// Densities, «typical» passport values and truck loads are market drafts shown inside <Gap> marks until the client answers
-// (gaps snd-specs, lm-truck). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
-import { priceOf, trucksT } from './shcheben';
+// Densities and «typical» passport values are market drafts shown inside <Gap> marks until the client answers
+// (gap snd-specs). Truck loads are client facts from prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+import { priceOf, trucks } from './shcheben';
+import { N } from './prices';
 
 export const PS = '/nerudnye-materialy/pesok/';
 export const KR = `${PS}karernyj/`;
@@ -78,13 +79,7 @@ export const sandChoose: [string, string, string][] = [
   ['Детская песочница', 'мытый', 'Чистый, без глины, не пачкает'],
 ];
 
-// Trucks for the «цена машины» tables: 3- / 4-axle loads are drafts (gap lm-truck); «машина 20 м³» (query «20 кубов», «камаз»)
-// is ≈ 30 т of sand = the largest trip, so it merges with the тонар row instead of repeating it.
-export const cube20T = Math.round(20 * sandDensity);
-export const sandTrips = () => {
-  const rows = trucksT.map(x => ({ ...x, pre: x.draft ? '' : 'до ' }));
-  const big = rows.find(x => !x.draft && x.t === cube20T);
-  if (big) big.name = `${big.name} или машина 20 м³`;
-  else rows.push({ name: 'Машина 20 м³', t: cube20T, draft: false, pre: '≈ ' });
-  return rows.map(x => ({ ...x, m3: Math.round(x.t / sandDensity) })).sort((a, b) => a.t - b.t);
-};
+// Trucks for «цена машины»: loads per sand type (prices.md, client 2026-12-09); the 20 м³ row shows no m³ under the tonnes.
+const sandTripsFor = (load: number) => trucks(load).map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / sandDensity) }));
+export const quarryTrips = () => sandTripsFor(N.truck20SandQuarry);
+export const washedTrips = () => sandTripsFor(N.truck20SandWashed);

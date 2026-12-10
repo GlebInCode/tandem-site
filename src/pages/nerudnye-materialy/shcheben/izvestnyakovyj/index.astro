@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): известняковый щебень 1 088, известковый 481 (35 % of the type demand → both spellings),
 // щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
 // blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs, density and
-// truck loads are market drafts (data/shcheben.ts) inside gaps lm-specs, lm-truck, lm-fractions.
+// truck loads are market drafts (data/shcheben.ts) inside gaps lm-specs, lm-fractions.
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -32,9 +32,9 @@ const price = t(from);
 const fr = lmFractions.map(f => ({ ...f, p: priceOf(f.id), m3: perM3(priceOf(f.id), lime.density), href: `${LM}${f.anchor}/` }));
 const sub = (f: typeof fr[number]) => link(f.href);
 
-// Truck examples (brief §7.3): tonnes × price per fraction; 3- and 4-axle loads are drafts (gap lm-truck).
+// Truck examples (brief §7.3): tonnes × price per fraction.
 const p2040 = priceOf('lm20_40');
-const trips = trucksT.map(x => ({ ...x, m3: Math.round(x.t / lime.density), sum: x.t * p2040 }));
+const trips = trucksT.map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / lime.density), sum: x.t * p2040 }));
 
 // Comparison with granite and gravel (brief §7.6): same fraction 20–40.
 const cheaper = Math.round((1 - p2040 / priceOf('gr20_40g')) * 100 / 5) * 5; // % cheaper than granite 20–40
@@ -60,7 +60,7 @@ const faq: FaqItem[] = [
   { q: 'Подходит ли известняковый щебень для бетона?', a: 'Для бетона до М200 — дорожек, отмостки, подготовки под фундамент — да, берут фракцию 5–20. Для несущих конструкций и бетона М300 и выше нужен гранитный щебень.' },
   { q: 'Какой щебень взять на дорогу к дому?', a: `Нижний слой — 40–70 мм, верхний — 20–40 мм, щели заполняют фракцией 5–20. Для легковых машин известняка хватает. Ещё вариант — ЩПС на известняке, ${t(priceOf('sps_lm'))}.` },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Самовывоза нет, привозим своими машинами.` },
-  { q: 'Сколько стоит машина известнякового щебня с доставкой?', a: `Цена тонны × вес машины + доставка. Например, ${trucksT[2].t}${nb}т щебня 20–40 — от ${rub(trips[2].sum)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
+  { q: 'Сколько стоит машина известнякового щебня с доставкой?', a: `Цена тонны × вес машины + доставка. Например, ${trips[1].t}${nb}т щебня 20–40 — от ${rub(trips[1].sum)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
   { q: 'Какие документы даёте?', a: 'Паспорт качества на щебень и накладную. Для компаний — договор, счёт и закрывающие документы, цены с НДС.' },
 ];
 
@@ -120,7 +120,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `до ${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`Щебень известняковый 20–40 мм, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

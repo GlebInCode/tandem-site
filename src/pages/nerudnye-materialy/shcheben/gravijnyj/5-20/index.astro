@@ -2,7 +2,7 @@
 // Gravel crushed stone 5-20, fraction sub-page (D-114). Brief: docs/pages/briefs/shcheben-gravij.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень гравийный 5 20 327 + «гравий 5 20» 366 (of it «сколько / самосвалом / тонна» ≈ 500),
 // фракция 5 20 72, купить 51, вес 21 + 11 + 8; «для бетона» 17 + «бетон на гравийном щебне» 33. All Yandex top-10 = 5-20 pages.
-// Price gv5_20 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gaps gv-specs, gv-washed, lm-truck).
+// Price gv5_20 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gaps gv-specs, gv-washed).
 // Concrete proportions = common reference table for cement М500 by weight [hyp], marked «примерные» on the page.
 import Base from '../../../../../layouts/Base.astro';
 import PageHero from '../../../../../components/PageHero.astro';
@@ -29,8 +29,8 @@ const grav = rock('shchebenGravel');
 const p = priceOf('gv5_20'), m3 = perM3(p, grav.density);
 const price = t(p);
 const order = { title: 'Щебень гравийный 5–20 мм', price: `${price} + доставка` };
-const trips = [{ name: 'Минимальный заказ', t: N.matMinT, draft: false }, ...trucksT]
-  .map(x => ({ ...x, m3: Math.round(x.t / grav.density), sum: x.t * p }));
+const trips = [{ name: 'Минимальный заказ', t: N.matMinT, pre: '', body: false }, ...trucksT]
+  .map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / grav.density), sum: x.t * p }));
 const others = gvFractions.filter(x => x.id !== 'gv5_20').map(x => ({ ...x, p: priceOf(x.id), href: x.page ? link(`${GV}${x.anchor}/`) : link(`${GV}#${x.anchor}`) }));
 
 // Concrete on gravel 5–20 (cement М500, by weight): reference proportions, ≈ 1,2 t of crushed stone per 1 m³ of concrete.
@@ -104,7 +104,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.name === 'Тонар' ? 'до ' : ''}${x.t} т`}<small>≈ {x.m3} м³</small></span>
+        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>

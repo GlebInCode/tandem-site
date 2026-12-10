@@ -2,16 +2,18 @@
 // D-118 / D-119). Price only from prices.ts (D-46): catalog row asph (per tonne in the client price list; unit is gap asph-unit).
 // Density, compaction factor, specs and layer norms are market drafts (competitor teardown
 // research/materials-2026-12/asfaltnaya-kroshka/competitor-pages-2026-12-08.md) shown inside <Gap> marks until the client answers
-// (gaps asph-specs, asph-type, lm-truck). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
-import { priceOf, trucksT } from './shcheben';
+// (gaps asph-specs, asph-type). Density and truck load come from the client (prices.ts). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+import { priceOf, trucks } from './shcheben';
+import { N, S } from './prices';
 
 export const KR = '/nerudnye-materialy/asfaltnaya-kroshka/';
 export const crumbPrice = () => priceOf('asph');
 
-// Bulk density draft (т/м³), loose: market 1,3–1,5 (gmr 1,3; ecomostorf ≈ 1,4; эко-щебень 1,3). Compaction factor draft:
+// Bulk density, loose: the client's figure — a 20 м³ truck carries ≈ 18 т (prices.md, 2026-12-09). Compaction factor draft:
 // эко-щебень 1,5, ecomostorf «0,15 м³ на 1 м²» at 10 см = 1,5; laying contractors 1,25–1,3 → 1,3 (middle of the honest range).
-export const crumbDensity = 1.4;
-export const crumbDRange = '1,3–1,5';
+export const crumbDensity = N.truck20Crumb / S.matTruckM3;
+export const crumbDRange = String(crumbDensity).replace('.', ',');
+export const crumbDNote = `по нашим машинам: ${S.matTruckM3} м³ ≈ ${N.truck20Crumb} т`;
 export const crumbK = 1.3;
 export const crumbKRange = '1,25–1,5';
 
@@ -20,7 +22,7 @@ export const crumbSpecs: [string, string][] = [
   ['Что это', 'срезка старого асфальтобетона дорожной фрезой или дроблёный асфальт'],
   ['Фракция', 'обычно 0–20 или 0–40 мм'],
   ['Битум в составе', '3–7 %'],
-  ['Насыпная плотность', `${crumbDRange} т/м³`],
+  ['Насыпная плотность', `≈ ${crumbDRange} т/м³ (${crumbDNote})`],
   ['Коэффициент уплотнения', crumbKRange],
   ['Стандарт', 'ГОСТ Р 55052-2012 — гранулят старого асфальтобетона'],
 ];
@@ -47,5 +49,5 @@ export const crumbExamples = [
   { what: 'Парковка 10 × 12 м, слой 15 см', m3: 10 * 12 * 0.15 },
 ].map(e => { const loose = Math.round(e.m3 * crumbK * 10) / 10; return { ...e, loose, t: Math.round(loose * crumbDensity) }; });
 
-// Trucks for «цена машины»: tonnes from trucksT (gap lm-truck), m³ from the density draft.
-export const crumbTrips = () => trucksT.map(x => ({ ...x, m3: Math.round(x.t / crumbDensity) }));
+// Trucks for «цена машины»: client load for the 20 м³ truck, тонар volume from the density.
+export const crumbTrips = () => trucks(N.truck20Crumb).map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / crumbDensity) }));

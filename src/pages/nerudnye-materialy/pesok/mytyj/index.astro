@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): мытый песок 1 706 (≈ 1 300 without «мыло с песком» and similar), купить 303, мытый
 // карьерный 130, цена 104, м³ 96, фракции 92, для стяжки 37; hub: песок для бетона 777, для стяжки 847. «Мытый мелкий» (19) =
 // anchor #melkij. Prices from prices.ts rows snd_washed / snd_washed_fine; specs, density and truck loads are drafts
-// (data/pesok.ts) inside gaps snd-specs, snd-sandbox, lm-truck. Photo: client P35 (washing plant), meeting 2026-12-03 M19.
+// (data/pesok.ts) inside gaps snd-specs, snd-sandbox. Photo: client P35 (washing plant), meeting 2026-12-03 M19.
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -21,7 +21,7 @@ import { link, u } from '../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
-import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, washedSpecs, sandTrips, cube20T } from '../../../../data/pesok';
+import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, washedSpecs, washedTrips } from '../../../../data/pesok';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -32,8 +32,8 @@ const rows = sandTypes.filter(s => s.id !== 'snd_quarry').map(s => ({ ...s, p: s
 const pw = sandPrice('snd_washed'), pf = sandPrice('snd_washed_fine'), pq = sandPrice('snd_quarry');
 const name = 'Песок мытый';
 
-const cube20 = { t: cube20T };
-const trips = sandTrips();
+const cube20 = { t: N.truck20SandWashed };
+const trips = washedTrips();
 
 // Mixes on washed sand (reference proportions by volume on cement М500; brief §5.6). Concrete proportions live on the gravel 5-20 page.
 const mixes: [string, string, string][] = [
@@ -124,7 +124,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr">
         <span class="name">{x.name}</span>
-        <span class="pr">{x.draft ? <Gap id="lm-truck">≈ {x.t} т</Gap> : `${x.pre}${x.t} т`}<br><small>≈ {x.m3} м³</small></span>
+        <span class="pr">{x.pre}{x.t} т{x.m3 && <><br><small>≈ {x.m3} м³</small></>}</span>
         <span class="pr n">от {rub(x.t * pw)} ₽</span>
         <span class="pr n">от {rub(x.t * pf)} ₽</span>
       </div>
