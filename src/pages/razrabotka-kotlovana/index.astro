@@ -2,8 +2,8 @@
 // Pit digging (client item G1, D-120 / D-121). Brief: docs/pages/briefs/razrabotka-kotlovana.md.
 // Queries (Москва и область, Nov 2026): разработка котлована 1 223 (≈ 45 % info), рытьё 238, копка 126, выемка 124,
 // выкопать котлован под фундамент 149, котлован под дом 109 / под плиту 109, вывоз грунта с котлованов 74; траншеи 1 440 (block #transhei).
-// Removal prices from prices.ts (soil, soilPerTruck, soilMinM3, soilDayM3); digging price, machines, scope, speed, trenches,
-// documents = client gaps pit-* (yellow). Slopes: СНиП 12-04-2002 (data/kotlovan.ts). Objects block hidden until pit-objects.
+// Prices from prices.ts (pitDig, pitMinM3, excShift, excShiftH, excFeedH, trawl; soil, soilPerTruck, soilMinM3, soilDayM3);
+// scope, machines, start, trenches, documents = client answers 4.1.3–4.1.7. No excavator rent (4.1.9). Slopes: СНиП 12-04-2002 (data/kotlovan.ts). Objects block hidden until pit-objects.
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -12,7 +12,6 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import Gap from '../../components/Gap.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Examples from '../../components/waste/Examples.astro';
@@ -29,6 +28,7 @@ const nb = ' ';
 const name = 'Разработка котлована';
 const crumbs = [{ name: 'Главная', href: '/' }, { name, href: KT }];
 const removal = `от ${rub(P.soil)}\u00a0₽/м³`;
+const dig = `от ${rub(P.pitDig)}\u00a0₽/м³`;
 const M = '/nerudnye-materialy/';
 const dec = (n: number) => String(n).replace('.', ',');
 const t20 = range(D.perTruck.dump20, `${nb}м³`);
@@ -52,7 +52,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Сколько стоит выкопать котлован под дом?', a: `Цена складывается из копки и вывоза грунта. Вывоз и утилизация — ${removal} рыхлого грунта. Например, котлован 10 × 12 × 2 м — это ${big.rows[1][1]} в земле и ${big.rows[2][1]} к вывозу: ${big.rows[3][1]} самосвалов, вывоз ${big.total}. Копку посчитаем по размерам и фото.` },
+  { q: 'Сколько стоит выкопать котлован под дом?', a: `Цена складывается из копки и вывоза грунта. Вывоз и утилизация — ${removal} рыхлого грунта. Например, котлован 10 × 12 × 2 м — это ${big.rows[1][1]} в земле и ${big.rows[2][1]} к вывозу: ${big.rows[3][1]} самосвалов, вывоз ${big.total}. Копка с погрузкой — ${dig}, заказ от ${N.pitMinM3}${nb}м³.` },
   { q: 'Как считают кубы: по котловану или по самосвалам?', a: 'Копку — по объёму котлована в плотном теле, по его размерам. Вывоз — по рыхлому грунту в кузовах: после выемки грунт разрыхляется и занимает больше места.' },
   { q: 'Почему вывозить приходится больше кубов, чем объём котлована?', a: `Выкопанный грунт разрыхляется: ${loosePct}. Поэтому из котлована ${big.rows[0][1]} уходит ${big.rows[2][1]}, а не ${big.rows[1][1]}.` },
   { q: `Сколько грунта помещается в самосвал ${S.dump20} м³?`, a: `${t20}: предел — допустимый вес, а не объём кузова. В самосвал ${S.dump30} м³ — ${range(D.perTruck.dump30, `${nb}м³`)}.` },
@@ -69,7 +69,7 @@ const schema = [
     'Разработка котлованов под фундамент, подвал, бассейн и септик экскаватором с вывозом грунта самосвалами в Москве и Московской области: талоны и акты утилизации.'),
   faqSchema(faq),
 ];
-const order = { title: name, price: `копка по размерам, вывоз ${removal}` };
+const order = { title: name, price: `копка ${dig}, вывоз ${removal}` };
 ---
 <Base orderCall="перезвоним, уточним размеры, грунт и подъезд"
   title="Разработка котлована в Москве и области — цена за м³ с вывозом грунта | ТАНДЕМ"
@@ -89,9 +89,9 @@ const order = { title: name, price: `копка по размерам, выво�
     <h2>Цена</h2>
     <span class="date">копка + вывоз грунта</span>
     <ul>
-      <li><span>Копка котлована, м³</span><b><Gap id="pit-price" /></b></li>
+      <li><span>Копка с погрузкой, м³</span><b class="n" set:html={ot(dig)} /></li>
       <li><span>Вывоз и утилизация, м³</span><b class="n" set:html={ot(removal)} /></li>
-      <li><span>Доставка экскаватора</span><b><Gap id="pit-shift" /></b></li>
+      <li><span>Доставка тралом, если нужен гусеничный экскаватор</span><b class="n" set:html={ot(`от ${rub(P.trawl)}\u00a0₽`)} /></li>
     </ul>
     <div class="foot"><span>Талоны и акты утилизации</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
@@ -102,8 +102,9 @@ const order = { title: name, price: `копка по размерам, выво�
   order={order} footLink="Прислать размеры и фото →"
   rows={[
     { name: 'Вывоз и утилизация грунта', note: `самосвалы ${S.dump20} и ${S.dump30} м³, полигон, талоны`, price: removal },
-    { name: 'Копка котлована экскаватором', note: 'за м³ по размерам котлована', gap: 'pit-price' },
-    { name: 'Смена экскаватора и доставка тралом', note: 'для больших котлованов — посменно', gap: 'pit-shift' },
+    { name: 'Копка котлована экскаватором', note: `с погрузкой, не зависит от глубины и грунта, от ${N.pitMinM3} м³`, price: dig },
+    { name: 'Смена экскаватора', note: `${N.excShiftH} часов работы и ${N.excFeedH} час подачи`, price: `от ${rub(P.excShift)}\u00a0₽` },
+    { name: 'Доставка экскаватора тралом', note: 'когда нужен гусеничный полноприводный экскаватор', price: `от ${rub(P.trawl)}\u00a0₽` },
     { name: 'Глина, мокрый грунт, грунт с мусором', note: 'вывоз дороже чистого грунта', price: 'по фото грунта' },
     { name: 'Центр Москвы: ТТК, Садовое', note: 'пропуска есть', price: D.center },
     { name: 'Большой объём', note: 'стройки, регулярный вывоз', price: `скидка от ${N.wasteDiscountM3} м³` },
@@ -122,19 +123,20 @@ const order = { title: name, price: `копка по размерам, выво�
         <li>Выемка грунта экскаватором по размерам котлована</li>
         <li>Погрузка грунта в самосвалы</li>
         <li>Вывоз на лицензированный полигон, талон на каждый рейс</li>
-        <li>Акт утилизации грунта, договор</li>
+        <li>Договор; компаниям — утилизационные акты и электронные талоны</li>
         <li>Отвал на участке для обратной засыпки — по вашему желанию</li>
       </ul>
     </div>
     <div class="card tile">
-      <b>Дополнительно: <Gap id="pit-scope" /></b>
+      <b>Тоже входит в работу</b>
       <ul class="list">
-        <li>Разметка котлована или вызов геодезиста</li>
-        <li>Срезка плодородного слоя в отдельный отвал</li>
-        <li>Ручная зачистка дна</li>
-        <li>Откосы, водоотлив насосом, крепление стенок</li>
-        <li>Обратная засыпка пазух с трамбовкой</li>
-        <li>Песчаная подушка — <a class="ln" href={link(`${M}pesok/`)}>песок</a> привезём сами</li>
+        <li>Разметка котлована</li>
+        <li>Срезка плодородного слоя</li>
+        <li>Зачистка дна</li>
+        <li>Откосы и водоотлив</li>
+        <li>Обратная засыпка</li>
+        <li>Подушка под фундамент — <a class="ln" href={link(`${M}pesok/`)}>песок</a> привезём сами</li>
+        <li>Мойка колёс самосвалов на выезде с участка</li>
       </ul>
     </div>
   </div>
@@ -153,17 +155,17 @@ const order = { title: name, price: `копка по размерам, выво�
   sub="Введите размеры дна и глубину — калькулятор посчитает кубы в котловане, рыхлый объём к вывозу, число самосвалов и цену вывоза." />
 
 <Examples title="Сколько стоит котлован: примеры"
-  sub={`Вывоз считаем по рыхлому грунту — ${removal}. Копку посчитаем по размерам, плану или фото.`}
+  sub={`Вывоз считаем по рыхлому грунту — ${removal}. Копка — ${dig}, в примерах не учтена.`}
   items={examples}
   note={`Пример расчёта: стенки без откосов, суглинок с разрыхлением до 1,28, ${t20} грунта в самосвал ${S.dump20} м³. Копка, доставка техники и центр Москвы — отдельно.`} />
 
 <section class="s" id="tehnika"><div class="in">
   <h2><span class="or">Техника</span> для котлована</h2>
-  <p class="sub">Подбираем машину под котлован и подъезд: на дачный участок — компактный экскаватор-погрузчик, на большой котлован — полноповоротный экскаватор.</p>
+  <p class="sub">Подбираем машину под котлован и подъезд: на дачный участок — компактный экскаватор-погрузчик, на большой котлован — полноповоротный экскаватор. Копаем на любую глубину, любой котлован — вся нужная техника своя.</p>
   <div class="split">
     <div class="stack">
-      <div class="card tile"><span class="k">Участки и траншеи</span><b>Экскаватор-погрузчик</b><p>Котлованы под баню, септик, бассейн, траншеи под фундамент и коммуникации. Проходит в узкие проезды СНТ. <Gap id="pit-machines" /></p></div>
-      <div class="card tile"><span class="k">Котлованы</span><b>Полноповоротный экскаватор</b><p>Котлованы под дом с подвалом и на стройплощадках: копает быстрее и глубже, сразу грузит самосвалы. <Gap id="pit-machines" /></p></div>
+      <div class="card tile"><span class="k">Участки и траншеи</span><b>Экскаватор-погрузчик</b><p>Котлованы под баню, септик, бассейн, траншеи под фундамент и коммуникации. Проходит в узкие проезды СНТ.</p></div>
+      <div class="card tile"><span class="k">Котлованы</span><b>Полноповоротный экскаватор</b><p>Котлованы под дом с подвалом и на стройплощадках: копает быстрее и глубже, сразу грузит самосвалы.</p></div>
       <div class="card tile"><span class="k">Вывоз</span><b>Самосвалы {S.dump20} и {S.dump30} м³</b><p>Идут потоком, пока экскаватор копает: {D.trucksPerDay}.</p></div>
     </div>
     <PhotoSlot id="ph-pit-excavator" caption="Техника для котлована" />
@@ -173,14 +175,14 @@ const order = { title: name, price: `копка по размерам, выво�
 <InfoTiles id="sroki" title="Сроки работы" cols={3}
   items={[
     { t: 'Начало', p: 'Экскаватор и самосвалы подаём в согласованное время, днём или ночью.' },
-    { t: 'За смену', p: 'Один экскаватор копает', gap: 'pit-speed' },
+    { t: 'Начинаем сразу после договора', p: 'Договор подписан — приступаем к работе.' },
     { t: 'Вывоз', p: `${D.trucksPerDay.replace('до', 'До')}, круглосуточно.` },
   ]} />
 
 <InfoTiles id="transhei" title="Копка траншей экскаватором" cols={4}
   sub="Траншеи копаем той же техникой, что и котлованы: ковш подбираем под ширину траншеи, лишний грунт вывозим."
   items={trenchUses}>
-  <p class="sub" style="margin-top:20px">Цена траншеи: <Gap id="pit-trench" />.</p>
+  <p class="sub" style="margin-top:20px">Траншеи: ширина и глубина — по проекту, цена по длине, считаем индивидуально.</p>
 </InfoTiles>
 
 <section class="s" id="otkosy"><div class="in">
@@ -206,8 +208,8 @@ const order = { title: name, price: `копка по размерам, выво�
 <InfoTiles id="dokumenty" title="Документы на вывоз грунта" cols={3}
   sub="Грунт из котлована везём только на полигон, который его принимает, и подтверждаем каждый рейс."
   items={[
-    { k: 'Частному заказчику', t: 'Договор, талоны, акт', p: 'Договор, талоны полигона на каждый рейс и акт утилизации грунта.' },
-    { k: 'Компаниям', t: 'Безнал с НДС', p: 'Договор, закрывающие документы, вывоз грунта через АИС ОССиГ для строек Москвы. КС-2, КС-3 и исполнительная схема:', gap: 'pit-docs' },
+    { k: 'Частному заказчику', t: 'Договор и талоны', p: 'Договор и талоны полигона на каждый рейс.' },
+    { k: 'Компаниям', t: 'Безнал с НДС', p: 'Договор, закрывающие документы, утилизационные акты и электронные талоны, вывоз грунта через АИС ОССиГ для строек Москвы.' },
     { k: 'Лицензия', t: 'Транспортировка и утилизация', p: `Лицензия на транспортировку и утилизацию отходов. Грунт принимают ${D.landfills}` },
   ]} />
 

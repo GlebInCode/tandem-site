@@ -1,8 +1,7 @@
 ---
 // Pit calculator (brief razrabotka-kotlovana.md §7.5): bottom L × W, depth, soil, slopes yes / no →
-// m³ in the ground (prismoid with СНиП 12-04 slopes) → × client loosening factor → loose m³ → 20 m³ trucks → removal ₽
-// at prices.ts soil. Digging price is gap pit-price, so the calculator shows no digging total.
-import Gap from '../Gap.astro';
+// m³ in the ground (prismoid with СНиП 12-04 slopes) → digging ₽ at prices.ts pitDig (dense m³); × client loosening factor →
+// loose m³ → 20 m³ trucks → removal ₽ at prices.ts soil; total «от» = digging + removal. Hints below pitMinM3 / soilMinM3.
 import { P, N, rub, soilPerTruck } from '../../data/prices';
 import { calcSoils, pitVolume, slopeAt } from '../../data/kotlovan';
 interface Props { title: string; sub?: string }
@@ -14,11 +13,17 @@ const m0 = slopeAt(s0.m, ex.h) ?? 0;
 const dense = pitVolume(ex.l, ex.w, ex.h, m0), loose = dense * s0.k[1];
 const [lo, hi] = soilPerTruck.dump20;
 const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
+const k1000 = (n: number) => Math.round(n / 1000) * 1000;
+const dig = k1000(dense * P.pitDig), cost = k1000(loose * P.soil);
+const hints = [
+  Math.round(dense) < N.pitMinM3 && `Копаем заказы от ${N.pitMinM3} м³.`,
+  Math.round(loose) < N.soilMinM3 && `Минимальный вывоз — ${N.soilMinM3} м³: посчитаем по минимальному объёму.`,
+].filter(Boolean).join(' ');
 ---
 <section class="s" id="kalkulyator"><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
   {sub && <p class="sub">{sub}</p>}
-  <div class="card calc pcalc" data-soils={JSON.stringify(calcSoils)} data-price={P.soil} data-t={JSON.stringify([lo, hi])} data-min={N.soilMinM3}>
+  <div class="card calc pcalc" data-soils={JSON.stringify(calcSoils)} data-price={P.soil} data-t={JSON.stringify([lo, hi])} data-min={N.soilMinM3} data-dig={P.pitDig} data-digmin={N.pitMinM3}>
     <div>
       <div class="pc-f">
         <label>Длина дна, м<input name="l" type="number" inputmode="decimal" min="0" step="0.5" value={ex.l}></label>
@@ -36,10 +41,11 @@ const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
       <li><span>Откос</span><b class="n" data-o="slope">{m0 ? `1:${String(m0).replace('.', ',')}` : 'отвесно'}</b></li>
       <li><span>Вывезти рыхлого, примерно</span><b class="n" data-o="loose">≈ {fmt(loose)} м³</b></li>
       <li><span>Самосвалов 20 м³</span><b class="n" data-o="trucks">{Math.ceil(loose / hi)}–{Math.ceil(loose / lo)}</b></li>
-      <li><span>Вывоз и утилизация</span><b class="n" data-o="cost">≈ {rub(Math.round(loose * P.soil / 1000) * 1000)} ₽</b></li>
-      <li><span>Копка</span><b><Gap id="pit-price" /></b></li>
+      <li><span>Вывоз и утилизация</span><b class="n" data-o="cost">≈ {rub(cost)} ₽</b></li>
+      <li><span>Копка с погрузкой</span><b class="n" data-o="dig">≈ {rub(dig)} ₽</b></li>
+      <li><span>Копка и вывоз</span><b class="n" data-o="total">от {rub(dig + cost)} ₽</b></li>
     </ol>
-    <p class="pc-msg" data-o="msg" hidden></p>
+    <p class="pc-msg" data-o="msg" hidden={!hints}>{hints}</p>
   </div>
 </div></section>
 
@@ -59,24 +65,30 @@ const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   document.querySelectorAll<HTMLElement>('.pcalc').forEach(box => {
     const soils = JSON.parse(box.dataset.soils!) as { k: [number, number]; m: number[] }[];
-    const price = Number(box.dataset.price), [lo, hi] = JSON.parse(box.dataset.t!) as [number, number], min = Number(box.dataset.min);
+    const price = Number(box.dataset.price), digPrice = Number(box.dataset.dig), digMin = Number(box.dataset.digmin), [lo, hi] = JSON.parse(box.dataset.t!) as [number, number], min = Number(box.dataset.min);
     const val = (n: string) => Math.max(0, parseFloat((box.querySelector<HTMLInputElement>(`[name=${n}]`)!.value || '0').replace(',', '.')) || 0);
     const out = (k: string) => box.querySelector<HTMLElement>(`[data-o=${k}]`)!;
     const run = () => {
       const s = soils[Number(box.querySelector<HTMLSelectElement>('[name=soil]')!.value)];
       const h = val('h'), useSlope = box.querySelector<HTMLInputElement>('[name=slope]')!.checked;
       const m = useSlope ? slopeAt(s.m, h) : 0;
-      const msg = out('msg');
-      msg.hidden = true;
-      if (m === null) { msg.textContent = 'Глубже 5 м откосы и крепление назначают по проекту — посчитаем по документации.'; msg.hidden = false; }
+      const hints: string[] = [];
+      if (m === null) hints.push('Глубже 5 м откосы и крепление назначают по проекту — посчитаем по документации.');
       const dense = pitVolume(val('l'), val('w'), h, m ?? 0), loose = dense * s.k[1];
       out('dense').textContent = `${fmt(dense)} м³`;
       out('slope').textContent = !useSlope ? 'без откосов' : m === null ? 'по проекту' : m === 0 ? 'отвесно' : `1:${String(m).replace('.', ',')}`;
       out('loose').textContent = `≈ ${fmt(loose)} м³`;
       const t1 = Math.ceil(loose / hi), t2 = Math.ceil(loose / lo);
       out('trucks').textContent = loose > 0 ? (t1 === t2 ? String(t1) : `${t1}–${t2}`) : '—';
-      out('cost').textContent = `≈ ${fmt(Math.round(loose * price / 1000) * 1000)} ₽`;
-      if (loose > 0 && loose < min) { msg.textContent = `Минимальный вывоз — ${min} м³: посчитаем по минимальному объёму.`; msg.hidden = false; }
+      const dig = Math.round(dense * digPrice / 1000) * 1000, cost = Math.round(loose * price / 1000) * 1000;
+      out('cost').textContent = `≈ ${fmt(cost)} ₽`;
+      out('dig').textContent = `≈ ${fmt(dig)} ₽`;
+      out('total').textContent = `от ${fmt(dig + cost)} ₽`;
+      if (dense > 0 && Math.round(dense) < digMin) hints.push(`Копаем заказы от ${digMin} м³.`);
+      if (loose > 0 && Math.round(loose) < min) hints.push(`Минимальный вывоз — ${min} м³: посчитаем по минимальному объёму.`);
+      const msg = out('msg');
+      msg.textContent = hints.join(' ');
+      msg.hidden = !hints.length;
     };
     box.addEventListener('input', run);
     box.addEventListener('change', run);

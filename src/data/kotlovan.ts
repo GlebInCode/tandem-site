@@ -1,6 +1,6 @@
 // Data for the pit-digging page /razrabotka-kotlovana/ (brief docs/pages/briefs/razrabotka-kotlovana.md, D-120 / D-121).
-// The removal half is priced by the client (prices.ts: soil, soilPerTruck, soilMinM3, soilDayM3); the digging price, machines,
-// scope, speed, trenches and documents are client gaps pit-* (data/gaps.ts) shown in yellow until the client answers.
+// Prices come from prices.ts (digging: pitDig, pitMinM3, excShift, trawl; removal: soil, soilPerTruck, soilMinM3, soilDayM3).
+// Machines, scope, start, trenches and documents = client answers 4.1.3–4.1.7 (docs/project/client-answers-2026-12-09.md).
 // Slope table = СНиП 12-04-2002 table 1 (п. 5.2.6) and vertical walls п. 5.2.4, checked against the text 2026-12-08.
 import { P, rub, soilPerTruck } from './prices';
 import { soilKinds } from './soil';

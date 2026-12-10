@@ -12,6 +12,8 @@ export const P = {
   floorCarry: 1000, // per floor without a lift (batch Q14, 2026-12-06)
   loaderHour: 2500, // one loader per hour: carrying, packing, hand-loading a container (client 2026-12-06)
   crumbLaying: 500, // asphalt crumb laying, per m² (client 2026-12-09, 3.1.4)
+  // Client 2026-12-09 (4.1.1 / 4.1.2): pit digging per m³ with loading, excavator shift, trawl delivery.
+  pitDig: 900, excShift: 22000, trawl: 15000,
 } as const;
 
 // Vehicle and container sizes, m³.
@@ -29,6 +31,8 @@ export const N = {
   truck20Shcheben: 15, truck20SandWashed: 28, truck20SandQuarry: 15, truck20Crumb: 18,
   // Client 2026-12-09 (3.1.4): minimum area for crumb laying, m².
   crumbLayingMinM2: 200,
+  // Client 2026-12-09 (4.1.1 / 4.1.2): minimum digging order, m³; shift = hours of work + hours of подача.
+  pitMinM3: 100, excShiftH: 7, excFeedH: 1,
 } as const;
 // Fixed client wording (no numbers).
 // Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).
