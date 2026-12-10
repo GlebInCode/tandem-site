@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): известняковый щебень 1 088, известковый 481 (35 % of the type demand → both spellings),
 // щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
 // blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs and density
-// are typical values (data/shcheben.ts; passport not published, client 2026-12-09); gap lm-fractions.
+// are typical values (data/shcheben.ts; passport not published, client 2026-12-09). Other fractions and limestone отсев: to order, price on request (client 2026-12-09).
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -16,7 +16,6 @@ import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
-import Gap from '../../../../components/Gap.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
@@ -55,6 +54,7 @@ const steps: Step[] = [
 
 const faq: FaqItem[] = [
   { q: 'Известковый или известняковый щебень — есть разница?', a: 'Нет, это одно и то же: щебень из дроблёного известняка. «Известковый» — просто другое название.' },
+  { q: 'Какие фракции известнякового щебня есть?', a: 'В продаже 5–20, 20–40 и 40–70 мм. Под заказ: 10–20, 70–150 и известняковый отсев — цена по запросу.' },
   { q: 'Сколько тонн в кубе известнякового щебня?', a: `Примерно ${lime.dRange}${nb}т в 1 м³ насыпью. Вес зависит от фракции и влажности; точный вес партии — в паспорте качества и накладной.` },
   { q: 'Какая марка прочности у известнякового щебня?', a: 'Обычно известняковый щебень — М400–М800. Точная марка — в паспорте качества, паспорт партии выдаём по запросу.' },
   { q: 'Подходит ли известняковый щебень для бетона?', a: 'Для бетона до М200 — дорожек, отмостки, подготовки под фундамент — да, берут фракцию 5–20. Для несущих конструкций и бетона М300 и выше нужен гранитный щебень.' },
@@ -108,7 +108,7 @@ const schema = [
         <button class="row-go" type="button" data-order={`Щебень известняковый ${f.label}`} data-price={`${t(f.p)} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {lime.dRange} т/м³. Фракции в продаже: <Gap id="lm-fractions">5–20, 20–40 и 40–70 мм</Gap>.</span></div>
+    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {lime.dRange} т/м³. Фракции в продаже: 5–20, 20–40 и 40–70 мм. Под заказ: 10–20, 70–150 и известняковый отсев — цена по запросу.</span></div>
   </div>
 </div></section>
 

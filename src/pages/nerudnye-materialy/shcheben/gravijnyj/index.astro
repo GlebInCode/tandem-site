@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): гравийный щебень 2 236, купить 314, цена 197, куб 161, доставка 120; «гравий купить» 1 189 and
 // «гравий 20 40 / 5 20» lead to the same pages → the word «гравий» is used in H2, text and FAQ. 20-40 and 5-20 have own sub-pages,
 // 40-70 is an anchored block (#40-70) until the May 2027 re-check. Prices from prices.ts IDs gv5_20 / gv20_40 / gv40_70; specs
-// and density are typical values (data/shcheben.ts; passport not published, client 2026-12-09); gaps gv-washed, gv-fractions, gv-natural.
+// and density are typical values (data/shcheben.ts; passport not published, client 2026-12-09). 5-20 comes washed and regular; other fractions and natural rounded gravel: price on request (client 2026-12-09).
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -16,7 +16,6 @@ import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
-import Gap from '../../../../components/Gap.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
@@ -54,7 +53,8 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Гравий и гравийный щебень — одно и то же?', a: 'Не совсем. Гравий — природные окатанные камни из карьера. Гравийный щебень — тот же гравий, раздробленный до острых граней: он плотнее ложится и лучше держится в бетоне и подсыпке. Мы продаём гравийный щебень.' },
+  { q: 'Гравий и гравийный щебень — одно и то же?', a: 'Не совсем. Гравий — природные окатанные камни из карьера. Гравийный щебень — тот же гравий, раздробленный до острых граней: он плотнее ложится и лучше держится в бетоне и подсыпке. Мы продаём гравийный щебень, природный окатанный гравий — тоже, цена по запросу.' },
+  { q: 'Какие фракции гравийного щебня есть?', a: 'В продаже 5–20, 20–40 и 40–70 мм. Под заказ: 3–10, 5–10, 10–20 — цена по запросу.' },
   { q: 'Что лучше: гравийный или гранитный щебень?', a: `Гранитный прочнее и выдерживает больше циклов заморозки — его берут для бетона высоких марок и дорог под грузовики. Гравийный дешевле: 20–40 ${t(p2040)} против ${t(priceOf('gr20_40g'))} у гранита. Для бетона частного дома, дорожек, подсыпки и дренажа его хватает.` },
   { q: 'Сколько тонн в кубе гравийного щебня?', a: `Примерно ${grav.dRange}${nb}т в 1 м³ насыпью. Вес зависит от фракции и влажности; точный вес партии — в паспорте качества и накладной.` },
   { q: 'Подходит ли гравийный щебень для бетона?', a: 'Да. Фракция 5–20 — для бетона М200–М300: фундамент частного дома, стяжка, отмостка, дорожки. Для бетона М350 и выше и для мостов берут гранитный.' },
@@ -108,7 +108,7 @@ const schema = [
         <button class="row-go" type="button" data-order={`Щебень гравийный ${f.label}`} data-price={`${t(f.p)} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {grav.dRange} т/м³. Фракции в продаже: <Gap id="gv-fractions">5–20, 20–40 и 40–70 мм</Gap>.</span></div>
+    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {grav.dRange} т/м³. Фракции в продаже: 5–20, 20–40 и 40–70 мм. Под заказ: 3–10, 5–10, 10–20 — цена по запросу.</span></div>
   </div>
 </div></section>
 
@@ -150,7 +150,7 @@ const schema = [
   <div class="split">
   <div class="card tbl kv">
     {gvSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
-    <div class="tr"><span class="name">Мытый</span><span class="pr"><Gap id="gv-washed">уточняйте при заказе</Gap></span></div>
+    <div class="tr"><span class="name">Мытый</span><span class="pr">есть мытый и обычный</span></div>
     <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
   <PhotoSlot id="ph-gv-hand" />
@@ -159,7 +159,11 @@ const schema = [
 
 <section class="s" id="sravnenie"><div class="in">
   <h2><span class="or">Гравий,</span> гравийный или гранитный щебень</h2>
-  <p class="sub">Гравий — природные окатанные камни, гравийный щебень — тот же гравий после дробления. Мы продаём <Gap id="gv-natural">гравийный щебень</Gap>: у него острые грани, он не раскатывается под колёсами и крепче держится в бетоне. Гравийный щебень 20–40 дешевле гранитного на {cheaper} ₽ за тонну. Для бетона М350 и выше и для дорог под грузовики берите гранитный.</p>
+  <p class="sub">Гравий — природные окатанные камни, гравийный щебень — тот же гравий после дробления. Мы продаём гравийный щебень: у него острые грани, он не раскатывается под колёсами и крепче держится в бетоне. Гравийный щебень 20–40 дешевле гранитного на {cheaper} ₽ за тонну. Для бетона М350 и выше и для дорог под грузовики берите гранитный.</p>
+  <div class="natural">
+    <p>Природный окатанный гравий тоже продаём — цена по запросу.</p>
+    <button class="btn soft" type="button" data-order="Природный окатанный гравий" data-price="цена по запросу">Узнать цену</button>
+  </div>
   <div class="card tbl rk">
     <div class="th"><span></span>{rocks.map(r => <span>{r.short}</span>)}</div>
     {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenGravel' ? ' cur' : ''}`}>{f(r)}</span>)}</div>)}
@@ -210,11 +214,14 @@ const schema = [
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
 ]} />
 
-<LeadForm service="Нерудные материалы" comment="Гравийный щебень: фракция, сколько тонн или размеры площадки, адрес" title="гравийный щебень с доставкой"
+<LeadForm service="Нерудные материалы" comment="Гравийный щебень: фракция, мытый или обычный, сколько тонн или размеры площадки, адрес" title="гравийный щебень с доставкой"
   text="Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой." />
 </main>
 </Base>
 <style>
+  .natural{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:-16px 0 24px}
+  .natural .btn{width:auto}
+  .natural .btn:not(:hover){background:#fff}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
   .split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
   .dph{margin:0;overflow:hidden}

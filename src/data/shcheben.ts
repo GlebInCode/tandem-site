@@ -39,7 +39,7 @@ export function fractionMatrix(): FracRow[] {
     .sort((a, b) => parseInt(a.frac) - parseInt(b.frac) || a.frac.localeCompare(b.frac));
 }
 
-// Limestone fractions (client sells three; other fractions asked in gap lm-fractions).
+// Limestone fractions with prices; other fractions and отсев are to order, price on request (client 2026-12-09).
 export const lmFractions = [
   { id: 'lm5_20', frac: '5-20', label: '5–20 мм', anchor: '5-20',
     use: 'Бетон для дорожек, отмостки и подготовки под фундамент, расклинцовка верхнего слоя дороги',
@@ -62,8 +62,8 @@ export const lmSpecs: [string, string][] = [
   ['Класс радиоактивности', '1, без ограничений'],
 ];
 
-// Gravel fractions (D-114, brief shcheben-gravij.md): client sells three; 5-20 and 20-40 have own sub-pages, 40-70 is an anchor.
-// Other fractions asked in gap gv-fractions.
+// Gravel fractions (D-114, brief shcheben-gravij.md): three with prices; 5-20 and 20-40 have own sub-pages, 40-70 is an anchor.
+// 3-10, 5-10, 10-20 are to order, price on request (client 2026-12-09).
 export const gvFractions = [
   { id: 'gv5_20', frac: '5-20', label: '5–20 мм', anchor: '5-20', page: true,
     use: 'Бетон для фундамента частного дома, стяжки и отмостки, дорожки',
@@ -76,7 +76,7 @@ export const gvFractions = [
     uses: ['нижний несущий слой дороги', 'засыпка ям и сырых мест', 'дренаж и ливнёвки', 'габионы и откосы'] },
 ] as const;
 
-// Gravel passport values: typical values; passport not published (client 2026-12-09); «мытый» — gap gv-washed.
+// Gravel passport values: typical values; passport not published (client 2026-12-09); washed or regular is written on the pages.
 export const gvSpecs: [string, string][] = [
   ['Стандарт', 'ГОСТ 8267-93'],
   ['Марка по дробимости', 'М800–М1000'],
