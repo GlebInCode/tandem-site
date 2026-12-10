@@ -4,7 +4,7 @@
 // сколько песка в кубе 1 137, сколько песка в камазе 256, песок строительный 4 045 (⅔ ГОСТ info), класс песка 2 012.
 // Type pages: /karernyj/ and /mytyj/ (мытый мелкий = anchor #melkij there). No use or town pages (brief §1).
 // Prices from prices.ts catalog rows snd_quarry / snd_washed / snd_washed_fine; density and specs are typical values (data/pesok.ts,
-// passport not published, client 2026-12-09); gaps snd-types, snd-sandbox. ГОСТ tables checked against ГОСТ 8736-2025.
+// passport not published, client 2026-12-09); ГОСТ tables checked against ГОСТ 8736-2025.
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -16,7 +16,6 @@ import LeadForm from '../../../components/LeadForm.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
-import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import RefBlock from '../../../components/RefBlock.astro';
 import { link } from '../../../data/site';
@@ -60,8 +59,8 @@ const faq: FaqItem[] = [
   { q: 'Какой песок нужен для фундамента?', a: 'Для подушки под фундамент — карьерный: его укладывают слоем 20–30 см и трамбуют. Для бетона фундамента — мытый: в нём нет глины, бетон набирает прочность.' },
   { q: 'Какой песок для бетона и стяжки?', a: 'Мытый. Глина и пыль из карьерного песка ослабляют бетон и дают трещины в стяжке. Для штукатурки и кладки кирпича берут мытый мелкий.' },
   { q: 'Что такое строительный песок?', a: 'Так называют любой песок для стройки по ГОСТ 8736 — и карьерный, и мытый. Для подсыпки и засыпки подойдёт карьерный, для бетона и раствора — мытый.' },
-  { q: 'Можно ли взять песок для песочницы?', gap: 'snd-sandbox', draft: `Да, берите мытый: он чистый и не пачкает. Привозим навалом от ${N.matMinT} т — для двора, детсада или СНТ.` },
-  { q: 'Есть речной или сеяный песок?', gap: 'snd-types', draft: 'Продаём карьерный и мытый песок. Для бетона и раствора мытый заменяет речной.' },
+  { q: 'Можно ли взять песок для песочницы?', a: 'Мытый песок подходит для детских песочниц — дворы, детсады, СНТ. Есть сертификат и протокол испытаний, выдаём по запросу.' },
+  { q: 'Есть речной или сеяный песок?', a: 'Да: речной, намывной и сеяный есть. По чистоте это тот же мытый песок — подходит для бетона и раствора. Цена по запросу.' },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, в мешках не продаём, самовывоза нет.` },
   { q: 'Сколько стоит песок с доставкой?', a: `Цена песка за тонну × вес + доставка. Например, ${cube20.t}${nb}т карьерного песка — от ${rub(cube20.t * pq)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
 ];
@@ -106,7 +105,7 @@ const schema = [
         <button class="row-go" type="button" data-order={s.name} data-price={`${t(s.p)} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в накладной: плотность ≈ {sandDRange} т/м³. В продаже <Gap id="snd-types">карьерный и мытый песок</Gap>.</span></div>
+    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в накладной: плотность ≈ {sandDRange} т/м³. Также привезём речной, намывной и сеяный песок (по качеству — как мытый) и пескогрунт — цена по запросу.</span></div>
   </div>
 </div></section>
 
