@@ -103,7 +103,8 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     <ul>
       <li><span>Вывоз грунта</span><b class="n" set:html={ot(perM3)} /></li>
       <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-      <li><span>Глина, мокрый, <a href={u('#s-musorom')}>с мусором</a></span><b>цена по фото</b></li>
+      <li><span>Глина, мокрый</span><b>по фото</b></li>
+      <li><span><a href={u('#s-musorom')}>С мусором</a></span><b set:html={ot(`от ${rub(P.dump20)} ₽ за рейс`)} /></li>
     </ul>
     <div class="foot"><span>Талоны и акты утилизации</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

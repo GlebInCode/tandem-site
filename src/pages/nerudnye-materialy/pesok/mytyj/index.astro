@@ -123,7 +123,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr">
         <span class="name">{x.name}</span>
-        <span class="pr">{x.pre}{x.t} т{x.m3 && <><br><small>≈ {x.m3} м³</small></>}</span>
+        <span class="pr"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <><br><small>≈ {x.m3} м³</small></>}</span>
         <span class="pr n">от {rub(x.t * pw)} ₽</span>
         <span class="pr n">от {rub(x.t * pf)} ₽</span>
       </div>

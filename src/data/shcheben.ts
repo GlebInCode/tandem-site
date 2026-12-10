@@ -86,11 +86,11 @@ export const gvSpecs: [string, string][] = [
   ['Класс радиоактивности', '1, без ограничений'],
 ];
 
-// «Цена машины» rows: the 20 м³ truck (load per material, prices.md) and the тонар (the largest trip).
+// «Цена машины» rows: the 20 м³ truck (load per material, prices.md) and the тонар («от», prices.md `tonarMinT`).
 export type Truck = { name: string; t: number; pre: string; body: boolean };
 export const trucks = (load: number): Truck[] => [
   { name: `Машина ${S.matTruckM3} м³`, t: load, pre: '≈ ', body: true },
-  { name: 'Тонар', t: N.matTripMax, pre: 'до ', body: false },
+  { name: 'Тонар', t: N.tonarMinT, pre: 'от ', body: false },
 ];
 export const trucksT = trucks(N.truck20Shcheben);
 

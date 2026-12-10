@@ -14,7 +14,7 @@ import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import { u, link } from '../../../../../data/site';
-import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../../data/shcheben';
 
@@ -47,7 +47,7 @@ const faq: FaqItem[] = [
   { q: 'Для бетона какой марки подходит гравий 5–20?', a: 'Для бетона М200–М300: фундамент частного дома, стяжка, отмостка, дорожки, площадки. Для бетона М350 и выше берут гранитный щебень.' },
   { q: 'Сколько щебня нужно на 1 куб бетона?', a: `Около ${fmt1(perConcreteT)}${nb}т щебня 5–20 на 1 м³ бетона. На фундамент ${ex.m3c} м³ — примерно ${fmt1(exT)}${nb}т, это одна машина: минимальный заказ ${N.matMinT}${nb}т.` },
   { q: 'Щебень мытый?', a: 'Есть мытый и обычный. Мытый 5–20 подходит для бетона, цена мытого — по запросу.' },
-  { q: 'Сколько тонн гравия 5–20 в самосвале?', a: `Привозим от ${N.matMinT} до ${N.matTripMax}${nb}т за рейс — 3- и 4-осными самосвалами и тонарами. Сколько тонн и кубов в каждой машине и сколько стоит материал — в таблице «Цена за тонну, куб и машину» выше.` },
+  { q: 'Сколько тонн гравия 5–20 в самосвале?', a: `Самосвал с кузовом ${S.matTruckM3}${nb}м³ или тонар от ${N.tonarMinT}${nb}т. Сколько тонн и кубов в каждой машине и сколько стоит материал — в таблице «Цена за тонну, куб и машину» выше.` },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — от ${rub(N.matMinT * p)} ₽ за материал. ${deliveryNote}. Самовывоза нет.` },
 ];
 
@@ -103,7 +103,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
@@ -141,7 +141,7 @@ const schema = [
   <h2><span class="or">Доставка</span> щебня 5–20</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
-      <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
+      <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
       <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
       <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.'}</p></div>
       <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>

@@ -585,7 +585,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .tbl.mx .name a,.tbl.rk .name a{text-decoration:underline;text-decoration-color:var(--line2)}
 .tbl.rk .th,.tbl.rk .tr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
 .tbl.rk .pr{text-align:left;font-size:15px;font-weight:500}
-.tbl.rk .tr.cur{background:#fffaf5}
+.tbl.rk .tr.cur,.tbl.m3 .tr.cur{background:#fffaf5}
 .tbl.kv .tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tbl.kv .pr{text-align:left;font-size:16px;font-weight:500}
 .tbl.m3 .th,.tbl.m3 .tr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 104px}

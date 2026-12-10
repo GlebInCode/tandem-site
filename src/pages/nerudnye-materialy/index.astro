@@ -11,7 +11,7 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u, link } from '../../data/site';
-import { catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
+import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
 
@@ -151,7 +151,7 @@ const works = [
   <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={link('/dostavka/')}>Доставка и цены по зонам →</a></div>
   <p class="sub">Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. {deliveryNote}.</p>
   <div class="grid">
-    <div class="card tile"><b>Самосвалы</b><p>От {N.matTripMin} до {N.matTripMax} тонн за рейс: 3- и 4-осные самосвалы и тонары.</p></div>
+    <div class="card tile"><b>Самосвалы</b><p>Машина {S.matTruckM3} м³; тонары — от {N.tonarMinT} т.</p></div>
     <div class="card tile"><b>Минимальный заказ</b><p>От {N.matMinT} тонн, чернозём и грунт — от {N.matMinM3} м³.</p></div>
     <div class="card tile"><b>Скидка за объём</b><p>При заказе от {N.matDiscountT} тонн.</p></div>
   </div>

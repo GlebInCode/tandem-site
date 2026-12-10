@@ -13,7 +13,7 @@ import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import { u, link } from '../../../../../data/site';
-import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -91,7 +91,7 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
@@ -125,7 +125,7 @@ const schema = [
   <h2><span class="or">Доставка</span> щебня 20–40</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
-      <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
+      <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
       <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
       <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.'}</p></div>
       <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>

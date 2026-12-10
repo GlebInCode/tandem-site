@@ -13,7 +13,7 @@ import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import { u, link } from '../../../../../data/site';
-import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, LM, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -28,7 +28,8 @@ const f = lmFractions.find(x => x.id === 'lm20_40')!;
 const p = priceOf('lm20_40'), m3 = perM3(p, lime.density);
 const price = t(p);
 const order = { title: 'Щебень известняковый 20–40 мм', price: `${price} + доставка` };
-const trips = [{ name: 'Минимальный заказ', t: N.matMinT, pre: '', body: false }, ...trucksT]
+// Тонар first: the limestone pages stress it (client 2026-12-09).
+const trips = [...trucksT.filter(x => !x.body), { name: 'Минимальный заказ', t: N.matMinT, pre: '', body: false }, ...trucksT.filter(x => x.body)]
   .map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / lime.density), sum: x.t * p }));
 const others = lmFractions.filter(x => x.id !== 'lm20_40').map(x => ({ ...x, p: priceOf(x.id) }));
 
@@ -46,6 +47,7 @@ const faq: FaqItem[] = [
   { q: 'Какая марка у щебня 20–40?', a: 'Обычно известняковый щебень 20–40 — М400–М800. Точная марка — в паспорте качества, паспорт партии выдаём по запросу.' },
   { q: 'Подходит ли 20–40 для дороги?', a: 'Да, это основной слой дороги к дому и площадки для легковых машин. Под него кладут 40–70 мм, сверху расклинивают фракцией 5–20. Для дорог под грузовики лучше гранитный щебень.' },
   { q: 'Зачем расклинцовка 5–20?', a: 'Мелкий щебень заполняет щели между камнями 20–40, слой после катка становится плотным и не расползается.' },
+  { q: 'Можно заказать тонар щебня?', a: `Да, от ${N.tonarMinT}${nb}т за рейс. Для дорог, площадок и отсыпки участков это дешевле нескольких самосвалов.` },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — от ${rub(N.matMinT * p)} ₽ за материал. ${deliveryNote}. Самовывоза нет.` },
 ];
 
@@ -60,7 +62,7 @@ const schema = [
 ---
 <Base orderCall="перезвоним и посчитаем машину с доставкой"
   title={`Щебень известняковый 20-40 — цена от ${rub(p)} ₽/т с доставкой по Москве и МО`}
-  description={`Щебень 20-40 из известняка: цена за тонну и м³, расчёт машины, доставка от ${N.matMinT} т в день заказа. Для дорог, площадок и дренажа.`}
+  description={`Щебень 20-40 из известняка: цена за тонну и м³, расчёт машины, доставка от ${N.matMinT} т в день заказа, доставка тонарами от ${N.tonarMinT} т. Для дорог, площадок и дренажа.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
@@ -68,6 +70,7 @@ const schema = [
   lead="Самая ходовая фракция известнякового щебня: камни от 2 до 4 см для дороги к дому, парковки, подушки под фундамент и дренажа. Привозим самосвалом в день заказа."
   facts={[`от ${N.matMinT} т`, 'Напрямую с карьеров', 'Доставка день в день']}
   cta="Рассчитать машину" order={order.title}>
+  <p class="facts lic" slot="after-facts">Возим тонарами от {N.tonarMinT} т — напрямую с карьера, выгоднее на больших объёмах</p>
   <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
   <div class="pc" slot="side">
     <h2>Цена</h2>
@@ -86,11 +89,11 @@ const schema = [
   <div class="card tbl m3">
     <div class="th"><span>Сколько</span><span>Щебня</span><span>Материал</span><span></span></div>
     {trips.map(x => (
-      <div class="tr ord">
-        <span class="name">{x.name}</span>
-        <span class="pr n">{x.pre}{x.t} т{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+      <div class={`tr ord${x.name === 'Тонар' ? ' cur' : ''}`}>
+        <span class="name">{x.name}{x.name === 'Тонар' && <small>самое выгодное на объём</small>}</span>
+        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
         <span class="pr n">от {rub(x.sum)} ₽</span>
-        <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
+        <button class="row-go" type="button" data-order={`${order.title}, ${x.pre}${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
     ))}
     <div class="foot"><span>{deliveryNote}: зависит от адреса и объёма.</span></div>
@@ -122,7 +125,7 @@ const schema = [
   <h2><span class="or">Доставка</span> щебня 20–40</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
-      <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
+      <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
       <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
       <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Самовывоза нет.'}</p></div>
       <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>

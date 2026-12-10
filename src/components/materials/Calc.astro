@@ -32,7 +32,7 @@ const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.d
       <li><span>{hasK ? 'Объём после укатки' : 'Объём'}</span><b class="n" data-o="m3">{m3} м³</b></li>
       {hasK && <li><span>Завезти насыпью, примерно</span><b class="n" data-o="loose">≈ {Math.round(loose * 10) / 10} м³</b></li>}
       <li><span>Вес, примерно</span><b class="n" data-o="t">≈ {Math.round(t)} т</b></li>
-      <li><span>Рейсов самосвала до {N.matTripMax} т</span><b class="n" data-o="trips">{Math.ceil(t / N.matTripMax)}</b></li>
+      <li><span>Рейсов по {N.matTripMax} т</span><b class="n" data-o="trips">{Math.ceil(t / N.matTripMax)}</b></li>
       <li><span>Материал без доставки</span><b class="n" data-o="cost">≈ {rub(Math.round(t * it.price / 100) * 100)} ₽</b></li>
     </ol>
     <p class="sc-min" data-o="min" hidden>Минимальный заказ — {N.matMinT} т: посчитаем по минимальной машине.</p>
