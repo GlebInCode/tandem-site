@@ -3,8 +3,8 @@
 // Queries (Москва и область, Nov 2026): доставка песка 3 568, песок с доставкой 2 314, куб песка 4 800, песок цена 4 789,
 // сколько песка в кубе 1 137, сколько песка в камазе 256, песок строительный 4 045 (⅔ ГОСТ info), класс песка 2 012.
 // Type pages: /karernyj/ and /mytyj/ (мытый мелкий = anchor #melkij there). No use or town pages (brief §1).
-// Prices from prices.ts catalog rows snd_quarry / snd_washed / snd_washed_fine; density, typical specs and truck loads are
-// drafts (data/pesok.ts) inside gaps snd-specs, snd-types, snd-sandbox. ГОСТ tables checked against ГОСТ 8736-2025.
+// Prices from prices.ts catalog rows snd_quarry / snd_washed / snd_washed_fine; density and specs are typical values (data/pesok.ts,
+// passport not published, client 2026-12-09); gaps snd-types, snd-sandbox. ГОСТ tables checked against ГОСТ 8736-2025.
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -51,7 +51,7 @@ const steps: Step[] = [
   ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
   ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
   ['Доставка', 'Самосвалом в согласованное время, день в день'],
-  ['Документы', 'Паспорт качества на песок, накладная с весом'],
+  ['Документы', 'Паспорт качества на партию (по запросу), накладная с весом'],
 ];
 
 const faq: FaqItem[] = [
@@ -106,7 +106,7 @@ const schema = [
         <button class="row-go" type="button" data-order={s.name} data-price={`${t(s.p)} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в накладной: <Gap id="snd-specs">плотность ≈ {sandDRange} т/м³</Gap>. В продаже <Gap id="snd-types">карьерный и мытый песок</Gap>.</span></div>
+    <div class="foot"><span>Цены с НДС, без доставки. Точный вес — в накладной: плотность ≈ {sandDRange} т/м³. В продаже <Gap id="snd-types">карьерный и мытый песок</Gap>.</span></div>
   </div>
 </div></section>
 
@@ -135,7 +135,7 @@ const schema = [
   <div class="card tbl rk two">
     <div class="th"><span></span><span>{link(KR) ? <a href={link(KR)}>Карьерный</a> : 'Карьерный'}</span><span>{link(MY) ? <a href={link(MY)}>Мытый</a> : 'Мытый'}</span></div>
     {cmpRows.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
-    <div class="foot"><span>Глина, пыль и класс — типичные значения; для вашей партии — <Gap id="snd-specs">по паспорту качества</Gap>.</span></div>
+    <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
 </div></section>
 
@@ -187,7 +187,7 @@ const schema = [
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}
   items={[
-    { t: 'Паспорт качества', p: 'На песок по ГОСТ 8736: класс, модуль крупности, пыль и глина, радиоактивность.' },
+    { t: 'Паспорт качества', p: 'На партию, по запросу. Песок по ГОСТ 8736: класс, модуль крупности, пыль и глина, радиоактивность.' },
     { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
     { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
   ]} />

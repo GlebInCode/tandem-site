@@ -2,7 +2,7 @@
 // Quarry sand, type page (client item M4, D-116 / D-117). Brief: docs/pages/briefs/pesok-karernyj-mytyj.md.
 // Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
 // сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
-// are drafts (data/pesok.ts) inside gap snd-specs; truck loads are client facts.
+// are typical values (data/pesok.ts; passport not published, client 2026-12-09); truck loads are client facts.
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -14,7 +14,6 @@ import LeadForm from '../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
-import Gap from '../../../../components/Gap.astro';
 import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../data/prices';
@@ -55,7 +54,7 @@ const steps: Step[] = [
   ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
   ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
   ['Доставка', 'Самосвалом в согласованное время, день в день'],
-  ['Документы', 'Паспорт качества на песок, накладная с весом'],
+  ['Документы', 'Паспорт качества на партию (по запросу), накладная с весом'],
 ];
 
 const faq: FaqItem[] = [
@@ -64,7 +63,7 @@ const faq: FaqItem[] = [
   { q: 'Подходит ли карьерный песок для бетона?', a: 'Для бетона и раствора — нет: глина и пыль ослабляют бетон, стяжка трескается. Для бетона берите мытый песок. Карьерный — для подсыпки, засыпки и подушки.' },
   { q: 'Карьерный и строительный песок — одно и то же?', a: 'Да, строительным называют любой песок для стройки по ГОСТ 8736. Карьерный без промывки ещё называют рядовым или овражным.' },
   { q: 'Какой песок взять под фундамент?', a: 'Для подушки под фундамент — карьерный, слоем 20–30 см с трамбовкой. Для бетона самого фундамента — мытый.' },
-  { q: 'Какой класс у карьерного песка?', gap: 'snd-specs', draft: 'Обычно II класс по ГОСТ 8736, мелкий или средний. Класс и модуль крупности партии — в паспорте качества.' },
+  { q: 'Какой класс у карьерного песка?', a: 'Обычно II класс по ГОСТ 8736, мелкий или средний. Класс и модуль крупности партии — в паспорте качества, паспорт партии выдаём по запросу.' },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, самовывоза нет.` },
 ];
 
@@ -127,10 +126,10 @@ const schema = [
 
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> карьерного песка</h2>
-  <p class="sub">Природный песок по ГОСТ 8736-2025. Значения ниже — типичные для карьерного песка; для вашей партии — по паспорту качества.</p>
+  <p class="sub">Природный песок по ГОСТ 8736-2025.</p>
   <div class="card tbl kv">
-    {quarrySpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="snd-specs">{v}</Gap>}</span></div>)}
-    <div class="foot"><span>Что значат класс и модуль крупности — на странице <a class="ln" href={`${link(PS) ?? PS}#gost`}>песок по ГОСТ 8736</a>.</span></div>
+    {quarrySpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу. Что значат класс и модуль крупности — на странице <a class="ln" href={`${link(PS) ?? PS}#gost`}>песок по ГОСТ 8736</a>.</span></div>
   </div>
 </div></section>
 
@@ -173,7 +172,7 @@ const schema = [
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}
   items={[
-    { t: 'Паспорт качества', p: 'На песок по ГОСТ 8736: класс, модуль крупности, пыль и глина, радиоактивность.' },
+    { t: 'Паспорт качества', p: 'На партию, по запросу. Песок по ГОСТ 8736: класс, модуль крупности, пыль и глина, радиоактивность.' },
     { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
     { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
   ]} />

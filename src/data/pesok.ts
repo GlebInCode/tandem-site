@@ -1,8 +1,7 @@
 // Data for the sand pages: hub /nerudnye-materialy/pesok/, /pesok/karernyj/, /pesok/mytyj/ (briefs docs/pages/briefs/pesok.md,
 // pesok-karernyj-mytyj.md; D-116 / D-117). Prices only from prices.ts (D-46): catalog rows snd_quarry, snd_washed, snd_washed_fine.
 // ГОСТ values are checked against ГОСТ 8736-2025 (in force from 01.06.2026; research/materials-2026-12/pesok/gost-8736-2025.md).
-// Densities and «typical» passport values are market drafts shown inside <Gap> marks until the client answers
-// (gap snd-specs). Truck loads are client facts from prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+// Densities and passport values are typical values; passport not published (client 2026-12-09). Truck loads are client facts from prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
 import { priceOf, trucks } from './shcheben';
 import { N } from './prices';
 
@@ -28,7 +27,7 @@ export const sandTypes: SandType[] = [
 ];
 export const sandPrice = (id: string) => priceOf(id);
 
-// «Typical» passport values (drafts, gap snd-specs). Limits per class from ГОСТ 8736-2025 Table 4; Мк and density = market ranges.
+// Passport values: typical values; passport not published (client 2026-12-09). Limits per class from ГОСТ 8736-2025 Table 4; Мк and density = market ranges.
 export const quarrySpecs: [string, string][] = [
   ['Стандарт', 'ГОСТ 8736-2025, песок природный'],
   ['Класс', 'II'],

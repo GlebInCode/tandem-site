@@ -3,7 +3,7 @@
 // Queries (Москва и область, Nov 2026): асфальтная крошка 2 998, асфальтовая 2 372, купить 687 + 431, куб 279 + 149, цена 246 + 254,
 // укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
 // Price per tonne from prices.ts row asph; kinds, laying service and all-year supply are client facts (2026-12-09);
-// compaction factor and specs are drafts (data/kroshka.ts), specs inside gap asph-specs.
+// compaction factor and specs are typical values (data/kroshka.ts); passport not published (client 2026-12-09).
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -15,7 +15,6 @@ import LeadForm from '../../../components/LeadForm.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
-import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import { link, u } from '../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate } from '../../../data/prices';
@@ -182,9 +181,9 @@ const schema = [
 
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> асфальтной крошки</h2>
-  <p class="sub">Значения ниже — типичные для асфальтной крошки; для вашей партии — по документам на поставку.</p>
   <div class="card tbl kv">
-    {crumbSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{k === 'Насыпная плотность' ? v : <Gap id="asph-specs">{v}</Gap>}</span></div>)}
+    {crumbSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Типичные значения. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
 </div></section>
 
@@ -203,7 +202,7 @@ const schema = [
 
 <InfoTiles id="dokumenty" title="Документы и оплата" cols={3}
   items={[
-    { t: 'Накладная', p: 'Вес партии в накладной, при необходимости — договор поставки.' },
+    { t: 'Паспорт и накладная', p: 'Паспорт качества на партию (по запросу), накладная с весом, при необходимости — договор поставки.' },
     { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
     { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
   ]} />

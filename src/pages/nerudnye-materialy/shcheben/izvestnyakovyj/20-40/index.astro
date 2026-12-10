@@ -2,7 +2,7 @@
 // Limestone crushed stone 20-40, fraction sub-page (D-112). Brief: docs/pages/briefs/shcheben-izvestnyak.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень известняковый 20 40 236 (+ фракция / мм 84, известковый 20 40 61) ≈ 315,
 // peak ≈ 850; купить 38 + 38 + 31, цена 52, с доставкой 46 + 42. Fraction pages take 6–8 of 10 places in Yandex for these queries.
-// Price lm20_40 from prices.ts; density and truck loads are drafts (data/shcheben.ts, gap lm-specs).
+// Price lm20_40 from prices.ts; density and specs are typical values (data/shcheben.ts; passport not published, client 2026-12-09).
 import Base from '../../../../../layouts/Base.astro';
 import PageHero from '../../../../../components/PageHero.astro';
 import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
@@ -12,7 +12,6 @@ import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
-import Gap from '../../../../../components/Gap.astro';
 import { u, link } from '../../../../../data/site';
 import { rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
@@ -44,7 +43,7 @@ const uses = [
 
 const faq: FaqItem[] = [
   { q: 'Сколько весит куб известнякового щебня 20–40?', a: `Примерно ${lime.dRange}${nb}т. Точный вес партии — в паспорте качества и накладной.` },
-  { q: 'Какая марка у щебня 20–40?', gap: 'lm-specs', draft: 'По паспорту партии. Обычно известняковый щебень 20–40 — М400–М800.' },
+  { q: 'Какая марка у щебня 20–40?', a: 'Обычно известняковый щебень 20–40 — М400–М800. Точная марка — в паспорте качества, паспорт партии выдаём по запросу.' },
   { q: 'Подходит ли 20–40 для дороги?', a: 'Да, это основной слой дороги к дому и площадки для легковых машин. Под него кладут 40–70 мм, сверху расклинивают фракцией 5–20. Для дорог под грузовики лучше гранитный щебень.' },
   { q: 'Зачем расклинцовка 5–20?', a: 'Мелкий щебень заполняет щели между камнями 20–40, слой после катка становится плотным и не расползается.' },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — от ${rub(N.matMinT * p)} ₽ за материал. ${deliveryNote}. Самовывоза нет.` },
@@ -108,8 +107,8 @@ const schema = [
   <div class="split">
   <div class="card tbl kv">
     <div class="tr"><span class="name">Фракция</span><span class="pr">20–40 мм</span></div>
-    {lmSpecs.map(([k, v], i) => <div class="tr"><span class="name">{k}</span><span class="pr">{i === 0 ? v : <Gap id="lm-specs">{v}</Gap>}</span></div>)}
-    <div class="foot"><span>Значения — по паспорту качества на партию.</span></div>
+    {lmSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
   <PhotoSlot id="ph-lm-2040" />
   </div>
@@ -126,7 +125,7 @@ const schema = [
       <div class="card tile"><b>Самосвалы</b><p>{`${N.matTripMin}–${N.matTripMax} т за рейс: 3- и 4-осные самосвалы, тонары.`}</p></div>
       <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
       <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Самовывоза нет.'}</p></div>
-      <div class="card tile"><b>Документы</b><p>{'Паспорт качества, накладная. Для компаний — договор и закрывающие документы.'}</p></div>
+      <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>
     </div>
     <figure class="card dph"><img src={u('/img/work-limestone-truck.jpg')} alt="Самосвал выгружает известняковый щебень на объекте" width="900" height="674" loading="lazy" decoding="async"><figcaption>Самосвал выгружает известняковый щебень на объекте</figcaption></figure>
   </div>

@@ -1,7 +1,7 @@
 // Data for the crushed stone pages: category /nerudnye-materialy/shcheben/, limestone type page and its 20-40 sub-page
 // (briefs docs/pages/briefs/shcheben-category.md, shcheben-izvestnyak.md; D-112). Prices only from prices.ts (D-46).
-// Densities and specs below are market norms (drafts) shown inside <Gap> marks until the client answers
-// (gap lm-specs). Truck loads are client facts from prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+// Densities and specs below are typical values; passport not published (client 2026-12-09). Truck loads are client facts from
+// prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
 import { catalog, N, S } from './prices';
 
 export const SH = '/nerudnye-materialy/shcheben/';
@@ -52,7 +52,7 @@ export const lmFractions = [
     uses: ['нижний несущий слой дороги', 'засыпка ям, котлованов, болотистых мест', 'укрепление въезда на участок', 'габионы и откосы'] },
 ] as const;
 
-// Limestone passport values: market ranges (draft) until the client sends the passport (gap lm-specs).
+// Limestone passport values: typical values; passport not published (client 2026-12-09).
 export const lmSpecs: [string, string][] = [
   ['Стандарт', 'ГОСТ 8267-93'],
   ['Марка по дробимости', 'М400–М800'],
@@ -76,7 +76,7 @@ export const gvFractions = [
     uses: ['нижний несущий слой дороги', 'засыпка ям и сырых мест', 'дренаж и ливнёвки', 'габионы и откосы'] },
 ] as const;
 
-// Gravel passport values: market ranges (draft) until the client sends the passport (gap gv-specs); «мытый» — gap gv-washed.
+// Gravel passport values: typical values; passport not published (client 2026-12-09); «мытый» — gap gv-washed.
 export const gvSpecs: [string, string][] = [
   ['Стандарт', 'ГОСТ 8267-93'],
   ['Марка по дробимости', 'М800–М1000'],

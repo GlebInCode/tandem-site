@@ -1,8 +1,7 @@
 // Data for the asphalt crumb page /nerudnye-materialy/asfaltnaya-kroshka/ (brief docs/pages/briefs/asfaltnaya-kroshka.md;
 // D-118 / D-119). Price only from prices.ts (D-46): catalog row asph, per tonne (client 2026-12-09).
-// Density, compaction factor, specs and layer norms are market drafts (competitor teardown
-// research/materials-2026-12/asfaltnaya-kroshka/competitor-pages-2026-12-08.md) shown inside <Gap> marks until the client answers
-// (gap asph-specs). Density and truck load come from the client (prices.ts). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
+// Compaction factor, specs and layer norms are typical market values (competitor teardown
+// research/materials-2026-12/asfaltnaya-kroshka/competitor-pages-2026-12-08.md); passport not published (client 2026-12-09). Density and truck load come from the client (prices.ts). When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
 import { priceOf, trucks } from './shcheben';
 import { N, S } from './prices';
 
@@ -19,10 +18,10 @@ export const crumbDNote = `по нашим машинам: ${S.matTruckM3} м³ 
 export const crumbK = 1.3;
 export const crumbKRange = '1,25–1,5';
 
-// «Typical» values (drafts, gap asph-specs).
+// Specs: typical values; passport not published (client 2026-12-09).
 export const crumbSpecs: [string, string][] = [
   ['Что это', 'срезка старого асфальтобетона дорожной фрезой или дроблёный асфальт'],
-  ['Фракция', 'обычно 0–20 или 0–40 мм'],
+  ['Фракция', '0–20, 5–20, 20–40 мм'],
   ['Битум в составе', '3–7 %'],
   ['Насыпная плотность', `≈ ${crumbDRange} т/м³ (${crumbDNote})`],
   ['Коэффициент уплотнения', crumbKRange],
