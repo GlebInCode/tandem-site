@@ -1,14 +1,14 @@
 ---
 // Delivery section (D-143, built from the geography page D-131). Brief: docs/pages/briefs/dostavka.md; map: briefs/geografiya.md.
 // Map: components/geo/GeoMap.astro + scripts/geomap.ts; town pages appear in the list and on the map by themselves (hasPage).
-// Delivery cost is individual (prices.md → Delivery): no delivery prices or zones until the client answers.
+// Delivery cost is individual (prices.md → Delivery). Client 2026-12-10: no bases, zones, unloading time or weighing on the site;
+// тонар priced per m³; arrival from N.leadMin minutes; time slots and same day; any payment; passes for all trucks; whole area.
 // Прицеп-тонар has no own page (Wordstat 2026-12-10): section #tonar.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import GeoMap from '../../components/geo/GeoMap.astro';
-import Gap from '../../components/Gap.astro';
 import { faqSchema } from '../../data/schema';
 import { allTowns } from '../../data/geo';
 import { drawing } from '../../data/drawings';
@@ -82,13 +82,13 @@ const faq: FaqItem[] = [
   { q: 'Сколько стоит доставка?', a: `${deliveryNote}: она зависит от адреса, услуги и объёма. Назовите адрес и объём — посчитаем и назовём цену до выезда машины.` },
   { q: 'Какие машины у вас есть?', a: `Для материалов — самосвалы с кузовом ${S.matTruckM3}${nb}м³ и тонары от ${N.tonarMinT}${nb}т. Для вывоза — самосвалы ${S.dump20} и ${S.dump30}${nb}м³, контейнеры ${S.container8}, ${S.container20} и ${S.container27}${nb}м³ и Газель.` },
   { q: 'Сколько тонн щебня или песка в одной машине?', a: `В самосвале с кузовом ${S.matTruckM3}${nb}м³: ${loadsText}. Тонаром — от ${N.tonarMinT}${nb}т за рейс.` },
-  { q: 'Когда выгоднее тонар?', a: `Когда нужно от ${N.tonarMinT}${nb}т: дорога, площадка, отсыпка участка. Тонар не пройдёт по узкому проезду, где негде развернуться или низко висят провода.` },
+  { q: 'Когда выгоднее тонар?', a: `Когда нужно от ${N.tonarMinT}${nb}т: дорога, площадка, отсыпка участка. Считаем по кубам. Тонару нужна площадка, где он развернётся и поднимет кузов: узкий проезд или низкие провода ему не подходят.` },
   { q: 'Какой минимальный заказ?', a: `Материалы — от ${N.matMinT}${nb}т, чернозём и грунт — от ${N.matMinM3}${nb}м³. Вывоз грунта — от ${N.soilMinM3}${nb}м³, загрязнённого грунта — от ${N.zgMinM3}${nb}м³, котлован — от ${N.pitMinM3}${nb}м³.` },
-  { q: 'Как быстро привезёте?', gap: 'geo-lead-time' },
-  { q: 'Нужен ли пропуск для въезда в Москву?', a: 'Для доставки материалов пропуск в Москву и центр у нас есть. Если на ваш объект нужен пропуск на территорию, есть шлагбаум или ограничение по высоте — скажите при заказе, подберём машину.' },
-  { q: 'Сколько времени на разгрузку?', gap: 'dlv-unload' },
+  { q: 'Как быстро привезёте?', a: `От ${N.leadMin}${nb}минут после заявки — зависит от адреса и машины. Можно заказать на день заказа или к нужному часу.` },
+  { q: 'Нужен ли пропуск для въезда в Москву?', a: 'Пропуска есть на все наши машины — по всей Москве, включая ТТК и Садовое кольцо. Если на ваш объект нужен пропуск на территорию, есть шлагбаум или ограничение по высоте — скажите при заказе, подберём машину.' },
+  { q: 'Можно заказать доставку на точное время?', a: 'Да. Назовите час или половину дня — подадим машину к этому времени. Привозим и в день заказа.' },
   { q: 'Привезёте в СНТ, деревню или коттеджный посёлок?', a: 'Да, если к участку может подъехать машина. Пришлите фото подъезда или опишите его: ширину проезда, ворота, низкие провода — подберём технику.' },
-  { q: 'Как оплатить, работаете с НДС?', a: 'Цены указаны с НДС. Оплата:', gap: 'dlv-pay' },
+  { q: 'Как оплатить, работаете с НДС?', a: 'Цены указаны с НДС. Принимаем любой способ оплаты: наличные, карта, перевод, счёт для компаний.' },
 ];
 
 const catalogOf = (name: string, cards: Card[]) => ({
@@ -167,12 +167,12 @@ const order = 'Расчёт стоимости доставки';
     <div class="card tile">
       <b>Что нужно тонару на объекте</b>
       <ul class="list">
-        <li>широкий въезд и место для разворота;</li>
+        <li>площадка, где можно развернуться с прицепом, и широкий въезд;</li>
         <li>нет низких проводов и веток там, где будет подниматься кузов;</li>
         <li>твёрдый грунт без ям и крутых уклонов.</li>
       </ul>
-      <p>Размеры проезда: <Gap id="dlv-tonar-limits" />.</p>
-      <p>Цена тонара: <Gap id="dlv-tonar-price" />.</p>
+      <p>Тонар — тягач с полуприцепом около {N.tonarTrailerM}{nb}м, ему нужна площадка: если сомневаетесь, пришлите фото подъезда.</p>
+      <p>Тонар считаем по кубам — цена зависит от объёма и адреса.</p>
       <p><a class="ln" href={link(`${M}shcheben/izvestnyakovyj/`)}>Известняковый щебень тонаром</a> — <span set:html={ot(perT(P.gravelLimestone))} />.</p>
       <button class="row-go tile-go" type="button" data-order="Тонар с доставкой">Заказать тонар</button>
     </div>
@@ -185,12 +185,11 @@ const order = 'Расчёт стоимости доставки';
   <div class="gm-how">
     {how.map(([t, p, d]) => <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg><b>{t}</b><p>{p}</p></div>)}
   </div>
-  <p class="note" style="margin-top:16px">Откуда поедет машина: <Gap id="geo-bases" />. Дальность: <Gap id="geo-price-distance" />.</p>
 </div></section>
 
 <section class="s" id="karta"><div class="in">
   <h2><span class="or">Где</span> работаем</h2>
-  <p class="sub">Москва — все округа, Зеленоград и Новая Москва. По области — все направления; на карте основные города.</p>
+  <p class="sub">Ездим везде: Москва — все округа, Зеленоград и Новая Москва, по области — все направления. Пропуска есть на все машины. На карте основные города.</p>
   <GeoMap />
 </div></section>
 
@@ -220,8 +219,8 @@ const order = 'Расчёт стоимости доставки';
     </div>
     <div class="card tile">
       <b>На месте</b>
-      <p>Разгрузка: <Gap id="dlv-unload" />.</p>
-      <p>Вес и накладная: <Gap id="dlv-weigh" />.</p>
+      <p>Машину встречает ваш человек и показывает, куда выгружать. Если место поменялось — скажите водителю до разгрузки.</p>
+      <p>Если к месту выгрузки машина не проедет, перезвоним и подберём другую.</p>
     </div>
   </div>
 </div></section>
@@ -230,8 +229,8 @@ const order = 'Расчёт стоимости доставки';
   <h2><span class="or">Сроки,</span> оплата и документы</h2>
   <div style="height:20px"></div>
   <div class="grid" style="--c:3">
-    <div class="card tile"><b>Сроки</b><p>Заявки принимаем круглосуточно.</p><p>Приезжаем: <Gap id="geo-lead-time" />.</p><p>Время подачи: <Gap id="dlv-slots" />.</p></div>
-    <div class="card tile"><b>Оплата</b><p>Цены с НДС.</p><p><Gap id="dlv-pay" /></p></div>
+    <div class="card tile"><b>Сроки</b><p>Заявки принимаем круглосуточно.</p><p>Приезжаем от {N.leadMin}{nb}минут после заявки.</p><p>Можно в день заказа или к нужному часу.</p></div>
+    <div class="card tile"><b>Оплата</b><p>Цены с НДС.</p><p>Любой способ: наличные, карта, перевод, счёт для компаний.</p></div>
     <div class="card tile"><b>Документы</b><p>Паспорт качества на материалы — по запросу.</p><p>На вывоз грунта — талоны полигона и акты утилизации.</p></div>
   </div>
 </div></section>

@@ -43,7 +43,7 @@ export const keyTowns = ['Подольск', 'Одинцово', 'Раменск
 export const allTowns = dirs.flatMap(d => d.towns);
 
 
-// Object dots (user 2026-12-09, D-132) [hyp]: the client has worked on many objects, real addresses not given yet (gap geo-objects).
+// Object dots (user 2026-12-09, D-132) [hyp]: the client has worked on many objects, client will not list addresses (delivery batch 2026-12-10, answer 12): dots stay illustrative.
 // Until then the map shows an illustrative scatter: clusters [lat, lon, spread km, count], denser in new districts with fresh
 // construction (Новая Москва, Некрасовка, Павшино, Бутово…), sparse over the oblast. Replace with real points when the client sends them.
 export const objectClusters: [number, number, number, number][] = [

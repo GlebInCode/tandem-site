@@ -37,6 +37,10 @@ export const N = {
   zgMinM3: 20,
   // Client 2026-12-09 (section 2): тонар carries from this many tonnes per trip.
   tonarMinT: 30,
+  // Client 2026-12-10 (delivery batch, answer 5): trucks arrive from this many minutes after the order.
+  leadMin: 60,
+  // Тонар semi-trailer length, m (typical tipper semi-trailer Тонар-9523 ≈ 9,3 m; open data 2026-12-10), for the «площадка» line.
+  tonarTrailerM: 9,
 } as const;
 // Fixed client wording (no numbers).
 // Soil that fits a dump truck, m³ (batch Q30, 2026-12-06).
