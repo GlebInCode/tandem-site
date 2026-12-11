@@ -15,7 +15,6 @@ import LeadForm from '../../components/LeadForm.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Examples from '../../components/waste/Examples.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
 import RefBlock from '../../components/RefBlock.astro';
 import PitCalc from '../../components/soil/PitCalc.astro';
 import { u, link } from '../../data/site';
@@ -168,7 +167,7 @@ const order = { title: name, price: `копка ${dig}, вывоз ${removal}` }
       <div class="card tile"><span class="k">Котлованы</span><b>Полноповоротный экскаватор</b><p>Котлованы под дом с подвалом и на стройплощадках: копает быстрее и глубже, сразу грузит самосвалы.</p></div>
       <div class="card tile"><span class="k">Вывоз</span><b>Самосвалы {S.dump20} и {S.dump30} м³</b><p>Идут потоком, пока экскаватор копает: {D.trucksPerDay}.</p></div>
     </div>
-    <PhotoSlot id="ph-pit-excavator" caption="Техника для котлована" />
+    <figure class="card pic"><img src={u('/img/work-pit-loading.jpg')} alt="Полноповоротный экскаватор грузит грунт в самосвал" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Экскаватор грузит грунт в самосвал</figcaption></figure>
   </div>
 </div></section>
 
@@ -192,7 +191,7 @@ const order = { title: name, price: `копка ${dig}, вывоз ${removal}` }
       <p class="sub">Чтобы стенки не обрушились, котлован копают с откосами. Наибольшая крутизна откоса без крепления — по СНиП 12‑04‑2002 (высота : заложение). При напластовании грунтов берут самый неустойчивый.</p>
       <p class="sub" style="margin-top:14px">Отвесные стенки без крепления — только выше грунтовых вод и не глубже: {vertical.map(([n, d]) => `${dec(d)} м — ${n}`).join(', ')}. Котлован глубже 5 м, мокрые откосы и плывун — по проекту: откачка воды, шпунт, иглофильтры.</p>
     </div>
-    <PhotoSlot id="ph-pit-done" caption="Откосы" />
+    <figure class="card pic"><img src={u('/img/work-pit-dug.jpg')} alt="Выкопанный котлован под бассейн на участке" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Котлован под бассейн</figcaption></figure>
   </div>
   <div style="margin-top:20px"><RefBlock summary="Крутизна откоса по грунту и глубине до 1,5, 3 и 5 м (СНиП 12‑04‑2002)" open="Показать таблицу" close="Скрыть таблицу">
   <div class="tbl slopew">

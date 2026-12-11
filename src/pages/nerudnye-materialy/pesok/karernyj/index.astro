@@ -14,8 +14,7 @@ import LeadForm from '../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
-import PhotoSlot from '../../../../components/PhotoSlot.astro';
-import { link } from '../../../../data/site';
+import { link, u } from '../../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
@@ -120,7 +119,7 @@ const schema = [
   <h2><span class="or">Что такое</span> карьерный песок</h2>
   <div class="split">
   <p class="sub">Карьерный песок добывают открытым способом в песчаных карьерах и продают без промывки. В нём остаются глина и пыль, поэтому он жёлтый или рыжеватый и хорошо уплотняется. Его ещё называют строительным, рядовым или овражным. Карьерный песок дешевле мытого на {rub(pw - p)} ₽ за тонну.</p>
-  <PhotoSlot id="ph-snd-quarry" />
+  <figure class="card pic"><img src={u('/img/work-sand-quarry.jpg')} alt="Экскаватор у кучи карьерного песка на карьере" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Карьерный песок на карьере</figcaption></figure>
   </div>
 </div></section>
 
@@ -160,6 +159,7 @@ const schema = [
 <Specs title="Доставка карьерного песка"
   sub="Привозим песок своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
   draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
+  photo={{ src: '/img/work-sand-tipping.jpg', alt: 'Самосвал выгружает песок на участке' }}
   rows={[
     { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
     { k: 'Минимальный заказ', v: `${N.matMinT} т` },

@@ -652,3 +652,8 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 @media (max-width:900px){.gm-cmp{grid-template-columns:1fr;gap:24px;padding:24px 20px}.gm{padding:24px 20px}.gm-list{grid-template-columns:1fr}.gm-how{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gm-ask{padding:24px 20px}}
 @media (max-width:700px){.gm-legend{display:none}.gm-dirs{display:flex}}
 @media (max-width:560px){.gm-grp{grid-template-columns:1fr;gap:8px}.gm-grp .nm{padding-top:0}.gm-how{grid-template-columns:1fr}.gm-ask{grid-template-columns:1fr}.gm-ask .btn{width:100%;justify-content:center}}
+
+/* Client photo in a content block (figure.card.pic, D-127): 4:3, max 420 px high; pages may override object-position. */
+.pic{margin:0;overflow:hidden}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+.pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}

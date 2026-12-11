@@ -15,8 +15,8 @@ import LeadForm from '../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
-import PhotoSlot from '../../../../components/PhotoSlot.astro';
 import { link } from '../../../../data/site';
+import Video from '../../../../components/Video.astro';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { SH, GV, rocks, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
@@ -153,7 +153,7 @@ const schema = [
     <div class="tr"><span class="name">Мытый</span><span class="pr">есть мытый и обычный</span></div>
     <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
-  <PhotoSlot id="ph-gv-hand" />
+  <Video name="gravel-hand" w={464} h={832} caption="Гравийный щебень в руке: окатанные камни" />
   </div>
 </div></section>
 

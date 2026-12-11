@@ -11,7 +11,6 @@ import OtherServices from '../../../../../components/OtherServices.astro';
 import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
-import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import { u, link } from '../../../../../data/site';
 import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
@@ -113,7 +112,7 @@ const schema = [
     {lmSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
     <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
   </div>
-  <PhotoSlot id="ph-lm-2040" />
+  <figure class="card pic"><img src={u('/img/work-limestone-rail.jpg')} alt="Кучи известнякового щебня на площадке у железной дороги" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Известняковый щебень на площадке у железной дороги</figcaption></figure>
   </div>
 </div></section>
 
