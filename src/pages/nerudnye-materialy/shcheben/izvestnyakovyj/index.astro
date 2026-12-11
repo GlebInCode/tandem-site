@@ -4,6 +4,7 @@
 // щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
 // blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs and density
 // are typical values (data/shcheben.ts; passport not published, client 2026-12-09). Other fractions and limestone отсев: to order, price on request (client 2026-12-09).
+import Shots from '../../../../components/Shots.astro';
 import Works from '../../../../components/Works.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
@@ -167,6 +168,11 @@ const schema = [
     {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenLimestone' ? ' cur' : ''}`}>{f(r)}</span>)}</div>)}
     <div class="foot"><span>Марки и морозостойкость — типичные значения по рынку. Все виды и фракции — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
   </div>
+  <Shots items={[
+    ['work-limestone-rail.jpg', 'Известняковый щебень'],
+    ['work-granite-base.jpg', 'Гранитный щебень'],
+    ['work-gravel-plot.jpg', 'Гравийный щебень'],
+  ]} />
 </div></section>
 
 <Calc title="Сколько щебня нужно" items={fr.map(f => ({ label: `Известняковый ${f.label}`, price: f.p, density: lime.density }))} selected={1}

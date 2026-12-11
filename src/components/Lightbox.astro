@@ -1,6 +1,6 @@
 ---
 // One viewer for all photo and video cards (D-108). Opened by any [data-lb-video] button (Video.astro) and by
-// photos inside .works grids. Video plays at its own ratio, fitted to the screen; the poster <img> covers the
+// photos inside .works grids, Shots rows and Duo blocks. Video plays at its own ratio, fitted to the screen; the poster <img> covers the
 // <video> until the first frame is painted (Safari black-frame fix). Closes on ×, Esc or a tap outside the media.
 ---
 <dialog class="lb" aria-label="Просмотр">
@@ -49,11 +49,11 @@
       const t = e.target as Element;
       const b = t.closest<HTMLElement>('[data-lb-video]');
       if (b) return openVideo(b);
-      const p = t.closest<HTMLImageElement>('.works figure:not(.vid) > img');
+      const p = t.closest<HTMLImageElement>('.works figure:not(.vid) > img, .shots figure:not(.vid) > img, .duo .shot > img, .acc-shot > img');
       if (p) openPhoto(p);
     });
     // Photos are plain <img>: make them reachable from the keyboard too.
-    document.querySelectorAll<HTMLImageElement>('.works figure:not(.vid) > img').forEach(p => {
+    document.querySelectorAll<HTMLImageElement>('.works figure:not(.vid) > img, .shots figure:not(.vid) > img, .duo .shot > img, .acc-shot > img').forEach(p => {
       p.tabIndex = 0; p.setAttribute('role', 'button');
       p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(p); } });
     });

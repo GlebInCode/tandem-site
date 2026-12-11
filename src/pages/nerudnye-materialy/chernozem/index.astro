@@ -3,6 +3,7 @@
 // Queries: купить чернозем 1 475 / Nov (72.8 k / 12 months, peaks Apr–May and Aug–Sep), доставка чернозема 598, чернозем цена 262,
 // куб / машина / камаз чернозема ≈ 500, для огорода / грядок ≈ 170. Price per m³ (tonnes = reference line only).
 // Client 2026-12-06: from 10 m³ (N.matMinM3), chernozem is sieved. Origin, price per truck, photos declined for now (D-107). Prices only from prices.ts.
+import Shots from '../../../components/Shots.astro';
 import Works from '../../../components/Works.astro';
 import Video from '../../../components/Video.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
@@ -146,6 +147,11 @@ const schema = [
     { t: 'Для компаний', p: 'Договор, безнал, закрывающие документы, цены с НДС.' },
   ]}>
   <p class="sub" style="margin-top:20px">На большой объём — благоустройство, озеленение, застройку — скидка от {N.matDiscountT} тонн.</p>
+  <Shots items={[
+    ['work-soil-screened.jpg', 'Чернозём после грохота: мелкий, без камней и корней'],
+  ]}>
+    <Video name="soil-hand" w={480} h={640} caption="Чернозём в руке" />
+  </Shots>
 </InfoTiles>
 
 <Steps title="заказать чернозём" steps={steps} />
@@ -157,9 +163,7 @@ const schema = [
   ['work-soil-screening.jpg', 'Грохот просеивает грунт'],
   ['work-soil-hall.jpg', 'Просеянный грунт под крышей'],
   ['work-soil-mound.jpg', 'Грунт на площадке перед погрузкой'],
-]}>
-  <Video name="soil-hand" w={480} h={640} caption="Чернозём в руке" />
-</Works>
+]} />
 
 <Reviews service="Нерудные материалы" />
 

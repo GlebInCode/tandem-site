@@ -6,6 +6,7 @@
 // G3 contaminated soil = own page /vyvoz-grunta/zagryaznennyj/, G4 soil with debris = block #s-musorom here (D-122).
 // Pit digging has its own page /razrabotka-kotlovana/ (D-120 / D-121); this page links to it from «Откуда вывозим» and «Другие услуги».
 // Facts from data/soil.ts; price by soil type not given (declined for now, D-107) → «по фото». Prices and sizes only from prices.ts (D-46).
+import Shots from '../../components/Shots.astro';
 import Works from '../../components/Works.astro';
 import Video from '../../components/Video.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
@@ -137,6 +138,10 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     { k: 'Город', t: 'Благоустройство и снос', p: 'Старый грунт с корнями, асфальтом и бетоном после демонтажа, замены газона и дорожек.' },
   ]}>
   {live(KT) && <p class="sub" style="margin-top:20px">Котлован выкопаем сами и сразу вывезем грунт: <a class="ln" href={link(KT)}>разработка котлована</a> — цена, расчёт объёма, откосы и сроки.</p>}
+  <Shots items={[
+    ['work-pit-pool.jpg', 'Котлован под бассейн на участке'],
+    ['work-trench-backhoe.jpg', 'Траншея под коммуникации'],
+  ]} />
 </InfoTiles>
 
 <Accepts title="Какой грунт вывозим" yesTitle="Вывозим" noTitle="Отдельно"
@@ -152,7 +157,8 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     { t: 'Загрязнённый грунт (нефтепродукты, химия) — по лицензии и паспорту отхода:', link: { text: 'загрязнённый грунт', href: ZG } },
     { t: 'Строительный мусор без грунта — контейнером или самосвалом:', link: { text: 'вывоз мусора', href: hub } },
     { t: 'Нужен грунт для подсыпки или чернозём — привезём:', link: { text: 'плодородный грунт', href: `${M}plodorodnyj-grunt/` } },
-  ]} />
+  ]} 
+  photo={['work-pit-floor.jpg', 'Глинистый грунт в котловане на участке']} />
 
 <section class="s" id="s-musorom"><div class="in">
   <h2><span class="or">Вывоз</span> грунта с мусором: бетон, кирпич, асфальт, корни</h2>

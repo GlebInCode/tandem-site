@@ -6,6 +6,7 @@
 // Facts: licence classes 3–4, class by biotesting, price by class, classes 1–2 not taken, documents, АИС ОССиГ (client-facts).
 // Client 2026-12-09 (5.1.1–5.1.7): price by the waste passport, analysis by a laboratory (not us), licences named, never shown. ФККО + 89-ФЗ ст. 14: data/zagr.ts.
 import Base from '../../../layouts/Base.astro';
+import Shots from '../../../components/Shots.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
@@ -144,6 +145,10 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
     { t: 'Объём', p: `Самосвалы идут потоком, пока экскаватор грузит: ${D.trucksPerDay}. Заявки — круглосуточно.` },
   ]}>
   <p class="sub" style="margin-top:20px">Грунт везём на лицензированные объекты по обезвреживанию и размещению отходов — не на обычный полигон для чистого грунта.</p>
+  <Shots items={[
+    ['work-pit-loading.jpg', 'Экскаватор грузит грунт в самосвал'],
+    ['work-soil-bulldozer.jpg', 'Бульдозер и самосвал на площадке'],
+  ]} />
 </InfoTiles>
 
 <section class="s"><div class="in">

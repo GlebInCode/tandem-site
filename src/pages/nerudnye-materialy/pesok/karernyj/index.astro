@@ -3,6 +3,7 @@
 // Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
 // сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
 // are typical values (data/pesok.ts; passport not published, client 2026-12-09); truck loads are client facts.
+import Shots from '../../../../components/Shots.astro';
 import Works from '../../../../components/Works.astro';
 import Video from '../../../../components/Video.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
@@ -152,6 +153,10 @@ const schema = [
     <li>дренаж и фильтрующий слой;</li>
     <li>детские песочницы.</li>
   </ul></div>
+  <Shots items={[
+    ['work-sand-washing.jpg', 'Промывка песка: уходят глина и пыль'],
+    ['work-sand-close.jpg', 'Мытый песок крупным планом'],
+  ]} />
 </div></section>
 
 <Calc title="Сколько песка нужно" items={[{ label: name, price: p, density: sandDensity }]} selected={0}

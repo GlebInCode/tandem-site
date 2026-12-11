@@ -2,6 +2,7 @@
 // Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
 // Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
 // Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Unanswered client items (recycled price, quarries, photos) declined for now, D-107.
+import Shots from '../../components/Shots.astro';
 import Works from '../../components/Works.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
@@ -156,6 +157,10 @@ const works = [
     <div class="card tile"><b>Минимальный заказ</b><p>От {N.matMinT} тонн, чернозём и грунт — от {N.matMinM3} м³.</p></div>
     <div class="card tile"><b>Скидка за объём</b><p>При заказе от {N.matDiscountT} тонн.</p></div>
   </div>
+  <Shots items={[
+    ['work-limestone-tonar.jpg', 'Тонар выгружает щебень на объекте'],
+    ['work-limestone-tipping.jpg', 'Самосвал выгружает щебень'],
+  ]} />
 </div></section>
 
 <section class="s"><div class="in">

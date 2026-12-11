@@ -7,6 +7,7 @@
 // (sorting things with the owner declined for now, D-107). Prices and sizes only from data/prices.ts (D-46).
 // Fine for construction waste in ТКО bins: amount not confirmed from the official text (sources say 2–3 or 2–4 thousand ₽,
 // КоАП amended in 2026) → page names no amount and no article.
+import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -115,7 +116,8 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
   no={[
     { t: 'Пищевой и бытовой мусор (ТКО) — его вывозит региональный оператор' },
     { t: 'Аккумуляторы и другие опасные отходы — отдельно:', link: { text: 'утилизация опасных отходов', href: hazard } },
-  ]} />
+  ]} 
+  photo={['work-skip-bags.jpg', 'Мусор после ремонта в мешках']} />
 
 <PriceRows title="Цена вывоза мусора из квартиры"
   sub="Цена — за рейс: подадим машину, вывезем мусор и утилизируем на полигоне. Вынос с этажа и сбор мусора в мешки — отдельно, только если они нужны."
@@ -140,6 +142,10 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
     { t: 'Погрузим и увезём', p: `Укладываем плотно, чтобы всё вошло за один рейс. Погрузка — ${G.loading}.` },
   ]}>
   <p class="sub" style="margin-top:20px">Нужна бригада для офиса, дачи или гаража — <a class="ln" href={link(wasteHref.loaders)}>вывоз мусора с грузчиками</a>. Вынесете мешки сами — водитель подождёт у подъезда: {G.wait}.</p>
+  <Shots items={[
+    ['work-night-loading.jpg', 'Грузчики выносят и грузят мусор в машину'],
+    ['work-bags-plot.jpg', 'Собираем мусор в мешки'],
+  ]} />
 </InfoTiles>
 
 <InfoTiles id="meshki" title="Сколько мусора после ремонта" cols={3}
@@ -195,7 +201,7 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
 
 <Works sub="Фото с наших объектов: мусор после ремонта, вынос и погрузка." items={[
   ['work-skip-yard-bags.jpg', 'Мешки со строительным мусором во дворе пятиэтажки'],
-  ['work-night-loading.jpg', 'Грузчики загружают мусор в машину ночью в центре Москвы'],
+  ['work-skip-bricks.jpg', 'Битый кирпич и мусор в мешках в бункере во дворе'],
   ['work-skip-boards.jpg', 'Старая мебель, доски и коробки в бункере у жилого дома'],
 ]} />
 

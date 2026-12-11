@@ -2,6 +2,8 @@
 // Waste removal hub (replaces Tilda /vyvoz-musora-i-grunta, 301 later). Layout: docs/pages/waste-hub.md; plan: docs/project/build-step-1.md.
 // Queries (docs/pages/waste-hub.md): вывоз строительного мусора 8 697, … в москве 1 232, … цена 471, заказать 419, … подмосковье 639, м3 248, сколько стоит 236.
 // Client facts not known yet are <Gap> marks (data/gaps.ts). Prices and sizes only from data/prices.ts (D-46).
+import Video from '../../components/Video.astro';
+import Shots from '../../components/Shots.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -73,9 +75,9 @@ const schema = [
 ];
 
 const works: [string, string][] = [
-  ['work-skip-bricks.jpg', 'Бункер с битым кирпичом и мусором в мешках во дворе'],
-  ['work-grab-yard.jpg', 'Ломовоз с манипулятором забирает мусор во дворе жилого дома'],
-  ['work-night-loading.jpg', 'Погрузка мусора ночью на городской улице'],
+  ['work-bigcont-plot.jpg', 'Грузим брёвна и доски в большой контейнер на участке'],
+  ['work-bags-plot.jpg', 'Бригада собирает садовый мусор в мешки на участке'],
+  ['work-plot-clearing.jpg', 'Расчистка дачного участка перед вывозом'],
 ];
 ---
 <Base orderCall="перезвоним, уточним адрес, объём и подъезд"
@@ -108,6 +110,11 @@ const works: [string, string][] = [
       </a>
     ))}
   </div>
+  <Shots items={[
+    ['work-skip-boards.jpg', 'Бункер у дома: грузите в своём темпе'],
+    ['work-grab-yard.jpg', 'Ломовоз с манипулятором: грузит сам, без грузчиков'],
+    ['work-night-loading.jpg', 'Грузчики: выносим и грузим мусор вручную'],
+  ]} />
 </div></section>
 
 <section class="s" id="ceny"><div class="in">
@@ -160,6 +167,11 @@ const works: [string, string][] = [
       </ul>
     </div>
   </div>
+  <Shots items={[
+    ['work-skip-bricks.jpg', 'Бой кирпича и мусор после ремонта в мешках'],
+    ['work-container-garden.jpg', 'Контейнер с садовым мусором и землёй в мешках на участке'],
+    ['work-skip-yard-bags.jpg', 'Старый бак и мешки с мусором во дворе'],
+  ]} />
 </div></section>
 
 <Steps title="заказать вывоз мусора" steps={steps} />
@@ -174,7 +186,9 @@ const works: [string, string][] = [
   </div>
 </div></section>
 
-<Works items={works} />
+<Works items={works}>
+  <Video name="hooklift-village" w={464} h={832} caption="Мультилифт едет к участку по грунтовке в дачном посёлке" />
+</Works>
 
 <GeoBlock title="Вывоз мусора по Москве и Московской области" base="/vyvoz-musora/" />
 

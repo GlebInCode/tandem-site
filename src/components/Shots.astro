@@ -1,0 +1,13 @@
+---
+// Client photos inside a content block (D-147): 1–3 shots (+ optional <Video> in the slot) that show what the block
+// above talks about, so the text and tables are broken up by real work. Same cards and lightbox as «Наши работы».
+// Desktop: one row; mobile: a swipe row. Plates and faces blurred before use (media-plan.md).
+import { u } from '../data/site';
+interface Props { items: [file: string, caption: string][] }
+const { items } = Astro.props;
+const n = items.length + (Astro.slots.has('default') ? 1 : 0);
+---
+<div class="shots" style={`--n:${n}`}>
+  {items.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>)}
+  <slot />
+</div>

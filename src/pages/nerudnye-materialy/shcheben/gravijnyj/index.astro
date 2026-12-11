@@ -4,6 +4,7 @@
 // «гравий 20 40 / 5 20» lead to the same pages → the word «гравий» is used in H2, text and FAQ. 20-40 and 5-20 have own sub-pages,
 // 40-70 is an anchored block (#40-70) until the May 2027 re-check. Prices from prices.ts IDs gv5_20 / gv20_40 / gv40_70; specs
 // and density are typical values (data/shcheben.ts; passport not published, client 2026-12-09). 5-20 comes washed and regular; other fractions and natural rounded gravel: price on request (client 2026-12-09).
+import Shots from '../../../../components/Shots.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -169,6 +170,11 @@ const schema = [
     {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenGravel' ? ' cur' : ''}`}>{f(r)}</span>)}</div>)}
     <div class="foot"><span>Марки и морозостойкость — типичные значения по рынку. Все виды и фракции — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
   </div>
+  <Shots items={[
+    ['work-gravel-plot.jpg', 'Гравийный щебень'],
+    ['work-granite-base.jpg', 'Гранитный щебень'],
+    ['work-limestone-closeup.jpg', 'Известняковый щебень'],
+  ]} />
 </div></section>
 
 <Calc title="Сколько гравия нужно" items={fr.map(f => ({ label: `Гравийный ${f.label}`, price: f.p, density: grav.density }))} selected={1}

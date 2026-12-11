@@ -13,6 +13,7 @@ import Reviews from '../Reviews.astro';
 import OtherServices from '../OtherServices.astro';
 import LeadForm from '../LeadForm.astro';
 import Works from '../Works.astro';
+import Shots from '../Shots.astro';
 import Video from '../Video.astro';
 import { licensedWaste, overloadNote } from '../../data/waste';
 import Specs from './Specs.astro';
@@ -155,6 +156,11 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { t: 'Подъезд для мультилифта', p: `Нужна ${B.site}` },
   ]}>
   <p class="sub" style="margin-top:20px">Центр Москвы и ночная подача: {B.pass}.</p>
+  <Shots items={[
+    ['work-container-garden.jpg', 'Контейнер стоит на участке, рядом с воротами'],
+  ]}>
+    <Video name="hooklift-village" w={464} h={832} caption="Мультилифт едет к участку по грунтовке в дачном посёлке" />
+  </Shots>
 </InfoTiles>
 
 <Accepts title={`Что можно класть в контейнер ${vol}`}
@@ -183,9 +189,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
 
 <Steps title="заказать контейнер" steps={steps} />
 
-<Works items={c.works}>
-  <Video name="hooklift-village" w={464} h={832} caption="Мультилифт проезжает по грунтовке в дачном посёлке" />
-</Works>
+<Works items={c.works} />
 
 <Reviews service="Вывоз мусора" />
 

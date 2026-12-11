@@ -4,6 +4,7 @@
 // Delivery cost is individual (prices.md → Delivery). Client 2026-12-10: no bases, zones, unloading time or weighing on the site;
 // тонар priced per m³; arrival from N.leadMin minutes; time slots and same day; any payment; passes for all trucks; whole area.
 // Прицеп-тонар has no own page (Wordstat 2026-12-10): section #tonar.
+import Shots from '../../components/Shots.astro';
 import Works from '../../components/Works.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -137,6 +138,11 @@ const order = 'Расчёт стоимости доставки';
       </div>
     ))}
   </div>
+  <Shots items={[
+    ['work-sand-tipping.jpg', 'Привезём: песок, щебень, грунт'],
+    ['work-grab-yard.jpg', 'Вывезем: строительный мусор'],
+    ['snow-loading.jpg', 'Вывезем: снег со дворов и площадок'],
+  ]} />
 </div></section>
 
 <section class="s" id="mashiny"><div class="in">
@@ -153,6 +159,10 @@ const order = 'Расчёт стоимости доставки';
       </article>
     ))}
   </div>
+  <Shots items={[
+    ['work-limestone-truck.jpg', 'Самосвал выгружает известняковый щебень'],
+    ['work-loader-kamaz.jpg', 'Грузим самосвал погрузчиком на нашей площадке'],
+  ]} />
 </div></section>
 
 <section class="s" id="tonar"><div class="in">
@@ -178,6 +188,10 @@ const order = 'Расчёт стоимости доставки';
       <button class="row-go tile-go" type="button" data-order="Тонар с доставкой">Заказать тонар</button>
     </div>
   </div>
+  <Shots items={[
+    ['work-limestone-tonar.jpg', 'Тонар выгружает известняковый щебень'],
+    ['work-limestone-rail.jpg', 'Известняковый щебень на площадке у ж/д путей'],
+  ]} />
 </div></section>
 
 <section class="s" id="stoimost"><div class="in">
@@ -224,6 +238,10 @@ const order = 'Расчёт стоимости доставки';
       <p>Если к месту выгрузки машина не проедет, перезвоним и подберём другую.</p>
     </div>
   </div>
+  <Shots items={[
+    ['work-gravel-fence.jpg', 'Щебень выгрузили за забор стройплощадки'],
+    ['work-chernozem-plot.jpg', 'Чернозём выгрузили на плёнку у дома'],
+  ]} />
 </div></section>
 
 <section class="s" id="sroki"><div class="in">
@@ -237,9 +255,9 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <Works sub="Как выглядит доставка: самосвалы и тонары выгружают материал на объектах заказчиков." items={[
-  ['work-limestone-tonar.jpg', 'Тонар выгружает щебень'],
   ['work-limestone-tipping.jpg', 'Самосвал выгружает щебень на объекте'],
-  ['work-sand-tipping.jpg', 'Самосвал выгружает песок на участке'],
+  ['work-limestone-city.jpg', 'Щебень на стройплощадке в Москве'],
+  ['work-sand-plot.jpg', 'Песок на участке под строительство дома'],
 ]} />
 
 <Faq items={faq} />

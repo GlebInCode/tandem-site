@@ -4,15 +4,16 @@ import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
 import { u, link } from '../../data/site';
 export type AcceptItem = { t: string; link?: { text: string; href: string }; gap?: GapId; draft?: string };
-interface Props { title: string; sub?: string; yes: AcceptItem[]; no: AcceptItem[]; yesTitle?: string; noTitle?: string }
-const { title, sub, yes, no, yesTitle = 'Можно', noTitle = 'Нельзя' } = Astro.props;
+// photo: a client shot of such waste as the third column (D-147).
+interface Props { title: string; sub?: string; yes: AcceptItem[]; no: AcceptItem[]; yesTitle?: string; noTitle?: string; photo?: [file: string, caption: string] }
+const { title, sub, yes, no, yesTitle = 'Можно', noTitle = 'Нельзя', photo } = Astro.props;
 const [first, ...rest] = title.split(' ');
 const lists = [[yesTitle, yes, 'ok'], [noTitle, no, 'no']] as const;
 ---
 <section class="s" id="chto-mozhno"><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
   {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
-  <div class="grid" style="--c:2">
+  <div class:list={['grid', { 'acc-ph': photo }]} style={`--c:${photo ? 3 : 2}`}>
     {lists.map(([h, items, cls]) => (
       <div class={`card tile acc ${cls}`}>
         <b>{h}</b>
@@ -21,5 +22,7 @@ const lists = [[yesTitle, yes, 'ok'], [noTitle, no, 'no']] as const;
         </ul>
       </div>
     ))}
+    {photo && <figure class="card shot acc-shot"><img src={u('/img/' + photo[0])} alt={photo[1]} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo[1]}</figcaption></figure>}
   </div>
+  <slot />
 </div></section>

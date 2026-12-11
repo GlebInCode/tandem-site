@@ -4,6 +4,7 @@
 // карьерный 130, цена 104, м³ 96, фракции 92, для стяжки 37; hub: песок для бетона 777, для стяжки 847. «Мытый мелкий» (19) =
 // anchor #melkij. Prices from prices.ts rows snd_washed / snd_washed_fine; specs and density are typical values
 // (data/pesok.ts; passport not published, client 2026-12-09); Photo: client P35 (washing plant), meeting 2026-12-03 M19.
+import Shots from '../../../../components/Shots.astro';
 import Works from '../../../../components/Works.astro';
 import Video from '../../../../components/Video.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
@@ -178,6 +179,10 @@ const schema = [
     <div class="th"><span></span><span>Мытый</span><span>Карьерный</span></div>
     {cmpRows.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
   </div>
+  <Shots items={[
+    ['work-sand-quarry.jpg', 'Карьерный песок в карьере'],
+    ['work-sand-tipping.jpg', 'Песок выгружают на участке'],
+  ]} />
 </div></section>
 
 <section class="s" id="pesochnica"><div class="in">

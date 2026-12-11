@@ -32,7 +32,6 @@ export const gaps = {
   // Фотографии (D-127, plan docs/site/photo-slots.md): places on the pages that wait for a client photo, shown by <PhotoSlot>.
   // Shoot: daylight, phone horizontal, ≥ 2000 px, originals as files (Telegram «как документ»), no people's faces or car plates.
   'ph-gv-520': { section: 'Фотографии', q: 'Гравийный щебень 5–20 крупно (горсть или с монетой) — мелкая фракция для бетона.', draft: 'гравийный щебень 5–20 крупно' },
-  'ph-snd-pair': { section: 'Фотографии', q: 'Карьерный и мытый песок рядом: две горсти или две кучки, чтобы была видна разница в цвете и чистоте.', draft: 'карьерный и мытый песок рядом' },
   'ph-zg-docs': { section: 'Фотографии', q: 'Талон или акт утилизации грунта на столе (реквизиты заказчика закрыть). Можно ли показать на сайте?', draft: 'талон или акт утилизации грунта' },
 
 } satisfies Record<string, GapInfo>;

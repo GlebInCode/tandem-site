@@ -3,6 +3,7 @@
 // Queries (Wordstat, Москва и область, Nov 2026): щебень 58 182, купить щебень 8 043, куб щебня 3 417, щебень цена 2 728,
 // с доставкой 1 583; fractions without a rock: щебень 20 40 4 115, 5 20 2 746, 40 70 989. Fraction pages /shcheben/20-40/ — wave 2.
 // Prices only from prices.ts (catalog IDs); densities are market references from data/shcheben.ts (marked «≈»).
+import Shots from '../../../components/Shots.astro';
 import Works from '../../../components/Works.astro';
 import Video from '../../../components/Video.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
@@ -180,6 +181,11 @@ const schema = [
     <div class="th"><span>Задача</span><span>Какой щебень</span></div>
     {choose.map(([task, fr, why]) => <div class="tr"><span class="name">{task}<small>{fr}</small></span><span class="why-txt">{why}.</span></div>)}
   </div>
+  <Shots items={[
+    ['work-limestone-closeup.jpg', 'Известняковый щебень'],
+    ['work-granite-base.jpg', 'Гранитный щебень'],
+    ['work-gravel-delivery.jpg', 'Гравийный щебень'],
+  ]} />
 </div></section>
 
 <Calc title="Сколько щебня нужно" items={rocks.map(r => ({ label: `${r.name} 20–40 мм`, price: f2040.cells[rocks.indexOf(r)]!, density: r.density }))} selected={2}
@@ -216,7 +222,7 @@ const schema = [
 
 <Works sub="Фото и видео с объектов и площадок: доставка, площадка у железной дороги, переработка бетона во вторичный щебень." items={[
   ['work-limestone-tipping.jpg', 'Самосвал выгружает известняковый щебень на объекте'],
-  ['work-granite-base.jpg', 'Гранитный щебень на площадке у железной дороги'],
+  ['work-loader-gravel.jpg', 'Погрузчик набирает щебень у железнодорожных вагонов'],
   ['work-recycled-screening.jpg', 'Грохот сортирует вторичный щебень'],
 ]}>
   <Video name="recycled-loading" w={832} h={464} caption="Погрузчик грузит вторичный щебень в самосвал" />

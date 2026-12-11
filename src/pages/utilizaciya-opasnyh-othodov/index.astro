@@ -4,6 +4,7 @@
 // Queries: утилизация промышленных отходов 628, по классам опасности 556, 4 класса ~770, утилизация опасных отходов 547, вывоз опасных отходов 153.
 // Meeting 2026-12-03: no tank cleaning (M35), price «по заявке» (M36), no ФККО codes per waste type (M37), waste passport for classes 3–5 (M38).
 import Base from '../../layouts/Base.astro';
+import Shots from '../../components/Shots.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gap from '../../components/Gap.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
@@ -109,6 +110,10 @@ const works = [
   <div class="grid">
     {types.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
   </div>
+  <Shots items={[
+    ['work-bigbags-row.jpg', 'Отходы в биг-бэгах на территории предприятия'],
+    ['work-industrial-truck.jpg', 'Промышленные отходы: грузим грейфером в кузов'],
+  ]} />
 </div></section>
 
 <section class="s"><div class="in">

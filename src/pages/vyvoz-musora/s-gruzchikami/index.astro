@@ -5,6 +5,7 @@
 // Gazelle + loaders on /gazel/ (D-63), sized containers on their pages (D-62), furniture on /mebel/ (D-69) — link, don't repeat.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46). Crew sizes and hours below are market estimates (brief §6.4), marked so.
+import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -111,7 +112,12 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     { t: 'Погрузят', p: 'Тяжёлое — вниз, мешки — плотно сверху: меньше пустого места и лишних рейсов.' },
     { t: 'Уберут за собой', p: 'Подметут место погрузки и лестницу, по которой носили мешки.' },
     { t: 'Отвезут на полигон', p: 'Мусор принимает лицензированный полигон, вы получаете талон.' },
+  ]} >
+  <Shots items={[
+    ['work-bags-plot.jpg', 'Грузчики собирают мусор в мешки'],
+    ['work-night-loading.jpg', 'Выносим и грузим мусор в машину ночью'],
   ]} />
+</InfoTiles>
 
 <PriceRows title="Цена вывоза мусора с грузчиками"
   sub="Считаем рейс машины и работу бригады. Итог называем до выезда — по фото, этажу и объёму."
@@ -166,6 +172,10 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     { t: 'Стройка', p: 'Бригада на день: заполняет контейнер, пока идут работы.' },
   ]}>
   <p class="sub" style="margin-top:20px">Подробнее: <a class="ln" href={link(wasteHref.flat)}>вывоз мусора из квартиры</a>, <a class="ln" href={link(wasteHref.furniture)}>вывоз старой мебели</a>, <a class="ln" href={link(wasteHref.container27)}>контейнер {S.container27}&nbsp;м³ для расчистки участка</a>.</p>
+  <Shots items={[
+    ['work-plot-clearing.jpg', 'Расчищаем дачный участок'],
+    ['work-bigcont-plot.jpg', 'Грузим брёвна и доски в контейнер на участке'],
+  ]} />
 </InfoTiles>
 
 <InfoTiles id="pogruzka" title="Вывоз мусора с погрузкой" cols={3}
@@ -193,9 +203,9 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
   ]} />
 
 <Works items={[
-  ['work-night-loading.jpg', 'Грузчики грузят мусор в машину ночью в центре Москвы'],
-  ['work-bags-plot.jpg', 'Бригада собирает садовый мусор в мешки на участке'],
-  ['work-plot-clearing.jpg', 'Рабочие расчищают участок перед вывозом мусора'],
+  ['work-skip-yard-bags.jpg', 'Мешки с мусором и старый бак в бункере во дворе'],
+  ['work-container-garden.jpg', 'Контейнер с садовым мусором и землёй в мешках на участке'],
+  ['work-skip-boards.jpg', 'Старая мебель, доски и коробки в бункере у жилого дома'],
 ]} />
 
 <Reviews service="Вывоз мусора" />

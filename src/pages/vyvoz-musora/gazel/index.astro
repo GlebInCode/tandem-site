@@ -5,6 +5,7 @@
 // Queries: вывоз мусора газель 1 366, газель мусор москва 342, газель строительный мусор 171, мусора газель грузчиками 117,
 // вывоз мусора в мешках 67. Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46).
+import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -140,6 +141,10 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     { t: 'Грузите сами', p: `Водитель ждёт у подъезда, пока вы загружаете мусор: ${D.wait}` },
   ]}>
   <p class="sub" style="margin-top:20px">Много мусора и нужна бригада — <a class="ln" href={link(loaders)}>вывоз мусора с грузчиками</a>. Освободить квартиру целиком, от мешков до мебели, — <a class="ln" href={link(flat)}>вывоз мусора из квартиры</a>.</p>
+  <Shots items={[
+    ['work-night-loading.jpg', 'Грузчики выносят и грузят мусор в машину'],
+    ['work-bags-plot.jpg', 'Собираем мусор в мешки перед погрузкой'],
+  ]} />
 </InfoTiles>
 
 <InfoTiles id="meshki" title="Сколько мешков входит в Газель" cols={3}
@@ -169,7 +174,8 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
     { t: 'Грунт — Газелью не возим, только самосвалами:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
     { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
-  ]} />
+  ]} 
+  photo={['work-skip-bags.jpg', 'Строительный мусор в мешках: так грузить быстрее']} />
 
 <Examples title="Сколько стоит вывоз: примеры"
   sub={`Полная Газель — это около ${bags} мешков по 20 кг или до ${body} лёгкого мусора. Точный объём назовём по фото.`}

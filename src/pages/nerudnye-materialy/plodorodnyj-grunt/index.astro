@@ -5,6 +5,7 @@
 // are H2 blocks + price rows here (D-79); own /planirovochnyj-grunt/ page only later. Price per m³.
 // Client 2026-12-06: from 10 m³ (N.matMinM3); fertile soil sieved, fill soil = unsieved ordinary topsoil. Origin, lawn-soil mix,
 // price per truck, photos declined for now (D-107). Prices only from prices.ts.
+import Shots from '../../../components/Shots.astro';
 import Works from '../../../components/Works.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
@@ -119,6 +120,10 @@ const schema = [
     ))}
   </div>
   <p class="sub" style="margin-top:20px">Плодородный грунт сеяный, грунт для подсыпки — несеяный верхний слой земли. Для грядок и теплиц лучше <a class="ln" href={link(`${M}chernozem/`)}>чернозём</a> — <span set:html={ot(m3(chern))} />.</p>
+  <Shots items={[
+    ['work-soil-screened.jpg', 'Сеяный грунт: мелкий, без камней и корней'],
+    ['work-soil-hall.jpg', 'Просеянный грунт под крышей склада'],
+  ]} />
 </div></section>
 
 <InfoTiles id="gazonnyj-grunt" title="Газонный грунт" cols={3}

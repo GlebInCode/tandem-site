@@ -3,6 +3,7 @@
 // Queries (Москва и область, Nov 2026): щебень известняковый 20 40 236 (+ фракция / мм 84, известковый 20 40 61) ≈ 315,
 // peak ≈ 850; купить 38 + 38 + 31, цена 52, с доставкой 46 + 42. Fraction pages take 6–8 of 10 places in Yandex for these queries.
 // Price lm20_40 from prices.ts; density and specs are typical values (data/shcheben.ts; passport not published, client 2026-12-09).
+import Shots from '../../../../../components/Shots.astro';
 import Works from '../../../../../components/Works.astro';
 import Base from '../../../../../layouts/Base.astro';
 import PageHero from '../../../../../components/PageHero.astro';
@@ -102,7 +103,12 @@ const schema = [
 
 <InfoTiles id="dlya-chego" title="Для чего берут щебень 20–40" cols={3}
   sub="Средняя фракция: камни достаточно крупные, чтобы держать нагрузку, и достаточно мелкие, чтобы плотно лечь под катком."
-  items={uses} />
+  items={uses} >
+  <Shots items={[
+    ['work-limestone-tipping.jpg', 'Выгружаем известняковый щебень на объекте'],
+    ['work-limestone-closeup.jpg', 'Известняковый щебень крупным планом'],
+  ]} />
+</InfoTiles>
 
 <section class="s" id="harakteristiki"><div class="in">
   <h2><span class="or">Характеристики</span> щебня 20–40</h2>
