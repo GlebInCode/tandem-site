@@ -4,6 +4,7 @@
 // Delivery cost is individual (prices.md → Delivery). Client 2026-12-10: no bases, zones, unloading time or weighing on the site;
 // тонар priced per m³; arrival from N.leadMin minutes; time slots and same day; any payment; passes for all trucks; whole area.
 // Прицеп-тонар has no own page (Wordstat 2026-12-10): section #tonar.
+import Works from '../../components/Works.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
@@ -234,6 +235,12 @@ const order = 'Расчёт стоимости доставки';
     <div class="card tile"><b>Документы</b><p>Паспорт качества на материалы — по запросу.</p><p>На вывоз грунта — талоны полигона и акты утилизации.</p></div>
   </div>
 </div></section>
+
+<Works sub="Как выглядит доставка: самосвалы и тонары выгружают материал на объектах заказчиков." items={[
+  ['work-limestone-tonar.jpg', 'Тонар выгружает щебень'],
+  ['work-limestone-tipping.jpg', 'Самосвал выгружает щебень на объекте'],
+  ['work-sand-tipping.jpg', 'Самосвал выгружает песок на участке'],
+]} />
 
 <Faq items={faq} />
 

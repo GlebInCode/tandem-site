@@ -3,6 +3,8 @@
 // Queries (Wordstat, Москва и область, Nov 2026): щебень 58 182, купить щебень 8 043, куб щебня 3 417, щебень цена 2 728,
 // с доставкой 1 583; fractions without a rock: щебень 20 40 4 115, 5 20 2 746, 40 70 989. Fraction pages /shcheben/20-40/ — wave 2.
 // Prices only from prices.ts (catalog IDs); densities are market references from data/shcheben.ts (marked «≈»).
+import Works from '../../../components/Works.astro';
+import Video from '../../../components/Video.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -211,6 +213,14 @@ const schema = [
 
 <GeoBlock title="Доставка щебня по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
   sub="Доставляем щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото и видео с объектов и площадок: доставка, площадка у железной дороги, переработка бетона во вторичный щебень." items={[
+  ['work-limestone-tipping.jpg', 'Самосвал выгружает известняковый щебень на объекте'],
+  ['work-granite-base.jpg', 'Гранитный щебень на площадке у железной дороги'],
+  ['work-recycled-screening.jpg', 'Грохот сортирует вторичный щебень'],
+]}>
+  <Video name="recycled-loading" w={832} h={464} caption="Погрузчик грузит вторичный щебень в самосвал" />
+</Works>
 
 <Reviews service="Нерудные материалы" />
 

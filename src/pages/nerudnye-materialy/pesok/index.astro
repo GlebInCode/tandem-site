@@ -5,6 +5,8 @@
 // Type pages: /karernyj/ and /mytyj/ (мытый мелкий = anchor #melkij there). No use or town pages (brief §1).
 // Prices from prices.ts catalog rows snd_quarry / snd_washed / snd_washed_fine; density and specs are typical values (data/pesok.ts,
 // passport not published, client 2026-12-09); ГОСТ tables checked against ГОСТ 8736-2025.
+import Works from '../../../components/Works.astro';
+import Video from '../../../components/Video.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -196,6 +198,14 @@ const schema = [
 
 <GeoBlock title="Доставка песка по Москве и Московской области"
   sub="Доставляем песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото и видео с наших объектов: песок на участках, на складе и в карьере." items={[
+  ['work-sand-plot.jpg', 'Песок на участке под строительство дома'],
+  ['work-sand-warehouse.jpg', 'Песок завезли в цех склада'],
+  ['work-sand-base.jpg', 'Песок на площадке'],
+]}>
+  <Video name="sand-quarry" w={1024} h={576} caption="Карьер: экскаватор у кучи песка, песок в руке" />
+</Works>
 
 <Reviews service="Нерудные материалы" />
 

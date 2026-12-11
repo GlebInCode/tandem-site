@@ -4,6 +4,8 @@
 // карьерный 130, цена 104, м³ 96, фракции 92, для стяжки 37; hub: песок для бетона 777, для стяжки 847. «Мытый мелкий» (19) =
 // anchor #melkij. Prices from prices.ts rows snd_washed / snd_washed_fine; specs and density are typical values
 // (data/pesok.ts; passport not published, client 2026-12-09); Photo: client P35 (washing plant), meeting 2026-12-03 M19.
+import Works from '../../../../components/Works.astro';
+import Video from '../../../../components/Video.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -212,6 +214,14 @@ const schema = [
 
 <GeoBlock title="Доставка мытого песка по Москве и Московской области"
   sub="Доставляем мытый песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото и видео с наших объектов: песок на участках, на складе и в карьере." items={[
+  ['work-sand-plot.jpg', 'Песок на участке под строительство дома'],
+  ['work-sand-warehouse.jpg', 'Песок завезли в цех склада'],
+  ['work-sand-base.jpg', 'Песок на площадке'],
+]}>
+  <Video name="sand-quarry" w={1024} h={576} caption="Карьер: экскаватор у кучи песка, песок в руке" />
+</Works>
 
 <Reviews service="Нерудные материалы" />
 

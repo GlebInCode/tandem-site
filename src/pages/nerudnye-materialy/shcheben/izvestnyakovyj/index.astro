@@ -4,6 +4,7 @@
 // щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
 // blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs and density
 // are typical values (data/shcheben.ts; passport not published, client 2026-12-09). Other fractions and limestone отсев: to order, price on request (client 2026-12-09).
+import Works from '../../../../components/Works.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -199,6 +200,12 @@ const schema = [
 
 <GeoBlock title="Доставка известнякового щебня по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
   sub="Доставляем известняковый щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото с наших объектов: известняковый щебень, который мы привезли самосвалами и тонарами." items={[
+  ['work-limestone-city.jpg', 'Известняковый щебень на стройплощадке в Москве'],
+  ['work-limestone-tonar.jpg', 'Тонар выгружает известняковый щебень'],
+  ['work-limestone-yard.jpg', 'Щебень у жилого дома'],
+]} />
 
 <Reviews service="Нерудные материалы" />
 

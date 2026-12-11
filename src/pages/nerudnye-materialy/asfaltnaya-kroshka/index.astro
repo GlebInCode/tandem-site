@@ -4,6 +4,8 @@
 // укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
 // Price per tonne from prices.ts row asph; kinds, laying service and all-year supply are client facts (2026-12-09);
 // compaction factor and specs are typical values (data/kroshka.ts); passport not published (client 2026-12-09).
+import Works from '../../../components/Works.astro';
+import Video from '../../../components/Video.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -167,6 +169,14 @@ const schema = [
   </div>
   <p class="lay-cta"><a class="btn p" href="#zayavka">Рассчитать укладку</a></p>
 </div></section>
+
+<Works title="работы по асфальтированию" sub="Своя техника для укладки: асфальтоукладчик, катки и самосвалы. На фото — наши работы на территории склада." items={[
+  ['work-asphalt-road.jpg', 'Новое покрытие рядом с подготовленным основанием'],
+  ['work-asphalt-paving.jpg', 'Асфальтоукладчик, каток и самосвал на площадке'],
+  ['work-asphalt-layer.jpg', 'Проверяем толщину слоя'],
+]}>
+  <Video name="asphalt-rollers" w={480} h={848} caption="Катки укатывают свежий асфальт" />
+</Works>
 
 <section class="s" id="ili-shcheben"><div class="in">
   <h2><span class="or">Крошка</span> или щебень</h2>

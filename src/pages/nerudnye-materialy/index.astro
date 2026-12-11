@@ -2,6 +2,7 @@
 // Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
 // Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
 // Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Unanswered client items (recycled price, quarries, photos) declined for now, D-107.
+import Works from '../../components/Works.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -186,6 +187,12 @@ const works = [
 
 <GeoBlock title="Доставка нерудных материалов по Москве и Московской области" base="/nerudnye-materialy/shcheben/"
   sub="Доставляем в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото с наших объектов: щебень и песок, которые мы привезли заказчикам." items={[
+  ['work-limestone-city.jpg', 'Известняковый щебень на стройплощадке в Москве'],
+  ['work-sand-tipping.jpg', 'Самосвал выгружает песок на участке'],
+  ['work-gravel-plot.jpg', 'Гравийный щебень у частного дома'],
+]} />
 
 <Reviews service="Нерудные материалы" />
 

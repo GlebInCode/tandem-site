@@ -5,6 +5,7 @@
 // are H2 blocks + price rows here (D-79); own /planirovochnyj-grunt/ page only later. Price per m³.
 // Client 2026-12-06: from 10 m³ (N.matMinM3); fertile soil sieved, fill soil = unsieved ordinary topsoil. Origin, lawn-soil mix,
 // price per truck, photos declined for now (D-107). Prices only from prices.ts.
+import Works from '../../../components/Works.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
@@ -182,6 +183,12 @@ const schema = [
 
 <GeoBlock title="Доставка грунта по Москве и Московской области"
   sub="Доставляем грунт в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото с участков заказчиков и с площадки, где грунт готовят к отгрузке." items={[
+  ['work-chernozem-plot.jpg', 'Грунт привезли на участок у дома'],
+  ['work-soil-hand.jpg', 'Плодородный грунт в руке'],
+  ['work-soil-mound.jpg', 'Грунт на площадке перед погрузкой'],
+]} />
 
 <Reviews service="Нерудные материалы" />
 

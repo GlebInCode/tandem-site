@@ -3,6 +3,8 @@
 // Queries (Москва и область, Nov 2026): песок карьерный 2 460, купить 453, с доставкой 432, цена 377, м³ 354, цена за 1 м³ 257,
 // сколько (в тонне / кубе) 209, строительный карьерный 96, рядовой 41 + 28. Price from prices.ts row snd_quarry; specs, density
 // are typical values (data/pesok.ts; passport not published, client 2026-12-09); truck loads are client facts.
+import Works from '../../../../components/Works.astro';
+import Video from '../../../../components/Video.astro';
 import GeoBlock from '../../../../components/geo/GeoBlock.astro';
 import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
@@ -182,6 +184,14 @@ const schema = [
 
 <GeoBlock title="Доставка карьерного песка по Москве и Московской области"
   sub="Доставляем карьерный песок в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
+
+<Works sub="Фото и видео с наших объектов: песок на участках, на складе и в карьере." items={[
+  ['work-sand-plot.jpg', 'Песок на участке под строительство дома'],
+  ['work-sand-warehouse.jpg', 'Песок завезли в цех склада'],
+  ['work-sand-base.jpg', 'Песок на площадке'],
+]}>
+  <Video name="sand-quarry" w={1024} h={576} caption="Карьер: экскаватор у кучи песка, песок в руке" />
+</Works>
 
 <Reviews service="Нерудные материалы" />
 
