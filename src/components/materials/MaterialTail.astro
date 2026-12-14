@@ -1,0 +1,33 @@
+---
+// Shared end of a material page, fixed order: documents (optional) → steps → geo → works (optional) → reviews → FAQ → other services → lead form.
+// Each block gets its own props; nothing is hard-coded except the Reviews service.
+import InfoTiles, { type InfoTile } from '../waste/InfoTiles.astro';
+import Steps, { type Step } from '../Steps.astro';
+import GeoBlock from '../geo/GeoBlock.astro';
+import Works from '../Works.astro';
+import Reviews from '../Reviews.astro';
+import Faq, { type FaqItem } from '../Faq.astro';
+import OtherServices, { type Link } from '../OtherServices.astro';
+import LeadForm from '../LeadForm.astro';
+import type { Review } from '../../data/reviews';
+type WorksProps = { items: [string, string][]; sub?: string; title?: string };
+interface Props {
+  docs?: { title?: string; cols?: number; sub?: string; items: InfoTile[] };
+  steps: Step[]; stepsTitle: string;
+  geo: { title: string; sub?: string; base?: string };
+  works?: WorksProps;
+  reviewsService?: Review['service'];
+  faq: FaqItem[];
+  others: { title: string; items: Link[] };
+  lead: { service?: 'Нерудные материалы'; title: string; text: string; comment: string };
+}
+const { docs, steps, stepsTitle, geo, works, reviewsService = 'Нерудные материалы', faq, others, lead } = Astro.props;
+---
+{docs && <InfoTiles id="dokumenty" title={docs.title ?? 'Документы и оплата'} cols={docs.cols ?? 3} sub={docs.sub} items={docs.items} />}
+<Steps title={stepsTitle} steps={steps} />
+<GeoBlock title={geo.title} base={geo.base} sub={geo.sub} />
+{works && <Works {...works} />}
+<Reviews service={reviewsService} />
+<Faq items={faq} />
+<OtherServices title={others.title} items={others.items} />
+<LeadForm service={lead.service ?? 'Нерудные материалы'} comment={lead.comment} title={lead.title} text={lead.text} />
