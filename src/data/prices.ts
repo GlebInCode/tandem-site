@@ -103,7 +103,7 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
 // Full catalog (prices.md → «Full materials catalog»). Row = one price-list position (ID); the fraction or kind is the row label,
 // colour / group / quarry / note are tags (designer review 2026-12-02). Sections group the page price list.
 // price null = not known yet (client gap `soil-prices`): the price list shows «по запросу».
-export type CatRow = { id: string; frac?: string; kind?: string; color?: string; grade?: string; origin?: string; note?: string; price: number | null; unit?: 'биг-бэг' | 'м³' };
+export type CatRow = { id: string; frac?: string; kind?: string; color?: string; grade?: string; origin?: string; note?: string; price: number | null; unit?: 'м³' };
 export type CatGroup = { id: string; section: 'shcheben' | 'mixes' | 'soil' | 'winter'; name: string; item: string; href: string; col1: 'Фракция' | 'Вид'; use: string; rows: CatRow[] };
 export const catalog: CatGroup[] = [
   { id: 'shchebenGranite', section: 'shcheben', name: 'Щебень гранитный', item: 'Щебень гранитный', href: `${G}shcheben/granitnyj/`, col1: 'Фракция', use: 'Самый прочный: бетон, фундаменты, дороги', rows: [
@@ -169,10 +169,6 @@ export const catalog: CatGroup[] = [
     { id: 'soil_lawn', kind: 'газонный', price: 750, unit: 'м³' },
     { id: 'soil_fill', kind: 'для подсыпки участка', price: 750, unit: 'м³' },
   ]},
-  { id: 'sol', section: 'winter', name: 'Техническая соль', item: 'Техническая соль', href: `${G}tehnicheskaya-sol/`, col1: 'Вид', use: 'Против гололёда, в биг-бэгах', rows: [
-    { id: 'salt_plain', kind: '«Аралтуз»', note: 'без антислёживателя', price: 9500, unit: 'биг-бэг' },
-    { id: 'salt_anti', kind: '«Аралтуз»', note: 'с антислёживателем', price: 9500, unit: 'биг-бэг' },
-  ]},
   { id: 'peskosol', section: 'winter', name: 'Пескосоль', item: 'Пескосоль', href: `${G}peskosol/`, col1: 'Вид', use: 'Посыпка дорог и площадок зимой, россыпью', rows: [
     { id: 'ps80', kind: '80/20', note: 'россыпью', price: 2900 },
     { id: 'ps70', kind: '70/30', note: 'россыпью', price: 3500 },
@@ -189,7 +185,7 @@ export const positions = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ?
 export const groupMin = (id: string) => Math.min(...catalog.find(g => g.id === id)!.rows.flatMap(r => r.price === null ? [] : [r.price]));
 
 // Rows for the price list: label + tags; positions with the same label, group (grade), price and unit are merged into one row.
-export type PriceLine = { ids: string[]; label: string; tags: string[]; price: number | null; unit: 'т' | 'биг-бэг' | 'м³'; title: string };
+export type PriceLine = { ids: string[]; label: string; tags: string[]; price: number | null; unit: 'т' | 'м³'; title: string };
 export function priceLines(g: CatGroup): PriceLine[] {
   const out: PriceLine[] = [];
   for (const r of g.rows) {

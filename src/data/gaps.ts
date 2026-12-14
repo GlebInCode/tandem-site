@@ -29,12 +29,6 @@ export const gaps = {
 
   // Грунт с мусором (brief grunt-s-musorom.md §5).
   'gm-photo': { section: 'Вывоз грунта', q: 'Есть ли фото погрузки грунта с бетоном или кирпичом (для блока «грунт с мусором»)? Сейчас там чертёж.', draft: 'чертёж вместо фото' },
-  // Техническая соль (brief tehnicheskaya-sol.md §10); big-bag weight and material photos were declined (D-107).
-  'sol-bags': { section: 'Техническая соль', q: 'Продаёте техническую соль в мешках 25–50 кг или только биг-бэгами?', draft: 'Нет, только биг-бэгами. Для небольшой площади подойдёт пескосоль' },
-  'sol-min': { section: 'Техническая соль', q: 'Минимальный заказ соли — один биг-бэг?', draft: 'Один биг-бэг' },
-  'sol-delivery': { section: 'Техническая соль', q: 'Чем возите биг-бэги (манипулятор, бортовая)? Срок от заявки? Есть самовывоз?', draft: 'бортовой машиной с манипулятором; в день заявки или на следующий' },
-  'sol-spec': { section: 'Техническая соль', q: '«Аралтуз» — какой тип и помол (№3, тип С?), есть паспорт качества?', draft: 'уточняется' },
-  'sol-tiers': { section: 'Техническая соль', q: 'Есть скидка от нескольких биг-бэгов?', draft: 'скидки нет' },
 
   // Фотографии (D-127, plan docs/site/photo-slots.md): places on the pages that wait for a client photo, shown by <PhotoSlot>.
   // Shoot: daylight, phone horizontal, ≥ 2000 px, originals as files (Telegram «как документ»), no people's faces or car plates.
