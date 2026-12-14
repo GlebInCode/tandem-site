@@ -1,4 +1,5 @@
-# Trial preview on GitHub Pages: every push to main rebuilds the site. Always noindex (PUBLIC_INDEXABLE is not set).
+# Preview on GitHub Pages: every push (merge) to develop rebuilds the site. main = production, released by the owner
+# (later deployed to the Russian host, docs/project/workflow.md in the project repo). Always noindex (PUBLIC_INDEXABLE is not set).
 # Two URLs in one Pages site, same full build (D-75: the client sees what the test version shows):
 #   /<repo>/            — client link: every page, yellow gap marks, /probely/
 #   /<repo>/test-7q4m/  — old test link, kept so it does not break
@@ -7,7 +8,7 @@ name: Preview on GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
   workflow_dispatch:
 
 permissions:
