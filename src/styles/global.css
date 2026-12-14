@@ -658,6 +658,16 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover}
 .pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
 
+/* Two-column text + photo/card block (moved from 5 gravel/limestone pages). Pages with another gap or alignment keep only their own `.split` rule in the page style (scoped selectors carry data-astro-cid and win). */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media (max-width:900px){.split,.split.wide{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* Photo card with caption in a .split (same look as .pic, no height:auto). */
+.dph{margin:0;overflow:hidden}
+.dph img{display:block;width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+.dph figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
+
 /* Inline client photos (D-147): Shots = row of 1–3 cards under a block, Duo = text left + photo right.
    Mobile: Shots become a swipe row so the page does not turn into a column of big photos. */
 .shots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;margin-top:20px}

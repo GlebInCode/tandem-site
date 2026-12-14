@@ -1,0 +1,30 @@
+---
+// First screen of a material page: PageHero + the standard price card (.pc) and the «after facts» line.
+// rows: label = visible name, price = HTML (ot() output), order / orderPrice = what the order dialog shows.
+// Slot facts-extra: extra grey lines above the standard «Приём заказов» line.
+// The button aria-label is built from order and orderPrice (without the « + доставка» tail).
+import PageHero from '../PageHero.astro';
+import type { Crumb } from '../Crumbs.astro';
+import { deliveryNote, pricesDate } from '../../data/prices';
+export type HeroRow = { label: string; price: string; href: string; order: string; orderPrice: string };
+interface Props {
+  crumbs: Crumb[]; h1: string; lead: string; facts: string[]; cta: string;
+  priceTitle?: string; priceNote?: string; rows: HeroRow[]; moreHref: string; moreText: string;
+}
+const { crumbs, h1, lead, facts, cta, priceTitle = 'Цены', priceNote = 'за тонну, с НДС', rows, moreHref, moreText } = Astro.props;
+const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
+---
+<PageHero crumbs={crumbs} h1={h1} lead={lead} facts={facts} cta={cta}>
+  <Fragment slot="after-facts">
+    <slot name="facts-extra" />
+    <p class="facts lic">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+  </Fragment>
+  <div class="pc" slot="side">
+    <h2>{priceTitle}</h2>
+    <span class="date">Прайс от {pricesDate}, {priceNote}</span>
+    <ul class="cats">
+      {rows.map(r => <li class="ord"><a href={r.href}><span class="nm">{r.label}</span><b class="n" set:html={r.price} /></a><button class="row-go" type="button" data-order={r.order} data-price={r.orderPrice} aria-label={`Заказать: ${lc(r.order)}, ${r.orderPrice.replace(' + доставка', '')}`}>Заказать</button></li>)}
+    </ul>
+    <div class="foot"><span>{deliveryNote}</span><a class="more" href={moreHref}>{moreText}</a></div>
+  </div>
+</PageHero>

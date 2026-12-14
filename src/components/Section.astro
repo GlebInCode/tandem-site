@@ -1,0 +1,15 @@
+---
+// Standard page section: orange first word(s) of the H2, optional intro, content in the slot.
+// title = full H2 text; first = the orange part when it is more than the first word (must start the title).
+// sub = plain intro text; for an intro with markup use <Fragment slot="sub">…</Fragment>.
+interface Props { title: string; id?: string; first?: string; sub?: string }
+const { title, id, first: firstProp, sub } = Astro.props;
+const [w, ...ws] = title.split(' ');
+const first = firstProp ?? w;
+const rest = firstProp ? title.slice(firstProp.length).trim() : ws.join(' ');
+---
+<section class="s" id={id}><div class="in">
+  <h2><span class="or">{first}</span> {rest}</h2>
+  {sub ? <p class="sub">{sub}</p> : Astro.slots.has('sub') && <p class="sub"><slot name="sub" /></p>}
+  <slot />
+</div></section>
