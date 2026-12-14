@@ -11,13 +11,13 @@ import MaterialHero from '../../../../components/materials/MaterialHero.astro';
 import OrderTable from '../../../../components/materials/OrderTable.astro';
 import MaterialTail from '../../../../components/materials/MaterialTail.astro';
 import type { Step } from '../../../../components/Steps.astro';
-import Faq, { type FaqItem } from '../../../../components/Faq.astro';
+import type { FaqItem } from '../../../../components/Faq.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import { link, u } from '../../../../data/site';
-import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../../data/prices';
+import { rub, P, N, ot, deliveryNote, groupMin, S } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../data/shcheben';
+import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -190,5 +190,3 @@ const schema = [
     text: 'Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой.' }} />
 </main>
 </Base>
-<style>
-</style>
