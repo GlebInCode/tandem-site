@@ -658,7 +658,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover}
 .pic figcaption{padding:12px 20px 16px;font-size:14px;color:var(--ink2)}
 
-/* Two-column text + photo/card block (moved from 5 gravel/limestone pages). Pages that need another gap or alignment override with `.s .split`. */
+/* Two-column text + photo/card block (moved from 5 gravel/limestone pages). Pages with another gap or alignment keep only their own `.split` rule in the page style (scoped selectors carry data-astro-cid and win). */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 @media (max-width:900px){.split,.split.wide{grid-template-columns:minmax(0,1fr);gap:12px}}
