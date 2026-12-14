@@ -247,13 +247,13 @@ const order = { title: name, price: `копка ${dig}, вывоз ${removal}` }
 </Base>
 
 <style>
-  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:20px}
+  .split{margin-top:20px}
   .stack{display:grid;gap:20px}
   .split>.sub:first-child,.split>div>.sub:first-child{margin-top:0}
   .pit-ph{margin:0;overflow:hidden;padding:0}
   .pit-ph img{display:block;width:100%;aspect-ratio:4/3;height:auto;max-height:420px;object-fit:cover}
   .pit-ph figcaption{padding:14px 20px;font-size:14px;color:var(--ink2)}
-  @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:12px}.stack{gap:12px}}
+  @media (max-width:900px){.stack{gap:12px}}
   .tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
   .tbl.slopew .pr{text-align:left}
   @media (max-width:560px){.tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;padding-inline:14px}.tbl.slopew .pr{font-size:14px}.tbl.slopew .name{font-size:14px}}
