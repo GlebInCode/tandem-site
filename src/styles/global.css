@@ -496,8 +496,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .spec-note{margin-top:14px;font-size:14px;line-height:1.5;color:var(--ink2)}
 .spec-note b{color:var(--ink);font-weight:600}
 .spec-photo img{flex:1;width:100%;min-height:0;aspect-ratio:4/3;object-fit:cover}
-@media (min-width:761px){.specs.nodraw{grid-template-columns:1fr 1fr}} /* rows + photo, no drawing */
-@media (max-width:1100px){.specs{grid-template-columns:1fr 1fr}.spec-photo{grid-column:1/-1}.spec-photo img{aspect-ratio:16/9}.specs.nodraw .spec-photo{grid-column:auto}}
+@media (max-width:1100px){.specs{grid-template-columns:1fr 1fr}.spec-photo{grid-column:1/-1}.spec-photo img{aspect-ratio:16/9}}
 @media (max-width:760px){.specs{grid-template-columns:minmax(0,1fr);gap:12px}.spec-draw .dr{padding:24px 16px 4px}.spec-rows{padding:4px 20px 18px}.spec-photo img{aspect-ratio:4/3}}
 
 /* price rows: name + note left, price right; first row is the main price */
