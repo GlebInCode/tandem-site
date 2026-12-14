@@ -43,7 +43,6 @@ const cats = [
   { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')) },
   { name: 'Чернозём', href: `${M}chernozem/`, price: `от ${rub(groupMin('chernozem'))} ₽/м³` },
   { name: 'Грунт', href: `${M}plodorodnyj-grunt/`, price: `от ${rub(groupMin('grunt'))} ₽/м³` },
-  { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')) },
 ];
 
 // Worked example (D-50): bulk density is a typical reference value, the exact weight is in the material passport.
@@ -87,7 +86,7 @@ const works = [
 ---
 <Base orderCall="перезвоним и посчитаем доставку"
   title={`Нерудные материалы и чернозём с доставкой в Москве и МО — щебень, песок от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
-  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём, плодородный грунт и пескосоль с доставкой по Москве и области.`}
+  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём и плодородный грунт с доставкой по Москве и области.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
