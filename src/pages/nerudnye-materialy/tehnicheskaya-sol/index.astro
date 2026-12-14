@@ -1,0 +1,172 @@
+---
+// Technical salt (client item «Техническая соль», D-61 / D-152 / D-153). Brief: docs/pages/briefs/tehnicheskaya-sol.md.
+// Queries (Москва и область, 11.11–10.12.2026): техническая соль 8 145 (season Oct → Feb, ×7 peak to trough), купить 1 706, цена 562,
+// в биг-бэгах ≈ 400, галит 1 071, противогололедная 482. Retail bags (25–50 kg) are not served: only big-bags (gap sol-bags).
+// Prices: prices.ts IDs salt_plain / salt_anti (same price), via data/sol.ts. No big-bag weight (D-107), no salt photos (client-facts 27).
+// Spec values, temperature and g/m² are typical market values (data/sol.ts), not client data.
+// Open gaps: sol-bags, sol-min, sol-delivery, sol-spec (sol-tiers: no block until the client answers). Pickup row is left out until sol-delivery is answered.
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import Gap from '../../../components/Gap.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import OrderTable from '../../../components/materials/OrderTable.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import Specs from '../../../components/waste/Specs.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
+import { link } from '../../../data/site';
+import { rub, ot, deliveryNote, groupMin, P } from '../../../data/prices';
+import { faqSchema } from '../../../data/schema';
+import { priceOf } from '../../../data/shcheben';
+import { SOL, solPrice, solTemp, solDose, solAreas, solKg } from '../../../data/sol';
+
+const nb = ' ';
+const M = '/nerudnye-materialy/';
+const PSOL = `${M}peskosol/`;
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Техническая соль', href: SOL }];
+const plain = solPrice('salt_plain');
+const anti = solPrice('salt_anti');
+const from = Math.min(plain, anti);
+const unit = 'биг-бэг';
+const bb = (n: number) => `от ${rub(n)} ₽`;
+
+const rows = [
+  { label: 'Без антислёживателя', p: plain, when: 'Быстро расходуете, храните под навесом' },
+  { label: 'С антислёживателем', p: anti, when: 'Храните долго, не слёживается в комья' },
+];
+const orderOf = (r: typeof rows[number]) => ({ order: `Техническая соль «Аралтуз», ${r.label.toLowerCase()}`, orderPrice: `${bb(r.p)} за ${unit} + доставка` });
+const heroRows = rows.map(r => ({ label: r.label, price: ot(`${bb(r.p)} за ${unit}`), href: '#ceny', ...orderOf(r) }));
+const priceRows = rows.map(r => ({ name: r.label, small: 'Соль «Аралтуз», галит', c1: ot(bb(r.p)), c1small: `за ${unit}`, c2: r.when, ...orderOf(r) }));
+
+const specs: [string, string][] = [
+  ['Что это', 'галит, природная каменная соль (NaCl)'],
+  ['Название', '«Аралтуз»'],
+  ['Применение', 'дороги, тротуары, дворы, парковки, склады'],
+  ['Работает', `обычно до ${solTemp}`],
+  ['Расход', `${solDose.low}–${solDose.high} г/м² за одну посыпку`],
+  ['Упаковка', unit],
+];
+
+const pesPlain = priceOf('ps80');
+const pesRich = priceOf('ps50');
+const cmpRows: [string, string, string, string][] = [
+  ['Что делает', 'растапливает лёд и снег', 'растапливает лёд, песок не даёт скользить', 'растапливает лёд, для крыльца и ступеней'],
+  ['Цена', `${bb(from)} за ${unit}`, `от ${rub(pesPlain)} до ${rub(pesRich)} ₽/т`, 'в нашем прайсе нет'],
+  ['Где лучше', 'большие площади, дороги, парковки, склады', 'дорожки, въезды, подъёмы', 'небольшое крыльцо у дома'],
+  ['Минус', 'портит старый асфальт, плитку и газон', 'весной песок надо убирать', 'дорого на большой площади'],
+];
+
+const steps: Step[] = [
+  ['Заявка', 'Вид соли, сколько биг-бэгов, адрес. Круглосуточно'],
+  ['Расчёт', 'Называем цену с доставкой'],
+  ['Счёт или договор', 'Для организаций и частных заказчиков, цены с НДС'],
+  ['Доставка', 'Привозим на адрес'],
+  ['Документы', 'Накладная, для организаций — закрывающие документы'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Чем техническая соль отличается от пищевой?', a: 'Техническая — природная каменная соль (галит) без очистки, с примесями и крупным помолом. Она дешевле и идёт на дороги, тротуары и площадки, в пищу не годится.' },
+  { q: 'До какой температуры работает техническая соль?', a: `Обычно до ${solTemp}. В сильный мороз лёд тает медленнее — тогда сыпьте больше или берите пескосоль: песок не даёт скользить.` },
+  { q: 'Сколько соли нужно на 1 м²?', a: `Обычно ${solDose.low}–${solDose.high} г на одну посыпку: в лёгкий гололёд меньше, после ледяного дождя больше. На двор 1${nb}000${nb}м² уходит около ${solKg(1000)}${nb}кг за раз.` },
+  { q: 'Зачем антислёживатель?', a: `Без него соль во влажном воздухе слёживается в твёрдые комья. С антислёживателем она остаётся сыпучей до конца зимы. Цена у нас одна — ${bb(plain)} за биг-бэг.` },
+  { q: 'Как хранить соль в биг-бэге?', a: 'Под навесом или на поддоне, закрыв верх. Соль без антислёживателя лучше израсходовать за сезон.' },
+  { q: 'Вредит ли соль асфальту, плитке и газону?', a: 'Соль быстрее разрушает старый асфальт и швы плитки, а талая вода с солью вредит газону и кустам. Для дорожек у дома лучше пескосоль.' },
+  { q: 'Продаёте соль в мешках по 25 кг?', gap: 'sol-bags' },
+  { q: 'Какой минимальный заказ?', gap: 'sol-min' },
+  { q: 'Работаете с организациями и УК?', a: 'Да: договор, счёт, закрывающие документы, цены с НДС. Привозим по заявке или по графику на зиму, условия — в договоре.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'Техническая соль «Аралтуз»',
+    description: 'Техническая соль (галит) в биг-бэгах, с антислёживателем и без, с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: from, highPrice: Math.max(plain, anti), offerCount: rows.length,
+      offers: rows.map(r => ({ '@type': 'Offer', name: `Техническая соль «Аралтуз», ${r.label.toLowerCase()}`, price: r.p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: r.p, priceCurrency: 'RUB', unitText: unit } })) } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и назовём цену с доставкой"
+  title={`Техническая соль в биг-бэгах купить — цена от ${rub(from)} ₽ с доставкой | ТАНДЕМ`}
+  description="Техническая соль «Аралтуз» (галит) в биг-бэгах, с антислёживателем и без. Доставка по Москве и Московской области, приём заказов круглосуточно. Цена за биг-бэг, счёт и договор для организаций."
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Техническая соль в биг-бэгах с доставкой по Москве и Московской области"
+  lead="Соль «Аралтуз» против гололёда для дворов, парковок, складов и дорог. Продаём биг-бэгами — с антислёживателем и без, цена одна. Привезём по Москве и области."
+  facts={['Продаём биг-бэгами', 'С антислёживателем и без', 'Цены с НДС']}
+  cta="Заказать соль" priceNote={`за ${unit}, с НДС`} rows={heroRows} moreHref="#ceny" moreText="Цены →" />
+
+<Section id="ceny" title="Цены на техническую соль">
+  <Fragment slot="sub">Цена за биг-бэг, с антислёживателем и без — одна. Доставка считается отдельно.</Fragment>
+  <OrderTable head={['Соль', `За ${unit}`, 'Когда брать']} rows={priceRows}>Цены с НДС, без доставки. {deliveryNote}: зависит от адреса. <Gap id="sol-bags">Продаём только биг-бэгами</Gap>.</OrderTable>
+</Section>
+
+<Section id="chto-eto" title="Что такое техническая соль">
+  <Fragment slot="sub">Техническая соль — это галит: природная каменная соль, которую добывают и дробят без очистки для пищи. Её сыплют на лёд, и он тает. В пищу соль не годится.</Fragment>
+  <div class="card tbl kv">
+    {specs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="tr"><span class="name">Тип и помол</span><span class="pr"><Gap id="sol-spec" /></span></div>
+    <div class="foot"><span>Типичные значения для дорожной соли, не данные паспорта партии.</span></div>
+  </div>
+</Section>
+
+<Section id="antislezhivatel" title="С антислёживателем или без" first="С антислёживателем">
+  <div class="grid" style="--c:2">
+    <div class="card tile"><span class="k" set:html={ot(bb(plain))} /><b>Без антислёживателя</b><p>Сразу в работу. Храните сухо, под навесом, и расходуйте за сезон.</p></div>
+    <div class="card tile"><span class="k" set:html={ot(bb(anti))} /><b>С антислёживателем</b><p>Хранить можно до весны: соль не каменеет в биг-бэге и остаётся сыпучей.</p></div>
+  </div>
+  <p class="sub" style="margin-top:20px">Разницы в цене нет.</p>
+</Section>
+
+<Section id="skolko-nuzhno" title="Сколько соли нужно">
+  <Fragment slot="sub">За одну посыпку берут около {solDose.mid}{nb}г на м² — середина рыночной нормы. В сильный гололёд — до {solDose.high}{nb}г/м², в лёгкий — {solDose.low}{nb}г/м².</Fragment>
+  <div class="card tbl kv">
+    <div class="th"><span>Площадь</span><span>Соли за одну посыпку</span></div>
+    {solAreas.map(([m2, what]) => <div class="tr"><span class="name">{rub(m2)}{nb}м²<small> — {what}</small></span><span class="pr">≈ {rub(solKg(m2))}{nb}кг</span></div>)}
+    <div class="foot"><span>Расчёт по {solDose.mid}{nb}г/м². Сколько биг-бэгов заказать — подскажем при заявке.</span></div>
+  </div>
+</Section>
+
+<Section id="peskosol" title="Соль, пескосоль или реагент" first="Соль,">
+  <Fragment slot="sub">Соль растапливает лёд на большой площади и стоит недорого. Пескосоль растапливает лёд и не даёт скользить — для дорожек и въездов. Готовые реагенты в мешках берут для крыльца и ступеней.</Fragment>
+  <div class="card tbl rk">
+    <div class="th"><span></span><span>Техническая соль</span><span><a href={link(PSOL)}>Пескосоль</a></span><span>Реагент в мешках</span></div>
+    {cmpRows.map(([k, a, b, c]) => <div class="tr"><span class="name">{k}</span><span class="pr" set:html={ot(a)} /><span class="pr" set:html={ot(b)} /><span class="pr">{c}</span></div>)}
+    <div class="foot"><span>Смеси 80/20, 70/30 и 50/50 — на странице <a class="ln" href={link(PSOL)}>пескосоль</a>, <span set:html={ot(`от ${rub(groupMin('peskosol'))} ₽/т`)} />.</span></div>
+  </div>
+</Section>
+
+<Specs title="Доставка соли"
+  sub="Привозим соль в биг-бэгах в любую точку Москвы и Московской области."
+  photo={{ src: '/img/work-bigbags-truck.jpg', alt: 'Биг-бэги на бортовой машине' }}
+  rows={[
+    { k: 'Фасовка', v: unit },
+    { k: 'Доставка', v: `по Москве и области · ${deliveryNote.toLowerCase()}` },
+    { k: 'Машина', v: 'бортовой машиной с манипулятором', gap: 'sol-delivery' },
+    { k: 'Срок', v: 'в день заявки или на следующий', gap: 'sol-delivery' },
+  ]}>
+  <p><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
+</Specs>
+
+<MaterialTail
+  docs={{ items: [
+    { t: 'Счёт и договор', p: 'Для организаций, УК и ТСЖ: договор, счёт, закрывающие документы. Цены с НДС.' },
+    { t: 'Документы на партию', p: 'Накладная и', gap: 'sol-spec', draft: 'паспорт качества — по запросу' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+  ] }}
+  steps={steps} stepsTitle="заказать соль"
+  geo={{ title: 'Доставка технической соли по Москве и Московской области', base: M,
+    sub: 'Доставляем техническую соль в любую точку Москвы и Московской области и в ближайшие города: на дворы, парковки, склады и дороги. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'Пескосоль', href: PSOL, text: `Растапливает лёд и не даёт скользить — от ${rub(groupMin('peskosol'))} ₽/т.` },
+    { name: 'Вывоз снега', href: '/vyvoz-snega/', text: 'Вывезем снег со двора, парковки и площадки.' },
+    { name: 'Песок', href: `${M}pesok/`, text: `Для подсыпки и дорожек — от ${rub(groupMin('pesok'))} ₽/т.` },
+    { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и укладки плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+    { name: 'Вывоз мусора', href: '/vyvoz-musora/', text: `Газель, контейнеры и самосвалы — от ${rub(P.gazel)} ₽.` },
+  ] }}
+  lead={{ comment: 'Техническая соль: с антислёживателем или без, сколько биг-бэгов, адрес', title: 'техническую соль с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, уточним вид соли и количество биг-бэгов и назовём цену с доставкой.' }} />
+</main>
+</Base>

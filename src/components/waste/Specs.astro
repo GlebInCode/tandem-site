@@ -1,23 +1,24 @@
 ---
 // Waste-type block 2 «размеры и вес»: line drawing from real dimensions + spec rows + client photo.
+// draw / caption are optional: without a drawing the rows and the photo share the width (.nodraw).
 // A row value can be a gap draft (gap id) until the client confirms it. Slot: the rule under the rows (e.g. heavy waste).
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
 import { drawing } from '../../data/drawings';
 import { u } from '../../data/site';
 export type SpecRow = { k: string; v?: string; gap?: GapId };
-interface Props { title: string; sub?: string; draw: string; caption: string; rows: SpecRow[]; photo?: { src: string; alt: string } }
+interface Props { title: string; sub?: string; draw?: string; caption?: string; rows: SpecRow[]; photo?: { src: string; alt: string } }
 const { title, sub, draw, caption, rows, photo } = Astro.props;
 const [first, ...rest] = title.split(' ');
 ---
 <section class="s" id="razmery"><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
   {sub && <p class="sub">{sub}</p>}
-  <div class="specs">
-    <figure class="card spec-draw">
+  <div class={`specs${draw ? '' : ' nodraw'}`}>
+    {draw && <figure class="card spec-draw">
       <div class="dr" set:html={drawing(draw)} />
       <figcaption>{caption}</figcaption>
-    </figure>
+    </figure>}
     <div class="card spec-rows">
       <dl>
         {rows.map(r => <div><dt>{r.k}</dt><dd>{r.gap ? (r.v ? <Gap id={r.gap}>{r.v}</Gap> : <Gap id={r.gap} />) : r.v}</dd></div>)}
