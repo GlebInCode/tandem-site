@@ -43,7 +43,6 @@ const cats = [
   { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: t(groupMin('asfalt')) },
   { name: 'Чернозём', href: `${M}chernozem/`, price: `от ${rub(groupMin('chernozem'))} ₽/м³` },
   { name: 'Грунт', href: `${M}plodorodnyj-grunt/`, price: `от ${rub(groupMin('grunt'))} ₽/м³` },
-  { name: 'Техническая соль', href: `${M}tehnicheskaya-sol/`, price: `от ${rub(groupMin('sol'))} ₽ за биг-бэг` },
   { name: 'Пескосоль', href: `${M}peskosol/`, price: t(groupMin('peskosol')) },
 ];
 
@@ -88,7 +87,7 @@ const works = [
 ---
 <Base orderCall="перезвоним и посчитаем доставку"
   title={`Нерудные материалы и чернозём с доставкой в Москве и МО — щебень, песок от ${rub(groupMin('pesok'))} ₽/т | ТАНДЕМ`}
-  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём и плодородный грунт, соль и пескосоль с доставкой по Москве и области.`}
+  description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём, плодородный грунт и пескосоль с доставкой по Москве и области.`}
   crumbs={crumbs} schema={schema}>
 <main>
 <PageHero crumbs={crumbs}
@@ -118,7 +117,7 @@ const works = [
     <div class="pl-grid">
       {splitCols(catalog.filter(g => g.section === sec.id)).map(col => <div class="pl-col">{col.map(g => {
         const lines = priceLines(g);
-        const per = { 'т': 'тонну', 'м³': 'кубометр', 'биг-бэг': 'биг-бэг' }[lines[0].unit];
+        const per = { 'т': 'тонну', 'м³': 'кубометр' }[lines[0].unit];
         const priceText = (l: typeof lines[number]) => l.price === null ? 'цена по запросу' : `от ${rub(l.price)} ₽ за ${per}`;
         return (
           <article class="card pl" id={`pl-${g.id}`}>
