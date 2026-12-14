@@ -29,7 +29,6 @@ export const gaps = {
 
   // Грунт с мусором (brief grunt-s-musorom.md §5).
   'gm-photo': { section: 'Вывоз грунта', q: 'Есть ли фото погрузки грунта с бетоном или кирпичом (для блока «грунт с мусором»)? Сейчас там чертёж.', draft: 'чертёж вместо фото' },
-
   // Фотографии (D-127, plan docs/site/photo-slots.md): places on the pages that wait for a client photo, shown by <PhotoSlot>.
   // Shoot: daylight, phone horizontal, ≥ 2000 px, originals as files (Telegram «как документ»), no people's faces or car plates.
   'ph-gv-520': { section: 'Фотографии', q: 'Гравийный щебень 5–20 крупно (горсть или с монетой) — мелкая фракция для бетона.', draft: 'гравийный щебень 5–20 крупно' },
