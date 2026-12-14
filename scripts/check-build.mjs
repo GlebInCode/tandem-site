@@ -1,0 +1,42 @@
+// Build checks (project docs/project/workflow.md → Checks; rules in skill tandem-astro). Run after `astro build`: `npm test`.
+// dist: one H1, title and description length, unique title / description. src: no typed prices, no bare internal links.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const site = new URL('..', import.meta.url).pathname;
+const dist = join(site, 'dist');
+const problems = [];
+const walk = (d, ext) => readdirSync(d).flatMap(n => {
+  const p = join(d, n);
+  return statSync(p).isDirectory() ? walk(p, ext) : p.endsWith(ext) ? [p] : [];
+});
+
+// Pages that are not landing pages: 404, the internal gap list, redirect stubs.
+const skip = p => /^(404\.html|probely\/|geografiya\/)/.test(relative(dist, p));
+const seen = { title: new Map(), description: new Map() };
+for (const f of walk(dist, '.html').filter(p => !skip(p))) {
+  const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) problems.push(`${page}: ${h1} <h1> (need exactly 1)`);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? '';
+  const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.trim() ?? '';
+  if (title.length < 30 || title.length > 100) problems.push(`${page}: title ${title.length} chars (30–100; aim ≤ 70, review-lessons «long-title»): «${title}»`);
+  if (desc.length < 70 || desc.length > 200) problems.push(`${page}: description ${desc.length} chars (70–200)`);
+  for (const [k, v] of [['title', title], ['description', desc]]) {
+    if (seen[k].has(v)) problems.push(`${page}: same ${k} as ${seen[k].get(v)}`);
+    else seen[k].set(v, page);
+  }
+}
+
+// Source: a ₽ amount typed as digits (not from prices.ts helpers), and internal links without link().
+for (const f of walk(join(site, 'src'), '.astro')) {
+  const rel = relative(site, f);
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    const code = line.replace(/\/\/.*$|<!--.*?-->/g, '');
+    if (/(^|[^\w{(.,-])\d{1,3}(?:[  ]\d{3})+\s?₽|(^|[^\w{(.,-])\d{4,}\s?₽/.test(code)) problems.push(`${rel}:${i + 1}: price typed in .astro — import it from prices.ts`);
+    if (/href="\/[a-z]/.test(code)) problems.push(`${rel}:${i + 1}: bare internal href — use href={link('/…/')}`);
+  });
+}
+
+if (problems.length) { console.error(problems.join('\n') + `\n✗ ${problems.length} build check problem(s)`); process.exit(1); }
+console.log(`✓ build checks: ${seen.title.size} pages`);

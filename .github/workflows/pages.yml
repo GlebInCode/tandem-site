@@ -34,6 +34,7 @@ jobs:
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}/
+      - run: node scripts/check-build.mjs   # same checks as npm test; a red check stops the deploy
       - run: npx astro build --outDir dist-test
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
