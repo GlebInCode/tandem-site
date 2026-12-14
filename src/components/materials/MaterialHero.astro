@@ -1,6 +1,7 @@
 ---
 // First screen of a material page: PageHero + the standard price card (.pc) and the «after facts» line.
 // rows: label = visible name, price = HTML (ot() output), order / orderPrice = what the order dialog shows.
+// Slot facts-extra: extra grey lines above the standard «Приём заказов» line.
 // The button aria-label is built from order and orderPrice (without the « + доставка» tail).
 import PageHero from '../PageHero.astro';
 import type { Crumb } from '../Crumbs.astro';
@@ -14,7 +15,10 @@ const { crumbs, h1, lead, facts, cta, priceTitle = 'Цены', priceNote = 'за
 const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
 ---
 <PageHero crumbs={crumbs} h1={h1} lead={lead} facts={facts} cta={cta}>
-  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+  <Fragment slot="after-facts">
+    <slot name="facts-extra" />
+    <p class="facts lic">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+  </Fragment>
   <div class="pc" slot="side">
     <h2>{priceTitle}</h2>
     <span class="date">Прайс от {pricesDate}, {priceNote}</span>
