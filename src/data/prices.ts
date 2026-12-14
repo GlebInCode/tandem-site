@@ -104,7 +104,7 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
 // colour / group / quarry / note are tags (designer review 2026-12-02). Sections group the page price list.
 // price null = not known yet (client gap `soil-prices`): the price list shows «по запросу».
 export type CatRow = { id: string; frac?: string; kind?: string; color?: string; grade?: string; origin?: string; note?: string; price: number | null; unit?: 'м³' };
-export type CatGroup = { id: string; section: 'shcheben' | 'mixes' | 'soil' | 'winter'; name: string; item: string; href: string; col1: 'Фракция' | 'Вид'; use: string; rows: CatRow[] };
+export type CatGroup = { id: string; section: 'shcheben' | 'mixes' | 'soil'; name: string; item: string; href: string; col1: 'Фракция' | 'Вид'; use: string; rows: CatRow[] };
 export const catalog: CatGroup[] = [
   { id: 'shchebenGranite', section: 'shcheben', name: 'Щебень гранитный', item: 'Щебень гранитный', href: `${G}shcheben/granitnyj/`, col1: 'Фракция', use: 'Самый прочный: бетон, фундаменты, дороги', rows: [
     { id: 'gr4_8', frac: '4–8 мм', price: 3000 },
@@ -169,14 +169,9 @@ export const catalog: CatGroup[] = [
     { id: 'soil_lawn', kind: 'газонный', price: 750, unit: 'м³' },
     { id: 'soil_fill', kind: 'для подсыпки участка', price: 750, unit: 'м³' },
   ]},
-  { id: 'peskosol', section: 'winter', name: 'Пескосоль', item: 'Пескосоль', href: `${G}peskosol/`, col1: 'Вид', use: 'Посыпка дорог и площадок зимой, россыпью', rows: [
-    { id: 'ps80', kind: '80/20', note: 'россыпью', price: 2900 },
-    { id: 'ps70', kind: '70/30', note: 'россыпью', price: 3500 },
-    { id: 'ps50', kind: '50/50', note: 'россыпью', price: 4700 },
-  ]},
 ];
 export const sections = [
-  { id: 'shcheben', name: 'Щебень навалом' }, { id: 'mixes', name: 'Песок, отсев и смеси' }, { id: 'soil', name: 'Чернозём и грунт' }, { id: 'winter', name: 'Зимние материалы' },
+  { id: 'shcheben', name: 'Щебень навалом' }, { id: 'mixes', name: 'Песок, отсев и смеси' }, { id: 'soil', name: 'Чернозём и грунт' },
 ] as const;
 // Positions with a known price; rows «по запросу» are not counted.
 export const catalogSize = catalog.reduce((n, g) => n + g.rows.filter(r => r.price !== null).length, 0);
