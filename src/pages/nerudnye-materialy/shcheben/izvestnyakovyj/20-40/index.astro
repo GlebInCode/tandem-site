@@ -175,8 +175,3 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним и назовём цену машины с доставкой." />
 </main>
 </Base>
-<style>
-  /* 5 use tiles: 3 + 2 on desktop, last tile full width on 2 columns */
-  @media (min-width:901px){:global(#dlya-chego .grid){grid-template-columns:repeat(6,minmax(0,1fr))}:global(#dlya-chego .grid .card){grid-column:span 2}:global(#dlya-chego .grid .card:nth-child(n+4)){grid-column:span 3}}
-  @media (max-width:900px) and (min-width:561px){:global(#dlya-chego .grid .card:last-child:nth-child(odd)){grid-column:1/-1}}
-</style>

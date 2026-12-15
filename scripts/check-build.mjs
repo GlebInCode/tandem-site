@@ -38,5 +38,21 @@ for (const f of walk(join(site, 'src'), '.astro')) {
   });
 }
 
+// Pages: the same CSS rule in the <style> of two pages → move it to global.css or the component (review-lessons «css-duplication»).
+// Legacy: the sand and crumb pages share a «.split» variant (gap 24, centred, 760 px breakpoint) — one shared class later, then drop this list.
+const cssLegacy = new Set(['asfaltnaya-kroshka', 'pesok', 'pesok/karernyj', 'pesok/mytyj'].map(p => `src/pages/nerudnye-materialy/${p}/index.astro`));
+const cssSeen = new Map();
+for (const f of walk(join(site, 'src/pages'), '.astro')) {
+  const rel = relative(site, f);
+  if (cssLegacy.has(rel)) continue;
+  const css = [...readFileSync(f, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const rule of new Set(css.match(/[^{}]+\{[^{}]+\}/g) ?? [])) {
+    const r = rule.replace(/\s+/g, ' ').trim();
+    if (r.length < 40) continue;
+    if (cssSeen.has(r) && cssSeen.get(r) !== rel) problems.push(`${rel}: CSS rule repeated from ${cssSeen.get(r)} — move it to global.css or the component: ${r.slice(0, 80)}`);
+    else cssSeen.set(r, rel);
+  }
+}
+
 if (problems.length) { console.error(problems.join('\n') + `\n✗ ${problems.length} build check problem(s)`); process.exit(1); }
 console.log(`✓ build checks: ${seen.title.size} pages`);

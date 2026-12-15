@@ -138,7 +138,7 @@ const schema = [
         <button class="row-go" type="button" data-order={`Щебень ${row.frac}`} data-price={`${t(Math.min(...row.cells.filter((c): c is number => c !== null)))} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, полный список в <a class="ln" href={link(M + '#pl-shchebenGranite')}>прайсе</a>.</span></div>
+    <div class="foot"><span>Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, все позиции — на странице <a class="ln" href={link(rock('shchebenGranite').href)}>гранитного щебня</a>.</span></div>
   </div>
   <div class="mx-lists">
     {rocks.map((r, i) => (
@@ -153,7 +153,7 @@ const schema = [
         ))}
       </div>
     ))}
-    <p class="mx-note">Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, полный список в <a class="ln" href={link(M + '#pl-shchebenGranite')}>прайсе</a>.</p>
+    <p class="mx-note">Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, все позиции — на странице <a class="ln" href={link(rock('shchebenGranite').href)}>гранитного щебня</a>.</p>
   </div>
 </div></section>
 
