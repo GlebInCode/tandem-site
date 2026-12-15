@@ -186,7 +186,7 @@ const schema = [
     { k: 'Срок', v: 'день в день' },
     { k: 'Самовывоз', v: 'нет' },
   ]}>
-  <b>Гранитный отсев</b> для дорожек и подсыпки — <a class="ln" href={link(`${M}otsev/`)}>отсев</a>, <span set:html={ot(t(Math.min(priceOf('ots_gray'), priceOf('ots_pink'))))} />. {deliveryNote}.
+  <b>Гранитный отсев</b> для дорожек и подсыпки — <a class="ln" href={link(`${M}otsev/#granitnyj`)}>отсев</a>, <span set:html={ot(t(Math.min(priceOf('ots_gray'), priceOf('ots_pink'))))} />. {deliveryNote}.
   <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 
@@ -204,7 +204,7 @@ const schema = [
     { name: 'Все виды щебня', href: SH, text: `Гранитный, гравийный, известняковый — от ${rub(Math.min(...rocks.map(r => groupMin(r.id))))} ₽/т.` },
     { name: 'Гравийный щебень', href: GV, text: `Дешевле гранитного: бетон частного дома, подсыпка, дренаж — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
     { name: 'Известняковый щебень', href: LM, text: `Самый недорогой: отсыпка дорог и площадок — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
-    { name: 'Гранитный отсев', href: `${M}otsev/`, text: `Для дорожек и подсыпки — от ${rub(Math.min(priceOf('ots_gray'), priceOf('ots_pink')))} ₽/т.` },
+    { name: 'Гранитный отсев', href: `${M}otsev/#granitnyj`, text: `Для дорожек и подсыпки — от ${rub(Math.min(priceOf('ots_gray'), priceOf('ots_pink')))} ₽/т.` },
     { name: 'ЩПС на граните', href: `${M}shchps/`, text: `Основание дорог и площадок — от ${rub(priceOf('sps_gr'))} ₽/т.` },
     { name: 'Песок', href: `${M}pesok/`, text: `Для бетона, подсыпки и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
     { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
