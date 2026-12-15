@@ -8,11 +8,13 @@ export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?:
 interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string }
 const { title, sub, items, cols = 3, id } = Astro.props;
 const [first, ...rest] = title.split(' ');
+// 5 tiles in 3 columns: 3 + 2 on desktop instead of 3 + 1 (moved from 5 crushed stone sub-pages, review-lessons «css-duplication»).
+const five = items.length === 5 && cols === 3;
 ---
 <section class="s" id={id}><div class="in">
   <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
   {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
-  <div class="grid" style={`--c:${cols}`}>
+  <div class:list={['grid', { five }]} style={`--c:${cols}`}>
     {items.map(it => (
       <div class="card tile">
         {it.k && <span class="k">{it.k}</span>}
@@ -24,3 +26,7 @@ const [first, ...rest] = title.split(' ');
   </div>
   <slot />
 </div></section>
+<style>
+  @media (min-width:901px){.five{grid-template-columns:repeat(6,minmax(0,1fr))}.five .card{grid-column:span 2}.five .card:nth-child(n+4){grid-column:span 3}}
+  @media (max-width:900px) and (min-width:561px){.five .card:last-child:nth-child(odd){grid-column:1/-1}}
+</style>

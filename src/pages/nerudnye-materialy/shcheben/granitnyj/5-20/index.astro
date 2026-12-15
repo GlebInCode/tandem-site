@@ -117,7 +117,7 @@ const schema = [
 <section class="s" id="beton"><div class="in">
   <h2><span class="or">Гранит 5–20</span> для бетона</h2>
   <p class="sub">На 1 м³ бетона уходит около {fmt1(perLo)}–{fmt1(perHi)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {range(ex.m3c)}{nb}т, одна машина.</p>
-  <div class="split beton">
+  <div class="split aside">
   <div class="card tbl rk">
     <div class="th"><span>Бетон</span><span>Для чего</span><span>Щебня на 1 м³</span></div>
     {concrete.map(([mark, use, need]) => <div class="tr"><span class="name">{mark}</span><span class="pr">{use}</span><span class="pr">{need}</span></div>)}
@@ -219,10 +219,3 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним, посчитаем щебень под ваш бетон и назовём цену машины с доставкой." />
 </main>
 </Base>
-<style>
-  .split.beton{grid-template-columns:minmax(0,7fr) minmax(0,3fr)}
-  @media (max-width:900px){.split.beton{grid-template-columns:minmax(0,1fr);gap:12px}}
-  /* 5 use tiles: 3 + 2 on desktop, last tile full width on 2 columns */
-  @media (min-width:901px){:global(#dlya-chego .grid){grid-template-columns:repeat(6,minmax(0,1fr))}:global(#dlya-chego .grid .card){grid-column:span 2}:global(#dlya-chego .grid .card:nth-child(n+4)){grid-column:span 3}}
-  @media (max-width:900px) and (min-width:561px){:global(#dlya-chego .grid .card:last-child:nth-child(odd)){grid-column:1/-1}}
-</style>

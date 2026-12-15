@@ -163,7 +163,7 @@ const schema = [
 </Section>
 
 <Section id="sravnenie" title="Гранитный, гравийный или известняковый щебень">
-  <Fragment slot="sub">Гранит прочнее и морозостойче всех, но и дороже. Для дорожек и подсыпки у дома хватит <a class="ln" href={link(GV)}>гравийного</a> — он дешевле. Отсыпку дорог и площадок под лёгкие машины дешевле делать <a class="ln" href={link(LM)}>известняковым</a>.</Fragment>
+  <Fragment slot="sub">Гранит самый прочный и морозостойкий из трёх, но и самый дорогой. Для дорожек и подсыпки у дома хватит <a class="ln" href={link(GV)}>гравийного</a> — он дешевле. Отсыпку дорог и площадок под лёгкие машины дешевле делать <a class="ln" href={link(LM)}>известняковым</a>.</Fragment>
   <div class="card tbl rk">
     <div class="th"><span></span>{rocks.map(r => <span>{r.short}</span>)}</div>
     {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenGranite' ? ' cur' : ''}`}>{f(r)}</span>)}</div>)}

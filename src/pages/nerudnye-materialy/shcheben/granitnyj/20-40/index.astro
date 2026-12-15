@@ -30,8 +30,8 @@ const price = t(p);
 const order = { title: 'Щебень гранитный 20–40 мм', price: `${price} + доставка` };
 // Three variants of the price list; same price today, each keeps its own ID.
 const variants = [
-  { id: 'gr20_40g', name: 'Серый', note: 'Классический серый гранит: бетон, дороги, площадки.' },
-  { id: 'gr20_40p', name: 'Розовый', note: 'Розовый гранит: то же применение, другой вид отсыпки.' },
+  { id: 'gr20_40g', name: 'Серый', note: 'Бетон, основание дорог и площадок.' },
+  { id: 'gr20_40p', name: 'Розовый', note: 'То же применение, что у серого, другой цвет.' },
   { id: 'gr20_40t', name: 'Таммисуо', note: '' },
 ].map(v => ({ ...v, p: priceOf(v.id) }));
 const samePrice = variants.every(v => v.p === p);
@@ -103,7 +103,7 @@ const schema = [
       <div class="card tile">
         <span class="k" set:html={ot(t(v.p))} />
         <b>{v.name}</b>
-        <p>{v.id === 'gr20_40t' ? <Gap id="gr-tammisuo" /> : v.note}</p>
+        <p>{v.id === 'gr20_40t' ? <Gap id="gr-tammisuo">Вид 20–40 из прайса{samePrice ? ', цена как у серого и розового' : ''}.</Gap> : v.note}</p>
         <button class="row-go tile-go" type="button" data-order={`Щебень гранитный 20–40 мм, ${v.name.toLowerCase()}`} data-price={`${t(v.p)} + доставка`}>Заказать</button>
       </div>
     ))}
@@ -181,7 +181,7 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Гранитный щебень', href: GR, text: `Все ${grFractions.length} фракций, цвета, характеристики — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
+  { name: 'Гранитный щебень', href: GR, text: `Все фракции, цвета, характеристики — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
   { name: 'Гравийный 20–40', href: `${SH}gravijnyj/20-40/`, text: `Дешевле для дорог к дому и подсыпки — от ${rub(priceOf('gv20_40'))} ₽/т.` },
 ]} />
@@ -190,8 +190,3 @@ const schema = [
   text="Оставьте телефон и адрес — перезвоним и назовём цену машины с доставкой." />
 </main>
 </Base>
-<style>
-  /* 5 use tiles: 3 + 2 on desktop, last tile full width on 2 columns */
-  @media (min-width:901px){:global(#dlya-chego .grid){grid-template-columns:repeat(6,minmax(0,1fr))}:global(#dlya-chego .grid .card){grid-column:span 2}:global(#dlya-chego .grid .card:nth-child(n+4)){grid-column:span 3}}
-  @media (max-width:900px) and (min-width:561px){:global(#dlya-chego .grid .card:last-child:nth-child(odd)){grid-column:1/-1}}
-</style>
