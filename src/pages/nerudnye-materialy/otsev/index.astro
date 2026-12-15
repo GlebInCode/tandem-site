@@ -40,7 +40,7 @@ const heroRows = otKinds.map(k => ({ label: k.short, price: ot(t(k.p)), href: `#
 const priceRows = [
   ...otGroup.rows.map((r, i) => ({ name: otKinds[i].short, small: otKinds[i].tag,
     c1: `<span class="ot">от</span> ${rub(r.price!)} ₽`, c2: `≈ ${rub(perM3(r.price!, otDensity))} ₽`, ...order(otKinds[i]) })),
-  { name: 'Известняковый', small: 'под заказ', c1: 'цена по запросу', c2: '—', order: 'Отсев известняковый', orderPrice: 'уточнить цену' },
+  { name: 'Известня\u00adковый', small: 'под заказ', c1: 'по запросу', c2: '—', order: 'Отсев известняковый', orderPrice: 'уточнить цену' },
 ];
 
 // Brief §7.3: truck 20 м³ × price per tonne, per kind.
@@ -132,7 +132,7 @@ const schema = [
       <div class="card tile">
         <span class="k" set:html={ot(t(k.p))} />
         <b>{k.short} отсев, 0–5 мм</b>
-        <p>{k === gray ? 'Серый, нейтральный цвет. Цена за тонну — в строке выше.' : 'Розовый, его же называют красным. Цена за тонну — в строке выше.'}</p>
+        <p>{k === gray ? 'Нейтральный серый цвет — подходит к любой плитке и бордюру.' : 'Розовый, его же называют красным. Даёт тёплый цвет дорожке.'}</p>
         <button class="row-go tile-go" type="button" data-order={k.name} data-price={`${t(k.p)} + доставка`}>Заказать</button>
       </div>
     ))}
@@ -141,12 +141,12 @@ const schema = [
 
 <Section id="gravijnyj" title="Гравийный отсев">
   <Fragment slot="sub">Дешевле гранитного на {cheaper}{nb}₽ за тонну: для подсыпки, выравнивания, основания под плитку у дома и засыпки. Щебень из гравия — <a class="ln" href={link(GV)}>гравийный щебень</a>.</Fragment>
-  <div class="card tile">
+  <div class="grid" style="--c:2"><div class="card tile">
     <span class="k" set:html={ot(t(gravel.p))} />
     <b>Гравийный отсев</b>
     <p>Фракция: <Gap id="ots-gravel-fr" />. Известняковый отсев — под заказ, цена по запросу, см. <a class="ln" href={link(LM)}>известняковый щебень</a>.</p>
     <button class="row-go tile-go" type="button" data-order={gravel.name} data-price={`${t(gravel.p)} + доставка`}>Заказать</button>
-  </div>
+  </div></div>
 </Section>
 
 <InfoTiles id="dlya-chego" title="Для чего нужен отсев" items={uses} />
