@@ -1,5 +1,5 @@
-// Data for the crushed stone pages: category /nerudnye-materialy/shcheben/, limestone type page and its 20-40 sub-page
-// (briefs docs/pages/briefs/shcheben-category.md, shcheben-izvestnyak.md; D-112). Prices only from prices.ts (D-46).
+// Data for the crushed stone pages: category /nerudnye-materialy/shcheben/, limestone, gravel and granite type pages and their sub-pages
+// (briefs docs/pages/briefs/shcheben-category.md, shcheben-izvestnyak.md, shcheben-gravij.md, shcheben-granit.md; D-112). Prices only from prices.ts (D-46).
 // Densities and specs below are typical values; passport not published (client 2026-12-09). Truck loads are client facts from
 // prices.ts. When a number is confirmed, move it to docs/project/prices.md → prices.ts and delete it here.
 import { catalog, N, S } from './prices';
@@ -7,6 +7,7 @@ import { catalog, N, S } from './prices';
 export const SH = '/nerudnye-materialy/shcheben/';
 export const LM = `${SH}izvestnyakovyj/`;
 export const GV = `${SH}gravijnyj/`;
+export const GR = `${SH}granitnyj/`;
 
 export const priceOf = (id: string) => catalog.flatMap(g => g.rows).find(r => r.id === id)!.price!;
 
@@ -85,6 +86,37 @@ export const gvSpecs: [string, string][] = [
   ['Насыпная плотность', '1,35–1,45 т/м³'],
   ['Класс радиоактивности', '1, без ограничений'],
 ];
+
+// Granite fractions (D-157, brief shcheben-granit.md §7): 5-20 and 20-40 have own sub-pages, 40-70, 5-10 and 10-20 are anchored blocks.
+// ids = every price-list row of the fraction (colour, group and quarry variants); the card shows the lowest «от».
+export const grFractions = [
+  { ids: ['gr5_20_2', 'gr5_20_3'], frac: '5-20', label: '5–20 мм', anchor: '5-20', page: true,
+    use: 'Бетон М300 и выше для фундаментов, перекрытий и отмостки',
+    uses: ['бетон М300–М400: фундаменты, перекрытия, отмостка', 'площадки под технику и стяжки в слой от 5 см', 'верхний слой дороги и расклинцовка слоя 20–40', 'обсыпка дренажа в геотекстиле'] },
+  { ids: ['gr20_40g', 'gr20_40p', 'gr20_40t'], frac: '20-40', label: '20–40 мм', anchor: '20-40', page: true,
+    use: 'Основание дорог и площадок под грузовики, подушка под фундамент, дренаж',
+    uses: ['основание дорог и площадок под грузовики', 'подушка под фундамент и плиту', 'дренаж и засыпка траншей', 'бетон для массивных конструкций'] },
+  { ids: ['gr40_70'], frac: '40-70', label: '40–70 мм', anchor: '40-70', page: false,
+    use: 'Нижний слой дорог, засыпка, габионы',
+    uses: ['нижний несущий слой дороги', 'засыпка ям и котлованов', 'габионы и откосы'] },
+  { ids: ['gr5_10p', 'gr5_10g'], frac: '5-10', label: '5–10 мм', anchor: '5-10', page: false,
+    use: 'Бетон для тонких конструкций, плитка, дорожки, декоративная отсыпка',
+    uses: ['бетон для тонких конструкций и ЖБИ', 'основание под плитку и дорожки', 'декоративная отсыпка (розовый и серый)'] },
+  { ids: ['gr10_20'], frac: '10-20', label: '10–20 мм', anchor: '10-20', page: false,
+    use: 'Бетон, ЖБИ, верхний слой дорог',
+    uses: ['бетон и железобетонные изделия', 'верхний слой дорог', 'стяжки и площадки'] },
+] as const;
+export const grFrom = (f: { ids: readonly string[] }) => Math.min(...f.ids.map(priceOf));
+
+// Granite passport values: typical values; passport not published (client 2026-12-09, D-135); group of flakiness as in the price list (Q23 declined).
+export const grSpecs = (): [string, string][] => { const g = rock('shchebenGranite'); return [
+  ['Стандарт', 'ГОСТ 8267-93'],
+  ['Марка по дробимости', g.strength],
+  ['Морозостойкость', g.frost],
+  ['Насыпная плотность', `${g.dRange} т/м³`],
+  ['Класс радиоактивности', 'I'],
+  ['Группа по лещадности', 'I, II или III: указана в строке прайса'],
+]; };
 
 // «Цена машины» rows: the 20 м³ truck (load per material, prices.md) and the тонар («от», prices.md `tonarMinT`).
 export type Truck = { name: string; t: number; pre: string; body: boolean };
