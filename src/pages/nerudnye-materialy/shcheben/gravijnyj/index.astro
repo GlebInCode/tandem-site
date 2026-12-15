@@ -177,7 +177,7 @@ const schema = [
     { name: 'Гранитный щебень', href: rock('shchebenGranite').href, text: `Для бетона высоких марок и нагруженных дорог — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
     { name: 'Известняковый щебень', href: rock('shchebenLimestone').href, text: `Самый недорогой: отсыпка дорог и площадок — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
     { name: 'Песок', href: `${M}pesok/`, text: `Для бетона, подсыпки и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
-    { name: 'Гравийный отсев', href: `${M}otsev/#gravijnyj`, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+    { name: 'Гравийный отсев', href: `${M}otsev/#gravijnyj`, text: `Для дорожек и плитки — от ${rub(priceOf('ots_gravel'))} ₽/т.` },
     { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
   ] }}
   lead={{ comment: 'Гравийный щебень: фракция, мытый или обычный, сколько тонн или размеры площадки, адрес', title: 'гравийный щебень с доставкой',

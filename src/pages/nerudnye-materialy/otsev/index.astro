@@ -21,7 +21,7 @@ import { rub, N, S, ot, deliveryNote, groupMin } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
 import { KR, MY, PS } from '../../../data/pesok';
-import { OT, otDensity, otDRange, otKinds, otGroup, otLoadT, otSpecs } from '../../../data/otsev';
+import { OT, otDensity, otDRange, otKinds, otLoadT, otSpecs } from '../../../data/otsev';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -36,10 +36,10 @@ const cheaper = rub(graniteFrom - gravel.p);
 const order = (k: typeof gray) => ({ order: k.name, orderPrice: `${t(k.p)} + доставка` });
 const heroRows = otKinds.map(k => ({ label: k.short, price: ot(t(k.p)), href: `#${k.anchor}`, ...order(k) }));
 
-// Brief §7.2: three rows from the catalog group; limestone is a text row without a price (D-136).
+// Brief §7.2: three rows from the catalog group (otKinds); limestone is a text row without a price (D-136).
 const priceRows = [
-  ...otGroup.rows.map((r, i) => ({ name: otKinds[i].short, small: otKinds[i].tag,
-    c1: `<span class="ot">от</span> ${rub(r.price!)} ₽`, c2: `≈ ${rub(perM3(r.price!, otDensity))} ₽`, ...order(otKinds[i]) })),
+  ...otKinds.map(k => ({ name: k.short, small: k.tag,
+    c1: `<span class="ot">от</span> ${rub(k.p)} ₽`, c2: `≈ ${rub(perM3(k.p, otDensity))} ₽`, ...order(k) })),
   { name: 'Известня\u00adковый', small: 'под заказ', c1: 'по запросу', c2: '—', order: 'Отсев известняковый', orderPrice: 'уточнить цену' },
 ];
 
@@ -84,7 +84,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Сколько тонн в кубе отсева?', a: `Примерно ${otDRange}${nb}т насыпью, зависит от влажности: мокрый отсев тяжелее. Точный вес партии — по накладной.` },
+  { q: 'Сколько тонн в кубе отсева?', a: 'Зависит от влажности: мокрый отсев тяжелее. Точный вес партии — по накладной.', gap: 'ots-density', draft: `Примерно ${otDRange}${nb}т насыпью.` },
   { q: 'Сколько отсева в машине?', a: `Самосвал ${S.matTruckM3}${nb}м³ — около ${otLoadT}${nb}т, точнее скажем при заказе. Гранитный серый на такую машину — от ${rub(otLoadT * gray.p)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
   { q: 'Что лучше под тротуарную плитку — отсев или песок?', a: 'Гранитный отсев не размывается и держит форму. Карьерный песок дешевле: для пешеходной плитки у дома подойдёт и он.' },
   { q: 'Какой отсев для садовых дорожек?', a: 'Гранитный 0–5: плотный, мало пыли. Серый или розовый — по цвету дорожки.' },
@@ -111,13 +111,13 @@ const schema = [
 <main>
 <MaterialHero crumbs={crumbs}
   h1="Отсев с доставкой по Москве и Московской области"
-  lead="Мелкая крошка для садовых дорожек, основания под плитку и подсыпки: гранитный серый и розовый и недорогой гравийный. Привозим самосвалами навалом, считаем тонны и цену машины."
+  lead="Мелкая крошка для садовых дорожек, основания под плитку и подсыпки: гранитный серый и розовый, недорогой гравийный. Привозим самосвалами навалом, считаем тонны и цену машины."
   facts={['Гранитный серый и розовый 0–5, гравийный', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
   cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
 
 <Section id="ceny" title="Цены на отсев">
-  <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {otDRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка. Цены с НДС.</Fragment>
-  <OrderTable head={['Отсев', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Фракция гранитного — 0–5 мм; гравийного — <Gap id="ots-gravel-fr" />. Известняковый отсев привезём под заказ, цену назовём по запросу.</OrderTable>
+  <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {otDRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
+  <OrderTable head={['Отсев', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Фракция гранитного — 0–5 мм; гравийного — <Gap id="ots-gravel-fr">уточняем при заказе</Gap>. Известняковый отсев привезём под заказ, цену назовём по запросу.</OrderTable>
 </Section>
 
 <Section id="cena-mashiny" title="Сколько стоит машина отсева">
@@ -144,7 +144,7 @@ const schema = [
   <div class="grid" style="--c:2"><div class="card tile">
     <span class="k" set:html={ot(t(gravel.p))} />
     <b>Гравийный отсев</b>
-    <p>Фракция: <Gap id="ots-gravel-fr" />. Известняковый отсев — под заказ, цена по запросу, см. <a class="ln" href={link(LM)}>известняковый щебень</a>.</p>
+    <p>Фракция: <Gap id="ots-gravel-fr">уточняем при заказе</Gap>. Известняковый отсев — под заказ, цена по запросу, см. <a class="ln" href={link(LM)}>известняковый щебень</a>.</p>
     <button class="row-go tile-go" type="button" data-order={gravel.name} data-price={`${t(gravel.p)} + доставка`}>Заказать</button>
   </div></div>
 </Section>
@@ -164,12 +164,12 @@ const schema = [
   <Fragment slot="sub">Вес зависит от влажности и фракции. <Gap id="ots-density">Значения ориентировочные</Gap>, точный вес партии — в накладной.</Fragment>
   <div class="card tbl kv">
     {unitRows.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
-    <div class="foot"><span>Машина — по цене материала, без доставки: см. «Сколько стоит машина отсева».</span></div>
+    <div class="foot"><span>Цена машины по каждому виду — в блоке <a class="ln" href="#cena-mashiny">«Сколько стоит машина отсева»</a>.</span></div>
   </div>
 </Section>
 
 <Section id="harakteristiki" title="Характеристики отсева">
-  <Fragment slot="sub">Мелкая фракция, остающаяся при дроблении гранита и гравия. Типичные значения; паспорт партии — по запросу.</Fragment>
+  <Fragment slot="sub">Мелкая фракция, которая остаётся при дроблении гранита и гравия.</Fragment>
   <div class="card tbl kv">
     {otSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
     <div class="tr"><span class="name">Насыпная плотность</span><span class="pr"><Gap id="ots-density">{otDRange} т/м³</Gap></span></div>
