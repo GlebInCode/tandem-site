@@ -134,7 +134,7 @@ export const catalog: CatGroup[] = [
     { id: 'lm40_70', frac: '40–70 мм', price: 2000 },
   ]},
   // Recycled crushed stone: client photo P37 (meeting 2026-12-03, M21), not in the price list → «по запросу», gap recycled-price.
-  { id: 'shchebenRecycled', section: 'shcheben', name: 'Щебень вторичный', item: 'Щебень вторичный', href: `${G}shcheben/vtorichnyj/`, col1: 'Вид', use: 'Дробленый бетон и кирпич: недорогая подсыпка дорог и площадок', rows: [
+  { id: 'shchebenRecycled', section: 'shcheben', name: 'Щебень вторичный', item: 'Щебень вторичный', href: `${G}shcheben/vtorichnyj/`, col1: 'Вид', use: 'Дроблёный бетон: недорогая подсыпка дорог и площадок', rows: [
     { id: 'gr_recycled', kind: 'вторичный', price: null },
   ]},
   { id: 'otsev', section: 'mixes', name: 'Отсев', item: 'Отсев', href: `${G}otsev/`, col1: 'Вид', use: 'Для дорожек и укладки плитки', rows: [
