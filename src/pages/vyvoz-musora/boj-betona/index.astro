@@ -33,7 +33,7 @@ import { clsName } from '../../../data/zagr';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
-const nb = ' ';
+const nb = '\u00a0';
 const name = 'Бой бетона и кирпича';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }, { name, href: wasteHref.boj }];
 const D = wasteDrafts.dump;
@@ -95,7 +95,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
     <span>Своя техника и погрузка</span>
     <span>Одна цена по Москве и области, с НДС</span>
     <span>Заказы 24/7</span>
-    <span><Gap id="bb-recycle">Сами перерабатываем бетон во вторичный щебень</Gap></span>
+    <span><Gap id="bb-recycle">Перерабатываем бетон сами</Gap></span>
   </p>
   <div class="pc" slot="side">
     <h2>Цена</h2>
@@ -127,7 +127,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
 <Section id="ves" title="Сколько боя входит в машину">
   <Fragment slot="sub">Кубометр боя бетона и кирпича весит {dens} т, поэтому машину ограничивает вес, а не объём кузова. В таблице — сколько боя войдёт по грузоподъёмности.</Fragment>
   <div class="card tbl g3">
-    <div class="th"><span>Машина</span><span>Грузоподъёмность</span><span>Войдёт боя</span></div>
+    <div class="th"><span>Машина</span><span>Берёт</span><span>Войдёт боя</span></div>
     {weightRows.map(r => (
       <div class="tr">
         <span class="name"><a href={link(r.href ?? '')}>{r.name}</a></span>
