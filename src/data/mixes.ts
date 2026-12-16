@@ -3,7 +3,7 @@
 // Densities, classes, GOST and truck load are typical values, not client data (passport not published, D-135): gaps mix-density,
 // shchps-class, pgs-share, mix-docs. When the client confirms a number, move it to docs/project/prices.md → prices.ts and delete it here.
 import { catalog, N } from './prices';
-import { rocks, LM, GV, GR } from './shcheben';
+import { rock, LM, GV, GR } from './shcheben';
 
 export const SP = '/nerudnye-materialy/shchps/';
 export const PG = '/nerudnye-materialy/pgs/';
@@ -19,12 +19,12 @@ export const pgDRange = '1,6–1,7';
 export const mixLoadT = N.truck20Shcheben;
 // Settlement reserve after rolling (market, typical): layer volume × k = loose volume to bring.
 export const spK = 1.25;
+export const spKRange = '1,25–1,3';
 
-export type MixKind = { id: string; name: string; label: string; classes?: string; p: number; rock?: 'gravel' | 'limestone' | 'granite' };
+export type MixKind = { id: string; name: string; label: string; classes?: string; p: number };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const rockOf = (kind: string): MixKind['rock'] => kind.includes('гравии') ? 'gravel' : kind.includes('известняке') ? 'limestone' : 'granite';
 export const spKinds: MixKind[] = rows('shchps').map(r => ({
-  id: r.id, name: `ЩПС ${r.kind}${r.note ? ` ${r.note}` : ''}`, label: `${cap(r.kind)}${r.note ? `, ${r.note}` : ''}`, classes: r.note, p: r.p, rock: rockOf(r.kind),
+  id: r.id, name: `ЩПС ${r.kind}${r.note ? ` ${r.note}` : ''}`, label: `${cap(r.kind)}${r.note ? `, ${r.note}` : ''}`, classes: r.note, p: r.p,
 }));
 export const pgKinds: MixKind[] = rows('pgs').map(r => ({
   id: r.id, name: `ПГС ${r.kind}`, label: `${cap(r.kind)} ПГС`, classes: r.note, p: r.p,
@@ -32,11 +32,11 @@ export const pgKinds: MixKind[] = rows('pgs').map(r => ({
 
 // Three bases of ЩПС (block «На какой основе»): rocks from shcheben.ts for strength and frost; price rows by kind id.
 export const spBases = [
-  { key: 'gravel', title: 'На гравии', ids: ['sps_gv45', 'sps_gv6'], rock: rocks.find(r => r.id === 'shchebenGravel')!, href: GV, link: 'гравийный щебень',
+  { title: 'На гравии', ids: ['sps_gv45', 'sps_gv6'], rock: rock('shchebenGravel'), href: GV, link: 'гравийный щебень',
     use: 'Универсальная: проезды, стоянки, основание площадок. Классы С4, С5 и С6.' },
-  { key: 'limestone', title: 'На известняке', ids: ['sps_lm'], rock: rocks.find(r => r.id === 'shchebenLimestone')!, href: LM, link: 'известняковый щебень',
+  { title: 'На известняке', ids: ['sps_lm'], rock: rock('shchebenLimestone'), href: LM, link: 'известняковый щебень',
     use: 'Дорога к дому и площадка для легковых машин, где нагрузка небольшая.' },
-  { key: 'granite', title: 'На граните', ids: ['sps_gr'], rock: rocks.find(r => r.id === 'shchebenGranite')!, href: GR, link: 'гранитный щебень',
+  { title: 'На граните', ids: ['sps_gr'], rock: rock('shchebenGranite'), href: GR, link: 'гранитный щебень',
     use: 'Грузовые проезды и промплощадки. Самая прочная основа.' },
 ] as const;
 
