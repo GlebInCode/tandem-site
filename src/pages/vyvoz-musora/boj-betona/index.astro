@@ -1,0 +1,240 @@
+---
+// Removal of concrete, brick and ЖБИ debris by dump truck. Brief: docs/pages/briefs/boj-betona.md (D-164, D-163, D-61, D-152); template: docs/pages/waste-type.md; pattern: /vyvoz-musora/samosvalom/.
+// Queries (Wordstat 14.11–13.12.2026, Moscow + oblast): вывоз бетона 86, вывоз бетонного боя 45, вывоз кирпича 36, вывоз жби 29, вывоз боя бетона 13, вывоз железобетона 12;
+// утилизация бетона 54 (answered in «Куда идёт бой»); info (ФККО, вес) ≈ 30 % → FAQ and the weight table. Order core ≈ 250–300 / month, peak May–August.
+// Price is per trip (client Q25: any vehicle, price of the trip within payload): dump20 / dump30 + machineLoading; no ₽/м³ (no source of truth).
+// «Сколько боя входит в машину»: tonnes from prices.ts (N) and waste.ts (dump trucks: draft, gap dt-payload) ÷ heavyDensity — data/boj.ts, never typed.
+// ФККО codes: data/boj.ts, checked on rpn.gov.ru (order N 242 of 22.05.2017) at build.
+// Client facts not known yet are <Gap> marks with drafts (data/gaps.ts → bb-accept, bb-price, bb-recycle, bb-docs, bb-photo; shared dt-payload, recycled-source).
+// Prices and sizes only from data/prices.ts (D-46). «Our works» block hidden: no photos (gap waste-objects, D-92).
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Gap from '../../../components/Gap.astro';
+import PhotoSlot from '../../../components/PhotoSlot.astro';
+import Section from '../../../components/Section.astro';
+import Shots from '../../../components/Shots.astro';
+import Video from '../../../components/Video.astro';
+import Steps, { type Step } from '../../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../../components/Faq.astro';
+import Reviews from '../../../components/Reviews.astro';
+import OtherServices from '../../../components/OtherServices.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import PriceRows from '../../../components/waste/PriceRows.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import Accepts from '../../../components/waste/Accepts.astro';
+import Examples from '../../../components/waste/Examples.astro';
+import { link } from '../../../data/site';
+import { drawing } from '../../../data/drawings';
+import { P, S, N, rub, wasteHref } from '../../../data/prices';
+import { wasteDrafts, heavyDensity, heavyFit, dumpT } from '../../../data/waste';
+import { weightRows, fkkoBoj } from '../../../data/boj';
+import { clsName } from '../../../data/zagr';
+import { faqSchema, serviceSchema } from '../../../data/schema';
+
+const V = '/vyvoz-musora/';
+const nb = ' ';
+const name = 'Бой бетона и кирпича';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }, { name, href: wasteHref.boj }];
+const D = wasteDrafts.dump;
+const v20 = `${S.dump20}${nb}м³`, v30 = `${S.dump30}${nb}м³`;
+const p20 = `от ${rub(P.dump20)} ₽`, p30 = `от ${rub(P.dump30)} ₽`, pLoad = `от ${rub(P.machineLoading)} ₽`;
+const dens = `${String(heavyDensity[0]).replace('.', ',')}–${heavyDensity[1]}`;
+const range = (a: number, b: number) => `${a}–${b}`;
+const fit20 = heavyFit(dumpT[20]), fit30 = heavyFit(dumpT[30]);
+
+// Cost examples (D-50): typical volumes [hyp, market], marked as estimates. Tonnes = m³ × density, trips = tonnes ÷ draft payload.
+const trips = (tHi: number, cap: number) => Math.ceil(tHi / cap);
+const tons = (m3: number) => [Math.round(m3 * heavyDensity[0]), Math.round(m3 * heavyDensity[1])] as const;
+const sc = tons(5), wall = tons(20), fnd = [tons(8)[0], tons(10)[1]] as const;
+const nWall = trips(wall[1], dumpT[30]), nFnd = trips(fnd[1], dumpT[30]);
+const examples = [
+  { t: 'Стяжка пола 100 м² толщиной 5 см', rows: [['Бой', `≈ 5${nb}м³`], ['Вес', `≈ ${range(...sc)} т`], ['Самосвал', `1 × ${v20}, по весу`], ['Погрузка', `1 × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(P.dump20 + P.machineLoading)} ₽` },
+  { t: 'Кирпичные стены небольшого дома', rows: [['Бой', `≈ 20${nb}м³`], ['Вес', `≈ ${range(...wall)} т`], ['Самосвалы', `${nWall} × ${v30}, по весу`], ['Погрузка', `${nWall} × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(nWall * (P.dump30 + P.machineLoading))} ₽` },
+  { t: 'Ленточный фундамент дачного дома 6 × 6 м', rows: [['Бой', `≈ 8–10${nb}м³`], ['Вес', `≈ ${range(...fnd)} т`], ['Самосвал', `${nFnd} × ${v30}, по весу`], ['Погрузка', `${nFnd} × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(nFnd * (P.dump30 + P.machineLoading))} ₽` },
+];
+
+const steps: Step[] = [
+  ['Заявка', 'По телефону или в мессенджере, круглосуточно. Пришлите фото кучи или опишите, что вывозить'],
+  ['Объём и вес', 'Считаем объём, вес и число рейсов, называем цену до выезда'],
+  ['Подача', 'Приезжают самосвал и экскаватор в согласованное время'],
+  ['Погрузка', 'Экскаватор грузит бой в кузов, пока самосвал стоит у кучи'],
+  ['Вывоз', 'Везём на утилизацию, документы — по договору'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько стоит вывоз боя бетона?', a: `За рейс: самосвал ${v20} — ${p20}, ${v30} — ${p30}, вывоз и утилизация включены. Погрузка экскаватором — ${pLoad} за машину. Цены с НДС, одинаковые для Москвы и области.`, gap: 'bb-price', draft: 'Бой бетона и кирпича — по той же цене рейса, что и строительный мусор.' },
+  { q: 'Почему цена за рейс, а не за кубометр?', a: 'Бой бетона тяжёлый: машина упирается в вес раньше, чем заполнит кузов. Поэтому считаем рейсы, а сколько их нужно — по фото или объёму.' },
+  { q: 'Сколько весит кубометр боя бетона и кирпича?', a: `Около ${dens} т в кубометре: зависит от размера кусков и пустот между ними.` },
+  { q: 'Сколько боя входит в самосвал?', a: 'Бой тяжёлый, поэтому самосвал заполняют по весу, а не до бортов. Точнее скажем по фото.', gap: 'dt-payload', draft: `Самосвал ${v20} берёт ${D.tonnes20}, это ≈ ${range(...fit20)}${nb}м³ боя; ${v30} — ${D.tonnes30}, ≈ ${range(...fit30)}${nb}м³.` },
+  { q: 'Можно ли вывезти бой в контейнере?', a: `Да, но немного: в контейнер ${S.container8}${nb}м³ входит до ${N.container8T} т, в ${S.container20}${nb}м³ — до ${N.container20T} т. Полный кузов боя дешевле вывезти самосвалом.`, more: [`Контейнер ${S.container20} м³`, wasteHref.container20] },
+  { q: 'Вывозите ЖБИ с арматурой?', a: 'Пришлите фото — скажем, как грузить и сколько машин нужно.', gap: 'bb-accept', draft: 'ЖБИ берём, крупные — по фото; торчащую арматуру лучше срезать до погрузки.' },
+  { q: 'Какой код ФККО у боя бетона?', a: `Бой бетона — ${fkkoBoj[0].code}, ЖБИ — ${fkkoBoj[1].code}, бой кирпича — ${fkkoBoj[2].code}, кирпич после сноса зданий — ${fkkoBoj[3].code}. Это отходы 5 класса, паспорт отхода для них не нужен.` },
+  { q: 'Куда вы везёте бой бетона?', a: 'Вывозим на утилизацию.', gap: 'bb-recycle', draft: 'Бой бетона идёт на переработку во вторичный щебень.' },
+];
+
+const schema = [
+  serviceSchema('Вывоз боя бетона и кирпича', 'Вывоз строительного мусора', [
+    { name: `Самосвал ${S.dump20} м³, рейс с вывозом и утилизацией боя`, price: P.dump20, unit: 'рейс' },
+    { name: `Самосвал ${S.dump30} м³, рейс с вывозом и утилизацией боя`, price: P.dump30, unit: 'рейс' },
+  ], `Вывоз и утилизация боя бетона, кирпича и ЖБИ после демонтажа: самосвалы ${S.dump20} и ${S.dump30} м³, погрузка экскаватором.`),
+  faqSchema(faq),
+];
+const order = { title: 'Вывоз боя бетона и кирпича', price: `${p20} за рейс, вывоз и утилизация включены` };
+---
+<Base orderCall="перезвоним, уточним адрес, объём боя и время подачи"
+  title={`Вывоз боя бетона, кирпича и ЖБИ в Москве и МО — от ${rub(P.dump20)} ₽ за рейс | ТАНДЕМ`}
+  description={`Вывоз и утилизация боя бетона, кирпича и ЖБИ после демонтажа: самосвалы ${S.dump20} и ${S.dump30} м³, погрузка экскаватором. Цены с НДС.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Вывоз боя бетона и кирпича в Москве и Московской области"
+  lead={`Вывозим бой бетона, кирпича и ЖБИ после демонтажа: самосвал ${v20} или ${v30}, погрузка нашим экскаватором. Бой тяжёлый, поэтому машину заполняют по весу — сколько рейсов нужно, посчитаем по фото.`}
+  cta="Заказать вывоз">
+  <p class="facts" slot="after-facts">
+    <span>Своя техника и погрузка</span>
+    <span>Одна цена по Москве и области, с НДС</span>
+    <span>Заказы 24/7</span>
+    <span><Gap id="bb-recycle">Сами перерабатываем бетон во вторичный щебень</Gap></span>
+  </p>
+  <div class="pc" slot="side">
+    <h2>Цена</h2>
+    <span class="date">за рейс, вывоз и утилизация включены</span>
+    <ul>
+      <li><span>Самосвал {v20}</span><b class="n"><span class="ot">от</span> {rub(P.dump20)} ₽</b></li>
+      <li><span>Самосвал {v30}</span><b class="n"><span class="ot">от</span> {rub(P.dump30)} ₽</b></li>
+      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
+    </ul>
+    <div class="foot"><span>Цены с НДС, одна цена по области</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
+  </div>
+</PageHero>
+
+<PriceRows title="Цена вывоза боя бетона и кирпича"
+  sub="Цена — за рейс: подадим самосвал, вывезем бой и утилизируем. Погрузку экскаватором считаем отдельно."
+  order={order}
+  rows={[
+    { name: `Рейс: самосвал ${v20}`, note: 'подача, вывоз, утилизация', price: p20 },
+    { name: `Рейс: самосвал ${v30}`, note: 'подача, вывоз, утилизация', price: p30 },
+    { name: 'Погрузка экскаватором или погрузчиком', note: 'за одну машину, пока самосвал стоит у кучи', price: pLoad },
+    { name: 'Цена за кубометр', note: 'не считаем: бой тяжёлый, машину ограничивает вес', gap: 'bb-price', draft: 'цена за рейс, как для строительного мусора' },
+    { name: 'Большой объём', note: `от ${N.wasteDiscountM3} м³`, price: 'скидка' },
+    { name: 'Адрес в области', note: 'одна цена по Москве и области', price: 'та же цена' },
+    { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
+  ]}>
+  Не знаете, сколько у вас боя, — пришлите фото кучи в мессенджер, назовём число машин и цену до выезда.
+</PriceRows>
+
+<Section id="ves" title="Сколько боя входит в машину">
+  <Fragment slot="sub">Кубометр боя бетона и кирпича весит {dens} т, поэтому машину ограничивает вес, а не объём кузова. В таблице — сколько боя войдёт по грузоподъёмности.</Fragment>
+  <div class="card tbl g3">
+    <div class="th"><span>Машина</span><span>Грузоподъёмность</span><span>Войдёт боя</span></div>
+    {weightRows.map(r => (
+      <div class="tr">
+        <span class="name"><a href={link(r.href ?? '')}>{r.name}</a></span>
+        <span class="pr">{r.draft ? <Gap id="dt-payload">≈ {r.t} т</Gap> : <>до {r.t} т</>}</span>
+        <span class="pr">{r.draft ? <Gap id="dt-payload">{r.fit}</Gap> : r.fit}</span>
+      </div>
+    ))}
+    <div class="foot"><span>Расчёт по {dens} т/м³, типичному весу боя: точный зависит от размера кусков и пустот. Контейнер подходит для небольшого объёма, полный кузов боя — <a class="ln" href={link(wasteHref.dump)}>самосвалом</a>. Контейнеры: <a class="ln" href={link(wasteHref.container20)}>{S.container20}{nb}м³</a>, <a class="ln" href={link(wasteHref.container8)}>{S.container8}{nb}м³</a>.</span></div>
+  </div>
+</Section>
+
+<Examples title="Сколько машин нужно: примеры"
+  sub="Объём боя считаем по фото или после осмотра. Ниже — типовые объекты, вес и число самосвалов."
+  items={examples}
+  note={`Пример расчёта: объёмы примерные, вес — по ${dens} т/м³. Цена за рейсы и погрузку, без скидки от ${N.wasteDiscountM3} м³.`}>
+  <p class="ex-note">Число машин считали по грузоподъёмности самосвала: <Gap id="dt-payload">{v20} — {D.tonnes20}, {v30} — {D.tonnes30}</Gap>.</p>
+</Examples>
+
+<Accepts title="Что вывозим"
+  yes={[
+    { t: 'Бой бетона, стяжка, бетонные блоки' },
+    { t: 'Бой кирпича, плитка, раствор' },
+    { t: 'ЖБИ: плиты, сваи, перемычки.', gap: 'bb-accept' },
+    { t: 'Смешанный строительный бой после демонтажа' },
+    { t: 'Грунт с бетоном:', link: { text: 'вывоз грунта с мусором', href: '/vyvoz-grunta/#s-musorom' } },
+  ]}
+  no={[
+    { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
+    { t: 'Опасные отходы и шифер — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
+    { t: 'Чистый грунт:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
+  ]} />
+
+<InfoTiles id="zhbi" title="ЖБИ и крупные куски" cols={3}
+  sub="Целые плиты и сваи тяжелее мелкого боя: их размер и вес оцениваем до выезда, по фото."
+  items={[
+    { t: 'Куски под ковш', p: 'В самосвал грузим куски, которые поднимает ковш экскаватора.' },
+    { t: 'Плиты, сваи, перемычки', p: 'Берём по размеру, оценим по фото:', gap: 'bb-accept' },
+    { t: 'Арматура', p: 'Если из бетона торчит арматура:', gap: 'recycled-source', draft: 'торчащую арматуру лучше срезать до погрузки' },
+  ]} />
+
+<InfoTiles id="pogruzka" title="Погрузка боя" cols={3}
+  sub="Бой грузит наша техника, пока самосвал стоит у кучи. Вам нужно только показать, что вывезти."
+  items={[
+    { k: pLoad, t: 'Экскаватор или погрузчик', p: 'Цена — за одну машину. Грузим кучу боя, остатки фундамента и стен.' },
+    { t: 'Бой в мешках', p: 'Если бой в мешках и его выносят с этажа, нужна бригада грузчиков или Газель.' },
+    { t: 'Подъезд', p: `Как для любого самосвала: ${D.access}.` },
+  ]}>
+  <p class="sub" style="margin-top:20px">Погрузка вручную — <a class="ln" href={link(wasteHref.loaders)}>вывоз мусора с грузчиками</a>, от {rub(P.loaderHour)}&nbsp;₽ в час за грузчика. Подробнее о подаче и подъезде — на странице <a class="ln" href={link(wasteHref.dump)}>вывоза мусора самосвалом</a>.</p>
+  <div class="split" style="margin-top:20px">
+    <figure class="card spec-draw" style="margin:0">
+      <div class="dr" set:html={drawing('dump-truck-debris')} />
+      <figcaption>Самосвал с боем в кузове, по типовым размерам</figcaption>
+    </figure>
+    <PhotoSlot id="bb-photo" caption="Погрузка боя бетона экскаватором на объекте" />
+  </div>
+</InfoTiles>
+
+<Section id="kuda" title="Куда идёт бой">
+  <Fragment slot="sub">Бетон мы дробим сами: на площадке переработки работает дробилка, из боя получается вторичный щебень. Бой от вас <Gap id="bb-recycle">идёт на переработку во вторичный щебень</Gap>.</Fragment>
+  <Shots items={[['work-recycled-screening.jpg', 'Грохот сортирует вторичный щебень из боя бетона']]}>
+    <Video name="crusher-concrete" w={1024} h={576} caption="Дробилка в работе: бой бетона становится вторичным щебнем" />
+  </Shots>
+  <p class="sub" style="margin-top:20px">Нужен бой или вторичный щебень для дороги? Смотрите <a class="ln" href={link('/nerudnye-materialy/shcheben/vtorichnyj/')}>вторичный щебень из бетона →</a></p>
+</Section>
+
+<InfoTiles id="dokumenty" title="Документы и класс отходов" cols={3}
+  sub="Работаем с компаниями, ИП и частными заказчиками. Цены с НДС."
+  items={[
+    { t: 'Договор и безнал', p: 'Закрывающие документы для компаний и ИП.' },
+    { t: 'Класс отходов', p: 'Бой бетона, кирпича и ЖБИ — отходы 5 класса, практически неопасные. Паспорт отхода для 5 класса не нужен.' },
+    { t: 'Акт или талон', p: 'Документ на вывоз и утилизацию:', gap: 'bb-docs' },
+  ]} />
+
+<section class="s" id="fkko"><div class="in">
+  <h2><span class="or">Коды</span> ФККО для боя бетона и кирпича</h2>
+  <p class="sub">Федеральный классификационный каталог отходов, сверено на сайте Росприроднадзора. Последняя цифра кода — класс опасности.</p>
+  <div class="card tbl fkkow">
+    <div class="th"><span>Код</span><span>Наименование по ФККО</span><span>Класс</span></div>
+    {fkkoBoj.map(r => (
+      <div class="tr">
+        <span class="pr n code">{r.code}</span>
+        <span class="name">{r.name}<small>{r.note}</small></span>
+        <span class="pr"><span class="m">класс </span>{r.cls}<small>{clsName[r.cls]}</small></span>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<Steps title="заказать вывоз" steps={steps} />
+
+<!-- Works section hidden: no photos of concrete / brick debris jobs yet (gap waste-objects, D-92); bring it back with <Works> when the client sends objects. -->
+
+<Reviews service="Вывоз мусора" />
+
+<Faq items={faq} />
+
+<GeoBlock title="Вывоз боя бетона и кирпича по Москве и Московской области" base="/vyvoz-musora/" />
+
+<OtherServices title="способы вывоза" items={[
+  { name: 'Самосвал', href: wasteHref.dump, text: `Для любого мусора с погрузкой экскаватором — от ${rub(P.dump20)} ₽ за рейс.` },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Для небольшого объёма боя, грузите сами — от ${rub(P.container20)} ₽.` },
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: `Для немного боя после ремонта — от ${rub(P.container8)} ₽.` },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами с погрузкой экскаватором — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'Вторичный щебень', href: '/nerudnye-materialy/shcheben/vtorichnyj/', text: 'Дроблёный бетон для дорог и площадок, цена по запросу.' },
+]} />
+
+<LeadForm service="Вывоз мусора" comment="Бой бетона" title="вывоз боя бетона"
+  text="Оставьте телефон и адрес — перезвоним, уточним объём боя и подъезд, назовём число машин и цену." />
+</main>
+</Base>
