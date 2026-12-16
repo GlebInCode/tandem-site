@@ -44,7 +44,7 @@ export const wasteDrafts = {
     partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
   // Dump trucks (brief samosvalom.md §4–8, D-163). tonnes20 / tonnes30 / wait = gap drafts (dt-payload, dt-wait) [hyp: client 1.1.1
   // «от 15 т» for a 20 m³ truck; 4-axle norm]; access = typical КамАЗ 65115 / 6520 sizes, not client data; pass confirmed (Q26, 24/7).
-  dump: { tonnes20: '≈ 15 т', tonnes30: '≈ 25 т', wait: '≈ 15–30 минут',
+  dump: { tonnes20: '≈ 15 т', tonnes30: '≈ 25 т', wait: 'примерно за 15–30 минут',
     access: 'проезд около 3,5 м, твёрдое покрытие или сухой грунт, без низких проводов', pass: 'есть у всех машин: ТТК и Садовое кольцо' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
