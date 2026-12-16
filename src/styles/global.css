@@ -698,3 +698,9 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 
 /* Shots carousel bleeds to the screen edge: match .in padding (16px under 400px), else 4px of page scroll at 375 */
 @media (max-width:400px){.shots{margin-right:-16px;padding-right:16px}}
+/* ФККО reference tables (zagryaznennyj, promyshlennye-othody): code · name · class */
+.tbl.fkkow .th,.tbl.fkkow .tr{grid-template-columns:150px minmax(0,1fr) 140px}
+.tbl.fkkow .pr{text-align:left}
+.tbl.fkkow .code{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl.fkkow .m{display:none}
+@media (max-width:560px){.tbl.fkkow .th,.tbl.fkkow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-inline:14px}.tbl.fkkow .th span:not(:first-child){display:none}.tbl.fkkow .name{font-size:14px}.tbl.fkkow .m{display:inline}.tbl.fkkow .pr small{display:inline;margin-left:6px}}
