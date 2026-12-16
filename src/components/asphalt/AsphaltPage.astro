@@ -82,7 +82,6 @@ const rows = [
   { name: 'Доставка', note: 'крошки и щебня', price: 'по адресу' },
   { name: 'Выезд и замер', gap: 'asf-docs' as const, draft: 'бесплатно' },
 ];
-const emulsion = 'asf-tech' as const;
 ---
 <Base orderCall="перезвоним, уточним адрес, размеры и подъезд" title={title} description={description} crumbs={crumbs} schema={schema}>
 <main>
@@ -162,10 +161,10 @@ const emulsion = 'asf-tech' as const;
     <div class="card tile"><ol class="list">
       <li><b>Замер и смета.</b> Приедем, измерим площадь, посмотрим подъезд и назовём сумму.</li>
       <li><b>Корыто.</b> Снимем дёрн и грунт на 20–30 см, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
-      <li><b>Основание.</b> Щебень 20-40 слоем 15–20 см с укаткой, <a class="ln" href={link(SH)}>щебень</a> привезём свой: <Gap id="asf-base">по расчёту</Gap>.</li>
+      <li><b>Основание.</b> Отсыпаем <a class="ln" href={link(SH)}>щебень 20-40</a> слоем 15–20 см и укатываем, щебень везём свой. Цена основания — <Gap id="asf-base">по расчёту</Gap>.</li>
       <li><b>Крошка.</b> Рассыпаем слоями по 5–10 см и разравниваем.</li>
       <li><b>Укатка.</b> Укатываем катком до плотного слоя.</li>
-      <li><b>Эмульсия.</b> <Gap id={emulsion}>На дорогах и стоянках проливаем битумной эмульсией.</Gap></li>
+      <li><b>Эмульсия.</b> <Gap id="asf-tech">На дорогах и стоянках проливаем битумной эмульсией.</Gap></li>
     </ol></div>
     {hub && <figure class="card as-pic"><img src={u('/img/work-asphalt-layer.jpg')} alt="Проверяем толщину слоя рулеткой" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Проверяем толщину слоя</figcaption></figure>}
   </div>
@@ -208,18 +207,18 @@ const emulsion = 'asf-tech' as const;
 {hub && (
   <InfoTiles id="sroki" title="Сроки и сезон" cols={3}
     items={[
-      { t: 'Когда кладём', p: 'Крошку привезём круглый год. Укладываем при плюсовой температуре в сухую погоду.', gap: 'asf-season', draft: 'Месяцы работ уточняем' },
-      { t: 'Как быстро', p: `Площадь от ${min}${nb}м² укладываем`, gap: 'asf-season', draft: 'за день' },
-      { t: 'Что нужно на участке', p: 'Самосвалу и катку нужен заезд:', gap: 'asf-tech', draft: 'ширину заезда уточняем' },
+      { t: 'Когда кладём', p: 'Крошку привезём круглый год. Укладываем при плюсовой температуре в сухую погоду.', gap: 'asf-season', draft: 'Месяцы работ уточняем.' },
+      { t: 'Как быстро', p: `Площадь от ${min}${nb}м² укладываем`, gap: 'asf-season', draft: 'за день.' },
+      { t: 'Что нужно на участке', p: 'Самосвалу и катку нужен заезд:', gap: 'asf-tech', draft: 'ширину заезда уточняем.' },
     ]} />
 )}
 
 {hub && (
   <InfoTiles id="garantiya" title="Гарантия и документы" cols={3}
     items={[
-      { t: 'Договор, смета и акт', p: 'Все цены — с НДС.', gap: 'asf-docs', draft: 'Договор, смета, акт' },
-      { t: 'Оплата для организаций и СНТ', p: 'Безналичный расчёт:', gap: 'asf-docs', draft: 'по договору, с НДС' },
-      { t: 'Гарантия на укладку', gap: 'asf-guarantee', draft: 'Срок гарантии уточняем' },
+      { t: 'Документы', p: 'Все цены — с НДС.', gap: 'asf-docs', draft: 'Договор, смета и акт.' },
+      { t: 'Оплата для организаций и СНТ', p: 'Безналичный расчёт:', gap: 'asf-docs', draft: 'по договору, с НДС.' },
+      { t: 'Гарантия на укладку', gap: 'asf-guarantee', draft: 'Срок гарантии уточняем.' },
     ]} />
 )}
 
@@ -239,7 +238,7 @@ const emulsion = 'asf-tech' as const;
 ]} />
 
 <LeadForm service="Асфальтирование крошкой" title="асфальтирование крошкой"
-  comment={`${hub ? name : page!.service}: объект, площадь в м², адрес`}
+  comment={hub ? name : page!.service}
   text="Оставьте телефон — перезвоним, уточним объект, площадь и адрес и назовём цену укладки." />
 </main>
 </Base>
