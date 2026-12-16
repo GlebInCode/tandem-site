@@ -33,6 +33,7 @@ const bring: Card[] = [
   { name: 'Щебень', href: `${M}shcheben/`, price: perT(minGravel), value: minGravel, unit: 'т', note: 'гранитный, гравийный, известняковый' },
   { name: 'Песок', href: `${M}pesok/`, price: perT(P.sandQuarry), value: P.sandQuarry, unit: 'т', note: 'карьерный и мытый' },
   { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, price: perT(groupMin('asfalt')), value: groupMin('asfalt'), unit: 'т', note: 'для дорог, площадок и парковок' },
+  { name: 'Асфальтирование крошкой', href: '/asfaltirovanie/', price: `укладка от ${rub(P.crumbLaying)}${nb}₽/м²`, value: P.crumbLaying, unit: 'м²', note: 'привезём крошку и уложим своей техникой' },
   { name: 'Чернозём', href: `${M}chernozem/`, price: perM3(groupMin('chernozem')), value: groupMin('chernozem'), unit: 'м³', note: 'для огорода, сада и газона' },
   { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, price: perM3(groupMin('grunt')), value: groupMin('grunt'), unit: 'м³', note: 'для планировки и подсыпки участка' },
 ];
