@@ -143,7 +143,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
       { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
       { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Полный кузов боя бетона или кирпича дешевле вывезти самосвалом ${S.dump20} или ${S.dump30}${nb}м³ с погрузкой экскаватором.` },
     ]}>
-    <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={link(dumpHref)}>вывоз мусора самосвалом</a>. Грунт в контейнер не берём: <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+    <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={link(dumpHref)}>вывоз мусора самосвалом</a>, о тяжёлом мусоре — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. Грунт в контейнер не берём: <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
   </InfoTiles>
 )}
 

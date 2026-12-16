@@ -17,7 +17,7 @@ import Specs from '../../../../components/waste/Specs.astro';
 import type { Step } from '../../../../components/Steps.astro';
 import type { FaqItem } from '../../../../components/Faq.astro';
 import { link, u } from '../../../../data/site';
-import { ASK, rub, N, S, ot, deliveryNote, groupMin, groupFrom } from '../../../../data/prices';
+import { ASK, rub, N, S, ot, deliveryNote, groupMin, groupFrom, wasteHref } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../../data/shcheben';
 import { KR } from '../../../../data/kroshka';
@@ -124,7 +124,7 @@ const schema = [
 <Section id="chto-eto" title="Что такое вторичный щебень">
   <div class="split">
     <div class="rc-text">
-      <p>Это бетон и железобетон от сноса домов, разбора фундаментов и плит. Его дробят и просеивают на фракции.</p>
+      <p>Это бетон и железобетон от сноса домов, разбора фундаментов и плит. Его дробят и просеивают на фракции. Вывоз боя со стройки — <a class="ln" href={link(wasteHref.boj)}>отдельная услуга</a>.</p>
       <p>По ГОСТ 32495-2013 это щебень из дроблёного бетона. Он слабее природного камня, зато дешевле.</p>
       <p>Для дорог, площадок и подсыпки его прочности хватает. Для фундамента и несущего бетона нужен гранит.</p>
       <p class="rc-syn">Его же называют бетонным щебнем, дроблёным бетоном, боем бетона, рециклом.</p>
@@ -223,7 +223,7 @@ const schema = [
     { k: 'Самовывоз', v: 'нет' },
   ]}>
   <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
-  <p style="margin-top:12px">Нужно вывезти бой бетона со стройки? <a class="more" href={link('/vyvoz-musora/')}>Вывоз строительного мусора →</a></p>
+  <p style="margin-top:12px">Нужно вывезти бой бетона со стройки? <a class="more" href={link(wasteHref.boj)}>Вывоз боя бетона и кирпича →</a></p>
 </Specs>
 
 <MaterialTail
