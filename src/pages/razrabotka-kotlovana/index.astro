@@ -20,12 +20,12 @@ import Examples from '../../components/waste/Examples.astro';
 import RefBlock from '../../components/RefBlock.astro';
 import PitCalc from '../../components/soil/PitCalc.astro';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, ot } from '../../data/prices';
+import { P, S, N, rub, ot, wasteHref } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, range } from '../../data/soil';
 import { KT, pitUses, slopes, slopeDepths, slopeText, vertical, pitExample, trenchUses } from '../../data/kotlovan';
 import { faqSchema, serviceSchema } from '../../data/schema';
 
-const nb = ' ';
+const nb = '\u00a0';
 const name = 'Разработка котлована';
 const crumbs = [{ name: 'Главная', href: '/' }, { name, href: KT }];
 const removal = `от ${rub(P.soil)}\u00a0₽/м³`;
@@ -238,7 +238,7 @@ const order = { title: name, price: `копка ${dig}, вывоз ${removal}` }
   { name: 'Щебень', href: `${M}shcheben/`, text: 'Щебень 20-40 для основания под плиту и отмостку.' },
   { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, text: 'Привезём грунт для планировки участка после стройки.' },
   { name: 'Утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/', text: 'Загрязнённый грунт с нефтепродуктами и химией — по лицензии.' },
-  { name: 'Вывоз мусора самосвалом', href: '/vyvoz-musora/#samosval', text: `Самосвалы ${S.dump20} и ${S.dump30} м³ с погрузкой.` },
+  { name: 'Вывоз мусора самосвалом', href: wasteHref.dump, text: `Самосвалы ${S.dump20} и ${S.dump30} м³ с погрузкой.` },
 ]} />
 
 <LeadForm service={name} comment="Котлован: адрес, размеры и глубина, для чего (фундамент, подвал, бассейн, септик), нужен ли вывоз грунта" title="разработку котлована"

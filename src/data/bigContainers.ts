@@ -4,7 +4,7 @@
 // documents, steps, most FAQ) are built by the component from prices.ts and wasteDrafts.
 // Prices and sizes only from prices.ts (D-46); client-unknown numbers are drafts in waste.ts → wasteDrafts (gaps).
 import { P, S, rub, wasteHref } from './prices';
-import { wasteDrafts, heavyDensity } from './waste';
+import { wasteDrafts, heavyDensity, heavyFit } from './waste';
 import type { InfoTile } from '../components/waste/InfoTiles.astro';
 import type { AcceptItem } from '../components/waste/Accepts.astro';
 import type { Example } from '../components/waste/Examples.astro';
@@ -36,10 +36,7 @@ const nb = ' ';
 const m3 = (n: number) => `${n}${nb}м³`;
 
 // m³ of concrete / brick rubble that fit by weight (draft tonnes ÷ 2…1,6 т/м³), rounded down.
-export const heavyM3 = (id: BigContainerId) => {
-  const t = wasteDrafts[id].tonnesNum;
-  return [Math.floor(t / heavyDensity[1]), Math.floor(t / heavyDensity[0])] as const;
-};
+export const heavyM3 = (id: BigContainerId) => heavyFit(wasteDrafts[id].tonnesNum);
 
 const h20 = heavyM3('container20');
 const h27 = heavyM3('container27');
@@ -79,7 +76,7 @@ export const bigContainers: Record<BigContainerId, BigContainer> = {
       { t: 'Бой стяжки после демонтажа полов 100 м²', rows: [['Мусор', '≈ 5 м³ бетона'], ['Вес', '≈ 8–10 т'], ['Контейнер', `1 × ${m3(S.container20)}, по весу`]], total: `от ${rub(P.container20)} ₽` },
       { t: 'Разбор старого дачного дома 6 × 6 м', rows: [['Мусор', '≈ 30–40 м³'], ['Контейнер', `2 рейса по ${m3(S.container20)}`], ['Или', `${m3(S.container20)} + ${m3(S.container27)}`]], total: `от ${rub(2 * P.container20)} ₽` },
     ],
-    faqHeavy: { a: `Да, но в пределах веса: кубометр бетона или кирпичного боя весит 1,6–2 т. В контейнер ${m3(S.container20)} входит примерно ${h20[0]}–${h20[1]}${nb}м³ боя по цене рейса. Полный кузов боя — дешевле самосвалом.` },
+    faqHeavy: { a: `Да, но в пределах веса: кубометр бетона или кирпичного боя весит 1,6–2 т. В контейнер ${m3(S.container20)} входит примерно ${h20[0]}–${h20[1]}${nb}м³ боя по цене рейса. Если боя много и он собран в кучу, удобнее самосвал с погрузкой экскаватором.` },
     faqDiff: `Площадь у них одинаковая, у ${m3(S.container27)} выше борта. ${m3(S.container20)} — для тяжёлого мусора и демонтажа: бетон, кирпич, стяжка. ${m3(S.container27)} — для лёгкого объёмного: дерево, мебель, кровля, расчистка участка. Тяжёлый мусор упирается в вес раньше, чем заполнит объём.`,
     faqVolume: `Демонтаж перегородок и полов в квартире 80 м² даёт около 15–20 м³ мусора — это один контейнер ${m3(S.container20)}. Разбор старого дачного дома 6 × 6 м — около 30–40 м³, два рейса. Расчистка участка 10 соток (сарай, ветки, забор) — около 20–25 м³: удобнее контейнер ${m3(S.container27)}. Точнее скажем по фото.`,
     compareTips: [

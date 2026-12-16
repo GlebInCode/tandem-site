@@ -57,7 +57,7 @@ type Row = { name: string; price: string; href?: string; note?: string; draw?: s
 const G = '/nerudnye-materialy/', W = '/vyvoz-musora/';
 // Waste-type page URLs (D-64: separate pages for 20 and 27 m³).
 export const wasteHref = { gazel: `${W}gazel/`, container8: `${W}kontejner-8-m3/`, container20: `${W}kontejner-20-m3/`, container27: `${W}kontejner-27-m3/`,
-  flat: `${W}iz-kvartiry/`, furniture: `${W}mebel/`, loaders: `${W}s-gruzchikami/` } as const; // flat D-67, furniture D-69 (was /krupnogabaritnyj/), loaders D-68
+  flat: `${W}iz-kvartiry/`, furniture: `${W}mebel/`, loaders: `${W}s-gruzchikami/`, dump: `${W}samosvalom/`, boj: `${W}boj-betona/` } as const; // flat D-67, furniture D-69 (was /krupnogabaritnyj/), loaders D-68, dump D-163, boj D-164
 const container8Href = wasteHref.container8;
 
 export const materials: Row[] = [
@@ -76,8 +76,8 @@ export const vehicles: Row[] = [
   { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href, draw: 'skip-8' },
   { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: wasteHref.container20, draw: 'container-20' },
   { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: wasteHref.container27, draw: 'container-27' },
-  { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), draw: 'dump-truck-debris' },
-  { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), draw: 'dump-truck-30' },
+  { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), href: wasteHref.dump, draw: 'dump-truck-debris' },
+  { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), href: wasteHref.dump, draw: 'dump-truck-30' },
 ];
 
 // Lowest prices for «от …» labels.

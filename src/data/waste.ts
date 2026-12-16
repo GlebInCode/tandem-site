@@ -8,7 +8,7 @@ export type WasteWay = {
   name: string;    // row / card title
   size: string;    // volume label
   price: string;   // «от … ₽»
-  href?: string;   // own page (dump trucks have none: hub block)
+  href?: string;   // own page
   when: string;    // when to choose it, one sentence
   draw: string;    // line drawing (data/drawings.ts)
 };
@@ -23,7 +23,7 @@ export const wasteWays: WasteWay[] = [
     when: `Стройка и демонтаж: больше ${S.container8} м³ мусора или тяжёлый бой бетона и кирпича.` },
   { id: 'container27', name: `Контейнер ${S.container27}${nb}м³`, size: `${S.container27}${nb}м³`, price: `от ${rub(P.container27)} ₽`, href: wasteHref.container27, draw: 'container-27',
     when: 'Много лёгкого объёмного мусора: дерево, мебель, расчистка участка.' },
-  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: '/vyvoz-musora/#samosval', draw: 'dump-truck-debris',
+  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: wasteHref.dump, draw: 'dump-truck-debris',
     when: 'Большой разовый объём с погрузкой экскаватором: остатки после сноса, бой бетона.' },
 ];
 
@@ -33,6 +33,8 @@ export const wasteWay = (id: WasteWayId) => wasteWays.find(w => w.id === id)!;
 // When the client confirms a number, move it to docs/project/prices.md → prices.ts and delete it here.
 // Meeting 2026-12-03: confirmed values below are built from prices.ts (P / N) and shown without a gap mark.
 const extraDay = `от ${rub(P.containerExtraDay)} ₽ в сутки`;
+// Dump-truck payload, t: draft until the client answers (gap dt-payload); the number feeds the weight table of /vyvoz-musora/boj-betona/.
+export const dumpT = { 20: 15, 30: 25 } as const;
 export const wasteDrafts = {
   container8: { dims: '≈ 3,4 × 1,9 × 1,4 м', tonnes: `до ${N.container8T} т`, extraDay, days: `${N.containerDays} суток у объекта входят в цену` },
   // Газель: body after the drawing and the van on photo P07; loading / floor / wait = market (brief §3–4).
@@ -42,6 +44,10 @@ export const wasteDrafts = {
     // pay confirmed: all options (client 2026-12-06, answer 1).
     pay: 'до или после вывоза, наличными или переводом — как удобно', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
     partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
+  // Dump trucks (brief samosvalom.md §4–8, D-163). tonnes20 / tonnes30 / wait = gap drafts (dt-payload, dt-wait) [hyp: client 1.1.1
+  // «от 15 т» for a 20 m³ truck; 4-axle norm]; access = typical КамАЗ 65115 / 6520 sizes, not client data; pass confirmed (Q26, 24/7).
+  dump: { tonnes20: `≈ ${dumpT[20]} т`, tonnes30: `≈ ${dumpT[30]} т`, wait: 'примерно за 15–30 минут',
+    access: 'проезд около 3,5 м, твёрдое покрытие или сухой грунт, без низких проводов', pass: 'есть у всех машин: ТТК и Садовое кольцо' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
   // Payload confirmed 2026-12-06 (batch Q3) → prices.ts N; dims still a draft (gap bigcont-size).
@@ -67,6 +73,9 @@ export const wasteDrafts = {
 
 // Bulk density of heavy construction waste (бетон, кирпич, бой), т/м³ — market rule, brief §6.6.
 export const heavyDensity = [1.6, 2] as const;
+
+// m³ of concrete / brick debris that fit a vehicle by weight (tonnes ÷ 2…1,6 т/м³), rounded down.
+export const heavyFit = (tonnes: number) => [Math.floor(tonnes / heavyDensity[1]), Math.floor(tonnes / heavyDensity[0])] as const;
 
 // Typical bag volume: 1 м³ ≈ 15–20 строительных мешков по 50–60 л (D-50 estimate).
 export const bagsPerM3 = [15, 20] as const;

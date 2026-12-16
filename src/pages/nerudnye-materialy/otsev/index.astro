@@ -23,7 +23,7 @@ import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
 import { KR, MY, PS } from '../../../data/pesok';
 import { OT, otDensity, otDRange, otKinds, otLoadT, otSpecs } from '../../../data/otsev';
 
-const nb = ' ';
+const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Отсев', href: OT }];
 const t = (n: number) => `от ${rub(n)} ₽/т`;
