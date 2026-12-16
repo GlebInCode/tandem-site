@@ -1,7 +1,7 @@
 ---
 // Whole page of the asphalt section /asfaltirovanie/ (hub and three object pages), D-161: one component, page data in data/asphalt.ts,
 // like BigContainerPage. Brief: docs/pages/briefs/asfaltirovanie.md. We lay asphalt CRUMB only, never hot asphalt (owner 2026-12-16).
-// Prices from prices.ts (crumbLaying, crumbLayingMinM2, pitDig, pitMinM3) and the crumb catalog row (asph) via data/kroshka.ts; claims waiting on the client are <Gap asf-*>.
+// Prices from prices.ts (crumbLaying, crumbLayingMinM2, pitDig) and the crumb catalog row (asph) via data/kroshka.ts; claims waiting on the client are <Gap asf-*>.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import Gap from '../Gap.astro';
@@ -78,7 +78,7 @@ const rows = [
   { name: 'Что входит в цену укладки', gap: 'asf-price-incl' as const, draft: 'укладка и укатка; крошка по цене за тонну — отдельно' },
   { name: 'Крошка для слоя', note: 'считаем по слою, привозим свою', price: crumbT },
   { name: 'Основание из щебня', note: 'щебень 20-40, слой 15–20 см с укаткой', gap: 'asf-base' as const, draft: 'по расчёту' },
-  { name: 'Корыто и вывоз грунта', note: `копка с погрузкой, от ${N.pitMinM3}${nb}м³`, price: `от ${rub(P.pitDig)}${nb}₽/м³` },
+  { name: 'Корыто и вывоз грунта', note: `глубина 20–30 см; на больших площадях — как копка котлована, от ${rub(P.pitDig)}${nb}₽/м³`, gap: 'asf-base' as const, draft: 'по расчёту' },
   { name: 'Доставка', note: 'крошки и щебня', price: 'по адресу' },
   { name: 'Выезд и замер', gap: 'asf-docs' as const, draft: 'бесплатно' },
 ];

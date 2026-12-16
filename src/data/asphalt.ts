@@ -1,6 +1,6 @@
 // Data for the asphalt section /asfaltirovanie/ (hub + СНТ, участок, территории): brief docs/pages/briefs/asfaltirovanie.md, D-161.
 // TANDEM lays asphalt CRUMB only, never hot asphalt (owner 2026-12-16). Numbers come from prices.ts (crumbLaying, crumbLayingMinM2,
-// pitDig, pitMinM3, soil) and kroshka.ts (asph via crumbPrice, crumbK, crumbDensity, crumbLayers): nothing is typed here.
+// pitDig, soil) and kroshka.ts (asph via crumbPrice, crumbK, crumbDensity, crumbLayers): nothing is typed here.
 // Facts only the client can give are gaps asf-* (data/gaps.ts); page text keeps them inside <Gap>, FAQ items with a gap stay out of FAQPage JSON-LD.
 import { P, N, rub, deliveryNote } from './prices';
 import { crumbPrice, crumbDensity, crumbDRange, crumbK, crumbLayers, KR } from './kroshka';
