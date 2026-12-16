@@ -11,12 +11,13 @@ export const faqSchema = (faq: FaqItem[]) => ({
 });
 
 // Service with one or more «от» offers (price in ₽ per unit, e.g. per trip).
-export type OfferIn = { name: string; price: number; unit?: string };
+// unitCode (UN/CEFACT, e.g. MTK = m²) makes the price a UnitPriceSpecification.
+export type OfferIn = { name: string; price: number; unit?: string; unitCode?: string };
 export const serviceSchema = (name: string, serviceType: string, offers: OfferIn[] = [], description?: string) => ({
   '@context': 'https://schema.org', '@type': 'Service', name, serviceType, areaServed: area, provider: org,
   ...(description && { description }),
   ...(offers.length && { offers: offers.map(o => ({
     '@type': 'Offer', name: o.name, priceCurrency: 'RUB', price: o.price, availability: 'https://schema.org/InStock',
-    priceSpecification: { '@type': 'PriceSpecification', price: o.price, priceCurrency: 'RUB', minPrice: o.price, ...(o.unit && { unitText: o.unit }) },
+    priceSpecification: { '@type': o.unitCode ? 'UnitPriceSpecification' : 'PriceSpecification', price: o.price, priceCurrency: 'RUB', minPrice: o.price, ...(o.unit && { unitText: o.unit }), ...(o.unitCode && { unitCode: o.unitCode }) },
   })) }),
 });

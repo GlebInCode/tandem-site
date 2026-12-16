@@ -18,10 +18,10 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import { link, u } from '../../../data/site';
-import { ASK, rub, P, N, ot, deliveryNote, groupMin, groupFrom, pricesDate, S } from '../../../data/prices';
+import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
-import { RC } from '../../../data/recycled';
+import { AS } from '../../../data/asphalt';
 import { PS } from '../../../data/pesok';
 import { KR, crumbKinds, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
 
@@ -67,7 +67,7 @@ const faq: FaqItem[] = [
   { q: 'Чем крошка лучше щебня?', a: 'Битум в крошке на солнце и под катком связывает слой: дорога меньше пылит и не расползается под колёсами. Щебень лучше как основание под крошку.' },
   { q: 'Нужно ли проливать крошку эмульсией?', a: 'На дорогах и парковках — да, 0,3–0,7 литра битумной эмульсии на м²: слой схватывается быстрее и не размывается. На садовой дорожке можно без эмульсии.' },
   { q: 'Можно ли укладывать крошку зимой?', a: 'Крошка есть круглый год. Укладывать лучше в сухую погоду при плюсовой температуре: на морозе битум не связывает слой.' },
-  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: привезём и уложим или только уложим. Укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².` },
+  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².`, more: ['Асфальтирование крошкой', AS] },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, без мешков; самовывоза нет.` },
 ];
 
@@ -162,13 +162,12 @@ const schema = [
 
 <section class="s" id="ukladka"><div class="in">
   <h2><span class="or">Уложим</span> крошку своей техникой</h2>
-  <p class="sub">Участки СНТ, дачи, дороги, склады и площадки. Своя техника и своя крошка.</p>
-  <div class="grid" style="--c:3">
-    <div class="card tile"><span class="k">Цена укладки</span><b class="n" set:html={ot(`от ${rub(P.crumbLaying)} ₽/м²`)} /><p>Точную цену назовём по адресу и размерам.</p></div>
-    <div class="card tile"><span class="k">Площадь</span><b class="n" set:html={ot(`от ${N.crumbLayingMinM2} м²`)} /><p>Дорога, подъезд, парковка или площадка.</p></div>
-    <div class="card tile"><span class="k">Как заказать</span><b>С доставкой или без</b><p>Привезём крошку и уложим одним заказом или только уложим.</p></div>
-  </div>
-  <p class="lay-cta"><a class="btn p" href="#zayavka">Рассчитать укладку</a></p>
+  <a class="card tile uk" href={link(AS)}>
+    <span class="k">Асфальтирование крошкой</span>
+    <b class="n" set:html={ot(`от ${rub(P.crumbLaying)} ₽/м², от ${N.crumbLayingMinM2} м²`)} />
+    <p>Дороги в СНТ, дворы, участки и площадки: привезём крошку и уложим или только уложим.</p>
+    <span class="more">Цена, пример расчёта и этапы →</span>
+  </a>
 </div></section>
 
 <Works title="работы по асфальтированию" sub="Своя техника для укладки: асфальтоукладчик, катки и самосвалы. На фото — наши работы на территории склада." items={[
@@ -229,7 +228,7 @@ const schema = [
 
 <OtherServices title="материалы и услуги" items={[
   { name: 'Известняковый щебень', href: LM, text: `Основание под крошку и дорогу — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
-  { name: 'Вторичный щебень', href: RC, text: `Дроблёный бетон для отсыпки дорог и площадок — ${groupFrom('shchebenRecycled') === null ? ASK.cell : `от ${rub(groupFrom('shchebenRecycled')!)} ₽/т`}.` },
+  { name: 'Асфальтирование крошкой', href: AS, text: `Привезём крошку и уложим своей техникой — от ${rub(P.crumbLaying)} ₽/м².` },
   { name: 'Щебень', href: SH, text: 'Гранитный, гравийный, известняковый, вторичный — для основания дорог.' },
   { name: 'ЩПС', href: `${M}shchps/`, text: `Щебёночно-песчаная смесь для основания — от ${rub(groupMin('shchps'))} ₽/т.` },
   { name: 'Песок', href: PS, text: `Подушка под дорожки и площадки — от ${rub(groupMin('pesok'))} ₽/т.` },
@@ -250,6 +249,7 @@ const schema = [
   .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover;object-position:50% 60%}
   @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:16px}}
   .laid{margin:0 0 16px}
-  .lay-cta{margin:20px 0 0}
-  @media (max-width:560px){.lay-cta .btn{width:100%}}
+  .uk{display:block;text-decoration:none;border:1px solid transparent;margin-top:20px}
+  .uk:hover{border-color:var(--ink)}
+  .uk .more{display:inline-block;margin-top:12px}
 </style>
