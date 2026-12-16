@@ -178,6 +178,11 @@ export const catalogSize = catalog.reduce((n, g) => n + g.rows.filter(r => r.pri
 // «43 позиции», «45 позиций».
 export const positions = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'позиция' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'позиции' : 'позиций'}`;
 export const groupMin = (id: string) => Math.min(...catalog.find(g => g.id === id)!.rows.flatMap(r => r.price === null ? [] : [r.price]));
+// Lowest price of a group, or null while every row of it is «по запросу» (recycled stone, D-160). groupMin gives Infinity then.
+export const groupFrom = (id: string): number | null => { const m = groupMin(id); return Number.isFinite(m) ? m : null; };
+// Null-price rule (D-160), one place for every page: the price cell says «по запросу», the button «Узнать цену»,
+// the order dialog gets «<name> — узнать цену»; ≈ ₽/м³ and truck totals are not shown for such a row.
+export const ASK = { cell: 'по запросу', card: 'цена по запросу', button: 'Узнать цену', order: 'узнать цену' } as const;
 
 // Rows for the price list: label + tags; positions with the same label, group (grade), price and unit are merged into one row.
 export type PriceLine = { ids: string[]; label: string; tags: string[]; price: number | null; unit: 'т' | 'м³'; title: string };
