@@ -3,7 +3,7 @@
 import { N, S, wasteHref } from './prices';
 import { dumpT, heavyFit } from './waste';
 
-const nb = ' ';
+const nb = '\u00a0';
 const fmt = ([lo, hi]: readonly [number, number]) => (hi < 1 ? 'меньше 1' : lo === hi ? `≈ ${hi}` : `≈ ${Math.max(lo, 1)}–${hi}`) + `${nb}м³`;
 
 export type WeightRow = { name: string; href?: string; t: number; fit: string; draft?: boolean };

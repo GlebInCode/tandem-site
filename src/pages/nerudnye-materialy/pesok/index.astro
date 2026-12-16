@@ -26,7 +26,7 @@ import { faqSchema, serviceSchema } from '../../../data/schema';
 import { perM3, fmt1 } from '../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, sandChoose, gostGroups, gostLimits, quarryTrips, washedTrips } from '../../../data/pesok';
 
-const nb = ' ';
+const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Песок', href: PS }];
 const t = (n: number) => `от ${rub(n)} ₽/т`;
