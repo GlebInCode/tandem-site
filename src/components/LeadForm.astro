@@ -1,7 +1,7 @@
 ---
 // Lead form. Trial build: not wired to the lead server yet (D-41); later it posts to the Node server.
 import { company, u, link } from '../data/site';
-export const services = ['Нерудные материалы', 'Вывоз мусора', 'Вывоз грунта', 'Вывоз снега', 'Утилизация опасных отходов'] as const;
+export const services = ['Нерудные материалы', 'Асфальтирование крошкой', 'Вывоз мусора', 'Вывоз грунта', 'Вывоз снега', 'Утилизация опасных отходов'] as const;
 // comment: prefilled position on type pages, e.g. «Контейнер 8 м³» (the visitor can edit it).
 interface Props { service?: (typeof services)[number]; title?: string; text?: string; comment?: string }
 const { service = services[0], title = 'стоимость', text = 'Оставьте телефон — перезвоним, уточним адрес и объём и пришлём расчёт.', comment } = Astro.props;

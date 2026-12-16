@@ -1,0 +1,202 @@
+---
+// Sand and gravel mix (ПГС), one page (D-159, plan N5). Brief: docs/pages/briefs/shchps-pgs.md §7b; pack research/materials-2026-12/shchps-pgs/.
+// Queries (Москва и область, 14.11–13.12.2026): пгс купить 380 (≈ 300 real), пгс цена 218, пгс доставка 122, песчано гравийная смесь 1 188,
+// обогащенная пгс 59, природная пгс 99. Season: Mar–Sep, peak Aug (×5 over January). Head «пгс» 30 406 is noise.
+// Two rows from the prices.ts group pgs (pgs30 «обычная», pgs50 «обогащённая»); anchors #prirodnaya and #obogashchennaya.
+// Density, ГОСТ and truck load are typical values (data/mixes.ts, passport not published, D-135).
+// Open gaps: mix-density, pgs-share, mix-docs, mix-photo (no photo, no placeholder).
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import Gap from '../../../components/Gap.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import OrderTable from '../../../components/materials/OrderTable.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import MixCompare from '../../../components/materials/MixCompare.astro';
+import Calc from '../../../components/materials/Calc.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import Specs from '../../../components/waste/Specs.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
+import { link } from '../../../data/site';
+import { rub, N, S, ot, deliveryNote, groupMin } from '../../../data/prices';
+import { faqSchema } from '../../../data/schema';
+import { perM3, fmt1, priceOf } from '../../../data/shcheben';
+import { KR, MY } from '../../../data/pesok';
+import { OT } from '../../../data/otsev';
+import { SP, PG, pgKinds, pgDensity, pgDRange, mixLoadT, pgGost } from '../../../data/mixes';
+
+const nb = ' ';
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'ПГС', href: PG }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const share = (n?: string) => (n ?? '').replace('%', `${nb}%`);
+const from = groupMin('pgs');
+const [plain, rich] = pgKinds;
+const quarry = priceOf('snd_quarry');
+
+const order = (k: typeof plain) => ({ order: k.name, orderPrice: `${t(k.p)} + доставка` });
+const heroRows = pgKinds.map(k => ({ label: k.label, price: ot(t(k.p)), href: k === plain ? '#prirodnaya' : '#obogashchennaya', ...order(k) }));
+
+// Brief §7b #2: two rows from the catalog group; ₽/м³ = price × draft density.
+const priceRows = pgKinds.map(k => ({ name: k.label, small: `гравия ${share(k.classes)}`,
+  c1: `<span class="ot">от</span> ${rub(k.p)} ₽`, c2: `≈ ${rub(perM3(k.p, pgDensity))} ₽`, ...order(k) }));
+
+// Brief §7b #3: truck 20 м³ × price per tonne.
+const tripRows = pgKinds.map(k => ({ name: `Машина ${S.matTruckM3} м³, ${k.label[0].toLowerCase()}${k.label.slice(1)}`,
+  c1: `≈${nb}${mixLoadT}${nb}т`, c2: `от ${rub(mixLoadT * k.p)} ₽`,
+  order: `${k.name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(mixLoadT * k.p)} ₽ + доставка` }));
+
+// Brief §7b #8.
+const unitRows: [string, string][] = [
+  ['1 м³ ПГС', `≈ ${pgDRange}${nb}т насыпью`],
+  ['1 тонна ПГС', `≈ ${fmt1(1 / pgDensity)}${nb}м³`],
+  [`Самосвал ${S.matTruckM3}${nb}м³`, `≈ ${mixLoadT}${nb}т`],
+  ['После трамбовки', 'объём уменьшается, берите с запасом'],
+];
+
+const uses = [
+  { t: 'Отсыпка и выравнивание участка', p: 'Поднять уровень, засыпать низину, подготовить площадку. Хватит обычной ПГС.' },
+  { t: 'Подушка под фундамент, отмостку, дорожки', p: 'Слой утрамбовывают и сверху заливают бетон или кладут плитку. Для фундамента лучше обогащённая.' },
+  { t: 'Обратная засыпка котлована и траншей', p: 'Засыпают после работ, слоями с трамбовкой. Котлован под дом мы тоже выкопаем.' },
+  { t: 'Временные дороги и подъезды на стройке', p: 'На время стройки: проезд для техники. Постоянную дорогу лучше делать на ЩПС.' },
+  { t: 'Бетон и стяжка невысоких марок', p: 'Обогащённая ПГС идёт в бетон для дорожек и стяжки. Для прочного бетона берут щебень и мытый песок.' },
+];
+
+const calcItems = pgKinds.map(k => ({ label: k.label, price: k.p, density: pgDensity }));
+const ex = { m3: 10 * 10 * 0.2 };
+
+const steps: Step[] = [
+  ['Заявка', 'Какая ПГС, сколько тонн или размеры участка, адрес. Круглосуточно'],
+  ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
+  ['Доставка', 'Самосвалом в согласованное время, день в день'],
+  ['Документы', 'Паспорт на партию (по запросу), накладная'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Чем обогащённая ПГС отличается от обычной?', a: `В обогащённой больше гравия: 50${nb}% против 30${nb}%. Основание из неё прочнее, цена выше: от ${rub(rich.p)} ₽/т против ${rub(plain.p)} ₽/т.`, gap: 'pgs-share', draft: 'Доля гравия — по данным прайса.' },
+  { q: 'Сколько тонн в кубе ПГС?', a: 'Зависит от влажности: мокрая тяжелее. Точный вес партии — по накладной.', gap: 'mix-density', draft: `Примерно ${pgDRange}${nb}т насыпью.` },
+  { q: 'Сколько ПГС в машине?', a: `Самосвал ${S.matTruckM3}${nb}м³ — около ${mixLoadT}${nb}т, точнее скажем при заказе. Обычная ПГС на такую машину — от ${rub(mixLoadT * plain.p)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
+  { q: 'Подойдёт ли ПГС для бетона?', a: 'Для бетона невысоких марок и стяжки — обогащённая. Для прочного бетона берут щебень и мытый песок.' },
+  { q: 'ПГС или песок для засыпки?', a: `Песок дешевле: от ${rub(quarry)} ₽/т. ПГС лучше держит нагрузку и меньше проседает.` },
+  { q: 'ПГС или ЩПС для дороги?', a: 'Для проезда машин — ЩПС. ПГС под колёсами со временем расползается: гравий круглый и не сцепляется.' },
+  { q: 'Сколько ПГС нужно на участок?', a: `Площадь × толщина слоя + запас на трамбовку. Пример: поднять участок 10 × 10 м на 20${nb}см — ${fmt1(ex.m3)}${nb}м³. Калькулятор ниже посчитает тонны и рейсы.` },
+  { q: 'Какой минимальный заказ? Продаёте в мешках?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём только навалом: мешков и самовывоза нет.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'ПГС',
+    description: 'Песчано-гравийная смесь, обычная и обогащённая, навалом с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: from, highPrice: Math.max(...pgKinds.map(k => k.p)), offerCount: pgKinds.length,
+      offers: pgKinds.map(k => ({ '@type': 'Offer', name: k.name, price: k.p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: k.p, priceCurrency: 'RUB', unitText: 'т' } })) } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`ПГС — песчано-гравийная смесь, обычная и обогащённая, от ${rub(from)} ₽/т | ТАНДЕМ`}
+  description={`Песчано-гравийная смесь навалом: обычная и обогащённая. Доставка самосвалами по Москве и области от ${N.matMinT} т. Цена за тонну, куб и машину, с НДС. Для засыпки и подсыпки.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Песчано-гравийная смесь (ПГС) с доставкой по Москве и Московской области"
+  lead="Смесь песка и гравия для засыпки, выравнивания участка и подушек под дорожки и фундамент. Привозим самосвалами навалом, считаем тонны и цену машины."
+  facts={['Обычная и обогащённая', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
+
+<Section id="ceny" title="Цены на ПГС">
+  <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ <Gap id="mix-density">{pgDRange}{nb}т</Gap> в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
+  <OrderTable head={['ПГС', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Доля гравия — как в нашем прайсе.</OrderTable>
+</Section>
+
+<Section id="cena-mashiny" title="Сколько стоит машина ПГС">
+  <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Самосвал {S.matTruckM3}{nb}м³ вмещает ≈ <Gap id="mix-density">{mixLoadT}{nb}т</Gap>.</Fragment>
+  <OrderTable head={['Машина', 'ПГС', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+</Section>
+
+<Section id="chto-takoe" title="Что такое ПГС">
+  <Fragment slot="sub">ПГС — смесь песка и гравия. Зёрна гравия окатанные и гладкие, поэтому смесь хорошо пропускает воду и уплотняется. В названии вида — <Gap id="pgs-share">доля гравия: 30{nb}% и 50{nb}%</Gap>.</Fragment>
+</Section>
+
+<Section id="vidy" title="Обычная и обогащённая ПГС">
+  <Fragment slot="sub">Разница в доле гравия. Больше гравия — прочнее основание и выше цена: обогащённая дороже обычной на {rub(rich.p - plain.p)}{nb}₽ за тонну.</Fragment>
+  <div class="grid" style="--c:2">
+    <div class="card tile" id="prirodnaya">
+      <span class="k" set:html={ot(t(plain.p))} />
+      <b>Обычная ПГС, гравия {share(plain.classes)}</b>
+      <p>Для засыпки, выравнивания участка и подушек там, где нагрузка небольшая.</p>
+      <button class="row-go tile-go" type="button" data-order={plain.name} data-price={`${t(plain.p)} + доставка`}>Заказать</button>
+    </div>
+    <div class="card tile" id="obogashchennaya">
+      <span class="k" set:html={ot(t(rich.p))} />
+      <b>Обогащённая ПГС, гравия {share(rich.classes)}</b>
+      <p>Больше гравия, основание прочнее. Для подушки под фундамент, дорожек и бетона невысоких марок.</p>
+      <button class="row-go tile-go" type="button" data-order={rich.name} data-price={`${t(rich.p)} + доставка`}>Заказать</button>
+    </div>
+  </div>
+</Section>
+
+<InfoTiles id="dlya-chego" title="Для чего нужна ПГС" items={uses} />
+
+<MixCompare page="pgs" />
+
+<Section id="kub-tonna" title="Сколько тонн в кубе ПГС и в машине">
+  <Fragment slot="sub">Вес зависит от влажности и доли гравия. <Gap id="mix-density">Значения ориентировочные</Gap>, точный вес партии — в накладной.</Fragment>
+  <div class="card tbl kv">
+    {unitRows.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Цена машины по каждому виду — в блоке <a class="ln" href="#cena-mashiny">«Сколько стоит машина ПГС»</a>.</span></div>
+  </div>
+</Section>
+
+<Section id="harakteristiki" title="Характеристики ПГС">
+  <Fragment slot="sub">Типичные значения; паспорт партии — по запросу.</Fragment>
+  <div class="card tbl kv">
+    <div class="tr"><span class="name">Стандарт</span><span class="pr"><Gap id="mix-docs">{pgGost}</Gap></span></div>
+    <div class="tr"><span class="name">Состав</span><span class="pr">песок и гравий, природная смесь</span></div>
+    <div class="tr"><span class="name">Доля гравия</span><span class="pr">{share(plain.classes)} (обычная), {share(rich.classes)} (обогащённая)</span></div>
+    <div class="tr"><span class="name">Насыпная плотность</span><span class="pr"><Gap id="mix-density">{pgDRange} т/м³</Gap></span></div>
+    <div class="foot"><span>Типичные значения для ПГС. Паспорт партии — по запросу.</span></div>
+  </div>
+</Section>
+
+<Calc title="Сколько ПГС нужно" items={calcItems} selected={0}
+  sub={`Введите размеры и толщину слоя — посчитаем объём, вес и цену ПГС. Пример: поднять участок 10 × 10 м на 20 см — ${fmt1(ex.m3)} м³, ≈ ${Math.round(ex.m3 * pgDensity)} т. Меньше ${N.matMinT} т не возим.`}
+  note={`Вес — по примерной плотности ${pgDRange} т/м³, точный — по накладной. После трамбовки объём меньше: берите с запасом. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<Specs title="Доставка ПГС"
+  sub="Привозим ПГС своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом, без мешков."
+  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
+  rows={[
+    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
+    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
+    { k: 'Москва и центр', v: 'есть пропуск' },
+    { k: 'Срок', v: 'день в день' },
+    { k: 'Самовывоз', v: 'нет' },
+  ]}>
+  <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
+  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
+</Specs>
+
+<MaterialTail
+  docs={{ items: [
+    { t: 'Паспорт на партию', p: 'По запросу, вместе с накладной: доля гравия, насыпная плотность.' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+    { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
+  ] }}
+  steps={steps} stepsTitle="заказать ПГС"
+  geo={{ title: 'Доставка ПГС по Москве и Московской области', base: M,
+    sub: 'Доставляем ПГС в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'ЩПС', href: SP, text: `Основание дорог и площадок — от ${rub(groupMin('shchps'))} ₽/т.` },
+    { name: 'Песок карьерный', href: KR, text: `Засыпка и подсыпка — от ${rub(quarry)} ₽/т.` },
+    { name: 'Песок мытый', href: MY, text: `Бетон и раствор — от ${rub(priceOf('snd_washed'))} ₽/т.` },
+    { name: 'Отсев', href: OT, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+    { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, text: `Для сада и газона — от ${rub(priceOf('soil_fert'))} ₽/м³.` },
+    { name: 'Разработка котлована', href: '/razrabotka-kotlovana/', text: 'Выкопаем котлован и вывезем грунт.' },
+  ] }}
+  lead={{ comment: 'ПГС: вид (обычная или обогащённая), сколько тонн или размеры участка, адрес', title: 'ПГС с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, подберём ПГС под задачу и назовём цену машины с доставкой.' }} />
+</main>
+</Base>
