@@ -41,7 +41,7 @@ const price = `от ${rub(P[id])} ₽`;
 const D = wasteDrafts[id], B = wasteDrafts.bigcont;
 const h = heavyM3(id);
 const dens = `${String(heavyDensity[0]).replace('.', ',')}–${heavyDensity[1]}`;
-const dumpHref = `${V}#samosval`;
+const dumpHref = wasteHref.dump;
 
 const steps: Step[] = [
   ['Заявка', 'По телефону или в мессенджере, круглосуточно. Пришлите фото мусора и места — подберём контейнер'],
