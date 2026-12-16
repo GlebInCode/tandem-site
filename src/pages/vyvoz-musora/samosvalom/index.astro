@@ -1,0 +1,216 @@
+---
+// Waste removal by a dump truck. Brief: docs/pages/briefs/samosvalom.md (D-163, D-61, D-152); template: docs/pages/waste-type.md; pattern: gazel.
+// Queries (Wordstat 14.11–13.12.2026, Moscow + oblast): вывоз мусора самосвалом 92, вывоз строительного мусора самосвалом 21,
+// погрузка мусора в самосвал 12, цена 11, самосвал камаз мусор 6; whole cluster «самосвал мусор» 196 (summer ×3–4).
+// Rental («аренда / услуги самосвала») is deliberately not targeted: the client does not rent machines out (brief §1).
+// Concrete / brick debris will get its own page /vyvoz-musora/boj-betona/ (not briefed yet): no link until it is built.
+// Client facts not known yet are <Gap> marks with drafts (data/gaps.ts → dt-payload, dt-wait, dt-photo; data/waste.ts → wasteDrafts.dump).
+// Prices and sizes only from data/prices.ts (D-46). «Our works» block hidden: no photos (gap waste-objects, D-92).
+import GeoBlock from '../../../components/geo/GeoBlock.astro';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Gap from '../../../components/Gap.astro';
+import PhotoSlot from '../../../components/PhotoSlot.astro';
+import Steps, { type Step } from '../../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../../components/Faq.astro';
+import Reviews from '../../../components/Reviews.astro';
+import OtherServices from '../../../components/OtherServices.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import Specs from '../../../components/waste/Specs.astro';
+import PriceRows from '../../../components/waste/PriceRows.astro';
+import Compare from '../../../components/waste/Compare.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import Accepts from '../../../components/waste/Accepts.astro';
+import Examples from '../../../components/waste/Examples.astro';
+import { link } from '../../../data/site';
+import { drawing } from '../../../data/drawings';
+import { P, S, N, rub, wasteHref } from '../../../data/prices';
+import { licensedWaste, wasteDrafts } from '../../../data/waste';
+import { faqSchema, serviceSchema } from '../../../data/schema';
+
+const V = '/vyvoz-musora/';
+const nb = ' ';
+const name = 'Самосвалом';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз мусора', href: V }, { name, href: wasteHref.dump }];
+const D = wasteDrafts.dump;
+const v20 = `${S.dump20}${nb}м³`, v30 = `${S.dump30}${nb}м³`;
+const p20 = `от ${rub(P.dump20)} ₽`, p30 = `от ${rub(P.dump30)} ₽`, pLoad = `от ${rub(P.machineLoading)} ₽`;
+const loaders = wasteHref.loaders, gazel = wasteHref.gazel;
+
+// Cost examples (D-50): typical volumes [hyp, market, as on the container pages], marked as estimates on the page.
+const examples = [
+  { t: 'Снос дачного дома 6 × 6 м', rows: [['Мусор', `≈ 40–50${nb}м³`], ['Самосвалы', `2 × ${v30}`], ['Погрузка', `2 × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(2 * (P.dump30 + P.machineLoading))} ₽` },
+  { t: 'Демонтаж перегородок и стяжки в квартире 80 м²', rows: [['Мусор', `≈ 15–20${nb}м³, тяжёлый`], ['Самосвал', `1 × ${v20}, по весу`], ['Погрузка', `1 × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(P.dump20 + P.machineLoading)} ₽` },
+  { t: 'Расчистка участка 10 соток', rows: [['Мусор', `сарай, забор, ветки ≈ 25–30${nb}м³`], ['Самосвал', `1 × ${v30}`], ['Погрузка', `1 × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(P.dump30 + P.machineLoading)} ₽` },
+];
+
+const steps: Step[] = [
+  ['Заявка', 'По телефону или в мессенджере, круглосуточно. Пришлите фото кучи — оценим объём и число машин'],
+  ['Объём и цена', 'Считаем, сколько нужно самосвалов, и называем цену до выезда'],
+  ['Подача', 'Приезжают самосвал и экскаватор или погрузчик в согласованное время'],
+  ['Погрузка', 'Техника грузит мусор в кузов, пока машина стоит у кучи'],
+  ['Вывоз', 'Везём на полигон, отдаём талон или акт'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько стоит вывоз мусора самосвалом?', a: `За рейс: самосвал ${v20} — ${p20}, ${v30} — ${p30}. В цену входят подача, вывоз и утилизация на полигоне. Погрузка экскаватором или погрузчиком — ${pLoad} за машину. Цены с НДС, одинаковые для Москвы и области.` },
+  { q: 'Что выгоднее: самосвал или контейнер?', a: `Рейс самосвала за кубометр дешевле контейнера, но грузить его нужно сразу, пока он стоит у объекта, — экскаватором или погрузчиком, ${pLoad} за машину. Поэтому самосвал выгоден, когда мусора много и он уже собран в кучу. Контейнер ${S.container20}${nb}м³ (от ${rub(P.container20)} ₽) стоит у вас ${N.containerDays} дн., его можно заполнять постепенно и вручную.`, more: [`Контейнер ${S.container20} м³`, wasteHref.container20] },
+  { q: `Сколько тонн мусора входит в самосвал ${S.dump20} и ${S.dump30}${nb}м³?`, a: 'Тяжёлый мусор упирается в вес раньше объёма — объём под ваш мусор рассчитаем по фото.', gap: 'dt-payload', draft: `Самосвал ${v20} берёт ${D.tonnes20}, ${v30} — ${D.tonnes30}.` },
+  { q: 'Кто грузит мусор в самосвал?', a: `Наш экскаватор или погрузчик, ${pLoad} за машину. Если мусор в мешках и его нужно выносить — подойдёт Газель с грузчиками.`, more: ['Вывоз мусора Газелью', gazel] },
+  { q: 'Можно ли вывезти самосвалом бой бетона и кирпича?', a: 'Да. Это тяжёлый мусор: самосвал заполняют по весу, а не до верха бортов.' },
+  { q: 'Сколько самосвалов нужно после сноса дома?', a: `Дачный дом 6 × 6 м — это около 40–50${nb}м³, то есть два самосвала ${v30}. Квартиру 80 м² после демонтажа перегородок и стяжки вывозит один самосвал ${v20}. Точнее — по фото или после осмотра.` },
+  { q: 'Проедет ли самосвал на участок и в центр Москвы?', a: `Нужен ${D.access}. У всех машин есть пропуск в центр; заявки принимаем круглосуточно.` },
+  { q: 'Работаете с организациями?', a: 'Да: договор, безнал, цены с НДС, документы на утилизацию.' },
+];
+
+const schema = [
+  serviceSchema('Вывоз мусора самосвалом', 'Вывоз строительного мусора', [
+    { name: `Самосвал ${S.dump20} м³, рейс с вывозом и утилизацией`, price: P.dump20, unit: 'рейс' },
+    { name: `Самосвал ${S.dump30} м³, рейс с вывозом и утилизацией`, price: P.dump30, unit: 'рейс' },
+  ], `Самосвалы ${S.dump20} и ${S.dump30} м³ для строительного мусора, боя бетона и остатков после сноса: погрузка экскаватором, вывоз и утилизация на полигоне.`),
+  faqSchema(faq),
+];
+// One order for the price table and the first-screen card (M23, 2026-12-04).
+const order = { title: 'Вывоз мусора: самосвал', price: `${p20} за рейс, вывоз и утилизация включены` };
+---
+<Base orderCall="перезвоним, уточним адрес, объём мусора и время подачи"
+  title={`Вывоз мусора самосвалом в Москве и МО — от ${rub(P.dump20)} ₽ за рейс | ТАНДЕМ`}
+  description={`Самосвалы ${S.dump20} и ${S.dump30} м³ для строительного мусора, боя бетона и остатков после сноса: погрузка экскаватором, вывоз и утилизация. Цены с НДС.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1="Вывоз мусора самосвалом в Москве и Московской области"
+  lead={`Самосвал ${S.dump20} или ${S.dump30} м³ приезжает, наш экскаватор или погрузчик грузит мусор, машина сразу уезжает на полигон. Выгодно, когда мусора много и он уже собран в кучу: после сноса, демонтажа, расчистки участка.`}
+  cta="Заказать самосвал">
+  <p class="facts" slot="after-facts">
+    <span>3- и 4-осные самосвалы</span>
+    <span>Пропуск в центр у всех машин</span>
+    <span>Заказы 24/7</span>
+  </p>
+  <div class="pc" slot="side">
+    <h2>Цена</h2>
+    <span class="date">за рейс, вывоз и утилизация включены</span>
+    <ul>
+      <li><span>Самосвал {v20}</span><b class="n"><span class="ot">от</span> {rub(P.dump20)} ₽</b></li>
+      <li><span>Самосвал {v30}</span><b class="n"><span class="ot">от</span> {rub(P.dump30)} ₽</b></li>
+      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
+    </ul>
+    <div class="foot"><span>Цены с НДС, одна цена по области</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
+  </div>
+</PageHero>
+
+<PriceRows title="Цена вывоза мусора самосвалом"
+  sub="Цена — за рейс: подадим самосвал, вывезем мусор и утилизируем на полигоне. Погрузку техникой считаем отдельно."
+  order={order}
+  rows={[
+    { name: `Рейс: самосвал ${v20}`, note: 'подача, вывоз, утилизация на полигоне', price: p20 },
+    { name: `Рейс: самосвал ${v30}`, note: 'подача, вывоз, утилизация на полигоне', price: p30 },
+    { name: 'Погрузка экскаватором или погрузчиком', note: 'за одну машину, пока самосвал стоит у кучи', price: pLoad },
+    { name: 'Большой объём', note: `от ${N.wasteDiscountM3} м³`, price: 'скидка' },
+    { name: 'Адрес в области', note: 'одна цена по Москве и области', price: 'та же цена' },
+    { name: 'Оплата для юрлиц', note: 'цены с НДС', price: 'безнал, договор, закрывающие документы' },
+  ]}>
+  Не знаете, сколько у вас мусора, — пришлите фото кучи в мессенджер, назовём число машин и цену до выезда.
+</PriceRows>
+
+<Compare title="Самосвал или контейнер?"
+  sub="Самосвал грузят сразу, при машине. Контейнер стоит у объекта, и вы заполняете его постепенно."
+  current="dump"
+  when={{
+    dump: 'Мусор уже собран в кучу, нужна погрузка экскаватором. Машина не стоит у объекта, подходит и для тяжёлого мусора.',
+    gazel: 'Мусора мало, нужна ручная погрузка: мешки, хлам, вынос с этажа.',
+    container20: `Мусор копится несколько дней, грузите сами в своём темпе. Контейнер стоит у объекта ${N.containerDays} дн.`,
+    container27: `Объёмный лёгкий мусор, грузите сами. Контейнер стоит у объекта ${N.containerDays} дн.`,
+  }}>
+  <span>Мусор в куче и рядом можно поставить экскаватор — берите самосвал. Мусор появляется постепенно или грузить некому — <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>.</span>
+  <span>Мусор в мешках и нужно вынести его с этажа — <a class="ln" href={link(gazel)}>Газель с грузчиками</a>.</span>
+</Compare>
+
+<Specs title="Какой самосвал выбрать"
+  sub={`Оба самосвала, ${v20} и ${v30}, вывозят мусор на полигон: разница в объёме кузова и грузоподъёмности.`}
+  draw="dump-truck-30" caption={`Самосвал ${v30} сбоку, по типовым размерам`}
+  rows={[
+    { k: 'Объём кузова', v: `${v20} или ${v30}` },
+    { k: `Грузоподъёмность ${v20}`, v: D.tonnes20, gap: 'dt-payload' },
+    { k: `Грузоподъёмность ${v30}`, v: D.tonnes30, gap: 'dt-payload' },
+    { k: 'Пропуск в центр', v: D.pass },
+  ]}>
+  <b>Тяжёлый мусор.</b> Бетон и кирпич упираются в вес раньше, чем в объём: самосвал заполняют по весу, а не до верха бортов.
+</Specs>
+
+<Examples title="Сколько машин нужно: примеры"
+  sub="Объём мусора считаем по фото или после осмотра. Ниже — типовые объекты и число самосвалов."
+  items={examples}
+  note={`Пример расчёта: объёмы примерные, итог зависит от вида мусора и плотности загрузки. Цена за рейсы и погрузку, без скидки от ${N.wasteDiscountM3} м³.`} />
+
+<Accepts title="Что вывозим самосвалом"
+  yes={[
+    { t: 'Строительный мусор: штукатурка, плитка, гипсокартон, остатки отделки' },
+    { t: 'Остатки после сноса и демонтажа строений, перегородок, стяжки' },
+    { t: 'Бой бетона и кирпича' },
+    { t: 'Дерево, ветки, старые заборы, расчистка участка' },
+    { t: 'Грунт с мусором:', link: { text: 'вывоз грунта с мусором', href: '/vyvoz-grunta/#s-musorom' } },
+    { t: licensedWaste },
+  ]}
+  no={[
+    { t: 'Бытовые и пищевые отходы (ТКО) — их вывозит региональный оператор' },
+    { t: 'Опасные отходы — по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
+    { t: 'Чистый грунт:', link: { text: 'вывоз грунта', href: '/vyvoz-grunta/' } },
+    { t: 'Снег:', link: { text: 'вывоз снега', href: '/vyvoz-snega/' } },
+  ]} />
+
+<InfoTiles id="pogruzka" title="Погрузка мусора в самосвал" cols={3}
+  sub="Мусор грузит наша техника, пока самосвал стоит у кучи. Вам нужно только показать, что вывезти."
+  items={[
+    { k: pLoad, t: 'Экскаватор или погрузчик', p: 'Цена — за одну машину. Грузим кучу, остатки строения, бой бетона и кирпича.' },
+    { t: 'Время погрузки', p: 'Одну машину грузим', gap: 'dt-wait', draft: `${D.wait}.` },
+    { t: 'Мусор в мешках', p: 'Если мусор в мешках и его нужно выносить руками, нужна бригада или Газель.' },
+  ]}>
+  <p class="sub" style="margin-top:20px">Погрузка вручную — <a class="ln" href={link(loaders)}>вывоз мусора с грузчиками</a>, от {rub(P.loaderHour)}&nbsp;₽ в час за грузчика.</p>
+  <div class="split" style="margin-top:20px">
+    <figure class="card spec-draw" style="margin:0">
+      <div class="dr" set:html={drawing('dump-truck-debris')} />
+      <figcaption>Самосвал с мусором в кузове, по типовым размерам</figcaption>
+    </figure>
+    <PhotoSlot id="dt-photo" caption="Самосвал с мусором на объекте" />
+  </div>
+</InfoTiles>
+
+<InfoTiles id="podezd" title="Подъезд и время подачи" cols={3}
+  sub="Типовой самосвал — КамАЗ. Если подъезд сомнительный, пришлите фото: скажем, проедет ли машина."
+  items={[
+    { t: 'Подъезд к куче', p: `Нужен ${D.access}.` },
+    { t: 'Место под экскаватор', p: 'Рядом с кучей нужна площадка, где встанут экскаватор или погрузчик и самосвал.' },
+    { t: 'Центр, ночь и выходные', p: `Пропуск в центр есть у всех машин. Заявки принимаем круглосуточно, работаем ночью и в выходные.` },
+  ]} />
+
+<InfoTiles id="dokumenty" title="Для компаний" cols={3}
+  sub="Работаем со строительными и управляющими компаниями. Мусор вывозим на крупные полигоны, с которыми у нас договоры."
+  items={[
+    { t: 'Договор и безнал', p: 'С компаниями, ИП и частными заказчиками. Закрывающие документы, цены с НДС.' },
+    { t: 'Талоны и акты полигона', p: 'Подтверждают, что мусор принят на полигоне.' },
+    { t: 'Несколько машин в день', p: 'Для большого объекта подаём несколько самосвалов по графику.' },
+  ]} />
+
+<Steps title="заказать самосвал" steps={steps} />
+
+<!-- Works section hidden: no photos of dump-truck jobs yet (gap waste-objects, D-92); bring it back with <Works> when the client sends objects. -->
+
+<Reviews service="Вывоз мусора" />
+
+<Faq items={faq} />
+
+<GeoBlock title="Вывоз мусора самосвалом по Москве и Московской области" base="/vyvoz-musora/" />
+
+<OtherServices title="способы вывоза" items={[
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Ставим у объекта, грузите сами — от ${rub(P.container20)} ₽.` },
+  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, text: `Для объёмного лёгкого мусора — от ${rub(P.container27)} ₽.` },
+  { name: 'Газель', href: gazel, text: `Мусор в мешках, грузчики по запросу — от ${rub(P.gazel)} ₽.` },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами с погрузкой экскаватором — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'Вывоз снега', href: '/vyvoz-snega/', text: `Самосвалы с погрузкой, ночью и в выходные — от ${rub(P.snow)} ₽/м³.` },
+]} />
+
+<LeadForm service="Вывоз мусора" comment="Самосвал" title="вывоз самосвалом"
+  text="Оставьте телефон и адрес — перезвоним, уточним объём мусора и подъезд, назовём число машин и цену." />
+</main>
+</Base>

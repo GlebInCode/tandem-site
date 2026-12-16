@@ -8,7 +8,7 @@ export type WasteWay = {
   name: string;    // row / card title
   size: string;    // volume label
   price: string;   // «от … ₽»
-  href?: string;   // own page (dump trucks have none: hub block)
+  href?: string;   // own page
   when: string;    // when to choose it, one sentence
   draw: string;    // line drawing (data/drawings.ts)
 };
@@ -23,7 +23,7 @@ export const wasteWays: WasteWay[] = [
     when: `Стройка и демонтаж: больше ${S.container8} м³ мусора или тяжёлый бой бетона и кирпича.` },
   { id: 'container27', name: `Контейнер ${S.container27}${nb}м³`, size: `${S.container27}${nb}м³`, price: `от ${rub(P.container27)} ₽`, href: wasteHref.container27, draw: 'container-27',
     when: 'Много лёгкого объёмного мусора: дерево, мебель, расчистка участка.' },
-  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: '/vyvoz-musora/#samosval', draw: 'dump-truck-debris',
+  { id: 'dump', name: 'Самосвал', size: `${S.dump20}–${S.dump30}${nb}м³`, price: `от ${rub(P.dump20)} ₽`, href: wasteHref.dump, draw: 'dump-truck-debris',
     when: 'Большой разовый объём с погрузкой экскаватором: остатки после сноса, бой бетона.' },
 ];
 
@@ -42,6 +42,10 @@ export const wasteDrafts = {
     // pay confirmed: all options (client 2026-12-06, answer 1).
     pay: 'до или после вывоза, наличными или переводом — как удобно', photo: 'пришлите фото мусора в мессенджер — назовём цену до выезда',
     partial: 'неполный кузов — цена рейса та же', oblast: 'по области цена та же' },
+  // Dump trucks (brief samosvalom.md §4–8, D-163). tonnes20 / tonnes30 / wait = gap drafts (dt-payload, dt-wait) [hyp: client 1.1.1
+  // «от 15 т» for a 20 m³ truck; 4-axle norm]; access = typical КамАЗ 65115 / 6520 sizes, not client data; pass confirmed (Q26, 24/7).
+  dump: { tonnes20: '≈ 15 т', tonnes30: '≈ 25 т', wait: 'примерно за 15–30 минут',
+    access: 'проезд около 3,5 м, твёрдое покрытие или сухой грунт, без низких проводов', pass: 'есть у всех машин: ТТК и Садовое кольцо' },
   // Hook-lift containers 20 / 27 m³ (brief kontejner-20-27-m3.md §3, §6; gap bigcont-size): same footprint, higher walls.
   // tonnesNum feeds the heavy-waste calc (concrete / brick 1,6–2 т/м³ → how many m³ of rubble fit by weight).
   // Payload confirmed 2026-12-06 (batch Q3) → prices.ts N; dims still a draft (gap bigcont-size).
