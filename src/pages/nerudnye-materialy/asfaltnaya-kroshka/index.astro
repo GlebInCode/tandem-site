@@ -18,9 +18,10 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import { link, u } from '../../../data/site';
-import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
+import { ASK, rub, P, N, ot, deliveryNote, groupMin, groupFrom, pricesDate, S } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
+import { RC } from '../../../data/recycled';
 import { PS } from '../../../data/pesok';
 import { KR, crumbKinds, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
 
@@ -228,6 +229,7 @@ const schema = [
 
 <OtherServices title="материалы и услуги" items={[
   { name: 'Известняковый щебень', href: LM, text: `Основание под крошку и дорогу — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
+  { name: 'Вторичный щебень', href: RC, text: `Дроблёный бетон для отсыпки дорог и площадок — ${groupFrom('shchebenRecycled') === null ? ASK.cell : `от ${rub(groupFrom('shchebenRecycled')!)} ₽/т`}.` },
   { name: 'Щебень', href: SH, text: 'Гранитный, гравийный, известняковый, вторичный — для основания дорог.' },
   { name: 'ЩПС', href: `${M}shchps/`, text: `Щебёночно-песчаная смесь для основания — от ${rub(groupMin('shchps'))} ₽/т.` },
   { name: 'Песок', href: PS, text: `Подушка под дорожки и площадки — от ${rub(groupMin('pesok'))} ₽/т.` },
