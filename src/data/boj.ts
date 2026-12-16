@@ -6,7 +6,7 @@ import { dumpT, heavyFit } from './waste';
 const nb = '\u00a0';
 const fmt = ([lo, hi]: readonly [number, number]) => (hi < 1 ? 'меньше 1' : lo === hi ? `≈ ${hi}` : `≈ ${Math.max(lo, 1)}–${hi}`) + `${nb}м³`;
 
-export type WeightRow = { name: string; href?: string; t: number; fit: string; draft?: boolean };
+export type WeightRow = { name: string; href: string; t: number; fit: string; draft?: boolean };
 // Order: small to large. Dump trucks are a draft until the client gives tonnes (gap dt-payload).
 export const weightRows: WeightRow[] = [
   { name: 'Газель', href: wasteHref.gazel, t: N.gazelT },

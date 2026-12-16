@@ -46,12 +46,13 @@ const fit20 = heavyFit(dumpT[20]), fit30 = heavyFit(dumpT[30]);
 // Cost examples (D-50): typical volumes [hyp, market], marked as estimates. Tonnes = m³ × density, trips = tonnes ÷ draft payload.
 const trips = (tHi: number, cap: number) => Math.ceil(tHi / cap);
 const tons = (m3: number) => [Math.round(m3 * heavyDensity[0]), Math.round(m3 * heavyDensity[1])] as const;
-const sc = tons(5), wall = tons(20), fnd = [tons(8)[0], tons(10)[1]] as const;
+const fndM3 = [8, 10] as const;
+const sc = tons(5), wall = tons(20), fnd = [tons(fndM3[0])[0], tons(fndM3[1])[1]] as const;
 const nWall = trips(wall[1], dumpT[30]), nFnd = trips(fnd[1], dumpT[30]);
 const examples = [
   { t: 'Стяжка пола 100 м² толщиной 5 см', rows: [['Бой', `≈ 5${nb}м³`], ['Вес', `≈ ${range(...sc)} т`], ['Самосвал', `1 × ${v20}, по весу`], ['Погрузка', `1 × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(P.dump20 + P.machineLoading)} ₽` },
   { t: 'Кирпичные стены небольшого дома', rows: [['Бой', `≈ 20${nb}м³`], ['Вес', `≈ ${range(...wall)} т`], ['Самосвалы', `${nWall} × ${v30}, по весу`], ['Погрузка', `${nWall} × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(nWall * (P.dump30 + P.machineLoading))} ₽` },
-  { t: 'Ленточный фундамент дачного дома 6 × 6 м', rows: [['Бой', `≈ 8–10${nb}м³`], ['Вес', `≈ ${range(...fnd)} т`], ['Самосвал', `${nFnd} × ${v30}, по весу`], ['Погрузка', `${nFnd} × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(nFnd * (P.dump30 + P.machineLoading))} ₽` },
+  { t: 'Ленточный фундамент дачного дома 6 × 6 м', rows: [['Бой', `≈ ${range(...fndM3)}${nb}м³`], ['Вес', `≈ ${range(...fnd)} т`], ['Самосвал', `${nFnd} × ${v30}, по весу`], ['Погрузка', `${nFnd} × ${rub(P.machineLoading)} ₽`]] as [string, string][], total: `от ${rub(nFnd * (P.dump30 + P.machineLoading))} ₽` },
 ];
 
 const steps: Step[] = [
@@ -67,7 +68,7 @@ const faq: FaqItem[] = [
   { q: 'Почему цена за рейс, а не за кубометр?', a: 'Бой бетона тяжёлый: машина упирается в вес раньше, чем заполнит кузов. Поэтому считаем рейсы, а сколько их нужно — по фото или объёму.' },
   { q: 'Сколько весит кубометр боя бетона и кирпича?', a: `Около ${dens} т в кубометре: зависит от размера кусков и пустот между ними.` },
   { q: 'Сколько боя входит в самосвал?', a: 'Бой тяжёлый, поэтому самосвал заполняют по весу, а не до бортов. Точнее скажем по фото.', gap: 'dt-payload', draft: `Самосвал ${v20} берёт ${D.tonnes20}, это ≈ ${range(...fit20)}${nb}м³ боя; ${v30} — ${D.tonnes30}, ≈ ${range(...fit30)}${nb}м³.` },
-  { q: 'Можно ли вывезти бой в контейнере?', a: `Да, но немного: в контейнер ${S.container8}${nb}м³ входит до ${N.container8T} т, в ${S.container20}${nb}м³ — до ${N.container20T} т. Полный кузов боя дешевле вывезти самосвалом.`, more: [`Контейнер ${S.container20} м³`, wasteHref.container20] },
+  { q: 'Можно ли вывезти бой в контейнере?', a: `Да, но немного: в контейнер ${S.container8}${nb}м³ входит до ${N.container8T} т, в ${S.container20}${nb}м³ — до ${N.container20T} т. Полный кузов боя вывозят самосвалом.`, more: [`Контейнер ${S.container20} м³`, wasteHref.container20] },
   { q: 'Вывозите ЖБИ с арматурой?', a: 'Пришлите фото — скажем, как грузить и сколько машин нужно.', gap: 'bb-accept', draft: 'ЖБИ берём, крупные — по фото; торчащую арматуру лучше срезать до погрузки.' },
   { q: 'Какой код ФККО у боя бетона?', a: `Бой бетона — ${fkkoBoj[0].code}, ЖБИ — ${fkkoBoj[1].code}, бой кирпича — ${fkkoBoj[2].code}, кирпич после сноса зданий — ${fkkoBoj[3].code}. Это отходы 5 класса, паспорт отхода для них не нужен.` },
   { q: 'Куда вы везёте бой бетона?', a: 'Вывозим на утилизацию.', gap: 'bb-recycle', draft: 'Бой бетона идёт на переработку во вторичный щебень.' },
@@ -130,7 +131,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
     <div class="th"><span>Машина</span><span>Берёт</span><span>Войдёт боя</span></div>
     {weightRows.map(r => (
       <div class="tr">
-        <span class="name"><a href={link(r.href ?? '')}>{r.name}</a></span>
+        <span class="name"><a href={link(r.href)}>{r.name}</a></span>
         <span class="pr">{r.draft ? <Gap id="dt-payload">≈ {r.t} т</Gap> : <>до {r.t} т</>}</span>
         <span class="pr">{r.draft ? <Gap id="dt-payload">{r.fit}</Gap> : r.fit}</span>
       </div>
@@ -150,7 +151,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   yes={[
     { t: 'Бой бетона, стяжка, бетонные блоки' },
     { t: 'Бой кирпича, плитка, раствор' },
-    { t: 'ЖБИ: плиты, сваи, перемычки.', gap: 'bb-accept' },
+    { t: 'ЖБИ: плиты, сваи, перемычки —', gap: 'bb-accept', draft: 'крупные по фото' },
     { t: 'Смешанный строительный бой после демонтажа' },
     { t: 'Грунт с бетоном:', link: { text: 'вывоз грунта с мусором', href: '/vyvoz-grunta/#s-musorom' } },
   ]}
@@ -164,8 +165,8 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   sub="Целые плиты и сваи тяжелее мелкого боя: их размер и вес оцениваем до выезда, по фото."
   items={[
     { t: 'Куски под ковш', p: 'В самосвал грузим куски, которые поднимает ковш экскаватора.' },
-    { t: 'Плиты, сваи, перемычки', p: 'Берём по размеру, оценим по фото:', gap: 'bb-accept' },
-    { t: 'Арматура', p: 'Если из бетона торчит арматура:', gap: 'recycled-source', draft: 'торчащую арматуру лучше срезать до погрузки' },
+    { t: 'Плиты, сваи, перемычки', p: 'Берём по размеру:', gap: 'bb-accept', draft: 'крупные ЖБИ оценим по фото.' },
+    { t: 'Арматура', p: 'Если из бетона торчит арматура:', gap: 'recycled-source', draft: 'её лучше срезать до погрузки.' },
   ]} />
 
 <InfoTiles id="pogruzka" title="Погрузка боя" cols={3}
@@ -198,7 +199,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   items={[
     { t: 'Договор и безнал', p: 'Закрывающие документы для компаний и ИП.' },
     { t: 'Класс отходов', p: 'Бой бетона, кирпича и ЖБИ — отходы 5 класса, практически неопасные. Паспорт отхода для 5 класса не нужен.' },
-    { t: 'Акт или талон', p: 'Документ на вывоз и утилизацию:', gap: 'bb-docs' },
+    { t: 'Акт или талон', p: 'Документы на вывоз и утилизацию выдаём', gap: 'bb-docs', draft: 'по запросу.' },
   ]} />
 
 <section class="s" id="fkko"><div class="in">
@@ -229,7 +230,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
 <OtherServices title="способы вывоза" items={[
   { name: 'Самосвал', href: wasteHref.dump, text: `Для любого мусора с погрузкой экскаватором — от ${rub(P.dump20)} ₽ за рейс.` },
   { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Для небольшого объёма боя, грузите сами — от ${rub(P.container20)} ₽.` },
-  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: `Для немного боя после ремонта — от ${rub(P.container8)} ₽.` },
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: `Если боя после ремонта немного — от ${rub(P.container8)} ₽.` },
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами с погрузкой экскаватором — от ${rub(P.soil)} ₽/м³.` },
   { name: 'Вторичный щебень', href: '/nerudnye-materialy/shcheben/vtorichnyj/', text: 'Дроблёный бетон для дорог и площадок, цена по запросу.' },
 ]} />
