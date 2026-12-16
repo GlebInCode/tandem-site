@@ -38,6 +38,13 @@ for (const f of walk(join(site, 'src'), '.astro')) {
   });
 }
 
+// Source: a no-break-space constant typed as a plain space («30 / м³» breaks across lines; review-lessons «nbsp-plain-space»).
+for (const f of [...walk(join(site, 'src'), '.astro'), ...walk(join(site, 'src'), '.ts')]) {
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    if (/\bconst nb = ' '/.test(line)) problems.push(`${relative(site, f)}:${i + 1}: nb is a plain space — use '\\u00a0'`);
+  });
+}
+
 // Pages: the same CSS rule in the <style> of two pages → move it to global.css or the component (review-lessons «css-duplication»).
 // Legacy: the sand and crumb pages share a «.split» variant (gap 24, centred, 760 px breakpoint) — one shared class later, then drop this list.
 const cssLegacy = new Set(['asfaltnaya-kroshka', 'pesok', 'pesok/karernyj', 'pesok/mytyj'].map(p => `src/pages/nerudnye-materialy/${p}/index.astro`));

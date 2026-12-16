@@ -23,7 +23,7 @@ import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, quarryTrips } from '../../../../data/pesok';
 
-const nb = ' ';
+const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Песок', href: PS }, { name: 'Карьерный', href: KR }];
 const t = (n: number) => `от ${rub(n)} ₽/т`;

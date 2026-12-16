@@ -4,7 +4,7 @@
 // documents, steps, most FAQ) are built by the component from prices.ts and wasteDrafts.
 // Prices and sizes only from prices.ts (D-46); client-unknown numbers are drafts in waste.ts → wasteDrafts (gaps).
 import { P, S, rub, wasteHref } from './prices';
-import { wasteDrafts, heavyDensity } from './waste';
+import { wasteDrafts, heavyDensity, heavyFit } from './waste';
 import type { InfoTile } from '../components/waste/InfoTiles.astro';
 import type { AcceptItem } from '../components/waste/Accepts.astro';
 import type { Example } from '../components/waste/Examples.astro';
@@ -36,10 +36,7 @@ const nb = ' ';
 const m3 = (n: number) => `${n}${nb}м³`;
 
 // m³ of concrete / brick rubble that fit by weight (draft tonnes ÷ 2…1,6 т/м³), rounded down.
-export const heavyM3 = (id: BigContainerId) => {
-  const t = wasteDrafts[id].tonnesNum;
-  return [Math.floor(t / heavyDensity[1]), Math.floor(t / heavyDensity[0])] as const;
-};
+export const heavyM3 = (id: BigContainerId) => heavyFit(wasteDrafts[id].tonnesNum);
 
 const h20 = heavyM3('container20');
 const h27 = heavyM3('container27');

@@ -57,7 +57,7 @@ type Row = { name: string; price: string; href?: string; note?: string; draw?: s
 const G = '/nerudnye-materialy/', W = '/vyvoz-musora/';
 // Waste-type page URLs (D-64: separate pages for 20 and 27 m³).
 export const wasteHref = { gazel: `${W}gazel/`, container8: `${W}kontejner-8-m3/`, container20: `${W}kontejner-20-m3/`, container27: `${W}kontejner-27-m3/`,
-  flat: `${W}iz-kvartiry/`, furniture: `${W}mebel/`, loaders: `${W}s-gruzchikami/`, dump: `${W}samosvalom/` } as const; // flat D-67, furniture D-69 (was /krupnogabaritnyj/), loaders D-68, dump D-163
+  flat: `${W}iz-kvartiry/`, furniture: `${W}mebel/`, loaders: `${W}s-gruzchikami/`, dump: `${W}samosvalom/`, boj: `${W}boj-betona/` } as const; // flat D-67, furniture D-69 (was /krupnogabaritnyj/), loaders D-68, dump D-163, boj D-164
 const container8Href = wasteHref.container8;
 
 export const materials: Row[] = [

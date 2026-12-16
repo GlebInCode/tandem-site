@@ -140,7 +140,7 @@ const works: [string, string][] = [
     { k: `от ${rub(P.dump20)} ₽ за рейс`, order: { title: `Вывоз мусора: самосвал ${S.dump20}\u00a0м³`, price: `от ${rub(P.dump20)} ₽ за рейс` }, t: `Самосвал ${S.dump20}\u00a0м³`, p: 'Бой бетона и кирпича, остатки после демонтажа, мусор со стройплощадки.' },
     { k: `от ${rub(P.dump30)} ₽ за рейс`, order: { title: `Вывоз мусора: самосвал ${S.dump30}\u00a0м³`, price: `от ${rub(P.dump30)} ₽ за рейс` }, t: `Самосвал ${S.dump30}\u00a0м³`, p: 'Большой разовый объём: снос строения, расчистка участка.' },
   ]}>
-  <p class="sub" style="margin-top:20px"><a class="ln" href={link(wasteHref.dump)}>Подробнее о самосвалах →</a> Мусор копится несколько дней — удобнее <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. Грунт — <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
+  <p class="sub" style="margin-top:20px"><a class="ln" href={link(wasteHref.dump)}>Подробнее о самосвалах →</a> Если вывозите только бой — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. Мусор копится несколько дней — удобнее <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. Грунт — <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
 </InfoTiles>
 
 <section class="s"><div class="in">
@@ -149,7 +149,7 @@ const works: [string, string][] = [
     <div class="card tile">
       <b>Берём</b>
       <ul class="list">
-        <li>Строительный мусор: бой кирпича и бетона, штукатурка, плитка, гипсокартон</li>
+        <li>Строительный мусор: <a class="ln" href={link(wasteHref.boj)}>бой кирпича и бетона</a>, штукатурка, плитка, гипсокартон</li>
         <li>Мусор после ремонта квартир, офисов, домов</li>
         <li>Дерево, двери, окна, старая мебель</li>
         <li>Мусор после демонтажа и расчистки участков</li>
