@@ -21,7 +21,7 @@ import { ASK, rub, N, S, ot, deliveryNote, groupMin, groupFrom } from '../../../
 import { faqSchema } from '../../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../../data/shcheben';
 import { KR } from '../../../../data/kroshka';
-import { RC, rcGroup, rcDensity, rcDRange, rcReserve, rcSpecs, rcFractions, rcFractionPrice, rcFits, rcLimits, cmpCols, colFrom } from '../../../../data/recycled';
+import { RC, rcGroup, rcDensity, rcDRange, rcReserve, rcSpecs, rcFractions, rcFractionPrice, rcFits, rcLimits, cmpCols } from '../../../../data/recycled';
 
 const nb = ' ';
 const M = '/nerudnye-materialy/';
@@ -33,7 +33,7 @@ const from = groupFrom('shchebenRecycled');
 const rows = rcGroup.rows.map(r => {
   const name = r.frac ? `Фракция ${r.frac}` : 'Вторичный щебень';
   const ask = r.price === null;
-  return { id: r.id, name, small: r.frac ? undefined : 'все фракции', price: r.price, ask,
+  return { name, small: r.frac ? undefined : 'все фракции', price: r.price, ask,
     order: r.frac ? `Вторичный щебень ${r.frac}` : 'Вторичный щебень', orderPrice: ask ? ASK.order : `${t(r.price!)} + доставка` };
 });
 const heroRows = rows.map(r => ({ label: r.name, price: r.ask ? ASK.cell : ot(t(r.price!)), href: '#ceny', order: r.order, orderPrice: r.orderPrice, ask: r.ask }));
@@ -59,7 +59,7 @@ const unitRows: [string, string, boolean][] = [
 ];
 
 const cmpRows: [string, (c: typeof cmpCols[number]) => string][] = [
-  ['Цена за тонну', c => { const m = colFrom(c.id); return m === null ? ASK.cell : `от ${rub(m)} ₽`; }],
+  ['Цена за тонну', c => { const m = groupFrom(c.id); return m === null ? ASK.cell : `от ${rub(m)} ₽`; }],
   ['Прочность, марка', c => c.strength],
   ['Морозостойкость', c => c.frost],
   ['Насыпная плотность', c => `${c.dRange} т/м³`],
@@ -82,7 +82,7 @@ const faq: FaqItem[] = [
   { q: 'Подходит ли для дренажа?', a: 'Лучше нет: мелочь и пыль заиливают дренаж. Берите гранитный или гравийный щебень 20–40.' },
   { q: 'Есть ли во вторичном щебне кирпич и арматура?', a: 'Основа — бетон и железобетон, металл убирают при переработке. Немного кирпича и раствора может быть.', gap: 'recycled-source' },
   { q: 'Сколько тонн в кубе и в машине?', a: `В 1 м³ насыпью ≈ ${rcDRange}${nb}т. Самосвал ${S.matTruckM3}${nb}м³ — около ${truckT}${nb}т, точный вес — по накладной.`, gap: 'recycled-docs' },
-  { q: 'Чем вторичный щебень отличается от известнякового?', a: 'Известняковый прочнее и однороднее. Вторичный дешевле, и для отсыпки дорог и площадок его прочности хватает.' },
+  { q: 'Чем вторичный щебень отличается от известнякового?', a: 'Известняковый прочнее и однороднее.', gap: 'recycled-price', draft: 'Вторичный обычно дешевле, и для отсыпки дорог и площадок его прочности хватает.' },
   { q: 'Есть ли паспорт? Какой минимальный заказ?', a: `Паспорт партии — по запросу. Заказ от ${N.matMinT} тонн, это один самосвал. Продаём только навалом, самовывоза нет.` },
 ];
 
@@ -182,7 +182,7 @@ const schema = [
 </Section>
 
 <Section id="sravnenie" title="Вторичный или природный щебень">
-  <Fragment slot="sub">Вторичный обычно дешевле известнякового. <Gap id="recycled-price">Разница заметна на больших объёмах: дорога на участок, стоянка, отсыпка.</Gap> Марки и морозостойкость — типичные значения по рынку.</Fragment>
+  <Fragment slot="sub"><Gap id="recycled-price">Вторичный обычно дешевле известнякового. Разница заметна на больших объёмах: дорога на участок, стоянка, отсыпка.</Gap> Марки и морозостойкость — типичные значения по рынку.</Fragment>
   <div class="card tbl rk four">
     <div class="th"><span></span>{cmpCols.map(c => <span>{c.short}</span>)}</div>
     {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{cmpCols.map(c => <span class={`pr${c.id === 'shchebenRecycled' ? ' cur' : ''}`}>{f(c)}</span>)}</div>)}
@@ -208,8 +208,8 @@ const schema = [
   </div>
 </Section>
 
-<Calc title="Сколько щебня нужно" items={rcGroup.rows.map(r => ({ label: r.frac ?? 'Вторичный щебень', price: r.price, density: rcDensity }))} selected={0}
-  sub={`Введите размеры и толщину слоя — посчитаем объём, вес и число рейсов. Пример: дорога на участок ${ex.l} × ${ex.w} м, слой ${ex.cm} см — ${exM3} м³, с запасом ≈ ${exLoose} м³, это около ${exTrucks} самосвалов. Меньше ${N.matMinT} т не возим.`}
+<Calc title="Сколько щебня нужно" items={rcGroup.rows.map(r => ({ label: r.frac ?? 'Вторичный щебень', price: r.price, density: rcDensity, k: rcReserve }))} selected={0}
+  sub={`Введите размеры и толщину слоя — посчитаем объём с запасом на уплотнение, вес и число рейсов. Пример: дорога на участок ${ex.l} × ${ex.w} м, слой ${ex.cm} см — ${exM3} м³, с запасом ≈ ${exLoose} м³, это около ${exTrucks} самосвалов. Меньше ${N.matMinT} т не возим.`}
   note={`Вес — по примерной плотности ${rcDRange} т/м³, точный — по накладной. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
 <Specs title="Доставка вторичного щебня"

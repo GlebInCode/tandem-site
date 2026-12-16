@@ -2,7 +2,7 @@
 // Prices only from prices.ts (D-46): catalog group shchebenRecycled, now one row gr_recycled with price null → «по запросу» (ASK, gap recycled-price).
 // Everything below is a typical market value, not client data (client gave no price, fractions or passport; gaps recycled-*): move a number to
 // docs/project/prices.md → prices.ts once confirmed and delete it here.
-import { catalog, groupMin, groupFrom } from './prices';
+import { catalog } from './prices';
 import { SH, GR, GV, rocks, type Rock } from './shcheben';
 
 export const RC = `${SH}vtorichnyj/`;
@@ -50,9 +50,8 @@ export const rcLimits: RcLimit[] = [
   { what: 'Дороги под постоянные грузовики', alts: [['гранитный щебень', GR], ['ЩПС', '/nerudnye-materialy/shchps/']] },
 ];
 
-// Comparison table (brief §7.7): the three natural rocks from shcheben.ts plus a recycled entry.
+// Comparison table (brief §7.7): the three natural rocks from shcheben.ts plus a recycled entry; price per column = groupFrom(id) (null → ASK).
 export type CmpCol = Pick<Rock, 'short' | 'strength' | 'frost' | 'dRange'> & { id: string; where: string };
-export const rcCol: CmpCol = { id: 'shchebenRecycled', short: 'Вторичный', strength: 'М300–М600', frost: 'до F100', dRange: rcDRange, where: 'дороги, площадки, отсыпка' };
+const rcCol: CmpCol = { id: 'shchebenRecycled', short: 'Вторичный', strength: 'М300–М600', frost: 'до F100', dRange: rcDRange, where: 'дороги, площадки, отсыпка' };
 const where: Record<Rock['id'], string> = { shchebenGranite: 'бетон, нагруженные дороги', shchebenGravel: 'бетон дома, дренаж', shchebenLimestone: 'отсыпка дорог и площадок' };
 export const cmpCols: CmpCol[] = [...rocks.map(r => ({ id: r.id, short: r.short, strength: r.strength, frost: r.frost, dRange: r.dRange, where: where[r.id] })), rcCol];
-export const colFrom = (id: string) => id === 'shchebenRecycled' ? groupFrom(id) : groupMin(id);
