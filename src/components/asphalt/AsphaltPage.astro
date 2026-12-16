@@ -1,0 +1,265 @@
+---
+// Whole page of the asphalt section /asfaltirovanie/ (hub and three object pages), D-161: one component, page data in data/asphalt.ts,
+// like BigContainerPage. Brief: docs/pages/briefs/asfaltirovanie.md. We lay asphalt CRUMB only, never hot asphalt (owner 2026-12-16).
+// Prices from prices.ts (crumbLaying, crumbLayingMinM2, pitDig, pitMinM3) and the crumb catalog row (asph) via data/kroshka.ts; claims waiting on the client are <Gap asf-*>.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Gap from '../Gap.astro';
+import Faq from '../Faq.astro';
+import Reviews from '../Reviews.astro';
+import OtherServices from '../OtherServices.astro';
+import LeadForm from '../LeadForm.astro';
+import Works from '../Works.astro';
+import Shots from '../Shots.astro';
+import Video from '../Video.astro';
+import GeoBlock from '../geo/GeoBlock.astro';
+import Calc from '../materials/Calc.astro';
+import PriceRows from '../waste/PriceRows.astro';
+import Examples from '../waste/Examples.astro';
+import InfoTiles from '../waste/InfoTiles.astro';
+import { u, link } from '../../data/site';
+import { P, N, rub, ot, pricesDate, deliveryNote, groupMin } from '../../data/prices';
+import { faqSchema, serviceSchema } from '../../data/schema';
+import { crumbPrice, crumbDensity, crumbDRange, crumbK, crumbLayers, KR } from '../../data/kroshka';
+import { SH } from '../../data/shcheben';
+import { AS, pages, examples, exampleRows, exampleNote, faqHub, crumbInPrice, type AsId } from '../../data/asphalt';
+
+interface Props { id: AsId }
+const { id } = Astro.props;
+const hub = id === 'hub';
+const page = hub ? null : pages[id];
+const nb = ' ';
+const min = N.crumbLayingMinM2;
+const KT = '/razrabotka-kotlovana/';
+const VG = '/vyvoz-grunta/';
+const laying = `от ${rub(P.crumbLaying)}${nb}₽/м²`;
+const crumbT = `от ${rub(crumbPrice())}${nb}₽/т`;
+const name = 'Асфальтирование крошкой';
+const crumbs = hub
+  ? [{ name: 'Главная', href: '/' }, { name: 'Асфальтирование', href: AS }]
+  : [{ name: 'Главная', href: '/' }, { name: 'Асфальтирование', href: AS }, { name: page!.name, href: page!.href }];
+
+const h1 = hub ? 'Асфальтирование асфальтовой крошкой в Москве и Московской области' : page!.h1;
+const title = hub ? `Асфальтирование крошкой в Москве и области — укладка от ${rub(P.crumbLaying)}${nb}₽/м² | ТАНДЕМ` : page!.title;
+const description = hub
+  ? `Укладываем асфальтовую крошку своей техникой: дороги, СНТ, участки, площадки. Своя крошка и щебень, укатка катком, от ${min}${nb}м². Цены с НДС.`
+  : page!.description;
+const lead = hub
+  ? 'Укладываем асфальтовую крошку своей техникой: дороги в СНТ и к дому, дворы, площадки. Крошку и щебень для основания везём свои.'
+  : page!.lead;
+const heroPhoto: [string, string] = hub ? ['work-asphalt-roller-base.jpg', 'Каток укатывает щебёночное основание на площадке'] : page!.photo;
+const faq = hub ? faqHub : page!.faq;
+const ex = hub ? examples : examples.filter(e => e.id === id);
+const order = { title: hub ? name : page!.service, price: `укладка ${laying}` };
+const serviceName = hub ? 'Асфальтирование асфальтовой крошкой' : page!.service;
+
+const schema = [
+  serviceSchema(serviceName, 'Асфальтирование', [{ name: 'Укладка асфальтовой крошки', price: P.crumbLaying, unit: 'м²', unitCode: 'MTK' }],
+    'Укладка асфальтовой крошки своей техникой в Москве и Московской области: дороги, СНТ, участки, дворы, площадки и парковки.'),
+  faqSchema(faq),
+];
+
+const objects = [
+  { id: 'snt', photo: 'work-asphalt-road.jpg', alt: 'Дорога: новое покрытие рядом с основанием', h: 'Дороги в СНТ', t: 'Дорога, разъезды, расчёт на один участок.' },
+  { id: 'uchastok', photo: 'work-asphalt-plot-base.jpg', alt: 'Основание частного участка под укладку', h: 'Участок, двор, дача', t: 'Въезд, площадка под машину, дорога на даче.' },
+  { id: 'territorii', photo: 'work-asphalt-paving.jpg', alt: 'Площадка на территории предприятия', h: 'Территории и парковки', t: 'Подъезд к складу, стоянка, площадка предприятия.' },
+] as const;
+
+// Reference rows for the «Дороги» table: crumbLayers from kroshka.ts.
+const roadUses: { k: string; t: string; p: string }[] = [
+  { k: 'Частный дом', t: 'Подъезд к дому', p: 'Дорога от улицы до ворот или гаража, площадка под машину.' },
+  { k: 'СНТ', t: 'Дорога в СНТ', p: 'Главная дорога и проезды между участками, с разъездами.' },
+  { k: 'Склад и предприятие', t: 'Дорога к складу', p: 'Подъезд к ангару и проезды по территории.' },
+  { k: 'Стройка', t: 'Временная дорога', p: 'Дорога на стройплощадке: не раскисает после дождя и держит самосвалы.' },
+];
+
+const rows = [
+  { name: 'Укладка асфальтовой крошки', note: `разравнивание и укатка катком, от ${min}${nb}м²`, price: laying },
+  { name: 'Что входит в цену укладки', gap: 'asf-price-incl' as const, draft: 'укладка и укатка; крошка по цене за тонну — отдельно' },
+  { name: 'Крошка для слоя', note: 'считаем по слою, привозим свою', price: crumbT },
+  { name: 'Основание из щебня', note: 'щебень 20-40, слой 15–20 см с укаткой', gap: 'asf-base' as const, draft: 'по расчёту' },
+  { name: 'Корыто и вывоз грунта', note: `копка с погрузкой, от ${N.pitMinM3}${nb}м³`, price: `от ${rub(P.pitDig)}${nb}₽/м³` },
+  { name: 'Доставка', note: 'крошки и щебня', price: 'по адресу' },
+  { name: 'Выезд и замер', gap: 'asf-docs' as const, draft: 'бесплатно' },
+];
+const emulsion = 'asf-tech' as const;
+---
+<Base orderCall="перезвоним, уточним адрес, размеры и подъезд" title={title} description={description} crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs} h1={h1} lead={lead}
+  facts={[laying, `от ${min}${nb}м²`, 'Цены с НДС']} cta="Рассчитать укладку" order={order.title}>
+  <div class="prices-side" slot="side">
+    <figure class="card as-hero"><img src={u('/img/' + heroPhoto[0])} alt={heroPhoto[1]} width="1200" height="900" decoding="async" fetchpriority="high"></figure>
+    <div class="pc">
+      <h2>Цена</h2>
+      <span class="date">Прайс от {pricesDate}, с НДС</span>
+      <ul>
+        <li><span>Укладка</span><b class="n" set:html={ot(laying)} /></li>
+        <li><span>Крошка</span><b class="n" set:html={ot(crumbT)} /></li>
+        <li><span>Площадь</span><b class="n" set:html={ot(`от ${min}${nb}м²`)} /></li>
+      </ul>
+      <div class="foot"><span>Доставка и основание — по расчёту</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
+    </div>
+  </div>
+</PageHero>
+
+<PriceRows title="Цена за м² и что в неё входит" order={order} footLink="Прислать размеры и адрес →"
+  sub="Укладка считается за квадратный метр, крошка — за тонну по слою. Цены «от», с НДС."
+  rows={rows}>
+  Точную сумму назовём после замера. {deliveryNote}. <a class="ln" href={link(KR)}>Цена крошки за тонну и за машину</a>.
+</PriceRows>
+
+<Examples title={hub ? 'Пример расчёта: дорога, двор, площадка' : 'Пример расчёта для вашего объекта'}
+  sub={hub ? 'Три типичных объекта. Крошка и укладка посчитаны по цене за м² и за тонну.' : undefined}
+  items={ex.map(x => ({ t: x.title, rows: exampleRows(x), total: `от ${rub(x.total)}${nb}₽`, totalLabel: 'Итого без доставки и основания' }))}
+  note={crumbInPrice ? exampleNote.replace('Крошку считаем', 'Крошка входит в цену укладки; её вес считаем') : exampleNote}>
+  {hub && <p class="sub ex-links">Пример по вашему объекту: {objects.map((o, i) => <>{i ? ' · ' : ''}<a class="ln" href={link(pages[o.id].href)}>{pages[o.id].name}</a></>)}.</p>}
+</Examples>
+
+{hub && (
+  <InfoTiles id="dorogi" title="Асфальтирование дорог крошкой" cols={4}
+    sub="Крошка подходит для дорог, где нет постоянного потока фур: подъездов, дорог в СНТ и на дачах, проездов на территориях."
+    items={roadUses}>
+    <div class="card tbl rk two as-layers">
+      <div class="th"><span>Где</span><span>Слой после укатки</span><span>Основание</span></div>
+      {crumbLayers.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
+      <div class="foot"><span>Грунт из корыта <a class="ln" href={link(VG)}>вывезем</a>, <a class="ln" href={link(SH)}>щебень</a> для основания привезём тем же рейсом.</span></div>
+    </div>
+  </InfoTiles>
+)}
+
+{!hub && page!.blocks.map(b => <InfoTiles id={b.id} title={b.title} sub={b.sub} cols={b.cols} items={b.items} />)}
+
+<section class="s" id="ili-asfalt"><div class="in">
+  <h2><span class="or">Крошка</span> или асфальт</h2>
+  <p class="sub">Крошка — это старый асфальт после фрезы: после укатки битум склеивает слой.</p>
+  <div class="as-two">
+    <div class="card tile acc ok">
+      <b>Асфальтовая крошка — кладём мы</b>
+      <ul class="list">
+        <li>Дешевле горячего асфальта</li>
+        <li>Кладём быстро</li>
+        <li>Держит легковые машины и сезонную технику</li>
+        <li>Чинится подсыпкой: яму засыпали крошкой и укатали</li>
+      </ul>
+    </div>
+    <div class="card tile acc no">
+      <b>Горячий асфальт — не наш вариант</b>
+      <ul class="list">
+        <li>Ровнее и прочнее</li>
+        <li>Нужен под постоянный поток грузовиков</li>
+        <li>Дороже</li>
+      </ul>
+    </div>
+  </div>
+  <p class="as-say"><b>Горячий асфальт мы не кладём — скажем об этом сразу.</b></p>
+</div></section>
+
+<section class="s" id="etapy"><div class="in">
+  <h2><span class="or">Как</span> укладываем крошку</h2>
+  <p class="sub">Главное в дороге из крошки — плотное основание и хорошая укатка: без них слой просядет колеёй.</p>
+  <div class:list={['as-split', { one: !hub }]}>
+    <div class="card tile"><ol class="list">
+      <li><b>Замер и смета.</b> Приедем, измерим площадь, посмотрим подъезд и назовём сумму.</li>
+      <li><b>Корыто.</b> Снимем дёрн и грунт на 20–30 см, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
+      <li><b>Основание.</b> Щебень 20-40 слоем 15–20 см с укаткой, <a class="ln" href={link(SH)}>щебень</a> привезём свой: <Gap id="asf-base">по расчёту</Gap>.</li>
+      <li><b>Крошка.</b> Рассыпаем слоями по 5–10 см и разравниваем.</li>
+      <li><b>Укатка.</b> Укатываем катком до плотного слоя.</li>
+      <li><b>Эмульсия.</b> <Gap id={emulsion}>На дорогах и стоянках проливаем битумной эмульсией.</Gap></li>
+    </ol></div>
+    {hub && <figure class="card as-pic"><img src={u('/img/work-asphalt-layer.jpg')} alt="Проверяем толщину слоя рулеткой" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Проверяем толщину слоя</figcaption></figure>}
+  </div>
+</div></section>
+
+{hub && (
+  <section class="s" id="tehnika"><div class="in">
+    <h2><span class="or">Своя</span> техника</h2>
+    <p class="sub">Укладываем своей техникой: <Gap id="asf-tech">каток, самосвалы и погрузчик — свои</Gap>. Крошку и щебень для основания везём свои.</p>
+    <Shots items={[['work-asphalt-roller.jpg', 'Каток укатывает покрытие']]}>
+      <Video name="asphalt-rollers" w={480} h={848} caption="Катки укатывают свежее покрытие" />
+    </Shots>
+  </div></section>
+)}
+
+<Calc title="Сколько крошки нужно" items={[{ label: 'Асфальтная крошка', price: crumbPrice(), density: crumbDensity, k: crumbK }]} selected={0}
+  sub="Введите длину и ширину дороги или площадки и слой после укатки: посчитаем, сколько крошки завезти, вес и цену."
+  note={`Крошка садится при укатке примерно в ${String(crumbK).replace('.', ',')} раза, вес — по плотности ≈ ${crumbDRange} т/м³. Цена без доставки. Укладка — ${laying}: площадь (длина × ширина) умножьте на цену за м². ${deliveryNote}.`} />
+
+{hub && (
+  <section class="s" id="obekty"><div class="in">
+    <h2><span class="or">Какие</span> объекты берём</h2>
+    <p class="sub">Три типичных заказа — у каждого своя страница с примером расчёта. Адреса и площади наших объектов — <Gap id="asf-objects">добавим</Gap>.</p>
+    <div class="grid as-obj" style="--c:3">
+      {objects.map(o => (
+        <a class="card as-card" href={link(pages[o.id].href)}>
+          <img src={u('/img/' + o.photo)} alt={o.alt} loading="lazy" decoding="async" width="1200" height="900">
+          <b>{o.h}<span class="arr"> →</span></b><span>{o.t}</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+)}
+
+<Works title="работы" gap="asf-photos"
+  items={hub
+    ? [['work-asphalt-base.jpg', 'Основание из щебня укатано катком — на него кладут крошку'], ['work-asphalt-crumb-truck.jpg', 'Асфальтная крошка в нашем самосвале'], ['work-asphalt-lane.jpg', 'Готовая дорога на территории склада']]
+    : page!.works} />
+
+{hub && (
+  <InfoTiles id="sroki" title="Сроки и сезон" cols={3}
+    items={[
+      { t: 'Когда кладём', p: 'Крошку привезём круглый год. Укладываем при плюсовой температуре в сухую погоду.', gap: 'asf-season', draft: 'Месяцы работ уточняем' },
+      { t: 'Как быстро', p: `Площадь от ${min}${nb}м² укладываем`, gap: 'asf-season', draft: 'за день' },
+      { t: 'Что нужно на участке', p: 'Самосвалу и катку нужен заезд:', gap: 'asf-tech', draft: 'ширину заезда уточняем' },
+    ]} />
+)}
+
+{hub && (
+  <InfoTiles id="garantiya" title="Гарантия и документы" cols={3}
+    items={[
+      { t: 'Договор, смета и акт', p: 'Все цены — с НДС.', gap: 'asf-docs', draft: 'Договор, смета, акт' },
+      { t: 'Оплата для организаций и СНТ', p: 'Безналичный расчёт:', gap: 'asf-docs', draft: 'по договору, с НДС' },
+      { t: 'Гарантия на укладку', gap: 'asf-guarantee', draft: 'Срок гарантии уточняем' },
+    ]} />
+)}
+
+<GeoBlock title="Асфальтирование крошкой по Москве и Московской области"
+  sub="Работаем по всей Московской области: в СНТ, коттеджных посёлках, на складах и предприятиях. Стоимость зависит от адреса и площади — назовите адрес, рассчитаем." />
+
+<Reviews service="Асфальтирование крошкой" />
+
+<Faq items={faq} />
+
+<OtherServices title="услуги и материалы" items={[
+  ...(hub ? [] : [{ name: 'Асфальтирование крошкой', href: AS, text: `Все объекты и цены — укладка ${laying}.` }]),
+  { name: 'Асфальтная крошка', href: KR, text: `Привезём без укладки — ${crumbT}.` },
+  { name: 'Щебень', href: SH, text: `Основание под крошку — известняковый, гранитный, гравийный, от ${rub(groupMin('shchebenLimestone'))}${nb}₽/т.` },
+  { name: 'Разработка котлована', href: KT, text: `Корыто под основание — от ${rub(P.pitDig)}${nb}₽/м³.` },
+  { name: 'Вывоз грунта', href: VG, text: `Грунт из корыта — от ${rub(P.soil)}${nb}₽/м³.` },
+]} />
+
+<LeadForm service="Асфальтирование крошкой" title="асфальтирование крошкой"
+  comment={`${hub ? name : page!.service}: объект, площадь в м², адрес`}
+  text="Оставьте телефон — перезвоним, уточним объект, площадь и адрес и назовём цену укладки." />
+</main>
+</Base>
+
+<style>
+  .prices-side{display:grid;gap:16px}
+  .as-hero{margin:0;overflow:hidden}
+  .as-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:300px;object-fit:cover}
+  .ex-links{margin-top:16px}
+  .as-layers{margin-top:20px}
+  .as-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+  .as-say{margin:20px 0 0;font-size:17px}
+  .as-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px}
+  .as-split.one{grid-template-columns:minmax(0,1fr)}
+  .as-pic{margin:0;overflow:hidden}
+  .as-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+  .as-card{display:grid;align-content:start;gap:6px;overflow:hidden;text-decoration:none;border:1px solid transparent}
+  .as-card:hover{border-color:var(--ink)}
+  .as-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
+  .as-card b{font-size:18px;font-weight:500;padding-inline:20px}
+  .as-card span:not(.arr){font-size:15px;color:var(--ink2);padding:0 20px 20px}
+  @media (max-width:760px){.as-two,.as-split{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
