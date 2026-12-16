@@ -694,4 +694,4 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 @media (max-width:900px){.acc-ph .acc-shot{grid-column:1/-1}}
 /* Comparison with four columns (recycled stone page, D-160): name + four stones. */
 .tbl.rk.four .th,.tbl.rk.four .tr{grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr))}
-@media (max-width:700px){.tbl.rk.four .th,.tbl.rk.four .tr{grid-template-columns:repeat(4,minmax(0,1fr))}.tbl.rk.four .pr{font-size:13px}.tbl.rk.four .th,.tbl.rk.four .tr{column-gap:6px;padding-inline:14px}.tbl.rk.four .th{font-size:10.5px;letter-spacing:.02em;overflow-wrap:anywhere}}
+@media (max-width:700px){.tbl.rk.four .th,.tbl.rk.four .tr{grid-template-columns:repeat(4,minmax(0,1fr))}.tbl.rk.four .pr{font-size:13px}.tbl.rk.four .th,.tbl.rk.four .tr{column-gap:4px;padding-inline:12px;hyphens:auto;overflow-wrap:anywhere}.tbl.rk.four .th{font-size:10.5px;letter-spacing:0}}
