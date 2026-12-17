@@ -90,7 +90,7 @@ svg.i.l{width:28px;height:28px}
 .mega{position:absolute;left:0;right:0;top:100%;background:var(--card);border-top:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.08)}
 .mega[hidden]{display:none}
 .mega .in{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr)) 272px;column-gap:36px;padding-block:28px}
-.mega h4{font-size:12px;font-weight:500;color:var(--cap);margin:0 0 6px}
+.mega .mh{font-size:12px;font-weight:500;color:var(--cap);margin:0 0 6px} /* column heads are not headings: the header comes before the page H1 */
 .mega .mh2{margin-top:22px}
 .mega ul{list-style:none;margin:0;padding:0}
 .mega li+li{border-top:1px solid var(--line)}
@@ -116,7 +116,8 @@ svg.i.l{width:28px;height:28px}
 .mfeat p{font-size:14px;color:var(--mut);line-height:1.4}
 .mfeat .mmore{margin-top:10px}
 .mfeat:hover .mmore{color:var(--a-text)}
-@media (max-width:1039px){.mega .in{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.mfeat{display:none}.mall{grid-column:1/-1}} /* 901–1039 px: three columns plus the 272 px card are too tight for names and prices; the card goes, the columns stay */
+@media (max-width:1239px){.mega .in{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.mfeat{display:none}.mall{grid-column:1/-1}} /* 901–1239 px: three columns plus the 272 px card are too tight, rows wrapped («Контейнер 20 / м³»); the card goes, the columns stay */
+@media (max-width:959px){.mega .in{column-gap:24px}.mega .mcol a{gap:10px}} /* 901–959 px: «Бой бетона и кирпича» and «Промышленные отходы» keep one line */
 
 /* phone menu */
 .mnav{display:none}
@@ -140,7 +141,7 @@ svg.i.l{width:28px;height:28px}
   .mnav summary small{display:block;font-size:13px;font-weight:400;color:var(--cap);letter-spacing:0}
   .mnav summary svg{width:18px;height:18px;stroke-width:2;color:var(--cap);transition:transform .15s}
   .mnav details[open] summary svg{transform:rotate(180deg)}
-  .mnav h5{font-size:12px;font-weight:500;color:var(--cap);margin:6px 2px 2px}
+  .mnav .mh{font-size:12px;font-weight:500;color:var(--cap);margin:6px 2px 2px}
   .mnav ul{list-style:none;margin:0;padding:0 0 12px}
   .mnav li+li a{border-top:1px solid var(--line)}
   .mnav li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 2px;text-decoration:none;font-size:16px;font-weight:500}

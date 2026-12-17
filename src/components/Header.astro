@@ -28,7 +28,7 @@ import Icon from './Icon.astro';
     <div class="mega" id={`m-${j.id}`} hidden><div class="in" style={`--c:${j.cols.length === 1 ? 3 : j.cols.length}`}>
       {j.cols.map(col => (
         <div class="mcol">{col.map((g, gi) => (<>
-          {g.head && <h4 class:list={{ mh2: gi > 0 }}>{g.head}</h4>}
+          {g.head && <p class:list={['mh', { mh2: gi > 0 }]}>{g.head}</p>}
           <ul>{g.items.map(i => (
             <li><a href={link(i.href)}><span class="mn">{i.name}{i.tag && <span class="mtag">{i.tag}</span>}</span>
               {i.price ? <span class="mp n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="mp ask">{i.ask}</span> : <Icon name="arrow" class="mgo" />}</a></li>
@@ -48,7 +48,7 @@ import Icon from './Icon.astro';
     {navJobs.map(j => (
       <details><summary><span>{j.label}<small>{j.sub}</small></span><Icon name="chev" /></summary>
         {j.cols.flat().filter(g => !g.panelOnly).map(g => (<>
-          {g.head && <h5>{g.head}</h5>}
+          {g.head && <p class="mh">{g.head}</p>}
           <ul>{g.items.map(i => (
             <li><a href={link(i.href)}><span>{i.short ?? i.name}{i.tag && <span class="mtag">{i.tag}</span>}</span>
               {i.price ? <span class="mp n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="mp ask">{i.ask}</span> : <Icon name="arrow" size="s" />}</a></li>

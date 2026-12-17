@@ -57,17 +57,17 @@ const jobsAll: NavJob[] = [
       ] }],
     ],
     feat: { img: '/img/work-limestone-tonar.jpg', alt: 'Тонар с известняковым щебнем разгружается на площадке', href: '/dostavka/',
-      title: 'Привозим своими машинами', text: `Самосвал ${S.matTruckM3} м³, тонар от ${N.tonarMinT} т. Подберём машину под подъезд и пропуск.`, more: 'Как работает доставка' },
+      title: 'Привозим своими машинами', text: `Самосвал ${S.matTruckM3}\u00a0м³, тонар от ${N.tonarMinT}\u00a0т. Подберём машину под подъезд и пропуск.`, more: 'Как работает доставка' },
     all: { text: `С НДС, без доставки · прайс от ${pricesDate}`, more: 'Все материалы и прайс', href: M } },
 
   { id: 'vyvoz', label: 'Вывоз', sub: 'мусор, грунт, снег',
     cols: [
       [{ head: 'Строительный мусор, за рейс', items: [
-        { name: `Контейнер ${S.container8} м³`, href: `${W}kontejner-8-m3/`, price: from(P.container8) },
-        { name: `Контейнер ${S.container20} м³`, href: `${W}kontejner-20-m3/`, price: from(P.container20) },
-        { name: `Контейнер ${S.container27} м³`, href: `${W}kontejner-27-m3/`, price: from(P.container27) },
+        { name: `Контейнер ${S.container8}\u00a0м³`, href: `${W}kontejner-8-m3/`, price: from(P.container8) },
+        { name: `Контейнер ${S.container20}\u00a0м³`, href: `${W}kontejner-20-m3/`, price: from(P.container20) },
+        { name: `Контейнер ${S.container27}\u00a0м³`, href: `${W}kontejner-27-m3/`, price: from(P.container27) },
         { name: 'Газель', href: `${W}gazel/`, price: from(P.gazel) },
-        { name: `Самосвал ${S.dump20} и ${S.dump30} м³`, href: `${W}samosvalom/`, price: from(P.dump20) },
+        { name: `Самосвал ${S.dump20} и ${S.dump30}\u00a0м³`, href: `${W}samosvalom/`, price: from(P.dump20) },
       ] }],
       [{ head: 'По ситуации', items: [
         { name: 'Из квартиры', href: `${W}iz-kvartiry/`, price: from(P.gazel) },
@@ -102,7 +102,7 @@ const jobsAll: NavJob[] = [
     ],
     feat: { img: '/img/work-asphalt-paving.jpg', alt: 'Укладка асфальта на участке', href: '/razrabotka-kotlovana/', order: 'Котлован, вывоз грунта, щебень и песок, асфальт — посчитать вместе',
       title: 'Строите дом?', text: 'Котлован, вывоз грунта, щебень и песок, асфальт у дома — одной компанией.', more: 'Посчитать всё вместе' },
-    all: { text: 'Своя техника: экскаваторы, самосвалы, катки', more: 'Асфальтирование', href: A } },
+    all: { text: 'Своя техника: экскаваторы и самосвалы', more: 'Асфальтирование', href: A } },
 
   { id: 'util', label: 'Утилизация', sub: 'отходы 3–5 класса',
     cols: [
