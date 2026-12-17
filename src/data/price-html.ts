@@ -4,7 +4,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // «от» before a number; with ₽ in the string also the currency, «₽/т», «₽ за рейс», «₽ в сутки», «₽ в час за грузчика» and the unit after a number (т, м³, м²).
 const OT = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])/g;
 const PU = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])|(₽(?:\/[^\s,;.)]+)?(?:[\s\u00a0](?:за|в)(?:[\s\u00a0]\d+)?[\s\u00a0][\p{L}³²]+(?:[\s\u00a0]за[\s\u00a0][\p{L}³²]+)?)?)|(?<=\d[\s\u00a0])((?:т|м³|м²|кг|м)(?![\p{L}\d³²]))/gu;
+// A multi-word tail (`.pu.w`) may wrap between words; «за» / «в» stay glued to the next word, so no line ends in a preposition.
 // A string without ₽ (tonnage «от 20 т», spec cells that share a table with prices) keeps its look: only «от» is dimmed, no wrapper.
 export const priceHtml = (s: string) => s.includes('₽')
-  ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : `<span class="${cur && /\s/.test(cur) ? 'pu w' : 'pu'}">${cur ?? unit}</span>`) + '</span>'
+  ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : cur && /\s/.test(cur) ? `<span class="pu w">${cur.replace(/(^|\s)(за|в) /g, '$1$2\u00a0')}</span>` : `<span class="pu">${cur ?? unit}</span>`) + '</span>'
   : esc(s).replace(OT, '$1<span class="pu">$2</span>');
