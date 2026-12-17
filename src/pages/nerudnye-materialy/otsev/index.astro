@@ -14,10 +14,11 @@ import OrderTable from '../../../components/materials/OrderTable.astro';
 import MaterialTail from '../../../components/materials/MaterialTail.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
-import Specs from '../../../components/waste/Specs.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
 import type { Step } from '../../../components/Steps.astro';
 import type { FaqItem } from '../../../components/Faq.astro';
 import { link } from '../../../data/site';
+import { deliveryTiles, trust } from '../../../data/materials';
 import { ASK, rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
@@ -113,8 +114,14 @@ const schema = [
 <MaterialHero crumbs={crumbs}
   h1="Отсев с доставкой по Москве и Московской области"
   lead="Мелкая крошка для садовых дорожек, основания под плитку и подсыпки: гранитный серый и розовый, недорогой гравийный. Привозим самосвалами навалом, считаем тонны и цену машины."
-  facts={['Гранитный серый и розовый 0–5, гравийный', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
-  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
+  facts={[
+    { icon: 'pile', b: 'Гранитный серый и розовый 0–5', t: 'гравийный' },
+    { icon: 'truck', b: 'Самосвалы', t: `до ${N.matTripMax}${nb}т` },
+    { icon: 'receipt', b: 'Цены с НДС' },
+  ]}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →"
+  bar={{ name: 'Отсев', price: t(from), tabs: [['ceny', 'Цены'], ['granitnyj', 'Гранитный'], ['gravijnyj', 'Гравийный'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.cars, trust.gostOtsev, trust.day, trust.nds]} />
 
 <Section accent id="ceny" title="Цены на отсев">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {otDRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
@@ -182,19 +189,11 @@ const schema = [
   sub={`Введите размеры и толщину слоя — посчитаем объём, вес и цену отсева. Пример: основание под плитку 10 × 10 м, слой 5 см — ${fmt1(ex.m3)} м³, ≈ ${Math.round(ex.m3 * otDensity)} т. Меньше ${N.matMinT} т не возим.`}
   note={`Вес — по примерной плотности ${otDRange} т/м³, точный — по накладной. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<Specs title="Доставка отсева"
+<Delivery title="Доставка отсева"
   sub="Привозим отсев своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом, без мешков."
-  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
-  rows={[
-    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
-    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
-    { k: 'Москва и центр', v: 'есть пропуск' },
-    { k: 'Срок', v: 'день в день' },
-    { k: 'Самовывоз', v: 'нет' },
-  ]}>
-  <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
-  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
-</Specs>
+  tiles={deliveryTiles()} formula>
+  <p>{deliveryNote}: зависит от адреса и объёма.</p>
+</Delivery>
 
 <MaterialTail
   docs={{ items: [

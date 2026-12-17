@@ -15,10 +15,10 @@ import MaterialTail from '../../../components/materials/MaterialTail.astro';
 import MixCompare from '../../../components/materials/MixCompare.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
-import Specs from '../../../components/waste/Specs.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
 import type { Step } from '../../../components/Steps.astro';
 import type { FaqItem } from '../../../components/Faq.astro';
-import { link } from '../../../data/site';
+import { deliveryTiles, trust } from '../../../data/materials';
 import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf } from '../../../data/shcheben';
@@ -103,8 +103,14 @@ const schema = [
 <MaterialHero crumbs={crumbs}
   h1="Песчано-гравийная смесь (ПГС) с доставкой по Москве и Московской области"
   lead="Смесь песка и гравия для засыпки, выравнивания участка и подушек под дорожки и фундамент. Привозим самосвалами навалом, считаем тонны и цену машины."
-  facts={['Обычная и обогащённая', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
-  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
+  facts={[
+    { icon: 'layers', b: 'Обычная и обогащённая' },
+    { icon: 'truck', b: 'Самосвалы', t: `до ${N.matTripMax}${nb}т` },
+    { icon: 'receipt', b: 'Цены с НДС' },
+  ]}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →"
+  bar={{ name: 'ПГС', price: t(from), tabs: [['ceny', 'Цены'], ['vidy', 'Виды'], ['shchps-ili-pgs', 'Сравнение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.cars, trust.passport, trust.day, trust.nds]} />
 
 <Section accent id="ceny" title="Цены на ПГС">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ <Gap id="mix-density">{pgDRange}{nb}т</Gap> в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
@@ -165,19 +171,11 @@ const schema = [
   sub={`Введите размеры и толщину слоя — посчитаем объём, вес и цену ПГС. Пример: поднять участок 10 × 10 м на 20 см — ${fmt1(ex.m3)} м³, ≈ ${Math.round(ex.m3 * pgDensity)} т. Меньше ${N.matMinT} т не возим.`}
   note={`Вес — по примерной плотности ${pgDRange} т/м³, точный — по накладной. После трамбовки объём меньше: берите с запасом. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<Specs title="Доставка ПГС"
+<Delivery title="Доставка ПГС"
   sub="Привозим ПГС своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом, без мешков."
-  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
-  rows={[
-    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
-    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
-    { k: 'Москва и центр', v: 'есть пропуск' },
-    { k: 'Срок', v: 'день в день' },
-    { k: 'Самовывоз', v: 'нет' },
-  ]}>
-  <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
-  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
-</Specs>
+  tiles={deliveryTiles()} formula>
+  <p>{deliveryNote}: зависит от адреса и объёма.</p>
+</Delivery>
 
 <MaterialTail
   docs={{ items: [

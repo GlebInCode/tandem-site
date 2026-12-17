@@ -3,18 +3,21 @@ import Price from '../../components/Price.astro';
 // Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
 // Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
 // Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Unanswered client items (recycled price, quarries, photos) declined for now, D-107.
-import Shots from '../../components/Shots.astro';
 import Works from '../../components/Works.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import MaterialHero from '../../components/materials/MaterialHero.astro';
+import Delivery from '../../components/materials/Delivery.astro';
+import Calc from '../../components/materials/Calc.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u, link } from '../../data/site';
-import { ASK, S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, N, deliveryNote } from '../../data/prices';
+import { ASK, S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, N, deliveryNote, priceHtml } from '../../data/prices';
+import { priceOf, rock } from '../../data/shcheben';
+import { trust } from '../../data/materials';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
 
@@ -46,10 +49,10 @@ const cats = [
   { name: 'Грунт', href: `${M}plodorodnyj-grunt/`, price: `от ${rub(groupMin('grunt'))} ₽/м³` },
 ];
 
-// Worked example (D-50): bulk density is a typical reference value, the exact weight is in the material passport.
-const ex = { w: 10, l: 10, layer: 0.15, density: 1.4 };
-const exVolume = ex.w * ex.l * ex.layer;
-const exTonnes = Math.round(exVolume * ex.density);
+// Worked example (D-50): granite 20–40 (price and bulk density as on the crushed stone pages, typical value; the exact weight is in the material passport)
+const granite = { label: 'Щебень гранитный 20–40 мм', price: priceOf('gr20_40g'), density: rock('shchebenGranite').density };
+const minTonne = Math.min(gravelMin, ...(['pesok', 'otsev', 'pgs', 'shchps', 'asfalt'] as const).map(g => groupMin(g)));
+const heroRows = cats.map(c => ({ label: c.name, price: priceHtml(c.price), href: link(c.href) ?? '#prajs', order: c.name, orderPrice: `${c.price} + доставка` }));
 
 const steps: Step[] = [
   ['Заявка', 'Материал, фракция, объём и адрес объекта'],
@@ -90,21 +93,19 @@ const works = [
   description={`Щебень, песок, отсев, ПГС, ЩПС, асфальтная крошка, чернозём и плодородный грунт с доставкой по Москве и области.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Нерудные материалы с доставкой по Москве и Московской области"
   lead="Щебень, песок, ПГС, чернозём, плодородный грунт и другие материалы для стройки, благоустройства и участка. Доставляем самосвалами на объект, работаем с частными и оптовыми заказами."
-  facts={['Прямые поставки с карьера', 'Есть пропуск в Москву и центр', 'Доставка день в день']}
-  cta="Рассчитать с доставкой">
-  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Доставка в любую точку Москвы, области и ближайшие города</p>
-  <div class="pc" slot="side">
-    <h2>Цены</h2>
-    <span class="date">Прайс от {pricesDate}, цены с НДС</span>
-    <ul class="cats">
-      {cats.map(c => <li class="ord"><a href={link(c.href)}><span class="nm">{c.name}</span><b class="n"><Price s={c.price} /></b></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
-    </ul>
-    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#prajs">Весь прайс →</a></div>
-  </div>
-</PageHero>
+  facts={[
+    { icon: 'pile', b: 'Прямые поставки', t: 'с карьера' },
+    { icon: 'pass', b: 'Есть пропуск', t: 'в Москву и центр' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать с доставкой" line="Приём заказов круглосуточно. Доставка в любую точку Москвы, области и ближайшие города"
+  priceNote="цены с НДС" rows={heroRows} moreHref="#prajs" moreText="Весь прайс →"
+  photo={{ src: '/img/work-limestone-tipping.jpg', alt: 'Самосвал выгружает щебень' }}
+  bar={{ name: 'Нерудные материалы', price: t(minTonne), tabs: [['prajs', 'Прайс'], ['dostavka', 'Доставка'], ['kalkulyator', 'Калькулятор'], ['geografiya', 'География'], ['faq', 'Вопросы']] }}
+  trust={[trust.carsFr, trust.passport, trust.discount, trust.nds]} />
 
 <section class="s" id="prajs"><div class="in">
   <h2><span class="or">Прайс</span> на нерудные материалы</h2>
@@ -148,33 +149,22 @@ const works = [
   </>))}
 </div></section>
 
-<section class="s" id="dostavka"><div class="in">
-  <div class="rowhead"><h2>Доставка материалов</h2><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></div>
-  <p class="sub">Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. {deliveryNote}.</p>
-  <div class="grid">
-    <div class="card tile"><b>Самосвалы</b><p>Машина {S.matTruckM3} м³; тонары — от {N.tonarMinT} т.</p></div>
-    <div class="card tile"><b>Минимальный заказ</b><p>От {N.matMinT} тонн, чернозём и грунт — от {N.matMinM3} м³.</p></div>
-    <div class="card tile"><b>Скидка за объём</b><p>При заказе от {N.matDiscountT} тонн.</p></div>
-  </div>
-  <Shots items={[
-    ['work-limestone-tonar.jpg', 'Тонар выгружает щебень на объекте'],
-    ['work-limestone-tipping.jpg', 'Самосвал выгружает щебень'],
+<Delivery title="Доставка материалов"
+  sub={`Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. ${deliveryNote}.`}
+  photo={{ src: '/img/work-limestone-tonar.jpg', alt: 'Тонар выгружает щебень на объекте' }}
+  tiles={[
+    { b: `Машина ${S.matTruckM3}\u00a0м³`, t: `тонары — от ${N.tonarMinT}\u00a0т` },
+    { b: `От ${N.matMinT}\u00a0т`, t: `минимальный заказ, чернозём и грунт — от ${N.matMinM3}\u00a0м³` },
+    { b: 'Скидка за объём', t: `при заказе от ${N.matDiscountT}\u00a0тонн` },
+    { b: 'Есть пропуск', t: 'Москва и центр' },
+    { b: 'День в день', t: 'срок' },
+    { b: 'Самовывоза нет', t: 'только доставка' },
   ]} />
-</div></section>
 
-<section class="s"><div class="in">
-  <div class="card calc">
-    <div>
-      <h3>Сколько материала нужно: пример</h3>
-      <p>Объём считаем по площади и толщине слоя, вес — по насыпной плотности материала. Пришлите размеры — посчитаем точно, вместе с доставкой.</p>
-      <p class="note">Плотность — ориентир для гранитного щебня; точный вес указан в паспорте качества.</p>
-    </div>
-    <ol>
-      <li><span>Площадка {ex.w} × {ex.l} м, слой {ex.layer * 100} см</span><b class="n">{exVolume} м³</b></li>
-      <li><span>Щебень гранитный 20–40, ≈&nbsp;{String(ex.density).replace('.', ',')} т/м³</span><b class="n">≈ {exTonnes} т</b></li>
-    </ol>
-  </div>
-</div></section>
+<Calc title="Сколько материала нужно: пример" items={[granite]} selected={0}
+  start={{ l: 10, w: 10, cm: 15 }}
+  sub="Объём считаем по площади и толщине слоя, вес — по насыпной плотности материала. Пришлите размеры — посчитаем точно, вместе с доставкой."
+  note="Плотность — ориентир для гранитного щебня; точный вес указан в паспорте качества." />
 
 <Steps title="заказать материалы" steps={steps} />
 
