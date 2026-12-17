@@ -47,7 +47,7 @@ export const areas: GeoArea[] = [
 export const neighbours: [string, number, number][] = [['Тверская обл.', 56.72, 35.75], ['Ярославская обл.', 57.02, 38.75], ['Владимирская обл.', 56.15, 39.75],
   ['Рязанская обл.', 54.85, 40.05], ['Тульская обл.', 54.3, 37.6], ['Калужская обл.', 54.85, 36.2], ['Смоленская обл.', 55.55, 34.85]];
 
-// Towns labelled on the mini-map and on the phone overview; the first five go into the text line of the compact block.
+// Towns labelled (and the only town dots besides town pages) on the mini-map and the phone overview; the first seven go into the text line of the compact block.
 // South first (user 2026-12-17, D-165).
 export const keyTowns = ['Видное', 'Домодедово', 'Раменское', 'Чехов', 'Подольск', 'Химки', 'Мытищи', 'Одинцово', 'Клин', 'Сергиев Посад', 'Коломна', 'Серпухов'];
 export const allTowns = dirs.flatMap(d => d.towns);

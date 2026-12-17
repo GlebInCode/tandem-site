@@ -167,7 +167,9 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   let dots = '', labels = '';
   const mfs = cmp ? (W < 480 ? 13 : 15) : phone ? 13 : 18;
   labels += place([['Москва', mfs, 600, '#171717']], c0[0], c0[1] + mfs * 0.36, [[0, 0, 'middle']], true);
-  for (const d of dirs) for (const t of d.towns) { const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
+  // overview maps (mini-map, phone without a direction) show only the towns they name plus town pages: unnamed circles crowd the south (D-165)
+  const shown = (n: string) => !(cmp || (phone && !act)) || keyTowns.includes(n) || !!o.links[n];
+  for (const d of dirs) for (const t of d.towns) { if (!shown(t.name)) continue; const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
   if (!cmp && !phone) {
     const nm = pj(55.43, 37.18); labels += place([['Новая Москва', 12, 400, '#6b6b6b']], X(nm), Y(nm), [[0, 0, 'middle'], [0, 10, 'middle']]);
     const zg = pj(55.985, 37.2); labels += place([['Зеленоград', 12, 400, '#6b6b6b']], X(zg), Y(zg), [[0, -11, 'middle'], [-12, 4, 'end'], [12, 4, 'start']]);
@@ -178,10 +180,10 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   for (const d of dirs) {
     const on = act === d.id, dim = act && !on;
     for (const t of d.towns) {
+      if (!shown(t.name)) continue;
       const q = pj(t.lat, t.lon), x = X(q), y = Y(q), page = !!o.links[t.name], r = (page ? 5.5 : 4) * (cmp ? .85 : 1);
       dots += `<circle${cmp ? '' : ` class="hz" data-d="${d.id}"`} cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${page ? '#171717' : '#fff'}" stroke="#171717" stroke-opacity="${dim ? .35 : 1}" fill-opacity="${dim && page ? .35 : 1}" stroke-width="${cmp ? 1.5 : 1.75}"/>`;
-      const key = keyTowns.includes(t.name);
-      if ((cmp || (phone && !act)) && !key) continue;
+      if ((cmp || (phone && !act)) && !keyTowns.includes(t.name)) continue; // a town page dot without a label
       if (phone && act && !on) continue;
       // the first four key towns always get a label, but only right next to their dot (never a far, misleading spot)
       const must = (cmp || phone) && rank(t.name) < 4, cands = around(x >= c0[0] ? 1 : -1);
