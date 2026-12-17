@@ -42,6 +42,8 @@ for (const f of walk(join(site, 'src'), '.astro')) {
 for (const f of [...walk(join(site, 'src'), '.astro'), ...walk(join(site, 'src'), '.ts')]) {
   readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     if (/\bconst nb = ' '/.test(line)) problems.push(`${relative(site, f)}:${i + 1}: nb is a plain space — use '\\u00a0'`);
+    // an import with nothing left in its braces after a refactor (review-lessons «dead-code», PR #22)
+    if (/^\s*import\s*\{\s*\}\s*from/.test(line)) problems.push(`${relative(site, f)}:${i + 1}: empty import — delete the line`);
   });
 }
 
