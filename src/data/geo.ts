@@ -4,7 +4,7 @@
 import outlineJson from './geo-outline.json';
 
 // Pure data: the browser map script imports this file, so no page globs here (links: geo-links.ts).
-export const outline = outlineJson as { oblast: [number, number][]; moscow: [number, number][]; zelenograd: [number, number][]; districts: Record<string, [number, number][][]> };
+export const outline = outlineJson as { oblast: [number, number][]; moscow: [number, number][]; zelenograd: [number, number][] };
 export type GeoTown = { name: string; slug: string; lat: number; lon: number };
 export type GeoDir = { id: string; name: string; hw: string; roads: [number, number][][]; roadNames: string[]; towns: GeoTown[] };
 
@@ -32,15 +32,6 @@ export const dirs: GeoDir[] = [
   { id: 'nw', name: 'Северо-запад', hw: 'Новорижское, Волоколамское ш.', roadNames: ['Новорижское ш.'],
     roads: [[[55.83, 37.38], [55.82, 37.33], [55.915, 36.86], [56.03, 35.95], [56.06, 35.35]]],
     towns: [t('Красногорск', 'krasnogorsk', 55.82, 37.33), t('Истра', 'istra', 55.915, 36.86)] },
-];
-
-// Southern districts shaded on the map and named in the town lists (user 2026-12-17, D-165): the client works there most.
-// Rings: OpenStreetMap boundaries (geo-outline.json → districts; source research/geo-2026-12/osm-boundaries.json → south_districts).
-export type GeoArea = { id: string; name: string; dir: string };
-export const areas: GeoArea[] = [
-  { id: 'ramenskij', name: 'Раменский район', dir: 'se' },
-  { id: 'domodedovo', name: 'Домодедовский район', dir: 's' },
-  { id: 'chehov', name: 'Чеховский район', dir: 's' },
 ];
 
 // Neighbour regions, labelled in grey outside the border.
