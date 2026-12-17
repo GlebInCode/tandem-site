@@ -80,13 +80,13 @@ const schema = [
 </PageHero>
 
 <section class="s" id="chto-takoe"><div class="in">
-  <h2><span class="or">Что</span> относится к промышленным отходам</h2>
+  <h2>Что относится к промышленным отходам</h2>
   <p class="sub">Это отходы, которые остаются у предприятия от производства, ремонта техники, работы склада и очистных сооружений. Класс опасности определяют по ФККО или по паспорту отхода.</p>
   <p class="sub" style="margin-top:14px"><b>Кому:</b> {indWho}.</p>
 </div></section>
 
 <section class="s" id="vidy"><div class="in">
-  <h2><span class="or">Какие</span> отходы забираем</h2>
+  <h2>Какие отходы забираем</h2>
   <p class="sub">Основные виды отходов, с которыми к нам обращаются. Класс — обычный для этого вида; точный указан в паспорте отхода.</p>
   <div class="grid">
     {indKinds.map(r => <div class="card tile"><span class="k">{r.k}</span><b>{r.t}</b><p>{r.p}</p></div>)}
@@ -99,15 +99,15 @@ const schema = [
 </div></section>
 
 <section class="s" id="klassy"><div class="in">
-  <h2><span class="or">Классы</span> опасности</h2>
+  <h2>Классы опасности</h2>
   <p class="sub">3 и 4 класс — по лицензии на транспортировку и утилизацию. 5 класс лицензии не требует, тоже забираем. Отходы 1–2 класса (например, ртутные лампы) и медицинские не берём.</p>
-  <div class="xlinks ways">
+  <div class="ways">
     {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
   </div>
 </div></section>
 
 <section class="s" id="fkko"><div class="in">
-  <h2><span class="or">Коды</span> ФККО: примеры</h2>
+  <h2>Коды ФККО: примеры</h2>
   <RefBlock summary="Класс опасности — последняя цифра кода ФККО. Ниже — примеры отходов 3–4 класса, с которыми к нам обращаются.">
     <div class="tbl fkkow">
       <div class="th"><span>Код</span><span>Наименование по ФККО</span><span>Класс</span></div>
@@ -124,7 +124,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="kak-vyvozim"><div class="in">
-  <h2><span class="or">Как</span> вывозим</h2>
+  <h2>Как вывозим</h2>
   <div class="grid" style="--c:2;margin-top:32px">
     <div class="card tile"><b>Тара</b><p>Бочки, еврокубы, биг-бэги или навалом. <Gap id="haz-min">Жидкие отходы — только в закрытой таре, минимальный объём уточняется.</Gap></p></div>
     <div class="card tile"><b>Крупные объёмы 4–5 класса</b><p>Смет, тара, строительный мусор — контейнерами и самосвалами, см. <a class="ln" href={link('/vyvoz-musora/')}>вывоз мусора</a>. <Gap id="ind-price">Цена — по заявке.</Gap></p></div>
@@ -137,7 +137,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="dokumenty"><div class="in">
-  <h2><span class="or">Документы</span> для отчётности</h2>
+  <h2>Документы для отчётности</h2>
   <p class="sub">Эти документы нужны для отчёта по отходам и проверок Росприроднадзора.</p>
   <div class="grid" style="--c:4">
     <div class="card tile"><b>Договор</b><p>На вывоз и утилизацию отходов.</p></div>

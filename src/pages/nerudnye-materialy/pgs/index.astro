@@ -106,7 +106,7 @@ const schema = [
   facts={['Обычная и обогащённая', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
   cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
 
-<Section id="ceny" title="Цены на ПГС">
+<Section accent id="ceny" title="Цены на ПГС">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ <Gap id="mix-density">{pgDRange}{nb}т</Gap> в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
   <OrderTable head={['ПГС', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Доля гравия — как в нашем прайсе.</OrderTable>
 </Section>
@@ -190,11 +190,11 @@ const schema = [
     sub: 'Доставляем ПГС в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
   faq={faq}
   others={{ title: 'материалы и услуги', items: [
-    { name: 'ЩПС', href: SP, text: `Основание дорог и площадок — от ${rub(groupMin('shchps'))} ₽/т.` },
-    { name: 'Песок карьерный', href: KR, text: `Засыпка и подсыпка — от ${rub(quarry)} ₽/т.` },
-    { name: 'Песок мытый', href: MY, text: `Бетон и раствор — от ${rub(priceOf('snd_washed'))} ₽/т.` },
-    { name: 'Отсев', href: OT, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
-    { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, text: `Для сада и газона — от ${rub(priceOf('soil_fert'))} ₽/м³.` },
+    { name: 'ЩПС', href: SP, text: 'Основание дорог и площадок.' },
+    { name: 'Песок карьерный', href: KR, text: 'Засыпка и подсыпка.' },
+    { name: 'Песок мытый', href: MY, text: 'Бетон и раствор.' },
+    { name: 'Отсев', href: OT, text: 'Для дорожек и плитки.' },
+    { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, text: 'Для сада и газона.' },
     { name: 'Разработка котлована', href: '/razrabotka-kotlovana/', text: 'Выкопаем котлован и вывезем грунт.' },
   ] }}
   lead={{ comment: 'ПГС: вид (обычная или обогащённая), сколько тонн или размеры участка, адрес', title: 'ПГС с доставкой',

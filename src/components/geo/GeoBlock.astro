@@ -1,29 +1,28 @@
 ---
 // Compact service area block on service pages (D-130): text + key towns (south first) + link to /dostavka/#karta + static mini-map.
-// title: H2, first word orange. base: the service section for town links (/vyvoz-musora/ → /vyvoz-musora/podolsk/ once built).
+// title: H2 (no orange: the page's orange H2 budget, D-168). base: the service section for town links (/vyvoz-musora/ → /vyvoz-musora/podolsk/ once built).
 import { u, link } from '../../data/site';
 import { allTowns, keyTowns } from '../../data/geo';
 import { townHref, townLinks } from '../../data/geo-links';
 interface Props { title: string; sub?: string; base?: string }
 const { title, sub = 'Работаем по всей области. Стоимость зависит от адреса и услуги — назовите адрес, рассчитаем.', base } = Astro.props;
-const [first, ...rest] = title.split(' ');
 const key = keyTowns.slice(0, 7).map(n => ({ name: n, href: townHref(allTowns.find(t => t.name === n)!.slug, base) }));
 const more = allTowns.length - key.length;
 ---
 <section class="s" id="geografiya"><div class="in">
-  <div class="card gm-cmp">
-    <div>
-      <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <div class="card geo">
+    <div class="geo-tx">
+      <h2>{title}</h2>
       <p class="sub">{sub}</p>
-      <p class="gm-key">{key.map((t, i) => <>{i ? ', ' : ''}{t.href ? <a href={t.href}>{t.name}</a> : t.name}</>)} и ещё {Math.floor(more / 10) * 10}+ городов</p>
+      <div class="towns">{key.map(t => t.href ? <a href={t.href}>{t.name}</a> : <span>{t.name}</span>)}<em>и ещё {Math.floor(more / 10) * 10}+ городов</em></div>
       <a class="more" href={link('/dostavka/#karta')}>Доставка и города →</a>
       <p class="note">Не нашли свой город — назовите адрес, рассчитаем.</p>
     </div>
-    <div>
+    <div class="geo-map">
       <div class="gm-fig gm-mini" data-geomap="mini" data-links={JSON.stringify(townLinks(base))}>
         <svg role="img" aria-label="Карта: Москва, Московская область, шоссе, основные города и объекты, где мы работали"></svg>
       </div>
-      <p class="gm-cap"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3.5" fill="#e85d2a"/></svg>объекты, где мы работали</p>
+      <p class="gm-cap"><i></i>объекты, где мы работали<i class="t"></i>город</p>
     </div>
   </div>
 </div></section>

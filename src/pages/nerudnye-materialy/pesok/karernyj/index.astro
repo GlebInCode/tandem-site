@@ -19,7 +19,7 @@ import InfoTiles from '../../../../components/waste/InfoTiles.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import { link, u } from '../../../../data/site';
-import { rub, P, N, deliveryNote, groupMin, pricesDate, S } from '../../../../data/prices';
+import { rub, N, deliveryNote, pricesDate, S } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { perM3, fmt1 } from '../../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, quarrySpecs, quarryTrips } from '../../../../data/pesok';
@@ -120,7 +120,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="chto-eto"><div class="in">
-  <h2><span class="or">Что такое</span> карьерный песок</h2>
+  <h2>Что такое карьерный песок</h2>
   <div class="split">
   <p class="sub">Карьерный песок добывают открытым способом в песчаных карьерах и продают без промывки. В нём остаются глина и пыль, поэтому он жёлтый или рыжеватый и хорошо уплотняется. Его ещё называют строительным, рядовым или овражным. Карьерный песок дешевле мытого на {rub(pw - p)} ₽ за тонну.</p>
   <figure class="card pic"><img src={u('/img/work-sand-quarry.jpg')} alt="Экскаватор у кучи карьерного песка на карьере" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Карьерный песок на карьере</figcaption></figure>
@@ -128,7 +128,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="harakteristiki"><div class="in">
-  <h2><span class="or">Характеристики</span> карьерного песка</h2>
+  <h2>Характеристики карьерного песка</h2>
   <p class="sub">Природный песок по ГОСТ 8736-2025.</p>
   <div class="card tbl kv">
     {quarrySpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
@@ -137,7 +137,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="dlya-chego"><div class="in">
-  <h2><span class="or">Для чего</span> нужен карьерный песок</h2>
+  <h2>Для чего нужен карьерный песок</h2>
   <p class="sub">Карьерный песок берут там, где песок держит нагрузку или заполняет объём, а не работает в растворе.</p>
   <div class="grid" style="--c:3">
     {uses.map(([h, d]) => <div class="card tile"><b>{h}</b><p>{d}</p></div>)}
@@ -145,7 +145,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="kogda-mytyj"><div class="in">
-  <h2><span class="or">Когда</span> нужен мытый песок</h2>
+  <h2>Когда нужен мытый песок</h2>
   <p class="sub">Глина и пыль в карьерном песке ослабляют цемент. Для этих работ берите <a class="ln" href={link(MY) ?? MY}>мытый песок</a> — {t(pw)}:</p>
   <div class="card tile"><ul class="list">
     <li>бетон для фундамента, отмостки, дорожек;</li>
@@ -204,12 +204,12 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы и услуги" items={[
-  { name: 'Мытый песок', href: MY, text: `Для бетона, стяжки и раствора — от ${rub(pw)} ₽/т.` },
-  { name: 'Все виды песка', href: PS, text: `Карьерный и мытый, цена машины, ГОСТ — от ${rub(groupMin('pesok'))} ₽/т.` },
-  { name: 'ПГС', href: `${M}pgs/`, text: `Песчано-гравийная смесь для засыпки и подсыпки — от ${rub(groupMin('pgs'))} ₽/т.` },
-  { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и укладки плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+  { name: 'Мытый песок', href: MY, text: 'Для бетона, стяжки и раствора.' },
+  { name: 'Все виды песка', href: PS, text: 'Карьерный и мытый, цена машины, ГОСТ.' },
+  { name: 'ПГС', href: `${M}pgs/`, text: 'Песчано-гравийная смесь для засыпки и подсыпки.' },
+  { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и укладки плитки.' },
   { name: 'Щебень', href: `${M}shcheben/`, text: 'Гранитный, гравийный, известняковый — для подушки и дорог.' },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт после выемки под фундамент.' },
 ]} />
 
 <LeadForm service="Нерудные материалы" comment="Песок карьерный: сколько тонн или размеры площадки, адрес" title="карьерный песок с доставкой"

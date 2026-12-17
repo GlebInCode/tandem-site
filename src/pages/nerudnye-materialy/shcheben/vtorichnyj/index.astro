@@ -18,9 +18,9 @@ import Specs from '../../../../components/waste/Specs.astro';
 import type { Step } from '../../../../components/Steps.astro';
 import type { FaqItem } from '../../../../components/Faq.astro';
 import { link, u } from '../../../../data/site';
-import { ASK, rub, N, S, deliveryNote, groupMin, groupFrom, wasteHref, priceHtml } from '../../../../data/prices';
+import { ASK, rub, N, S, deliveryNote, groupFrom, wasteHref, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../../data/shcheben';
+import { SH, GR, GV, LM, perM3, fmt1 } from '../../../../data/shcheben';
 import { KR } from '../../../../data/kroshka';
 import { RC, rcGroup, rcDensity, rcDRange, rcReserve, rcSpecs, rcFractions, rcFractionPrice, rcFits, rcLimits, cmpCols } from '../../../../data/recycled';
 
@@ -112,7 +112,7 @@ const schema = [
   <p class="facts lic" slot="facts-extra"><Gap id="recycled-source">Из бетона и железобетона</Gap> · фракции <Gap id="recycled-fractions">5-20, 20-40, 40-70</Gap></p>
 </MaterialHero>
 
-<Section id="ceny" title="Цена вторичного щебня">
+<Section accent id="ceny" title="Цена вторичного щебня">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. {from === null ? 'Цена зависит от фракции и объёма, поэтому называем её по запросу.' : <>Цена куба — примерная: тонна × насыпная плотность, ≈ {rcDRange}{nb}т в 1 м³.</>}</Fragment>
   <OrderTable head={['Вид', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Назовём цену за тонну и за машину с доставкой до вашего адреса — <Gap id="recycled-price">обычно за 10–15 минут</Gap>. Минимальный заказ — {N.matMinT} т.</OrderTable>
 </Section>
@@ -137,15 +137,15 @@ const schema = [
 <Section id="kak-delayut" title="Как делают вторичный щебень">
   <Fragment slot="sub">Площадка переработки: бетон дробят, просеивают на фракции и грузят в самосвалы.</Fragment>
   <div class="grid" style="--c:3">
-    <div class="how">
+    <div class="rc-how">
       <Video name="crusher-concrete" w={1024} h={576} caption="Дробилка в работе: бой бетона становится щебнем" />
       <p><b>1. Дробят.</b> Бетон и плиты после сноса идут в дробилку, куски становятся щебнем.</p>
     </div>
-    <div class="how">
+    <div class="rc-how">
       <figure class="card pic"><img src={u('/img/work-recycled-screening.jpg')} alt="Грохот на площадке переработки сортирует вторичный щебень" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Грохот на площадке переработки</figcaption></figure>
       <p><b>2. Просеивают.</b> Грохот делит щебень на фракции, <Gap id="recycled-source">металл убирают</Gap>.</p>
     </div>
-    <div class="how">
+    <div class="rc-how">
       <Video name="recycled-loading" w={832} h={464} caption="Погрузчик грузит вторичный щебень в самосвал" />
       <p><b>3. Грузят.</b> Погрузчик загружает готовый щебень в самосвал, и мы везём его на объект.</p>
     </div>
@@ -238,13 +238,13 @@ const schema = [
     sub: 'Доставляем вторичный щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
   faq={faq}
   others={{ title: 'материалы и услуги', items: [
-    { name: 'Известняковый щебень', href: LM, text: `Самый недорогой природный — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
-    { name: 'Гравийный щебень', href: GV, text: `Бетон частного дома и дренаж — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
-    { name: 'Гранитный щебень', href: GR, text: `Для бетона и нагруженных дорог — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
-    { name: 'ЩПС', href: `${M}shchps/`, text: `Основание дорог и площадок — от ${rub(groupMin('shchps'))} ₽/т.` },
-    { name: 'Асфальтная крошка', href: KR, text: `Подсыпка дорог и площадок — от ${rub(priceOf('asph'))} ₽/т.` },
-    { name: 'ПГС', href: `${M}pgs/`, text: `Засыпка и подсыпка — от ${rub(groupMin('pgs'))} ₽/т.` },
-    { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
+    { name: 'Известняковый щебень', href: LM, text: 'Самый недорогой природный.' },
+    { name: 'Гравийный щебень', href: GV, text: 'Бетон частного дома и дренаж.' },
+    { name: 'Гранитный щебень', href: GR, text: 'Для бетона и нагруженных дорог.' },
+    { name: 'ЩПС', href: `${M}shchps/`, text: 'Основание дорог и площадок.' },
+    { name: 'Асфальтная крошка', href: KR, text: 'Подсыпка дорог и площадок.' },
+    { name: 'ПГС', href: `${M}pgs/`, text: 'Засыпка и подсыпка.' },
+    { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и плитки.' },
   ] }}
   lead={{ comment: 'Вторичный щебень: фракция, сколько тонн или размеры площадки, адрес', title: 'вторичный щебень с доставкой',
     text: 'Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой.' }} />
@@ -254,7 +254,7 @@ const schema = [
 <style>
   .rc-text p{margin:0 0 12px;color:var(--ink2)}
   .rc-text .rc-syn{margin:0;color:var(--mut);font-size:15px}
-  .how{display:grid;gap:12px;align-content:start}
-  .how p{margin:0;font-size:15px;color:var(--ink2)}
-  .how b{color:var(--ink);font-weight:500}
+  .rc-how{display:grid;gap:12px;align-content:start}
+  .rc-how p{margin:0;font-size:15px;color:var(--ink2)}
+  .rc-how b{color:var(--ink);font-weight:500}
 </style>

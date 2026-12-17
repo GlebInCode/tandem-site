@@ -16,7 +16,7 @@ import type { FaqItem } from '../../../../components/Faq.astro';
 import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import { link, u } from '../../../../data/site';
-import { rub, P, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
+import { rub, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
 
@@ -95,7 +95,7 @@ const schema = [
   <p class="facts lic" slot="facts-extra">Возим тонарами от {N.tonarMinT} т — напрямую с карьера, выгоднее на больших объёмах</p>
 </MaterialHero>
 
-<Section id="ceny" title="Цены на известняковый щебень">
+<Section accent id="ceny" title="Цены на известняковый щебень">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {lime.dRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
   <OrderTable head={['Фракция', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {lime.dRange} т/м³. Фракции в продаже: 5–20, 20–40 и 40–70 мм. Под заказ: 10–20, 70–150 и известняковый отсев — цена по запросу.</OrderTable>
 </Section>
@@ -180,12 +180,12 @@ const schema = [
   ] }}
   faq={faq}
   others={{ title: 'материалы и услуги', items: [
-    { name: 'Все виды щебня', href: SH, text: `Гранитный, гравийный, известняковый — от ${rub(Math.min(...rocks.map(r => groupMin(r.id))))} ₽/т.` },
-    { name: 'Гранитный щебень', href: rock('shchebenGranite').href, text: `Для бетона и нагруженных дорог — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
-    { name: 'Гравийный щебень', href: rock('shchebenGravel').href, text: `Для бетона частного дома и дренажа — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
-    { name: 'ЩПС', href: `${M}shchps/`, text: `Готовая смесь для основания дорог — от ${rub(groupMin('shchps'))} ₽/т.` },
-    { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
-    { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под дорогу — от ${rub(P.soil)} ₽/м³.` },
+    { name: 'Все виды щебня', href: SH, text: 'Гранитный, гравийный, известняковый.' },
+    { name: 'Гранитный щебень', href: rock('shchebenGranite').href, text: 'Для бетона и нагруженных дорог.' },
+    { name: 'Гравийный щебень', href: rock('shchebenGravel').href, text: 'Для бетона частного дома и дренажа.' },
+    { name: 'ЩПС', href: `${M}shchps/`, text: 'Готовая смесь для основания дорог.' },
+    { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и плитки.' },
+    { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт после выемки под дорогу.' },
   ] }}
   lead={{ comment: 'Известняковый щебень: фракция, сколько тонн или размеры площадки, адрес', title: 'известняковый щебень с доставкой',
     text: 'Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой.' }} />

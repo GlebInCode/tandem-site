@@ -5,10 +5,9 @@ import Price from '../Price.astro';
 export type Example = { t: string; rows: [string, string][]; total: string; totalLabel?: string };
 interface Props { title: string; sub?: string; items: Example[]; note: string }
 const { title, sub, items, note } = Astro.props;
-const [first, ...rest] = title.split(' ');
 ---
 <section class="s" id="primery"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="grid ex" style={`--c:${items.length}`}>
     {items.map(e => (

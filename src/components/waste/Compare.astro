@@ -7,10 +7,9 @@ import { mini } from '../../data/drawings';
 import { wasteWays, type WasteWayId } from '../../data/waste';
 interface Props { title: string; sub?: string; current?: WasteWayId; when?: Partial<Record<WasteWayId, string>> }
 const { title, sub, current, when = {} } = Astro.props;
-const [first, ...rest] = title.split(' ');
 ---
 <section class="s" id="sravnenie"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="card tbl cmp">
     <div class="th"><span></span><span>Способ</span><span>Когда подходит</span><span>Цена</span><span></span></div>

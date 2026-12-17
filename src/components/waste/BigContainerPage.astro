@@ -72,8 +72,8 @@ const schema = [
 ];
 
 const others = [
-  ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: `${w.when} ${w.price}.` })),
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт в контейнер не берём — вывозим самосвалами, от ${rub(P.soil)} ₽/м³.` },
+  ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: w.when })),
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт в контейнер не берём — вывозим самосвалами.' },
 ];
 // One order for the price table and the first-screen card (M23, 2026-12-04).
 const order = { title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` };

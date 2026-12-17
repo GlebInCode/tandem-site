@@ -8,10 +8,9 @@ import { u } from '../../data/site';
 export type SpecRow = { k: string; v?: string; gap?: GapId };
 interface Props { title: string; sub?: string; draw: string; caption: string; rows: SpecRow[]; photo?: { src: string; alt: string } }
 const { title, sub, draw, caption, rows, photo } = Astro.props;
-const [first, ...rest] = title.split(' ');
 ---
 <section class="s" id="razmery"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="specs">
     <figure class="card spec-draw">

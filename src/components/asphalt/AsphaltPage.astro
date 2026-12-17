@@ -23,7 +23,7 @@ import AsphaltSide from './AsphaltSide.astro';
 import AsphaltCards from './AsphaltCards.astro';
 import AsphaltSplit from './AsphaltSplit.astro';
 import { link } from '../../data/site';
-import { P, N, rub, deliveryNote, groupMin } from '../../data/prices';
+import { P, N, rub, deliveryNote } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbDensity, crumbDRange, crumbK, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -97,7 +97,7 @@ const rows = [
 
 {!crumb && (
   <section class="s" id="asfalt-ili-kroshka"><div class="in">
-    <h2><span class="or">Асфальт</span> {page!.choice.title.replace('Асфальт ', '')}</h2>
+    <h2>Асфальт {page!.choice.title.replace('Асфальт ', '')}</h2>
     <p class="sub">{page!.choice.sub}</p>
     <div class="grid" style="--c:2">
       {page!.choice.items.map(c => (
@@ -143,7 +143,7 @@ const rows = [
 
 {crumb && (
   <section class="s" id="ili-asfalt"><div class="in">
-    <h2><span class="or">Крошка</span> или асфальт</h2>
+    <h2>Крошка или асфальт</h2>
     <p class="sub">Крошка — это старый асфальт после фрезы: после укатки битум склеивает слой.</p>
     <div class="grid" style="--c:2">
       <div class="card tile acc ok">
@@ -170,7 +170,7 @@ const rows = [
 )}
 
 <section class="s" id="etapy"><div class="in">
-  <h2><span class="or">Как</span> {crumb ? 'укладываем крошку' : 'укладываем'}</h2>
+  <h2>Как {crumb ? 'укладываем крошку' : 'укладываем'}</h2>
   <p class="sub">{crumb ? 'Главное в дороге из крошки — плотное основание и хорошая укатка: без них слой просядет колеёй.' : 'Основание и укатка одинаковы для обоих покрытий. Дальше идёт горячий асфальт или крошка.'}</p>
   <AsphaltSplit pics={crumb ? [['work-asphalt-layer.jpg', 'Проверяем толщину слоя рулеткой', 'Проверяем толщину слоя']] : []}>
     <ol class="list">
@@ -188,7 +188,7 @@ const rows = [
 
 {crumb && (
   <section class="s" id="tehnika"><div class="in">
-    <h2><span class="or">Своя</span> техника</h2>
+    <h2>Своя техника</h2>
     <p class="sub">Укладываем своей техникой: <Gap id="asf-tech">каток, самосвалы и погрузчик — свои</Gap>. Крошку и щебень для основания привозим сами.</p>
     <Shots items={[['work-asphalt-roller.jpg', 'Каток укатывает покрытие']]}>
       <Video name="asphalt-rollers" w={480} h={848} caption="Катки укатывают свежее покрытие" />
@@ -202,7 +202,7 @@ const rows = [
 
 {crumb && (
   <section class="s" id="obekty"><div class="in">
-    <h2><span class="or">Какие</span> объекты берём</h2>
+    <h2>Какие объекты берём</h2>
     <p class="sub">Три типичных заказа — у каждого своя страница с примером расчёта. Адреса и площади наших объектов — <Gap id="asf-objects">добавим</Gap>.</p>
     <AsphaltCards cards={objectCards.map(o => ({ ...o, href: pages[o.id].href }))} />
   </div></section>
@@ -239,12 +239,12 @@ const rows = [
 <Faq items={faq} />
 
 <OtherServices title="услуги и материалы" items={[
-  { name: 'Асфальтирование', href: AS, text: `Горячий асфальт и крошка: цены, этапы, сезон.` },
-  ...(crumb ? [] : [{ name: 'Укладка крошки', href: KRH, text: `Крошка — укладка ${laying}, пример расчёта и калькулятор.` }]),
-  { name: 'Асфальтная крошка', href: KR, text: `Привезём без укладки — ${crumbT}.` },
-  { name: 'Щебень', href: SH, text: `Основание под покрытие — известняковый, гранитный, гравийный, от ${rub(groupMin('shchebenLimestone'))}${nb}₽/т.` },
-  { name: 'Разработка котлована', href: KT, text: `Корыто под основание — от ${rub(P.pitDig)}${nb}₽/м³.` },
-  { name: 'Вывоз грунта', href: VG, text: `Грунт из корыта — от ${rub(P.soil)}${nb}₽/м³.` },
+  { name: 'Асфальтирование', href: AS, text: 'Горячий асфальт и крошка: цены, этапы, сезон.' },
+  ...(crumb ? [] : [{ name: 'Укладка крошки', href: KRH, text: 'Пример расчёта и калькулятор.' }]),
+  { name: 'Асфальтная крошка', href: KR, text: 'Привезём без укладки.' },
+  { name: 'Щебень', href: SH, text: 'Основание под покрытие — известняковый, гранитный, гравийный.' },
+  { name: 'Разработка котлована', href: KT, text: 'Корыто под основание.' },
+  { name: 'Вывоз грунта', href: VG, text: 'Грунт из корыта.' },
 ]} />
 
 <LeadForm service="Асфальтирование" title="асфальтирование"

@@ -13,7 +13,7 @@ import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -105,7 +105,7 @@ const schema = [
   items={uses} />
 
 <section class="s" id="harakteristiki"><div class="in">
-  <h2><span class="or">Характеристики</span> щебня 20–40</h2>
+  <h2>Характеристики щебня 20–40</h2>
   <p class="sub">Гравийный щебень 20–40 — дроблёный гравий, камни от 20 до 40 мм с острыми гранями.</p>
   <div class="split">
   <div class="card tbl kv">
@@ -122,7 +122,7 @@ const schema = [
   note={`Вес — по примерной плотности ${grav.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
 <section class="s" id="dostavka"><div class="in">
-  <h2><span class="or">Доставка</span> щебня 20–40</h2>
+  <h2>Доставка щебня 20–40</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
       <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
@@ -136,7 +136,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="frakcii"><div class="in">
-  <h2><span class="or">Другие</span> фракции гравия</h2>
+  <h2>Другие фракции гравия</h2>
   <div class="grid" style="--c:2">
     {others.map(x => (
       <div class="card tile">
@@ -154,9 +154,9 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Гравийный щебень', href: GV, text: `Все фракции, характеристики, сравнение с гранитом — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
+  { name: 'Гравийный щебень', href: GV, text: 'Все фракции, характеристики, сравнение с гранитом.' },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
-  { name: 'Известняковый 20–40', href: `${SH}izvestnyakovyj/20-40/`, text: `Дешевле для отсыпки под легковые машины — от ${rub(priceOf('lm20_40'))} ₽/т.` },
+  { name: 'Известняковый 20–40', href: `${SH}izvestnyakovyj/20-40/`, text: 'Дешевле для отсыпки под легковые машины.' },
 ]} />
 
 <LeadForm service="Нерудные материалы" comment="Щебень гравийный, фракция 20–40, мытый или обычный: сколько тонн или размеры площадки, адрес" title="гравий 20–40 с доставкой"

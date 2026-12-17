@@ -84,7 +84,7 @@ const schema = [
 </PageHero>
 
 <section class="s" id="beton"><div class="in">
-  <h2><span class="or">Гравий 5–20</span> для бетона</h2>
+  <h2>Гравий 5–20 для бетона</h2>
   <p class="sub">Примерные пропорции на цементе М500 по весу: цемент : песок : щебень. На 1 м³ бетона уходит около {fmt1(perConcreteT)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {fmt1(exT)}{nb}т, одна машина.</p>
   <div class="split aside">
   <div class="card tbl rk">
@@ -124,7 +124,7 @@ const schema = [
   ]} />
 
 <section class="s" id="harakteristiki"><div class="in">
-  <h2><span class="or">Характеристики</span> щебня 5–20</h2>
+  <h2>Характеристики щебня 5–20</h2>
   <p class="sub">Гравийный щебень 5–20 — дроблёный гравий, камни от 5 до 20 мм.</p>
   <div class="card tbl kv">
     <div class="tr"><span class="name">Фракция</span><span class="pr">5–20 мм</span></div>
@@ -139,7 +139,7 @@ const schema = [
   note={`Вес — по примерной плотности ${grav.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
 <section class="s" id="dostavka"><div class="in">
-  <h2><span class="or">Доставка</span> щебня 5–20</h2>
+  <h2>Доставка щебня 5–20</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
       <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
@@ -153,7 +153,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="frakcii"><div class="in">
-  <h2><span class="or">Другие</span> фракции гравия</h2>
+  <h2>Другие фракции гравия</h2>
   <div class="grid" style="--c:2">
     {others.map(x => (
       <div class="card tile">
@@ -171,8 +171,8 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Гравийный щебень', href: GV, text: `Все фракции, характеристики, сравнение с гранитом — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
-  { name: 'Песок', href: `${M}pesok/`, text: `Для бетона и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
+  { name: 'Гравийный щебень', href: GV, text: 'Все фракции, характеристики, сравнение с гранитом.' },
+  { name: 'Песок', href: `${M}pesok/`, text: 'Для бетона и раствора.' },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
 ]} />
 

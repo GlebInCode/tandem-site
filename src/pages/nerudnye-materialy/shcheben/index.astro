@@ -20,7 +20,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import { matThumbs } from '../../../data/photos';
 import { u, link } from '../../../data/site';
-import { ASK, catalog, rub, P, N, deliveryNote, groupMin, groupFrom, minGravel, pricesDate, S } from '../../../data/prices';
+import { ASK, catalog, rub, N, deliveryNote, groupMin, groupFrom, minGravel, pricesDate, S } from '../../../data/prices';
 import { hasPage } from '../../../data/pages';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 import { SH, rocks, rock, fractionMatrix, priceOf, perM3, fmt1 } from '../../../data/shcheben';
@@ -107,7 +107,7 @@ const schema = [
 </PageHero>
 
 <section class="s" id="vidy"><div class="in">
-  <h2><span class="or">Виды</span> щебня</h2>
+  <h2>Виды щебня</h2>
   <p class="sub">Щебень отличается камнем, из которого его дробят. От камня зависят прочность, морозостойкость и цена.</p>
   <div class="grid" style="--c:4">
     {types.map(c => { const href = link(c.href), img = matThumbs[c.id]; return (
@@ -161,7 +161,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="cena-za-kub"><div class="in">
-  <h2><span class="or">Цена</span> за куб и за машину</h2>
+  <h2>Цена за куб и за машину</h2>
   <p class="sub">Продаём щебень на вес, за тонну. Чтобы узнать цену куба, умножьте цену тонны на насыпную плотность — сколько тонн в одном кубометре. Плотность — примерная, по рынку; точный вес партии указан в паспорте качества и накладной.</p>
   <div class="card tbl m3">
     <div class="th"><span>Щебень 20–40 мм</span><span>Тонн в 1 м³</span><span>Цена за м³</span><span></span></div>
@@ -178,7 +178,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="kakuyu-frakciyu"><div class="in">
-  <h2><span class="or">Какую</span> фракцию выбрать</h2>
+  <h2>Какую фракцию выбрать</h2>
   <p class="sub">Под бетон нужен прочный мелкий щебень, под дорогу — слои из крупного и среднего. Не уверены — опишите задачу, подберём щебень и посчитаем объём.</p>
   <div class="card tbl choose">
     <div class="th"><span>Задача</span><span>Какой щебень</span></div>
@@ -236,11 +236,11 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы и услуги" items={[
-  { name: 'ЩПС', href: `${M}shchps/`, text: `Щебёночно-песчаная смесь для основания дорог — от ${rub(groupMin('shchps'))} ₽/т.` },
-  { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и укладки плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
-  { name: 'Песок', href: `${M}pesok/`, text: `Для подсыпки, бетона и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
-  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, text: `Для подсыпки дорог и парковок — от ${rub(groupMin('asfalt'))} ₽/т.` },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после земляных работ — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'ЩПС', href: `${M}shchps/`, text: 'Щебёночно-песчаная смесь для основания дорог.' },
+  { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и укладки плитки.' },
+  { name: 'Песок', href: `${M}pesok/`, text: 'Для подсыпки, бетона и раствора.' },
+  { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, text: 'Для подсыпки дорог и парковок.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт после земляных работ.' },
   { name: 'Все материалы', href: M, text: 'Прайс на щебень, песок, смеси и грунт.' },
 ]} />
 

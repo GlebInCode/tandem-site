@@ -7,7 +7,6 @@ import { P, N, rub, soilPerTruck } from '../../data/prices';
 import { calcSoils, pitVolume, slopeAt } from '../../data/kotlovan';
 interface Props { title: string; sub?: string }
 const { title, sub } = Astro.props;
-const [first, ...rest] = title.split(' ');
 const ex = { l: 10, w: 12, h: 2 };
 const s0 = calcSoils[0];
 const m0 = slopeAt(s0.m, ex.h) ?? 0;
@@ -22,7 +21,7 @@ const hints = [
 ].filter(Boolean).join(' ');
 ---
 <section class="s" id="kalkulyator"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="card calc pcalc" data-soils={JSON.stringify(calcSoils)} data-price={P.soil} data-t={JSON.stringify([lo, hi])} data-min={N.soilMinM3} data-dig={P.pitDig} data-digmin={N.pitMinM3}>
     <div>

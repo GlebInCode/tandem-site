@@ -28,6 +28,34 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   }
 }
 
+// Layout of shared blocks (D-168 stage 3). Surfaces alternate by position (global.css «sections»), which only works when every section.s is a direct child of <main>;
+// one ink band per page (Steps); at most 3 orange H2 (lead form and reviews already use two); the CTA of the ink band points at a form that exists.
+const VOID = new Set(['meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'path', 'circle', 'use', 'rect', 'line', 'polyline', 'polygon', 'stop', 'col', 'wbr']);
+const sectionParents = html => {
+  const bad = [];
+  const stack = [];
+  for (const m of html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g)) {
+    const [, close, tag, attrs, self] = m, t = tag.toLowerCase();
+    if (close) { while (stack.length && stack.pop() !== t); continue; }
+    if (t === 'section' && /class="[^"]*\bs\b/.test(attrs) && stack.includes('main') && stack[stack.length - 1] !== 'main') bad.push(attrs.match(/id="([^"]*)"/)?.[1] ?? attrs.match(/class="([^"]*)"/)?.[1]);
+    if (!self && !VOID.has(t)) stack.push(t);
+  }
+  return bad;
+};
+for (const f of walk(dist, '.html').filter(p => !skip(p))) {
+  const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
+  const nested = sectionParents(html);
+  if (nested.length) problems.push(`${page}: section.s not a direct child of main (${nested.join(', ')}): surfaces alternate by position, see global.css «sections»`);
+  const inks = (html.match(/<section[^>]*class="[^"]*\b(ink|dark)\b/g) || []).length;
+  if (inks > 1) problems.push(`${page}: ${inks} dark sections (one ink band per page: Steps)`);
+  const orange = (html.match(/<h2[^>]*><span class="or"/g) || []).length;
+  if (orange > 3) problems.push(`${page}: ${orange} orange H2 (at most 3; Section takes opt-in accent, lead form and reviews already use two)`);
+  if (/class="cta-row"/.test(html) && !/id="zayavka"/.test(html)) problems.push(`${page}: the ink band CTA links to #zayavka, the page has no lead form`);
+  const cards = (html.match(/<a class="card"[^>]*>\s*<img[^>]*>\s*<div><div class="also-top">/g) || []).length;
+  const prices = (html.match(/class="also-pr n">(?:<span class="pv"|[^<\s])/g) || []).length;
+  if (cards !== prices) problems.push(`${page}: cross-sell card without a price (${cards} cards, ${prices} prices)`);
+}
+
 // Menus: every built page must be reachable from the desktop panels AND the phone menu (data/nav.ts feeds both, D-168 stage 2).
 // Left out on purpose: fraction pages and sand subpages, reached from their parent pages; the home page (logo).
 // The base path comes from the build itself (logo link = base + '/'), not from env: CI runs this step without BASE_PATH.

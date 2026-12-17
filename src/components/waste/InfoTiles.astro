@@ -8,12 +8,11 @@ import type { GapId } from '../../data/gaps';
 export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?: string; order?: { title: string; price: string } };
 interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string }
 const { title, sub, items, cols = 3, id } = Astro.props;
-const [first, ...rest] = title.split(' ');
 // 5 tiles in 3 columns: 3 + 2 on desktop instead of 3 + 1 (moved from 5 crushed stone sub-pages, review-lessons «css-duplication»).
 const five = items.length === 5 && cols === 3;
 ---
 <section class="s" id={id}><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
   <div class:list={['grid', { five }]} style={`--c:${cols}`}>
     {items.map(it => (

@@ -1,19 +1,21 @@
 ---
-// «Как мы работаем»: numbered steps in a white card. Used on the home page and service pages.
+// «Как мы работаем»: the one ink band of a page (D-168): numbered circles linked by a line, then the CTA row (order button, call button without the number, messengers).
+// The form is on every page that has steps (#zayavka). Styles: global.css «ink band».
+import { company, u, messengers } from '../data/site';
+import Icon from './Icon.astro';
 export type Step = [title: string, text: string];
 interface Props { title?: string; intro?: string; steps: Step[] }
 const { title = 'мы работаем', intro, steps } = Astro.props;
-const rows = Math.ceil(steps.length / 2);
 ---
-<section class="s"><div class="in">
-  <div class="card how">
-    <h2><span class="or">Как</span> {title}</h2>
-    {intro && <p>{intro}</p>}
-    {/* --n = steps in one row (desktop); --rows = rows per column in the two-column tablet layout */}
-    <ol class="steps" style={`--n:${steps.length};--rows:${rows}`}>
-      {steps.map(([t, d], i) => (
-        <li class={i === rows - 1 ? 'ce' : undefined}><b>{t}</b><span>{d}</span></li>
-      ))}
-    </ol>
+<section class="s ink"><div class="in">
+  <div class="head"><div><h2>Как {title}</h2>{intro && <p class="sub">{intro}</p>}</div></div>
+  <ol class="steps" style={`--n:${steps.length}`}>
+    {steps.map(([t, d]) => <li><div><b>{t}</b><p>{d}</p></div></li>)}
+  </ol>
+  <div class="cta-row">
+    <div class="cta-tx"><b>Заказ — за один звонок или сообщение</b><span>Круглосуточно, без выходных</span></div>
+    <a class="btn p" href="#zayavka">Оставить заявку</a>
+    <a class="btn dk" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>
+    <div class="msgs">{messengers.map(m => <a href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
   </div>
 </div></section>

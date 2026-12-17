@@ -64,7 +64,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 </div></section>
 
 <section class="s" id="napravleniya"><div class="in">
-  <h2><span class="or">Направления</span> нашей работы</h2>
+  <h2>Направления нашей работы</h2>
   <p class="sub">Выберите услугу — на её странице условия, цены по машинам и форма расчёта.</p>
   <div class="dirs">
     <article class="card dir">
@@ -117,7 +117,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 
 <!-- Snow season block (user 2026-12-06: one line was not enough in season). Dec–Mar; replace by the old one-line strip in spring. -->
 <section class="s" id="sneg"><div class="in">
-  <h2><span class="or">Вывоз снега</span> — сезон с декабря по март</h2>
+  <h2>Вывоз снега — сезон с декабря по март</h2>
   <p class="sub">Грузим и вывозим снег с территорий предприятий, парковок, дворов и участков. Разово после снегопада или по договору на всю зиму.</p>
   <article class="card snow">
     <div class="ph">
@@ -154,7 +154,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 </div></section>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Почему</span> ТАНДЕМ</h2>
+  <h2>Почему ТАНДЕМ</h2>
   <p class="sub">Коротко о том, что важно заказчикам на стройке и на производстве.</p>
   <div class="why">
     <Video name="rail-loader" w={848} h={464} loop caption="Щебень приходит вагонами: погрузчик у состава, кучи щебня на площадке" />
@@ -170,9 +170,9 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
 </div></section>
 
 <section class="s" id="raboty"><div class="in">
-  <div class="rowhead"><h2><span class="or">Наши</span> работы</h2><a class="more" href={link('/obekty/')}>Все объекты →</a></div>
-  <div class="works">
-    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
+  <div class="rowhead"><h2>Наши работы</h2><a class="more" href={link('/obekty/')}>Все объекты →</a></div>
+  <div class="gal" data-n={Math.min(works.length, 6)}>
+    {works.map(([img, cap]) => <figure><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy"><figcaption>{cap}</figcaption></figure>)}
   </div>
 </div></section>
 

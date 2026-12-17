@@ -181,9 +181,9 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
 <GeoBlock title="Контейнер для мусора по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
-  { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${S.gazel}\u00a0м³, с погрузкой — от ${rub(P.gazel)} ₽.` },
-  { name: `Контейнер ${S.container20}\u00a0м³`, href: wasteHref.container20, text: `Для стройки и демонтажа — от ${rub(P.container20)} ₽.` },
-  { name: `Контейнер ${S.container27}\u00a0м³`, href: wasteHref.container27, text: `Для объёмного лёгкого мусора — от ${rub(P.container27)} ₽.` },
+  { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${S.gazel}\u00a0м³, с погрузкой.` },
+  { name: `Контейнер ${S.container20}\u00a0м³`, href: wasteHref.container20, text: 'Для стройки и демонтажа.' },
+  { name: `Контейнер ${S.container27}\u00a0м³`, href: wasteHref.container27, text: 'Для объёмного лёгкого мусора.' },
 ]} />
 
 <LeadForm service="Вывоз мусора" comment={`Контейнер ${S.container8}\u00a0м³`} title="вывоз контейнером"
