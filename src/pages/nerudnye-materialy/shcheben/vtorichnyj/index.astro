@@ -115,7 +115,7 @@ const schema = [
   cta={from === null ? ASK.button : 'Рассчитать машину'} order={from === null ? `Вторичный щебень — ${ASK.order}` : undefined} rows={heroRows} moreHref="#ceny" moreText="Цена и фракции →"
   photo={{ src: '/img/work-recycled-closeup.jpg', alt: 'Куча вторичного щебня из дроблёного бетона крупным планом' }}
   bar={{ name: 'Вторичный щебень', price: from === null ? ASK.card : t(from), tabs: [['ceny', 'Цены'], ['frakcii', 'Фракции'], ['sravnenie', 'Сравнение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
-  trust={[trust.cars, { icon: 'shield', b: 'ГОСТ 32495-2013', t: 'паспорт партии по запросу' }, trust.nds, trust.day]}>
+  trust={[{ icon: 'truck', b: 'Свои самосвалы', t: `машина ${S.matTruckM3}${nb}м³` }, { icon: 'shield', b: 'ГОСТ 32495-2013', t: 'паспорт партии по запросу' }, trust.nds, trust.day]}>
   <p class="facts lic" slot="facts-extra"><Gap id="recycled-source">Из бетона и железобетона</Gap> · фракции <Gap id="recycled-fractions">5-20, 20-40, 40-70</Gap></p>
 </MaterialHero>
 

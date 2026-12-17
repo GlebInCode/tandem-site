@@ -136,7 +136,7 @@ export const deliveryTiles = [
   { b: `${N.matMinT}\u00a0т`, t: 'минимальный заказ' },
   { b: 'Есть пропуск', t: 'Москва и центр' },
   { b: 'День в день', t: 'срок' },
-  { b: 'Нет', t: 'самовывоз' },
+  { b: 'Самовывоза нет', t: 'только доставка' },
 ];
 
 // Trust strip items (Trust.astro, D-168 stage 5): each one is a fact the crushed-stone pages already state (hero facts, delivery rows, documents, FAQ).

@@ -1,7 +1,7 @@
 ---
-// Shared end of a material page, fixed order: documents (optional) → steps → geo → works (optional) → reviews → FAQ → other services → lead form.
+// Shared end of a material page, fixed order: documents (optional, v2 doc rows) → steps → geo → works (optional) → reviews → FAQ → other services → lead form.
 // Each block gets its own props; reviews and lead-form service default to «Нерудные материалы».
-import InfoTiles, { type InfoTile } from '../waste/InfoTiles.astro';
+import DocRows, { type DocRow } from './DocRows.astro';
 import Steps, { type Step } from '../Steps.astro';
 import GeoBlock from '../geo/GeoBlock.astro';
 import Works from '../Works.astro';
@@ -12,7 +12,7 @@ import LeadForm from '../LeadForm.astro';
 import type { Review } from '../../data/reviews';
 type WorksProps = { items: [string, string][]; sub?: string; title?: string };
 interface Props {
-  docs?: { title?: string; cols?: number; sub?: string; items: InfoTile[] };
+  docs?: { title?: string; sub?: string; items: DocRow[] };
   steps: Step[]; stepsTitle: string;
   geo: { title: string; sub?: string; base?: string };
   works?: WorksProps;
@@ -23,7 +23,7 @@ interface Props {
 }
 const { docs, steps, stepsTitle, geo, works, reviewsService = 'Нерудные материалы', faq, others, lead } = Astro.props;
 ---
-{docs && <InfoTiles id="dokumenty" title={docs.title ?? 'Документы и оплата'} cols={docs.cols ?? 3} sub={docs.sub} items={docs.items} />}
+{docs && <DocRows title={docs.title} sub={docs.sub} items={docs.items} />}
 <Steps title={stepsTitle} steps={steps} />
 <GeoBlock title={geo.title} base={geo.base} sub={geo.sub} />
 {works && <Works {...works} />}

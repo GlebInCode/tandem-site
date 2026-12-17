@@ -165,7 +165,7 @@ const schema = [
 </div></section>
 
 <Section id="kakuyu-frakciyu" title="Какую фракцию выбрать" sub="Под бетон нужен прочный мелкий щебень, под дорогу — слои из крупного и среднего.">
-  <TaskCards items={tasks} ask={{ icon: 'chat', t: 'Не уверены', p: 'опишите задачу, подберём щебень и посчитаем объём.', cta: 'Рассчитать машину', order: 'Щебень с доставкой' }} />
+  <TaskCards items={tasks} ask={{ icon: 'chat', t: 'Не уверены?', p: 'Опишите задачу, подберём щебень и посчитаем объём.', cta: 'Рассчитать машину', order: 'Щебень с доставкой' }} />
   <Shots items={[
     ['work-limestone-closeup.jpg', 'Известняковый щебень'],
     ['work-granite-base.jpg', 'Гранитный щебень'],
@@ -184,7 +184,7 @@ const schema = [
   tiles={[
     { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'за рейс' },
     { b: `Тонар от ${N.tonarMinT}${nb}т`, t: 'за рейс' },
-    { b: 'Самосвалы, тонары', t: 'машины: 3- и 4-осные' },
+    { b: `3-${nb}и${nb}4-осные`, t: 'самосвалы, тонары' },
     ...deliveryTiles,
   ]} formula>
   <p>{deliveryNote}: зависит от адреса и объёма.</p>
