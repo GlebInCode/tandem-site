@@ -33,3 +33,6 @@ export const messengers = [
   { name: 'MAX', icon: 'max', href: 'https://max.ru/u/f9LHodD0cOK-bfAoAhrQ5gbfmUVuORiv1BLZsmTpSldIjFzBt09FaGCBAZc' },
   { name: 'WhatsApp', icon: 'wa', href: 'https://wa.me/79854474100' },
 ];
+
+// What the hero button (and the anchor bar button) puts in the order dialog by default: the H1 without the region tail.
+export const heroOrder = (h1: string) => h1.replace(/ (в|по) Москв.*$/, '');
