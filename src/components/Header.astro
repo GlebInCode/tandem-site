@@ -12,7 +12,7 @@ import Icon from './Icon.astro';
 </div></div>
 
 <header class="hdr" id="hdr">
-  <div class="in row">
+  <div class="in hrow">
     <a class="logo" href={link('/')}><img src={u('/img/brand/logo-dark.svg')} alt="ТАНДЕМ — комплексные решения" width="155" height="49"></a>
     <nav class="jobs" aria-label="Услуги">
       {navJobs.map(j => <button class="job" type="button" aria-expanded="false" aria-controls={`m-${j.id}`} data-m={j.id}>{j.label}<Icon name="chev" /></button>)}
@@ -25,33 +25,33 @@ import Icon from './Icon.astro';
   </div>
 
   {navJobs.map(j => (
-    <div class:list={['mega', `c${j.cols.length}`]} id={`m-${j.id}`} hidden><div class="in">
+    <div class="mega" id={`m-${j.id}`} hidden><div class="in" style={`--c:${j.cols.length}`}>
       {j.cols.map(col => (
-        <div class="col">{col.map((g, gi) => (<>
-          {g.head && <h4 class:list={{ h4b: gi > 0 }}>{g.head}</h4>}
+        <div class="mcol">{col.map((g, gi) => (<>
+          {g.head && <h4 class:list={{ mh2: gi > 0 }}>{g.head}</h4>}
           <ul>{g.items.map(i => (
-            <li><a href={link(i.href)}><span class="nm">{i.name}{i.tag && <span class="tag">{i.tag}</span>}</span>
-              {i.price ? <span class="pr n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="pr ask">{i.ask}</span> : <Icon name="arrow" class="go-to" />}</a></li>
+            <li><a href={link(i.href)}><span class="mn">{i.name}{i.tag && <span class="mtag">{i.tag}</span>}</span>
+              {i.price ? <span class="mp n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="mp ask">{i.ask}</span> : <Icon name="arrow" class="mgo" />}</a></li>
           ))}</ul>
         </>))}</div>
       ))}
-      <a class="feat" href={link(j.feat.href)} data-order={j.feat.order}>
+      <a class="mfeat" href={link(j.feat.href)} data-order={j.feat.order}>
         <img src={u(j.feat.img)} alt={j.feat.alt} width="1200" height="900" loading="lazy" decoding="async">
-        <div><b>{j.feat.title}</b><p>{j.feat.text}</p><span class="more">{j.feat.more}<Icon name="arrow" size="s" /></span></div>
+        <div><b>{j.feat.title}</b><p>{j.feat.text}</p><span class="mmore">{j.feat.more}<Icon name="arrow" size="s" /></span></div>
       </a>
-      <div class="all"><span>{j.all.text}</span><a class="more" href={link(j.all.href)}>{j.all.more}<Icon name="arrow" size="s" /></a></div>
+      <div class="mall"><span>{j.all.text}</span><a class="mmore" href={link(j.all.href)}>{j.all.more}<Icon name="arrow" size="s" /></a></div>
     </div></div>
   ))}
 
   <div class="mnav" id="mnav" hidden>
-    <div class="call"><a class="btn p" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>{messengers.map(m => <a class="mi" href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
+    <div class="mcall"><a class="btn p" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>{messengers.map(m => <a class="mi" href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
     {navJobs.map(j => (
       <details><summary><span>{j.label}<small>{j.sub}</small></span><Icon name="chev" /></summary>
         {j.cols.flat().filter(g => !g.panelOnly).map(g => (<>
           {g.head && <h5>{g.head}</h5>}
           <ul>{g.items.map(i => (
-            <li><a href={link(i.href)}><span>{i.short ?? i.name}{i.tag && <span class="tag">{i.tag}</span>}</span>
-              {i.price ? <span class="pr n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="pr ask">{i.ask}</span> : <Icon name="arrow" size="s" />}</a></li>
+            <li><a href={link(i.href)}><span>{i.short ?? i.name}{i.tag && <span class="mtag">{i.tag}</span>}</span>
+              {i.price ? <span class="mp n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="mp ask">{i.ask}</span> : <Icon name="arrow" size="s" />}</a></li>
           ))}</ul>
         </>))}
       </details>
