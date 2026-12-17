@@ -73,7 +73,7 @@ const jobsAll: NavJob[] = [
         { name: 'Из квартиры', href: `${W}iz-kvartiry/`, price: from(P.gazel) },
         { name: 'С грузчиками', href: `${W}s-gruzchikami/`, price: `от ${rub(P.loaderHour)} ₽ в час` },
         { name: 'Мебель, КГМ', href: `${W}mebel/`, price: from(P.furniture) },
-        { name: 'Бой бетона и кирпича', href: `${W}boj-betona/`, price: from(P.dump20), short: 'Бой бетона' },
+        { name: 'Бой бетона и кирпича', href: `${W}boj-betona/`, price: from(P.dump20), short: 'Бой бетона', foot: 'Бой бетона' },
       ] }],
       [{ head: 'Грунт и снег, за м³', items: [
         { name: 'Вывоз грунта', href: '/vyvoz-grunta/', price: from(P.soil) },
@@ -94,7 +94,7 @@ const jobsAll: NavJob[] = [
       ] }],
       [{ head: 'Асфальтирование', items: [
         { name: 'Асфальтирование', href: A },
-        { name: 'Укладка асфальтной крошки', href: `${A}kroshkoj/`, price: from(P.crumbLaying, '/м²'), short: 'Укладка крошки' },
+        { name: 'Укладка асфальтной крошки', href: `${A}kroshkoj/`, price: from(P.crumbLaying, '/м²'), short: 'Укладка крошки', foot: 'Укладка крошки' },
         { name: 'Дороги в СНТ', href: `${A}snt/` },
         { name: 'Участок, двор, дача', href: `${A}uchastok/` },
         { name: 'Территории и парковки', href: `${A}territorii/`, short: 'Территории, парковки' },
