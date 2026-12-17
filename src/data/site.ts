@@ -24,7 +24,8 @@ const pages = new Set(Object.keys(import.meta.glob('/src/pages/**/*.astro'))
 // A link to a site page that is not built yet is switched off (user 2026-12-06, D-109): link() then returns undefined,
 // so <a href={link(p)}> renders without href (plain text, not clickable). It comes back by itself once the page exists.
 export const live = (path: string) => pages.has(path.split(/[#?]/)[0] || '/');
-export const link = (path: string) => (!path.startsWith('/') || live(path) ? u(path) : undefined);
+// A same-page anchor ('#kontakty') stays as it is: u() would put the base path in front and send the visitor to the home page.
+export const link = (path: string) => (path.startsWith('#') ? path : !path.startsWith('/') || live(path) ? u(path) : undefined);
 
 // Messenger links as on the live Tilda site (docs/site/tilda-vs-new.md).
 export const messengers = [

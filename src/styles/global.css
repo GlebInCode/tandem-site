@@ -14,6 +14,7 @@
   --fs-cap:13px; --fs-sm:14px; --fs-h3:22px;
   --fs-body:17px; --fs-lead:20px; --fs-h2:40px; --fs-h2-m:28px; --fs-h1:50px; --fs-h1-m:34px;
   --f:"Golos Text","Segoe UI",Roboto,Arial,sans-serif;
+  --hdr:64px; /* header height, 56 on phones */
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -51,39 +52,109 @@ svg.i.l{width:28px;height:28px}
 .more{font-size:16px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line2)}
 .more:hover{color:var(--a-text);border-bottom-color:var(--a-text)}
 
-/* header 72 / 60 */
-.hdr{background:var(--card);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-.hdr .in{height:72px;display:flex;align-items:center;gap:28px}
-.logo img{height:40px;width:auto}
-.hdr .logo{flex-shrink:0} /* logo never squeezed by the nav (user 2026-12-06) */
-.hdr nav{display:flex;gap:22px;font-size:15px;color:var(--ink2);white-space:nowrap}
-.hdr nav a{text-decoration:none}
-.hdr nav a:hover{color:var(--ink)}
-.hdr nav a.hot{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:6px} /* season item: snowflake, no orange (budget) */
+/* header (D-168 stage 2): utility row, sticky header 64 / 56, mega panels ≥ 901 px, phone menu ≤ 900 px. Markup: components/Header.astro, data: data/nav.ts */
+.logo img{height:38px;width:auto}
+.util{background:var(--page);font-size:12px;color:var(--cap)}
+.util .in{display:flex;justify-content:space-between;align-items:center;height:32px}
+.util nav{display:flex;gap:22px}
+.util a{text-decoration:none}
+.util a:hover{color:var(--ink)}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.hdr.mega-open,.hdr.open{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none} /* a backdrop-filter would trap the fixed phone menu inside the header */
+.hdr .hrow{display:flex;align-items:center;height:var(--hdr);gap:8px}
+.hdr .logo{flex:none}
+.jobs{display:flex;gap:2px;margin-left:28px;height:100%;align-items:center}
+.job,.burger{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.job{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--pill);font-size:16px;font-weight:500;white-space:nowrap;transition:background .15s}
+.job svg{width:14px;height:14px;stroke-width:2;color:var(--cap);transition:transform .15s}
+.job:hover{background:var(--page)}
+.job[aria-expanded=true]{background:var(--ink);color:#fff}
+.job[aria-expanded=true] svg{transform:rotate(180deg);color:#fff}
 .hdr .right{margin-left:auto;display:flex;align-items:center;gap:16px}
-.tel{text-decoration:none;font-size:20px;font-weight:600;line-height:1.2;white-space:nowrap}
-.tel small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
-.msg{display:flex;padding-left:8px;border-left:1px solid var(--line)}
-.msg a{width:44px;height:44px;display:grid;place-items:center}
+.tel{text-decoration:none;font-size:19px;font-weight:600;line-height:1.2;display:flex;flex-direction:column}
+.tel small{font-size:12px;font-weight:400;color:var(--cap)}
+.msg{display:flex;gap:2px;padding-left:12px;border-left:1px solid var(--line)}
+.msg a{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--pill)}
+.msg a:hover{background:var(--page)}
 .msg img{width:36px;height:36px} /* glyph fills ~60% of its file: 36 px in a 44 px button, 40 px in 50–52 px ones (owner rule 2026-12-17) */
-.burger{display:none;background:none;border:0;padding:8px 9px;margin:0 -1px;cursor:pointer}  /* 44 px wide tap target, bars stay in place */
-.burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0;transition:transform .2s,opacity .2s}
-.hdr.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger{display:none;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:.2s}
+.hdr.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .hdr.open .burger span:nth-child(2){opacity:0}
-.hdr.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-/* mobile menu panel under the header */
-.mnav{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:8px max(20px,env(safe-area-inset-left,0px)) 16px}
-.mnav[hidden]{display:none}
-.mnav nav{display:flex;flex-direction:column}
-.mnav nav a{display:flex;align-items:center;min-height:52px;font-size:17px;text-decoration:none;border-bottom:1px solid var(--line)}
-.mnav nav a.hot{font-weight:500}
-.mnav .msg{display:flex;border:0;padding:12px 0 0;margin-left:-6px}
-@media (min-width:901px){.mnav{display:none}}
-@media (max-width:1239px){.hdr .in{gap:24px}.hdr .in nav{gap:20px}.hdr .in .msg{display:none}}
-@media (max-width:1100px){.hdr .in{gap:20px}.hdr .in nav{gap:16px;font-size:var(--fs-sm)}.hdr .in nav .opt{display:none}.hdr .right{gap:10px}} /* snow nav item (2026-12-06): messengers hide below 1240, phone and logo stay */
-@media (max-width:1000px){.hdr .in{gap:16px}.hdr .in nav{gap:12px;font-size:var(--fs-cap)}.hdr .in nav a.hot{gap:4px}.tel{font-size:17px}}
-@media (max-width:900px){.hdr .in nav,.hdr .in .msg{display:none}.burger{display:block}.hdr .in{height:60px;gap:12px}.logo img{height:32px}.tel{font-size:16px}.tel small{font-size:11px}.hdr .right{gap:8px}}
-@media (max-width:374px){.hdr .in{gap:8px}.logo img{height:28px}.tel{font-size:15px}.tel small{font-size:10px}.hdr .right{gap:4px}.burger{padding:7px 9px;margin:0 -9px 0 -3px}} /* 320 px: logo + phone + burger fit without side scroll (user 2026-12-17) */
+.hdr.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1099px){.hdr .msg{display:none}} /* 901–1099 px: logo, 4 jobs, phone and messengers do not fit one row; messengers stay in the footer and the order dialog */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:40}
+.scrim[hidden]{display:none}
+
+/* mega panel: name and price strong, the rest light */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--card);border-top:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.08)}
+.mega[hidden]{display:none}
+.mega .in{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr)) 272px;column-gap:36px;padding-block:28px}
+.mega .mh{font-size:12px;font-weight:500;color:var(--cap);margin:0 0 6px} /* column heads are not headings: the header comes before the page H1 */
+.mega .mh2{margin-top:22px}
+.mega ul{list-style:none;margin:0;padding:0}
+.mega li+li{border-top:1px solid var(--line)}
+.mega .mcol a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;padding:0 12px;margin:0 -12px;border-radius:var(--r-m);text-decoration:none}
+.mega .mcol a:hover{background:var(--page)}
+.mn{font-size:16px;font-weight:500;color:var(--ink)}
+.mega .mcol a:hover .mn{color:var(--a-text)}
+.mp{font-size:16px;white-space:nowrap}
+.mp .pu{font-size:12px}
+.mp.ask{font-size:14px;color:var(--cap)}
+.mgo{color:var(--line2);width:16px;height:16px;stroke-width:2}
+.mega .mcol a:hover .mgo{color:var(--ink)}
+.mtag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--pill);background:var(--page);color:var(--ink2);margin-left:8px;vertical-align:2px}
+.mall{grid-column:1/-2;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--cap)}
+.mmore{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.mmore svg{transition:transform .15s}
+.mmore:hover{color:var(--a-text)}
+.mmore:hover svg{transform:translateX(2px)}
+.mfeat{grid-row:1/span 2;grid-column:-2;width:100%;background:var(--page);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.mfeat img{aspect-ratio:16/10;height:auto;object-fit:cover;width:100%}
+.mfeat div{padding:16px 18px 18px}
+.mfeat b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.mfeat p{font-size:14px;color:var(--mut);line-height:1.4}
+.mfeat .mmore{margin-top:10px}
+.mfeat:hover .mmore{color:var(--a-text)}
+@media (max-width:1239px){.mega .in{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.mfeat{display:none}.mall{grid-column:1/-1}} /* 901–1239 px: three columns plus the 272 px card are too tight, rows wrapped («Контейнер 20 / м³»); the card goes, the columns stay */
+@media (max-width:959px){.mega .in{column-gap:24px}.mega .mcol a{gap:10px}} /* 901–959 px: «Бой бетона и кирпича» and «Промышленные отходы» keep one line */
+
+/* phone menu */
+.mnav{display:none}
+@media (max-width:900px){
+  :root{--hdr:56px}
+  .util,.jobs,.hdr .msg{display:none}
+  .logo img{height:30px}
+  .tel{font-size:16px}
+  .tel small{font-size:11px}
+  .burger{display:flex}
+  .hdr .right{gap:4px}
+  .mnav{display:block;position:fixed;left:0;right:0;top:var(--hdr);bottom:0;background:var(--card);overflow:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .mnav[hidden]{display:none}
+  .mnav .mcall{display:flex;gap:8px;margin-bottom:8px}
+  .mnav .mcall .btn{flex:1;height:50px;padding:0 16px}
+  .mnav .mi{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--pill);background:var(--page)}
+  .mnav .mi img{width:40px;height:40px}
+  .mnav details{border-bottom:1px solid var(--line)}
+  .mnav summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-size:20px;font-weight:600;cursor:pointer;letter-spacing:-.01em}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav summary small{display:block;font-size:13px;font-weight:400;color:var(--cap);letter-spacing:0}
+  .mnav summary svg{width:18px;height:18px;stroke-width:2;color:var(--cap);transition:transform .15s}
+  .mnav details[open] summary svg{transform:rotate(180deg)}
+  .mnav .mh{font-size:12px;font-weight:500;color:var(--cap);margin:6px 2px 2px}
+  .mnav ul{list-style:none;margin:0;padding:0 0 12px}
+  .mnav li+li a{border-top:1px solid var(--line)}
+  .mnav li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 2px;text-decoration:none;font-size:16px;font-weight:500}
+  .mnav li a>span:first-child{min-width:0}
+  .mnav .mp{font-size:16px;flex:none}
+  .mnav .mp.ask{font-size:14px}
+  .mnav li a svg{color:var(--line2)}
+  .mnav details>.mmore{margin:0 2px 18px;font-size:15px}
+  .mnav .plain{display:flex;flex-direction:column;margin-top:6px}
+  .mnav .plain a{padding:14px 2px;text-decoration:none;font-size:16px;color:var(--mut)}
+  body:has(.hdr.open) .dock{display:none}
+}
+@media (max-width:374px){.logo img{height:28px}.tel{font-size:15px}.tel small{font-size:10px}.hdr .hrow{gap:4px}.burger{width:40px;margin-right:-8px}} /* 320 px: logo + phone + burger fit without side scroll */
 
 /* hero: grey, text left, white price card right; on phones prices go right after the lead */
 .hero .in{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"text prices" "act prices";column-gap:64px;padding-block:64px 80px;align-items:start;align-content:start;grid-template-rows:auto 1fr}
@@ -311,30 +382,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,
 
 /* map above the footer, full width, as on the current site (client's Yandex Maps constructor map) */
 
-/* footer: white columns, grey bottom strip with readable requisites */
-footer{background:var(--card);border-top:1px solid var(--line)}
-footer .cols{display:grid;grid-template-columns:4fr 3fr 3fr 3fr;gap:32px;padding-block:56px 40px}
+/* footer (D-168 stage 2): page grey, logo + phone once, sitemap in the 4 job columns + «Компания», legal line. Markup: components/Footer.astro */
+footer{background:var(--page);padding-top:56px;font-size:13px;color:var(--mut)}
+footer .cols{display:grid;grid-template-columns:1.3fr repeat(5,minmax(0,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line2)}
 footer .logo img{height:44px}
-footer h4{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--ink2)}
-footer ul a{text-decoration:none}
-footer ul a:hover{color:var(--ink)}
-footer .big{font-size:22px;font-weight:600;text-decoration:none;display:block;margin:20px 0 2px}
+footer h4{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--ink)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:8px}
+footer li a{text-decoration:none}
+footer li a:hover{color:var(--ink);text-decoration:underline}
+footer .big{font-size:20px;font-weight:600;text-decoration:none;display:block;margin:20px 0 2px;color:var(--ink)}
 footer .hrs{color:var(--mut);font-size:var(--fs-sm)}
-footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
-.legal{background:var(--page);font-size:var(--fs-sm);color:var(--ink2)}
-.legal .in{display:flex;gap:12px 28px;flex-wrap:wrap;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
-@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr;padding-block:40px 32px}footer .cols>div:first-child{grid-column:1/-1}.legal .in{padding-bottom:96px}}
+footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
+.legal{font-size:12px;color:var(--cap)}
+.legal .in{padding-block:18px calc(28px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1100px){footer .cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.legal .in{padding-bottom:100px}}
+@media (max-width:560px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}footer .cols>div:first-child{grid-column:1/-1}}
 
-/* phone bar */
+/* phone dock: translucent bottom bar, «Позвонить» pill + 3 messengers 50 px (glyph 40 px) */
 .dock{display:none}
 @media (max-width:900px){
-  .dock{display:grid;grid-template-columns:1fr 52px 52px 52px;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08);
     padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-  .dock a{height:52px;border-radius:var(--pill);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-  .dock .call{background:var(--a);color:#fff;font:600 15px var(--f)}
-  .dock .ic{background:var(--card);border:1px solid var(--line)}
-  .dock .ic img{width:40px;height:40px}
+  .dock .btn{flex:1;height:50px;padding:0 16px}
+  .dock .mi{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--pill);background:var(--page)}
+  .dock .mi img{width:40px;height:40px}
 }
 
 /* 404 */
