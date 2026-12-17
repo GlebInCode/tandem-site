@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Crushed stone calculator (briefs shcheben-category.md §3.6, shcheben-izvestnyak.md §7.7): length × width × layer → m³ →
 // tonnes by bulk density (market reference, marked «≈») → number of trips (largest trip N.matTripMax) → material cost at the
 // «от» price. Delivery is not included (prices.ts deliveryNote). Items come from the page, prices from prices.ts only.
@@ -34,7 +35,7 @@ const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.d
       {hasK && <li><span>Завезти насыпью, примерно</span><b class="n" data-o="loose">≈ {Math.round(loose * 10) / 10} м³</b></li>}
       <li><span>Вес, примерно</span><b class="n" data-o="t">≈ {Math.round(t)} т</b></li>
       <li><span>Рейсов по {N.matTripMax} т</span><b class="n" data-o="trips">{Math.ceil(t / N.matTripMax)}</b></li>
-      <li><span>Материал без доставки</span><b class="n" data-o="cost">{it.price === null ? ASK.cell : `≈ ${rub(Math.round(t * it.price / 100) * 100)} ₽`}</b></li>
+      <li><span>Материал без доставки</span><b class="n" data-o="cost">{it.price === null ? ASK.cell : <Price s={`≈ ${rub(Math.round(t * it.price / 100) * 100)} ₽`} />}</b></li>
     </ol>
     <p class="sc-min" data-o="min" hidden>Минимальный заказ — {N.matMinT} т: посчитаем по минимальной машине.</p>
   </div>
@@ -50,6 +51,7 @@ const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.d
 </style>
 
 <script>
+  import { priceHtml } from '../../data/price-html';
   const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
   document.querySelectorAll<HTMLElement>('.scalc').forEach(box => {
@@ -65,7 +67,8 @@ const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.d
       if (lo) lo.textContent = `≈ ${dec(loose)} м³`;
       out('t').textContent = `≈ ${dec(t)} т`;
       out('trips').textContent = t > 0 ? String(Math.ceil(t / trip)) : '—';
-      out('cost').textContent = it.price === null ? box.dataset.ask! : `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;
+      if (it.price === null) out('cost').textContent = box.dataset.ask!;
+      else out('cost').innerHTML = priceHtml(`≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`);
       out('min').hidden = !(t > 0 && t < min);
     };
     box.addEventListener('input', run);

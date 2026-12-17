@@ -26,7 +26,9 @@ img{display:block;max-width:100%}
 .in{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (max-width:400px){.in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 .n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ot{font-weight:400} /* «от» before a price: regular weight, the number stays bold (user 2026-12-04) */
+/* price markup (D-168), made by priceHtml() / <Price>: number strong ink 600 tabular; «от», «₽», units small grey */
+.pv{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.pu{font-size:var(--fs-cap);font-weight:400;color:var(--cap)}
 .todo{border-bottom:1.5px dashed var(--cap);color:var(--mut)}
 .or{color:var(--a)}
 .ln{text-decoration:none;border-bottom:1px solid var(--line2)}

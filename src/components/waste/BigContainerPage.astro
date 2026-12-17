@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
 // Brief: docs/pages/briefs/kontejner-20-27-m3.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
@@ -23,7 +24,7 @@ import InfoTiles from './InfoTiles.astro';
 import Accepts from './Accepts.astro';
 import Examples from './Examples.astro';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, wasteHref, ot } from '../../data/prices';
+import { P, S, N, rub, wasteHref } from '../../data/prices';
 import { wasteDrafts, wasteWays, heavyDensity } from '../../data/waste';
 import { bigContainer, heavyM3, type BigContainerId } from '../../data/bigContainers';
 import { faqSchema, serviceSchema } from '../../data/schema';
@@ -90,9 +91,9 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     <h2>Цена</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
-      <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P[id])} ₽</b></li>
+      <li><span>{name}</span><b class="n"><Price s={`от ${rub(P[id])} ₽`} /></b></li>
       <li><span>Бетон и кирпич</span><b>{c.heavyCard}</b></li>
-      <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
+      <li><span>Лишние сутки</span><b class="n"><Price s={D.extraDay} /></b></li>
     </ul>
     <div class="foot"><span>Договор, талоны и акты</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

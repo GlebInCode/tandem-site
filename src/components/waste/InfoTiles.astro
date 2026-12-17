@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Tiles block for waste-type pages: «Где поставить», «Документы и оплата» and similar. A tile text can end with a
 // client gap (draft shown in yellow). Optional id for anchors, cols = tiles per row on desktop (2–4).
 import Gap from '../Gap.astro';
@@ -17,7 +18,7 @@ const five = items.length === 5 && cols === 3;
   <div class:list={['grid', { five }]} style={`--c:${cols}`}>
     {items.map(it => (
       <div class="card tile">
-        {it.k && <span class="k">{it.k}</span>}
+        {it.k && <span class="k"><Price s={it.k} /></span>}
         <b>{it.t}</b>
         <p>{it.p}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>
         {it.order && <button class="row-go tile-go" type="button" data-order={it.order.title} data-price={it.order.price}>Заказать</button>}

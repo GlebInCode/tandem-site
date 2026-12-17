@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Waste removal by a container (skip) 8 m³. Brief: docs/pages/briefs/kontejner-8-m3.md; template: docs/pages/waste-type.md.
 // Also targets no-size «заказать контейнер для мусора» queries (D-62): «контейнер для мусора» wording + compare block.
 // Queries: контейнер 8 кубов 2 401, контейнер 8 м3 1 831, вывоз мусора контейнер 8 876, заказать контейнер для мусора 3 532.
@@ -21,7 +22,7 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
+import { P, S, N, rub, wasteHref } from '../../../data/prices';
 import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
@@ -85,9 +86,9 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     <h2>Цена</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
-      <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P.container8)} ₽</b></li>
-      <li><span>Погрузка техникой</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-      <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
+      <li><span>{name}</span><b class="n"><Price s={`от ${rub(P.container8)} ₽`} /></b></li>
+      <li><span>Погрузка техникой</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
+      <li><span>Лишние сутки</span><b class="n"><Price s={D.extraDay} /></b></li>
     </ul>
     <div class="foot"><span>Талоны и акты полигона</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

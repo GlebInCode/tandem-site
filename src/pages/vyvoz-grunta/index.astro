@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Soil removal: one page for all soil-removal queries (D-65). Brief: docs/pages/briefs/vyvoz-grunta.md; blocks reuse the
 // waste-type components (components/waste/). Soil is priced per m³ and loaded by excavator into dump trucks.
 // Queries: вывоз грунта 2 254, вывоз земли 283, утилизация грунта 577, вывоз грунта цена / м3 ≈ 600, с участка 113,
@@ -26,7 +27,7 @@ import Gap from '../../components/Gap.astro';
 import { u, link, live } from '../../data/site';
 import { KT } from '../../data/kotlovan';
 import { ZG } from '../../data/zagr';
-import { P, S, N, rub, ot, wasteHref } from '../../data/prices';
+import { P, S, N, rub, wasteHref } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, soilExample, soilTrucks, range, looseK } from '../../data/soil';
 import { faqSchema, serviceSchema } from '../../data/schema';
 
@@ -104,10 +105,10 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     <h2>Цена</h2>
     <span class="date">за м³, вывоз и утилизация на полигоне</span>
     <ul>
-      <li><span>Вывоз грунта</span><b class="n" set:html={ot(perM3)} /></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
+      <li><span>Вывоз грунта</span><b class="n"><Price s={perM3} /></b></li>
+      <li><span>Погрузка экскаватором</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
       <li><span>Глина, мокрый</span><b>по фото</b></li>
-      <li><span><a href={u('#s-musorom')}>С мусором</a></span><b set:html={ot(`от ${rub(P.dump20)} ₽ за рейс`)} /></li>
+      <li><span><a href={u('#s-musorom')}>С мусором</a></span><b><Price s={`от ${rub(P.dump20)} ₽ за рейс`} /></b></li>
     </ul>
     <div class="foot"><span>Талоны и акты утилизации</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
@@ -175,7 +176,7 @@ const order = { title: 'Вывоз грунта', price: `${price}, вывоз �
     </div>
     <div class="card tile">
       <b>Цена</b>
-      <p>За рейс: <a class="ln" href={link(dumpHub)}>самосвал {S.dump20} или {S.dump30} м³</a> или <a class="ln" href={link('/vyvoz-musora/kontejner-27-m3/')}>контейнер {S.container27} м³</a>. Погрузка экскаватором — от {rub(P.machineLoading)} ₽. Талоны полигона и АИС ОССиГ.</p>
+      <p>За рейс: <a class="ln" href={link(dumpHub)}>самосвал {S.dump20} или {S.dump30} м³</a> или <a class="ln" href={link('/vyvoz-musora/kontejner-27-m3/')}>контейнер {S.container27} м³</a>. Погрузка экскаватором — <Price s={`от ${rub(P.machineLoading)} ₽`} />. Талоны полигона и АИС ОССиГ.</p>
     </div>
   </div>
   <p class="sub" style="margin-top:20px"><b>Вывезем грунт вместе с любым мусором.</b> См. также: <a class="ln" href={link('/vyvoz-musora/mebel/')}>вывоз мебели</a>, <a class="ln" href={link(haz)}>утилизация опасных отходов</a>.</p>

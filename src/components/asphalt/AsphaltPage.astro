@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Crumb page /asfaltirovanie/kroshkoj/ and the three object pages (СНТ, участок, территории), D-161 / D-167: one component, page data in
 // data/asphalt.ts, like BigContainerPage. The hub /asfaltirovanie/ is AsphaltHub.astro. Brief: docs/pages/briefs/asfaltirovanie.md.
 // Prices and numbers here are the CRUMB ones; hot asphalt has no price (gap asf-hot-price), the plant brings the mix to the paver.
@@ -22,7 +23,7 @@ import AsphaltSide from './AsphaltSide.astro';
 import AsphaltCards from './AsphaltCards.astro';
 import AsphaltSplit from './AsphaltSplit.astro';
 import { link } from '../../data/site';
-import { P, N, rub, ot, deliveryNote, groupMin } from '../../data/prices';
+import { P, N, rub, deliveryNote, groupMin } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbDensity, crumbDRange, crumbK, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -88,9 +89,9 @@ const rows = [
   facts={[crumb ? laying : `крошка ${laying}`, crumb ? `от ${min}${nb}м²` : `крошка от ${min}${nb}м²`, 'Цены с НДС']} cta="Рассчитать укладку" order={order.title}>
   <AsphaltSide slot="side" photo={heroPhoto} order={order} more={['Подробнее →', '#ceny']}>
     {!crumb && <li><span>Горячий асфальт</span><b class="n"><Gap id="asf-hot-price">по смете</Gap></b></li>}
-    <li><span>{crumb ? 'Укладка' : 'Укладка крошки'}</span><b class="n" set:html={ot(laying)} /></li>
-    <li><span>Крошка</span><b class="n" set:html={ot(crumbT)} /></li>
-    <li><span>{crumb ? 'Площадь' : 'Площадь крошки'}</span><b class="n" set:html={ot(`от ${min}${nb}м²`)} /></li>
+    <li><span>{crumb ? 'Укладка' : 'Укладка крошки'}</span><b class="n"><Price s={laying} /></b></li>
+    <li><span>Крошка</span><b class="n"><Price s={crumbT} /></b></li>
+    <li><span>{crumb ? 'Площадь' : 'Площадь крошки'}</span><b class="n"><Price s={`от ${min}${nb}м²`} /></b></li>
   </AsphaltSide>
 </PageHero>
 
@@ -106,7 +107,7 @@ const rows = [
           <p>{c.p}{c.gap && <>{' '}<Gap id={c.gap}>{c.draft}</Gap></>}</p>
           <p class="as-price">{c.price === 'hot'
             ? <>Цена — <Gap id="asf-hot-price">по смете после замера</Gap>.</>
-            : <>Укладка крошки — <span class="n" set:html={ot(laying)} />.</>}</p>
+            : <>Укладка крошки — <span class="n"><Price s={laying} /></span>.</>}</p>
         </div>
       ))}
     </div>

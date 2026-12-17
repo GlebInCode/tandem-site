@@ -1,4 +1,5 @@
 ---
+import Price from '../../../../../components/Price.astro';
 // Granite crushed stone 20-40, fraction sub-page (D-157). Brief: docs/pages/briefs/shcheben-granit.md §6–7.
 // Queries (Москва и область, Nov–Dec 2026): щебень гранитный 20 40 537, 20 40 мм 100, купить 116, цена 77, доставка 55, москва 45,
 // вес 25; peak Aug 2026 1 598. Fraction product pages take 7 of 10 Yandex places. Prices gr20_40g / gr20_40p / gr20_40t from prices.ts
@@ -14,7 +15,7 @@ import Gap from '../../../../../components/Gap.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GR, rock, grFractions, grSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -88,8 +89,8 @@ const schema = [
     <h2>Цена</h2>
     <span class="date">Прайс от {pricesDate}, с НДС</span>
     <ul class="cats">
-      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n" set:html={ot(price)} /></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽/м³</b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n"><Price s={price} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n"><Price s={`≈ ${rub(m3)} ₽/м³`} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
     </ul>
     <div class="foot"><span>{deliveryNote}</span><a class="more" href="#cena">Цена машины →</a></div>
   </div>
@@ -101,7 +102,7 @@ const schema = [
   <div class="grid" style="--c:3">
     {variants.map(v => (
       <div class="card tile">
-        <span class="k" set:html={ot(t(v.p))} />
+        <span class="k"><Price s={t(v.p)} /></span>
         <b>{v.name}</b>
         <p>{v.id === 'gr20_40t' ? <Gap id="gr-tammisuo">Вид 20–40 из прайса{samePrice ? ', цена как у серого и розового' : ''}.</Gap> : v.note}</p>
         <button class="row-go tile-go" type="button" data-order={`Щебень гранитный 20–40 мм, ${v.name.toLowerCase()}`} data-price={`${t(v.p)} + доставка`}>Заказать</button>
@@ -118,8 +119,8 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
-        <span class="pr n">от {rub(x.sum)} ₽</span>
+        <span class="pr n"><Price s={`${x.pre}${x.t} т`} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Price s={`от ${rub(x.sum)} ₽`} /></span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
     ))}
@@ -167,7 +168,7 @@ const schema = [
   <div class="grid" style="--c:3">
     {others.map(x => (
       <div class="card tile">
-        <span class="k" set:html={ot(t(x.p))} />
+        <span class="k"><Price s={t(x.p)} /></span>
         <b><a href={x.href}>{x.name}</a></b>
         <p>{x.use}.</p>
         <button class="row-go tile-go" type="button" data-order={x.name} data-price={`${t(x.p)} + доставка`}>Заказать</button>

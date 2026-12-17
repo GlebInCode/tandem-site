@@ -1,4 +1,5 @@
 ---
+import Price from '../../../../components/Price.astro';
 // Gravel crushed stone, type page (client item M5, D-111 / D-114). Brief: docs/pages/briefs/shcheben-gravij.md.
 // Queries (Москва и область, Nov 2026): гравийный щебень 2 236, купить 314, цена 197, куб 161, доставка 120; «гравий купить» 1 189 and
 // «гравий 20 40 / 5 20» lead to the same pages → the word «гравий» is used in H2, text and FAQ. 20-40 and 5-20 have own sub-pages,
@@ -16,7 +17,7 @@ import Specs from '../../../../components/waste/Specs.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import { link } from '../../../../data/site';
 import Video from '../../../../components/Video.astro';
-import { rub, P, N, ot, deliveryNote, groupMin, S } from '../../../../data/prices';
+import { rub, P, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { SH, GV, rocks, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
 
@@ -29,14 +30,14 @@ const from = groupMin('shchebenGravel');
 const fr = gvFractions.map(f => ({ ...f, p: priceOf(f.id), m3: perM3(priceOf(f.id), grav.density), href: `${GV}${f.anchor}/` }));
 const sub = (f: typeof fr[number]) => f.page ? link(f.href) : undefined;
 const orderOf = (f: typeof fr[number]) => ({ order: `Щебень гравийный ${f.label}`, orderPrice: `${t(f.p)} + доставка` });
-const heroRows = fr.map(f => ({ label: `Фракция ${f.label}`, price: ot(t(f.p)), href: sub(f) ?? `#${f.anchor}`, ...orderOf(f) }));
-const priceRows = fr.map(f => ({ name: f.label, href: sub(f) ?? `#${f.anchor}`, small: f.use.split(',')[0], c1: `<span class="ot">от</span> ${rub(f.p)} ₽`, c2: `≈ ${rub(f.m3)} ₽`, ...orderOf(f) }));
+const heroRows = fr.map(f => ({ label: `Фракция ${f.label}`, price: priceHtml(t(f.p)), href: sub(f) ?? `#${f.anchor}`, ...orderOf(f) }));
+const priceRows = fr.map(f => ({ name: f.label, href: sub(f) ?? `#${f.anchor}`, small: f.use.split(',')[0], c1: priceHtml(`от ${rub(f.p)} ₽`), c2: priceHtml(`≈ ${rub(f.m3)} ₽`), ...orderOf(f) }));
 
 // Truck examples (brief §7.3): 20 м³ (query «20 кубов») and the тонар.
 const p2040 = priceOf('gv20_40');
 const trips = trucksT.map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / grav.density), sum: x.t * p2040 }));
 const cube20 = trips[0];
-const tripRows = trips.map(x => ({ name: x.name, c1: ot(`${x.pre}${x.t} т`), c1small: x.m3 ? `≈ ${x.m3} м³` : undefined, c2: `от ${rub(x.sum)} ₽`,
+const tripRows = trips.map(x => ({ name: x.name, c1: priceHtml(`${x.pre}${x.t} т`), c1small: x.m3 ? `≈ ${x.m3} м³` : undefined, c2: priceHtml(`от ${rub(x.sum)} ₽`),
   order: `Щебень гравийный 20–40 мм, ${x.name.toLowerCase()}`, orderPrice: `от ${rub(x.sum)} ₽ + доставка` }));
 
 // Comparison with granite and limestone (brief §7.6): same fraction 20–40.
@@ -104,7 +105,7 @@ const schema = [
   <div class="grid" style="--c:3">
     {fr.map(f => (
       <div class="card tile" id={f.anchor}>
-        <span class="k" set:html={ot(t(f.p))} />
+        <span class="k"><Price s={t(f.p)} /></span>
         <b>{sub(f) ? <a href={sub(f)}>Щебень гравийный {f.label}</a> : `Щебень гравийный ${f.label}`}</b>
         <ul class="list">{f.uses.map(x => <li>{x[0].toUpperCase() + x.slice(1)}</li>)}</ul>
         <button class="row-go tile-go" type="button" data-order={`Щебень гравийный ${f.label}`} data-price={`${t(f.p)} + доставка`}>Заказать</button>
@@ -133,7 +134,7 @@ const schema = [
   </div>
   <div class="card tbl rk">
     <div class="th"><span></span>{rocks.map(r => <span>{r.short}</span>)}</div>
-    {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenGravel' ? ' cur' : ''}`}>{f(r)}</span>)}</div>)}
+    {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenGravel' ? ' cur' : ''}`}><Price s={f(r)} /></span>)}</div>)}
     <div class="foot"><span>Марки и морозостойкость — типичные значения по рынку. Все виды и фракции — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
   </div>
   <Shots items={[
@@ -158,7 +159,7 @@ const schema = [
     { k: 'Срок', v: 'день в день' },
     { k: 'Самовывоз', v: 'нет' },
   ]}>
-  <b>Мелкий гравийный отсев</b> для дорожек и плитки — <a class="ln" href={link(`${M}otsev/#gravijnyj`)}>отсев</a>, <span set:html={ot(t(priceOf('ots_gravel')))} />. {deliveryNote}.
+  <b>Мелкий гравийный отсев</b> для дорожек и плитки — <a class="ln" href={link(`${M}otsev/#gravijnyj`)}>отсев</a>, <span><Price s={t(priceOf('ots_gravel'))} /></span>. {deliveryNote}.
   <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
 </Specs>
 

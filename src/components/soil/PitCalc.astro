@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Pit calculator (brief razrabotka-kotlovana.md §7.5): bottom L × W, depth, soil, slopes yes / no →
 // m³ in the ground (prismoid with СНиП 12-04 slopes) → digging ₽ at prices.ts pitDig (dense m³); × client loosening factor →
 // loose m³ → 20 m³ trucks → removal ₽ at prices.ts soil; total «от» = digging + removal. Hints below pitMinM3 / soilMinM3.
@@ -41,9 +42,9 @@ const hints = [
       <li><span>Откос</span><b class="n" data-o="slope">{m0 ? `1:${String(m0).replace('.', ',')}` : 'отвесно'}</b></li>
       <li><span>Вывезти рыхлого, примерно</span><b class="n" data-o="loose">≈ {fmt(loose)} м³</b></li>
       <li><span>Самосвалов 20 м³</span><b class="n" data-o="trucks">{Math.ceil(loose / hi)}–{Math.ceil(loose / lo)}</b></li>
-      <li><span>Вывоз и утилизация</span><b class="n" data-o="cost">≈ {rub(cost)} ₽</b></li>
-      <li><span>Копка с погрузкой</span><b class="n" data-o="dig">≈ {rub(dig)} ₽</b></li>
-      <li><span>Копка и вывоз</span><b class="n" data-o="total">от {rub(dig + cost)} ₽</b></li>
+      <li><span>Вывоз и утилизация</span><b class="n" data-o="cost"><Price s={`≈ ${rub(cost)} ₽`} /></b></li>
+      <li><span>Копка с погрузкой</span><b class="n" data-o="dig"><Price s={`≈ ${rub(dig)} ₽`} /></b></li>
+      <li><span>Копка и вывоз</span><b class="n" data-o="total"><Price s={`от ${rub(dig + cost)} ₽`} /></b></li>
     </ol>
     <p class="pc-msg" data-o="msg" hidden={!hints}>{hints}</p>
   </div>
@@ -62,6 +63,7 @@ const hints = [
 
 <script>
   import { pitVolume, slopeAt } from '../../data/kotlovan';
+  import { priceHtml } from '../../data/price-html';
   const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   document.querySelectorAll<HTMLElement>('.pcalc').forEach(box => {
     const soils = JSON.parse(box.dataset.soils!) as { k: [number, number]; m: number[] }[];
@@ -81,9 +83,9 @@ const hints = [
       const t1 = Math.ceil(loose / hi), t2 = Math.ceil(loose / lo);
       out('trucks').textContent = loose > 0 ? (t1 === t2 ? String(t1) : `${t1}–${t2}`) : '—';
       const dig = Math.round(dense * digPrice / 1000) * 1000, cost = Math.round(loose * price / 1000) * 1000;
-      out('cost').textContent = `≈ ${fmt(cost)} ₽`;
-      out('dig').textContent = `≈ ${fmt(dig)} ₽`;
-      out('total').textContent = `от ${fmt(dig + cost)} ₽`;
+      out('cost').innerHTML = priceHtml(`≈ ${fmt(cost)} ₽`);
+      out('dig').innerHTML = priceHtml(`≈ ${fmt(dig)} ₽`);
+      out('total').innerHTML = priceHtml(`от ${fmt(dig + cost)} ₽`);
       if (dense > 0 && Math.round(dense) < digMin) hints.push(`Копаем заказы от ${digMin} м³.`);
       if (loose > 0 && Math.round(loose) < min) hints.push(`Минимальный вывоз — ${min} м³: посчитаем по минимальному объёму.`);
       const msg = out('msg');

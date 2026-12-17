@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Old furniture and bulky waste (КГМ). Brief: docs/pages/briefs/krupnogabaritnyj.md; template: docs/pages/waste-type.md;
 // pattern: iz-kvartiry / s-gruzchikami. D-69: page led by furniture — «вывоз мебели» 9 081, «вывоз старой мебели» 5 769,
 // из квартиры 4 146, с грузчиками 761, утилизация мебели 2 222 — plus «вывоз крупногабаритного мусора» 919 / «вывоз КГМ» 170
@@ -125,10 +126,10 @@ const order = { title: 'Вывоз старой мебели', price: `${price} 
     <h2>Цена</h2>
     <span class="date">вывоз и утилизация включены</span>
     <ul>
-      <li><span>Газель до {body}: вся мебель из комнаты</span><b class="n"><span class="ot">от</span> {rub(P.gazel)} ₽</b></li>
+      <li><span>Газель до {body}: вся мебель из комнаты</span><b class="n"><Price s={`от ${rub(P.gazel)} ₽`} /></b></li>
       <li><span>1–2 предмета с выносом</span><b><Gap id="bulky-item">{B.item}</Gap></b></li>
-      <li><span>Грузчики, вынос</span><b>{G.loading}</b></li>
-      <li><span>Этаж без лифта</span><b>{G.floor}</b></li>
+      <li><span>Грузчики, вынос</span><b><Price s={G.loading} /></b></li>
+      <li><span>Этаж без лифта</span><b><Price s={G.floor} /></b></li>
     </ul>
     <div class="foot"><span>Итог — по фото до выезда</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

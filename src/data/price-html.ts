@@ -1,0 +1,10 @@
+// Price string → HTML, the one price markup of the site (D-168): the number strong ink 600 tabular, «от», «₽» and units small grey.
+// Wrapper `.pv`, parts `.pu` (global.css). Use with set:html, or the component <Price s=…/>. The wrapper keeps the spoken text identical.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// «от» before a number; with ₽ in the string also the currency, «₽/т», «₽ за рейс» and the unit after a number (т, м³, м²).
+const OT = /(^|[\s(—])(от)(?=[\s\u00a0])/g;
+const PU = /(^|[\s(—])(от)(?=[\s\u00a0])|(₽(?:\/[^\s,;.)]+)?(?:[\s\u00a0]за(?:[\s\u00a0]\d+)?[\s\u00a0][\p{L}³²]+)?)|(?<=\d[\s\u00a0])((?:т|м³|м²|кг|м)(?![\p{L}\d³²]))/gu;
+// A string without ₽ (tonnage «от 20 т», spec cells that share a table with prices) keeps its look: only «от» is dimmed, no wrapper.
+export const priceHtml = (s: string) => s.includes('₽')
+  ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : `<span class="pu">${cur ?? unit}</span>`) + '</span>'
+  : esc(s).replace(OT, '$1<span class="pu">$2</span>');

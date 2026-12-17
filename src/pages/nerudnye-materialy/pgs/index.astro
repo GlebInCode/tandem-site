@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Sand and gravel mix (ПГС), one page (D-159, plan N5). Brief: docs/pages/briefs/shchps-pgs.md §7b; pack research/materials-2026-12/shchps-pgs/.
 // Queries (Москва и область, 14.11–13.12.2026): пгс купить 380 (≈ 300 real), пгс цена 218, пгс доставка 122, песчано гравийная смесь 1 188,
 // обогащенная пгс 59, природная пгс 99. Season: Mar–Sep, peak Aug (×5 over January). Head «пгс» 30 406 is noise.
@@ -18,7 +19,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import type { Step } from '../../../components/Steps.astro';
 import type { FaqItem } from '../../../components/Faq.astro';
 import { link } from '../../../data/site';
-import { rub, N, S, ot, deliveryNote, groupMin } from '../../../data/prices';
+import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf } from '../../../data/shcheben';
 import { KR, MY } from '../../../data/pesok';
@@ -35,15 +36,15 @@ const [plain, rich] = pgKinds;
 const quarry = priceOf('snd_quarry');
 
 const order = (k: typeof plain) => ({ order: k.name, orderPrice: `${t(k.p)} + доставка` });
-const heroRows = pgKinds.map(k => ({ label: k.label, price: ot(t(k.p)), href: k === plain ? '#prirodnaya' : '#obogashchennaya', ...order(k) }));
+const heroRows = pgKinds.map(k => ({ label: k.label, price: priceHtml(t(k.p)), href: k === plain ? '#prirodnaya' : '#obogashchennaya', ...order(k) }));
 
 // Brief §7b #2: two rows from the catalog group; ₽/м³ = price × draft density.
 const priceRows = pgKinds.map(k => ({ name: k.label, small: `гравия ${share(k.classes)}`,
-  c1: `<span class="ot">от</span> ${rub(k.p)} ₽`, c2: `≈ ${rub(perM3(k.p, pgDensity))} ₽`, ...order(k) }));
+  c1: priceHtml(`от ${rub(k.p)} ₽`), c2: priceHtml(`≈ ${rub(perM3(k.p, pgDensity))} ₽`), ...order(k) }));
 
 // Brief §7b #3: truck 20 м³ × price per tonne.
 const tripRows = pgKinds.map(k => ({ name: `Машина ${S.matTruckM3} м³, ${k.label[0].toLowerCase()}${k.label.slice(1)}`,
-  c1: `≈${nb}${mixLoadT}${nb}т`, c2: `от ${rub(mixLoadT * k.p)} ₽`,
+  c1: `≈${nb}${mixLoadT}${nb}т`, c2: priceHtml(`от ${rub(mixLoadT * k.p)} ₽`),
   order: `${k.name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(mixLoadT * k.p)} ₽ + доставка` }));
 
 // Brief §7b #8.
@@ -123,13 +124,13 @@ const schema = [
   <Fragment slot="sub">Разница в доле гравия. Больше гравия — прочнее основание и выше цена: обогащённая дороже обычной на {rub(rich.p - plain.p)}{nb}₽ за тонну.</Fragment>
   <div class="grid" style="--c:2">
     <div class="card tile" id="prirodnaya">
-      <span class="k" set:html={ot(t(plain.p))} />
+      <span class="k"><Price s={t(plain.p)} /></span>
       <b>Обычная ПГС, гравия {share(plain.classes)}</b>
       <p>Для засыпки, выравнивания участка и подушек там, где нагрузка небольшая.</p>
       <button class="row-go tile-go" type="button" data-order={plain.name} data-price={`${t(plain.p)} + доставка`}>Заказать</button>
     </div>
     <div class="card tile" id="obogashchennaya">
-      <span class="k" set:html={ot(t(rich.p))} />
+      <span class="k"><Price s={t(rich.p)} /></span>
       <b>Обогащённая ПГС, гравия {share(rich.classes)}</b>
       <p>Больше гравия, основание прочнее. Для подушки под фундамент, дорожек и бетона невысоких марок.</p>
       <button class="row-go tile-go" type="button" data-order={rich.name} data-price={`${t(rich.p)} + доставка`}>Заказать</button>
@@ -144,7 +145,7 @@ const schema = [
 <Section id="kub-tonna" title="Сколько тонн в кубе ПГС и в машине">
   <Fragment slot="sub">Вес зависит от влажности и доли гравия. <Gap id="mix-density">Значения ориентировочные</Gap>, точный вес партии — в накладной.</Fragment>
   <div class="card tbl kv">
-    {unitRows.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    {unitRows.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr"><Price s={v} /></span></div>)}
     <div class="foot"><span>Цена машины по каждому виду — в блоке <a class="ln" href="#cena-mashiny">«Сколько стоит машина ПГС»</a>.</span></div>
   </div>
 </Section>

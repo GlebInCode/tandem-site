@@ -200,6 +200,5 @@ export function priceLines(g: CatGroup): PriceLine[] {
   return out;
 }
 
-// Price string → HTML with a regular-weight «от» (bold numbers, light prefix; user 2026-12-04). Use with set:html.
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-export const ot = (s: string) => esc(s).replace(/(^|[\s(—])от(?=[\s ])/g, '$1<span class="ot">от</span>');
+// The one price markup (priceHtml, component <Price>, classes .pv / .pu) lives in price-html.ts so calculator scripts can import it without the price catalog.
+export { priceHtml } from './price-html';

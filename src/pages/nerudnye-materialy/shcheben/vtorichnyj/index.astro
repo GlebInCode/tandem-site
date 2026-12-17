@@ -1,4 +1,5 @@
 ---
+import Price from '../../../../components/Price.astro';
 // Recycled crushed stone, type page (client item M21 / P37, D-160). Brief: docs/pages/briefs/shcheben-vtorichnyj.md.
 // Queries (Москва и область, 14.11–13.12.2026, off-season): вторичный щебень 933 (order ≈ 360: купить 163, доставка 58, цена 48), бетонный щебень 685
 // (real ≈ 180), дроблёный бетон 54, фракции ≈ 330 (20-40 the main one). Season Apr–Sep. One page; fractions are anchored blocks (#5-20, #20-40, #40-70).
@@ -17,7 +18,7 @@ import Specs from '../../../../components/waste/Specs.astro';
 import type { Step } from '../../../../components/Steps.astro';
 import type { FaqItem } from '../../../../components/Faq.astro';
 import { link, u } from '../../../../data/site';
-import { ASK, rub, N, S, ot, deliveryNote, groupMin, groupFrom, wasteHref } from '../../../../data/prices';
+import { ASK, rub, N, S, deliveryNote, groupMin, groupFrom, wasteHref, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../../data/shcheben';
 import { KR } from '../../../../data/kroshka';
@@ -36,13 +37,13 @@ const rows = rcGroup.rows.map(r => {
   return { name, small: r.frac ? undefined : 'все фракции', price: r.price, ask,
     order: r.frac ? `Вторичный щебень ${r.frac}` : 'Вторичный щебень', orderPrice: ask ? ASK.order : `${t(r.price!)} + доставка` };
 });
-const heroRows = rows.map(r => ({ label: r.name, price: r.ask ? ASK.cell : ot(t(r.price!)), href: '#ceny', order: r.order, orderPrice: r.orderPrice, ask: r.ask }));
+const heroRows = rows.map(r => ({ label: r.name, price: r.ask ? ASK.cell : priceHtml(t(r.price!)), href: '#ceny', order: r.order, orderPrice: r.orderPrice, ask: r.ask }));
 const priceRows = rows.map(r => ({ name: r.name, small: r.small, ask: r.ask, order: r.order, orderPrice: r.orderPrice,
-  c1: r.ask ? ASK.cell : `<span class="ot">от</span> ${rub(r.price!)} ₽`, c2: r.ask ? '—' : `≈ ${rub(perM3(r.price!, rcDensity))} ₽` }));
+  c1: r.ask ? ASK.cell : priceHtml(`от ${rub(r.price!)} ₽`), c2: r.ask ? '—' : `≈ ${rub(perM3(r.price!, rcDensity))} ₽` }));
 
 // Truck totals only for rows with a price: truck20Shcheben tonnes × price (typical load, gap recycled-docs).
 const truckT = N.truck20Shcheben;
-const tripRows = rows.filter(r => !r.ask).map(r => ({ name: `Машина ${S.matTruckM3}${nb}м³, ${r.name.toLowerCase()}`, c1: `≈${nb}${truckT}${nb}т`, c2: `от ${rub(truckT * r.price!)} ₽`,
+const tripRows = rows.filter(r => !r.ask).map(r => ({ name: `Машина ${S.matTruckM3}${nb}м³, ${r.name.toLowerCase()}`, c1: `≈${nb}${truckT}${nb}т`, c2: priceHtml(`от ${rub(truckT * r.price!)} ₽`),
   order: `${r.order}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(truckT * r.price!)} ₽ + доставка` }));
 
 // Calculator example (brief §7.10): a road to the plot.
@@ -156,7 +157,7 @@ const schema = [
   <div class="grid" style="--c:3">
     {rcFractions.map(f => { const p = rcFractionPrice(f.anchor); return (
       <div class="card tile" id={f.anchor}>
-        <span class="k" set:html={p === null ? ASK.cell : ot(t(p))} />
+        <span class="k" set:html={p === null ? ASK.cell : priceHtml(t(p))} />
         <b>Вторичный щебень {f.label}</b>
         <p>{f.use}</p>
         <button class="row-go tile-go" type="button" data-order={`Вторичный щебень ${f.label}`} data-price={p === null ? ASK.order : `${t(p)} + доставка`}>{p === null ? ASK.button : 'Заказать'}</button>
@@ -185,7 +186,7 @@ const schema = [
   <Fragment slot="sub"><Gap id="recycled-price">Вторичный обычно дешевле известнякового. Разница заметна на больших объёмах: дорога на участок, стоянка, отсыпка.</Gap> Марки и морозостойкость — типичные значения по рынку.</Fragment>
   <div class="card tbl rk four">
     <div class="th"><span></span>{cmpCols.map(c => <span>{c.short}</span>)}</div>
-    {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{cmpCols.map(c => <span class={`pr${c.id === 'shchebenRecycled' ? ' cur' : ''}`}>{f(c)}</span>)}</div>)}
+    {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{cmpCols.map(c => <span class={`pr${c.id === 'shchebenRecycled' ? ' cur' : ''}`}><Price s={f(c)} /></span>)}</div>)}
     <div class="foot"><span>Подробнее: <a class="ln" href={link(LM)}>известняковый</a>, <a class="ln" href={link(GV)}>гравийный</a> и <a class="ln" href={link(GR)}>гранитный</a> щебень. Все виды — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
   </div>
 </Section>

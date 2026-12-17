@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Waste removal by a Gazelle. Brief: docs/pages/briefs/gazel.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Also targets «газель с грузчиками / с погрузкой» and «вывоз мусора в мешках» (D-63); generic «с грузчиками»,
 // «из квартиры» and furniture stay on their own pages (linked below).
@@ -23,7 +24,7 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
+import { P, S, N, rub, wasteHref } from '../../../data/prices';
 import { licensedWaste, wasteDrafts } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
@@ -96,9 +97,9 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     <h2>Цена</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
-      <li><span>Газель до {body}</span><b class="n"><span class="ot">от</span> {rub(P.gazel)} ₽</b></li>
-      <li><span>Погрузка</span><b class="n" set:html={ot(D.loading)} /></li>
-      <li><span>Этаж без лифта</span><b>{D.floor}</b></li>
+      <li><span>Газель до {body}</span><b class="n"><Price s={`от ${rub(P.gazel)} ₽`} /></b></li>
+      <li><span>Погрузка</span><b class="n"><Price s={D.loading} /></b></li>
+      <li><span>Этаж без лифта</span><b><Price s={D.floor} /></b></li>
     </ul>
     <div class="foot"><span>Талоны и акты полигона</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

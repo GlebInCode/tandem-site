@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Delivery section (D-143, built from the geography page D-131). Brief: docs/pages/briefs/dostavka.md; map: briefs/geografiya.md.
 // Map: components/geo/GeoMap.astro + scripts/geomap.ts; town pages appear in the list and on the map by themselves (hasPage).
 // Delivery cost is individual (prices.md → Delivery). Client 2026-12-10: no bases, zones, unloading time or weighing on the site;
@@ -15,7 +16,7 @@ import { faqSchema } from '../../data/schema';
 import { allTowns } from '../../data/geo';
 import { drawing } from '../../data/drawings';
 import { link } from '../../data/site';
-import { P, S, N, rub, ot, deliveryNote, groupMin, minGravel, minWaste } from '../../data/prices';
+import { P, S, N, rub, deliveryNote, groupMin, minGravel, minWaste } from '../../data/prices';
 import { rocks } from '../../data/shcheben';
 import { sandDensity } from '../../data/pesok';
 import { crumbDensity } from '../../data/kroshka';
@@ -134,7 +135,7 @@ const order = 'Расчёт стоимости доставки';
       <div>
         <h3>{t as string}</h3>
         <ul class="card dl-list">
-          {(cards as Card[]).map(c => <li><a href={link(c.href)}><span><b>{c.name}</b><small>{c.note}</small></span><span class="dl-pr n" set:html={ot(c.price)} /></a></li>)}
+          {(cards as Card[]).map(c => <li><a href={link(c.href)}><span><b>{c.name}</b><small>{c.note}</small></span><span class="dl-pr n"><Price s={c.price} /></span></a></li>)}
         </ul>
       </div>
     ))}
@@ -185,7 +186,7 @@ const order = 'Расчёт стоимости доставки';
       </ul>
       <p>Тонар — тягач с полуприцепом около {N.tonarTrailerM}{nb}м, ему нужна площадка: если сомневаетесь, пришлите фото подъезда.</p>
       <p>Тонар считаем по кубам — цена зависит от объёма и адреса.</p>
-      <p><a class="ln" href={link(`${M}shcheben/izvestnyakovyj/`)}>Известняковый щебень тонаром</a> — <span set:html={ot(perT(P.gravelLimestone))} />.</p>
+      <p><a class="ln" href={link(`${M}shcheben/izvestnyakovyj/`)}>Известняковый щебень тонаром</a> — <span><Price s={perT(P.gravelLimestone)} /></span>.</p>
       <button class="row-go tile-go" type="button" data-order="Тонар с доставкой">Заказать тонар</button>
     </div>
   </div>

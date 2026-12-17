@@ -1,5 +1,6 @@
 ---
-import { ot } from '../../data/prices';
+import Price from '../Price.astro';
+import {  } from '../../data/prices';
 // Waste-type block 4 «… или другое?»: all ways from data/waste.ts with one-scale drawings, the current page marked.
 // Routes wrong-size visitors to sibling pages. Slot: tips under the table (e.g. «полупустой бункер стоит так же»).
 import { u, link } from '../../data/site';
@@ -19,7 +20,7 @@ const [first, ...rest] = title.split(' ');
         <span class="mini" set:html={mini(w.draw)} />
         <span class="name">{w.id === current || !w.href ? w.name : <a href={link(w.href)}>{w.name}</a>}<small>{w.id === current ? 'эта страница' : w.size}</small></span>
         <span class="why-txt">{when[w.id] ?? w.when}</span>
-        <span class="pr n" set:html={ot(w.price)} />
+        <span class="pr n"><Price s={w.price} /></span>
         <button class="row-go" type="button" data-order={`Вывоз мусора: ${w.name}`} data-price={`${w.price} за рейс`} aria-label={`Заказать: ${w.name}, ${w.price}`}>Заказать</button>
       </div>
     ))}
