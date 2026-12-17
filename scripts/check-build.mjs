@@ -52,7 +52,7 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   if (orange > 3) problems.push(`${page}: ${orange} orange H2 (at most 3; Section takes opt-in accent, lead form and reviews already use two)`);
   if (/class="cta-row"/.test(html) && !/id="zayavka"/.test(html)) problems.push(`${page}: the ink band CTA links to #zayavka, the page has no lead form`);
   const cards = (html.match(/<a class="card"[^>]*>\s*<img[^>]*>\s*<div><div class="also-top">/g) || []).length;
-  const prices = (html.match(/class="also-pr n">(?:<span class="pv"|[^<\s])/g) || []).length;
+  const prices = (html.match(/class="also-pr n">(?:<span class="(?:pv|ask)"|[^<\s])/g) || []).length;
   if (cards !== prices) problems.push(`${page}: cross-sell card without a price (${cards} cards, ${prices} prices)`);
 }
 

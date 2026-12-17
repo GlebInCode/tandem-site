@@ -4,6 +4,7 @@
 // отходов предприятия 180, химических 203; reference: паспорт отходов 5 419, фкко 14 047. One page, no sub-pages by waste type.
 // No prices: «по заявке» (M36), no price IDs. No tank cleaning (M35). Passport by law: 3–4 класс, not 5 (89-ФЗ ст. 14 п. 3), data/promothody.ts.
 // Open gaps: ind-list, ind-price, ind-docs, ind-regular (new); haz-min, haz-objects (shared with the hub).
+import Price from '../../../components/Price.astro';
 import Base from '../../../layouts/Base.astro';
 import Shots from '../../../components/Shots.astro';
 import Works from '../../../components/Works.astro';
@@ -73,7 +74,7 @@ const schema = [
     <h2>Стоимость</h2>
     <span class="date">считаем по виду и объёму отхода</span>
     <ul>
-      <li><span>Промышленные отходы, 3–5 класс</span><b>по заявке</b></li>
+      <li><span>Промышленные отходы, 3–5 класс</span><b><Price s="по заявке" /></b></li>
     </ul>
     <p class="note">Для расчёта: вид отхода, класс или паспорт отхода, объём, тара, адрес.</p>
   </div>

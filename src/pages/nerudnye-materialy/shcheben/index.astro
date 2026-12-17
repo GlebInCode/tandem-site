@@ -141,23 +141,22 @@ const schema = [
         <button class="row-go" type="button" data-order={`Щебень ${row.frac}`} data-price={`${t(Math.min(...row.cells.filter((c): c is number => c !== null)))} + доставка`}>Заказать</button>
       </div>
     ))}
-    <div class="foot"><span>Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, все позиции — на странице <a class="ln" href={link(rock('shchebenGranite').href)}>гранитного щебня</a>.</span></div>
   </div>
-  <div class="mx-lists">
-    {rocks.map((r, i) => (
-      <div class="card tbl">
-        <h3>{link(r.href) ? <a href={link(r.href)}>{r.name} щебень</a> : `${r.name} щебень`}</h3>
-        {matrix.filter(row => row.cells[i] !== null).map(row => (
+  <div class="mx-m">
+    {matrix.map(row => (
+      <div class="card tbl mx-c">
+        <h3>{row.frac}</h3>
+        {rocks.map((r, i) => row.cells[i] !== null && (
           <div class="tr ord">
-            <span class="name">{row.frac}{hasPage(`${r.href}${row.key}/`) && <small><a href={link(`${r.href}${row.key}/`)}>подробнее</a></small>}</span>
+            <span class="name">{r.short}{hasPage(`${r.href}${row.key}/`) && <small><a href={link(`${r.href}${row.key}/`)}>подробнее</a></small>}</span>
             <span class="pr n"><Price s={`от ${rub(row.cells[i]!)} ₽/т`} /></span>
             <button class="row-go" type="button" data-order={`${r.name} щебень ${row.frac}`} data-price={`${t(row.cells[i]!)} + доставка`}>Заказать</button>
           </div>
         ))}
       </div>
     ))}
-    <p class="mx-note">Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, все позиции — на странице <a class="ln" href={link(rock('shchebenGranite').href)}>гранитного щебня</a>.</p>
   </div>
+  <p class="mx-note">Гранитный щебень — {group('shchebenGranite').rows.length} позиций с цветом и группой лещадности, все позиции — на странице <a class="ln" href={link(rock('shchebenGranite').href)}>гранитного щебня</a>.</p>
 </div></section>
 
 <section class="s" id="cena-za-kub"><div class="in">
@@ -264,26 +263,32 @@ const schema = [
   .vt2 .vt-go{margin:auto 24px 24px;width:auto}
   .vt-order::after{content:none!important}
 
-  .mx-lists{display:none}
+  /* fraction × rock matrix (only this page): head 12 grey, rows 56 px, prices right, «—» light; an ordering row turns grey on hover.
+     Up to 900 px it becomes one card per fraction (.mx-m): short rock name · price · pill */
+  .mx .th,.mx .tr{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) var(--go-w)}
+  .mx .th>span:not(:first-child){text-align:right}
+  .mx .pr{text-align:right}
+  .mx .pr.na{font-weight:400;color:var(--line2)}
+  .mx .tr.ord:hover::before{content:"";position:absolute;inset:0 12px;z-index:-1;border-radius:var(--r-m);background:var(--sf2)}
+  .mx-m{display:none}
+  .mx-c h3{font-size:18px;font-weight:600;padding:14px var(--px) 6px}
+  .mx-c .tr:last-child{border-bottom:0}
+  .mx-note{margin-top:20px;padding-inline:12px;font-size:var(--fs-sm);color:var(--ink2)}
   .tbl .lb{display:none}
   :global(.specs .spec-draw .dr svg){max-height:none;width:128%!important;max-width:none;margin-left:-14%;height:auto}
   @media (min-width:1101px){:global(.specs){grid-template-columns:8fr 4fr 4fr}}
 
-  @media (max-width:900px){.vt2>*:not(.vt-ph){margin-inline:18px}.vt2 .vt-go{margin:auto 18px 18px;width:auto}}
+  @media (max-width:900px){.mx{display:none}.mx-m{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.mx-note{padding-inline:0}.vt2>*:not(.vt-ph){margin-inline:18px}.vt2 .vt-go{margin:auto 18px 18px;width:auto}}
+  @media (min-width:700px) and (max-width:900px){.mx-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:349px){.mx-c .tr.ord{grid-template-columns:minmax(0,1fr) var(--go-w);row-gap:2px}.mx-c .tr.ord .name,.mx-c .tr.ord .pr{grid-column:1}.mx-c .tr.ord .pr{text-align:left}.mx-c .tr.ord .row-go{grid-column:2;grid-row:1/span 2}} /* 320: price under the rock name, pill on the right */
   @media (max-width:560px){
     .vt-ph{aspect-ratio:16/9}
-    /* fraction matrix → three lists by rock */
-    .mx{display:none}
-    .mx-lists{display:block}
-    .mx-lists .card{margin-bottom:12px;padding-bottom:4px}
-    .mx-lists .tr:last-child{border-bottom:0}
-    .mx-note{font-size:14px;color:var(--ink2);margin-top:4px}
     /* price per m³: name + «от … ₽/т» on one row, two numbers below */
     .tbl.m3 .th{display:none}
     .tbl.m3 .tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:6px;padding-block:14px}
     .tbl.m3 .tr .name{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
     .tbl.m3 .tr .name small{display:inline;white-space:nowrap}
     .tbl.m3 .tr .pr{font-size:16px}
-    .tbl.m3 .tr .pr .lb{display:block;font-size:13px;font-weight:400;color:var(--mut);font-style:normal}
+    .tbl.m3 .tr .pr .lb{display:block;font-size:13px;font-weight:400;color:var(--cap);font-style:normal}
   }
 </style>

@@ -14,7 +14,7 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u, link } from '../../data/site';
-import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, N, deliveryNote } from '../../data/prices';
+import { ASK, S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, N, deliveryNote } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
 
@@ -135,7 +135,7 @@ const works = [
                     aria-label={`Заказать: ${l.title}, ${priceText(l)}`}>
                   <span class="pl-k"><b>{l.label[0].toUpperCase() + l.label.slice(1)}</b>{l.tags.length > 0 && <small>{l.tags.join(', ')}</small>}</span>
                   {l.price === null
-                    ? <span class="pl-pr"><b>по запросу</b><small>за тонну</small></span>
+                    ? <span class="pl-pr"><b><Price s={ASK.cell} /></b><small>за тонну</small></span>
                     : <span class="pl-pr"><b class="n"><Price s={`от ${rub(l.price)} ₽`} /></b><small>за {per}</small></span>}
                   <span class="pl-go" aria-hidden="true">Заказать</span>
                 </button></li>

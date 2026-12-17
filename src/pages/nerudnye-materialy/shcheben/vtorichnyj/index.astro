@@ -37,9 +37,9 @@ const rows = rcGroup.rows.map(r => {
   return { name, small: r.frac ? undefined : 'все фракции', price: r.price, ask,
     order: r.frac ? `Вторичный щебень ${r.frac}` : 'Вторичный щебень', orderPrice: ask ? ASK.order : `${t(r.price!)} + доставка` };
 });
-const heroRows = rows.map(r => ({ label: r.name, price: r.ask ? ASK.cell : priceHtml(t(r.price!)), href: '#ceny', order: r.order, orderPrice: r.orderPrice, ask: r.ask }));
+const heroRows = rows.map(r => ({ label: r.name, price: priceHtml(r.ask ? ASK.cell : t(r.price!)), href: '#ceny', order: r.order, orderPrice: r.orderPrice, ask: r.ask }));
 const priceRows = rows.map(r => ({ name: r.name, small: r.small, ask: r.ask, order: r.order, orderPrice: r.orderPrice,
-  c1: r.ask ? ASK.cell : priceHtml(`от ${rub(r.price!)} ₽`), c2: r.ask ? '—' : `≈ ${rub(perM3(r.price!, rcDensity))} ₽` }));
+  c1: priceHtml(r.ask ? ASK.cell : `от ${rub(r.price!)} ₽`), c2: r.ask ? '—' : `≈ ${rub(perM3(r.price!, rcDensity))} ₽` }));
 
 // Truck totals only for rows with a price: truck20Shcheben tonnes × price (typical load, gap recycled-docs).
 const truckT = N.truck20Shcheben;
@@ -157,7 +157,7 @@ const schema = [
   <div class="grid" style="--c:3">
     {rcFractions.map(f => { const p = rcFractionPrice(f.anchor); return (
       <div class="card tile" id={f.anchor}>
-        <span class="k" set:html={p === null ? ASK.cell : priceHtml(t(p))} />
+        <span class="k" set:html={priceHtml(p === null ? ASK.cell : t(p))} />
         <b>Вторичный щебень {f.label}</b>
         <p>{f.use}</p>
         <button class="row-go tile-go" type="button" data-order={`Вторичный щебень ${f.label}`} data-price={p === null ? ASK.order : `${t(p)} + доставка`}>{p === null ? ASK.button : 'Заказать'}</button>
