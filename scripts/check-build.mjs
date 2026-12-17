@@ -30,9 +30,10 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
 
 // Menus: every built page must be reachable from the desktop panels AND the phone menu (data/nav.ts feeds both, D-168 stage 2).
 // Left out on purpose: fraction pages and sand subpages, reached from their parent pages; the home page (logo).
-const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+// The base path comes from the build itself (logo link = base + '/'), not from env: CI runs this step without BASE_PATH.
 const fromParent = /^\/nerudnye-materialy\/(shcheben\/[^/]+\/(5-20|20-40)|pesok\/(karernyj|mytyj))\/$/;
 const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+const base = (homeHtml.match(/<a class="logo" href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
 const header = homeHtml.slice(homeHtml.indexOf('<header'), homeHtml.indexOf('</header>'));
 const [panels, phone] = header.split('class="mnav"');
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
