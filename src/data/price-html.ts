@@ -6,5 +6,5 @@ const OT = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])/g;
 const PU = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])|(₽(?:\/[^\s,;.)]+)?(?:[\s\u00a0](?:за|в)(?:[\s\u00a0]\d+)?[\s\u00a0][\p{L}³²]+(?:[\s\u00a0]за[\s\u00a0][\p{L}³²]+)?)?)|(?<=\d[\s\u00a0])((?:т|м³|м²|кг|м)(?![\p{L}\d³²]))/gu;
 // A string without ₽ (tonnage «от 20 т», spec cells that share a table with prices) keeps its look: only «от» is dimmed, no wrapper.
 export const priceHtml = (s: string) => s.includes('₽')
-  ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : `<span class="pu">${cur ?? unit}</span>`) + '</span>'
+  ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : `<span class="${cur && /\s/.test(cur) ? 'pu w' : 'pu'}">${cur ?? unit}</span>`) + '</span>'
   : esc(s).replace(OT, '$1<span class="pu">$2</span>');
