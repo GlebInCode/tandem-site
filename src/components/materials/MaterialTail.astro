@@ -1,6 +1,6 @@
 ---
 // Shared end of a material page, fixed order: documents (optional, v2 doc rows) → steps → geo → works (optional) → reviews → FAQ → other services → lead form.
-// Each block gets its own props; reviews and lead-form service default to «Нерудные материалы».
+// Slots: docs = content under the documents card, works = a <Video> cell of the gallery. Each block gets its own props; reviews and lead-form service default to «Нерудные материалы».
 import DocRows, { type DocRow } from './DocRows.astro';
 import Steps, { type Step } from '../Steps.astro';
 import GeoBlock from '../geo/GeoBlock.astro';
@@ -23,10 +23,10 @@ interface Props {
 }
 const { docs, steps, stepsTitle, geo, works, reviewsService = 'Нерудные материалы', faq, others, lead } = Astro.props;
 ---
-{docs && <DocRows title={docs.title} sub={docs.sub} items={docs.items} />}
+{docs && <DocRows title={docs.title} sub={docs.sub} items={docs.items}><slot name="docs" /></DocRows>}
 <Steps title={stepsTitle} steps={steps} />
 <GeoBlock title={geo.title} base={geo.base} sub={geo.sub} />
-{works && <Works {...works} />}
+{works && (Astro.slots.has('works') ? <Works {...works}><slot name="works" /></Works> : <Works {...works} />)}
 <Reviews service={reviewsService} />
 <Faq items={faq} />
 <OtherServices title={others.title} items={others.items} />

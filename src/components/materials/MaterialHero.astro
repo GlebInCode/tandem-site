@@ -4,7 +4,11 @@
 // order: what the hero button puts in the order dialog (default: the H1 without the region, see PageHero).
 // photo: a real photo the page already shows (alt from its caption), 16:9 on top of the price card.
 // bar: tabs (section id, short label), material name and lowest price for the anchor bar; trust: the strip under the first screen.
-// photo / bar / trust are optional only while the pages of stage 5b (sand, mixes, soil) still use the old first screen; facts: icon facts or strings (old line).
+// bar, trust and icon facts are required: every material page has the same first screen (stage 5b). photo stays optional only for the pages the client has no photo for
+// (отсев, ПГС, ЩПС: gaps ots-photo, mix-photo): the card then has no picture instead of a wrong one.
+// line: the grey line under the facts (default «Приём заказов круглосуточно. Есть пропуск в Москву и центр»); footText: the grey text in the card foot (default deliveryNote).
+// date: the whole grey date line of the card (soil pages: «за м³, цены с НДС»), default «Прайс от <date>, <priceNote>».
+// A row without order is a plain line (name + text, no button), e.g. «Доставка — рассчитывается индивидуально».
 // Slot facts-extra: extra grey lines above the standard «Приём заказов» line.
 // The button aria-label is built from order and orderPrice (without the « + доставка» tail).
 import PageHero, { type HeroFact } from '../PageHero.astro';
@@ -13,31 +17,33 @@ import Trust from '../Trust.astro';
 import type { Crumb } from '../Crumbs.astro';
 import { u, heroOrder } from '../../data/site';
 import { ASK, deliveryNote, pricesDate } from '../../data/prices';
-export type HeroRow = { label: string; price: string; href: string; order: string; orderPrice: string; ask?: boolean };
+export type HeroRow = { label: string; price: string; href?: string; order?: string; orderPrice?: string; ask?: boolean };
 interface Props {
-  crumbs: Crumb[]; h1: string; lead: string; facts: string[] | HeroFact[]; cta: string;
+  crumbs: Crumb[]; h1: string; lead: string; facts: HeroFact[]; cta: string; line?: string; footText?: string; date?: string;
   order?: string; priceTitle?: string; priceNote?: string; rows: HeroRow[]; moreHref: string; moreText: string;
   photo?: { src: string; alt: string };
-  bar?: { tabs: [id: string, label: string][]; name: string; price: string };
-  trust?: (HeroFact & { t: string })[];
+  bar: { tabs: [id: string, label: string][]; name: string; price: string };
+  trust: (HeroFact & { t: string })[];
 }
-const { crumbs, h1, lead, facts, cta, order, priceTitle = 'Цены', priceNote = 'за тонну, с НДС', rows, moreHref, moreText, photo, bar, trust } = Astro.props;
+const { crumbs, h1, lead, facts, cta, line = 'Приём заказов круглосуточно. Есть пропуск в Москву и центр', footText = deliveryNote, order, priceTitle = 'Цены', priceNote = 'за тонну, с НДС', date, rows, moreHref, moreText, photo, bar, trust } = Astro.props;
 const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
 ---
-{bar && <AnchorBar {...bar} cta={cta} order={order ?? heroOrder(h1)} />}
+<AnchorBar {...bar} cta={cta} order={order ?? heroOrder(h1)} />
 <PageHero crumbs={crumbs} h1={h1} lead={lead} facts={facts} cta={cta} order={order}>
   <Fragment slot="after-facts">
     <slot name="facts-extra" />
-    <p class="facts lic">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
+    <p class="facts lic">{line}</p>
   </Fragment>
   <div class="pc" slot="side">
     {photo && <img class="pc-ph" src={u(photo.src)} alt={photo.alt} width="1200" height="900" decoding="async">}
     <h2>{priceTitle}</h2>
-    <span class="date">Прайс от {pricesDate}, {priceNote}</span>
+    <span class="date">{date ?? `Прайс от ${pricesDate}, ${priceNote}`}</span>
     <ul class="cats">
-      {rows.map(r => <li class="ord"><a href={r.href}><span class="nm">{r.label}</span><b class="n" set:html={r.price} /></a><button class="row-go" type="button" data-order={r.order} data-price={r.orderPrice} aria-label={`${r.ask ? ASK.button : 'Заказать'}: ${lc(r.order)}, ${r.orderPrice.replace(' + доставка', '')}`}>{r.ask ? ASK.button : 'Заказать'}</button></li>)}
+      {rows.map(r => r.order
+        ? <li class="ord"><a href={r.href}><span class="nm">{r.label}</span><b class="n" set:html={r.price} /></a><button class="row-go" type="button" data-order={r.order} data-price={r.orderPrice} aria-label={`${r.ask ? ASK.button : 'Заказать'}: ${lc(r.order)}, ${r.orderPrice!.replace(' + доставка', '')}`}>{r.ask ? ASK.button : 'Заказать'}</button></li>
+        : <li><span class="nm">{r.label}</span><b set:html={r.price} /></li>)}
     </ul>
-    <div class="foot"><span>{deliveryNote}</span><a class="more" href={moreHref}>{moreText}</a></div>
+    <div class="foot"><span>{footText}</span><a class="more" href={moreHref}>{moreText}</a></div>
   </div>
 </PageHero>
-{trust && <Trust items={trust} />}
+<Trust items={trust} />
