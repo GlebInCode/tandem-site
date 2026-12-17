@@ -21,7 +21,7 @@ import { link, u } from '../../../data/site';
 import { rub, P, N, ot, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
-import { AS } from '../../../data/asphalt';
+import { KRH } from '../../../data/asphalt';
 import { PS } from '../../../data/pesok';
 import { KR, crumbKinds, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
 
@@ -67,7 +67,7 @@ const faq: FaqItem[] = [
   { q: 'Чем крошка лучше щебня?', a: 'Битум в крошке на солнце и под катком связывает слой: дорога меньше пылит и не расползается под колёсами. Щебень лучше как основание под крошку.' },
   { q: 'Нужно ли проливать крошку эмульсией?', a: 'На дорогах и парковках — да, 0,3–0,7 литра битумной эмульсии на м²: слой схватывается быстрее и не размывается. На садовой дорожке можно без эмульсии.' },
   { q: 'Можно ли укладывать крошку зимой?', a: 'Крошка есть круглый год. Укладывать лучше в сухую погоду при плюсовой температуре: на морозе битум не связывает слой.' },
-  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².`, more: ['Асфальтирование крошкой', AS] },
+  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².`, more: ['Укладка асфальтовой крошки', KRH] },
   { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, без мешков; самовывоза нет.` },
 ];
 
@@ -162,8 +162,8 @@ const schema = [
 
 <section class="s" id="ukladka"><div class="in">
   <h2><span class="or">Уложим</span> крошку своей техникой</h2>
-  <a class="card tile uk" href={link(AS)}>
-    <span class="k">Асфальтирование крошкой</span>
+  <a class="card tile uk" href={link(KRH)}>
+    <span class="k">Укладка крошки</span>
     <b class="n" set:html={ot(`от ${rub(P.crumbLaying)} ₽/м², от ${N.crumbLayingMinM2} м²`)} />
     <p>Дороги в СНТ, дворы, участки и площадки: привезём крошку и уложим или только уложим.</p>
     <span class="more">Цена, пример расчёта и этапы →</span>
@@ -228,7 +228,7 @@ const schema = [
 
 <OtherServices title="материалы и услуги" items={[
   { name: 'Известняковый щебень', href: LM, text: `Основание под крошку и дорогу — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
-  { name: 'Асфальтирование крошкой', href: AS, text: `Привезём крошку и уложим своей техникой — от ${rub(P.crumbLaying)} ₽/м².` },
+  { name: 'Укладка асфальтовой крошки', href: KRH, text: `Привезём крошку и уложим своей техникой — от ${rub(P.crumbLaying)} ₽/м².` },
   { name: 'Щебень', href: SH, text: 'Гранитный, гравийный, известняковый, вторичный — для основания дорог.' },
   { name: 'ЩПС', href: `${M}shchps/`, text: `Щебёночно-песчаная смесь для основания — от ${rub(groupMin('shchps'))} ₽/т.` },
   { name: 'Песок', href: PS, text: `Подушка под дорожки и площадки — от ${rub(groupMin('pesok'))} ₽/т.` },
