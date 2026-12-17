@@ -1,6 +1,7 @@
 ---
 // Shared block «ЩПС или ПГС» of both mix pages (brief shchps-pgs.md §7c): same table, the lead sentence and the link differ.
 // Prices come from the catalog (groupMin), rows from data/mixes.ts.
+import Price from '../Price.astro';
 import { rub, groupMin } from '../../data/prices';
 import { link } from '../../data/site';
 import { mixCompareRows, SP, PG } from '../../data/mixes';
@@ -18,7 +19,7 @@ const rows = [...mixCompareRows, ['Цена за тонну', t(groupMin('pgs'))
   </p>
   <div class="card tbl rk two">
     <div class="th"><span></span><span>ПГС</span><span>ЩПС</span></div>
-    {rows.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
+    {rows.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr"><Price s={a} /></span><span class="pr"><Price s={b} /></span></div>)}
     <div class="foot"><span><b>Засыпать и выровнять — ПГС. Ездить по слою — ЩПС.</b> Свойства типичные, цены с НДС, без доставки.</span></div>
   </div>
 </div></section>

@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Pit digging (client item G1, D-120 / D-121). Brief: docs/pages/briefs/razrabotka-kotlovana.md.
 // Queries (Москва и область, Nov 2026): разработка котлована 1 223 (≈ 45 % info), рытьё 238, копка 126, выемка 124,
 // выкопать котлован под фундамент 149, котлован под дом 109 / под плиту 109, вывоз грунта с котлованов 74; траншеи 1 440 (block #transhei).
@@ -20,7 +21,7 @@ import Examples from '../../components/waste/Examples.astro';
 import RefBlock from '../../components/RefBlock.astro';
 import PitCalc from '../../components/soil/PitCalc.astro';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, ot, wasteHref } from '../../data/prices';
+import { P, S, N, rub, wasteHref } from '../../data/prices';
 import { soilHref, soilDrafts as D, soilKinds, range } from '../../data/soil';
 import { KT, pitUses, slopes, slopeDepths, slopeText, vertical, pitExample, trenchUses } from '../../data/kotlovan';
 import { faqSchema, serviceSchema } from '../../data/schema';
@@ -90,9 +91,9 @@ const order = { title: name, price: `копка ${dig}, вывоз ${removal}` }
     <h2>Цена</h2>
     <span class="date">копка + вывоз грунта</span>
     <ul>
-      <li><span>Копка с погрузкой, м³</span><b class="n" set:html={ot(dig)} /></li>
-      <li><span>Вывоз и утилизация, м³</span><b class="n" set:html={ot(removal)} /></li>
-      <li><span>Доставка тралом, если нужен гусеничный экскаватор</span><b class="n" set:html={ot(`от ${rub(P.trawl)}\u00a0₽`)} /></li>
+      <li><span>Копка с погрузкой, м³</span><b class="n"><Price s={dig} /></b></li>
+      <li><span>Вывоз и утилизация, м³</span><b class="n"><Price s={removal} /></b></li>
+      <li><span>Доставка тралом, если нужен гусеничный экскаватор</span><b class="n"><Price s={`от ${rub(P.trawl)}\u00a0₽`} /></b></li>
     </ul>
     <div class="foot"><span>Талоны и акты утилизации</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

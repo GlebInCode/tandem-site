@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Waste removal hub (replaces Tilda /vyvoz-musora-i-grunta, 301 later). Layout: docs/pages/waste-hub.md; plan: docs/project/build-step-1.md.
 // Queries (docs/pages/waste-hub.md): вывоз строительного мусора 8 697, … в москве 1 232, … цена 471, заказать 419, … подмосковье 639, м3 248, сколько стоит 236.
 // Client facts not known yet are <Gap> marks (data/gaps.ts). Prices and sizes only from data/prices.ts (D-46).
@@ -18,7 +19,7 @@ import Works from '../../components/Works.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { faqSchema } from '../../data/schema';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, vehicles, minWaste, wasteHref, ot } from '../../data/prices';
+import { P, S, N, rub, vehicles, minWaste, wasteHref } from '../../data/prices';
 import { licenceFact, licensedWaste } from '../../data/waste';
 
 const V = '/vyvoz-musora/';
@@ -93,8 +94,8 @@ const works: [string, string][] = [
   <div class="pc" slot="side">
     <h2>Цены</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>{vehicles.map(v => <li class="ord">{v.href ? <a href={link(v.href)}>{v.name}</a> : <span>{v.name}</span>}<b class="n" set:html={ot(v.price)} /><button class="row-go" type="button" data-order={`Вывоз мусора: ${v.name}`} data-price={`${v.price} за рейс`} aria-label={`Заказать: ${v.name}, ${v.price}`}>Заказать</button></li>)}</ul>
-    <div class="foot"><span>Погрузка техникой — от {rub(P.machineLoading)} ₽</span><a class="more" href="#ceny">Подробнее →</a></div>
+    <ul>{vehicles.map(v => <li class="ord">{v.href ? <a href={link(v.href)}>{v.name}</a> : <span>{v.name}</span>}<b class="n"><Price s={v.price} /></b><button class="row-go" type="button" data-order={`Вывоз мусора: ${v.name}`} data-price={`${v.price} за рейс`} aria-label={`Заказать: ${v.name}, ${v.price}`}>Заказать</button></li>)}</ul>
+    <div class="foot"><span>Погрузка техникой — <Price s={`от ${rub(P.machineLoading)} ₽`} /></span><a class="more" href="#ceny">Подробнее →</a></div>
   </div>
 </PageHero>
 
@@ -106,7 +107,7 @@ const works: [string, string][] = [
       <a class="card" href={w.href.startsWith('#') ? w.href : link(w.href)} data-order={'order' in w ? w.order : undefined} data-price={'order' in w ? w.price : undefined}>
         <b>{w.name}<span class="arr"> →</span></b>
         <span>{w.text}</span>
-        {'price' in w && <i class="n" set:html={ot(w.price)} />}
+        {'price' in w && <i class="n"><Price s={w.price} /></i>}
         {'gap' in w && <i><Gap id={w.gap} /></i>}
       </a>
     ))}
@@ -123,7 +124,7 @@ const works: [string, string][] = [
   <p class="sub">Цена — за рейс, с НДС. Вывоз и утилизация на полигоне включены, погрузка — по желанию.</p>
   <div class="tables">
     <VehicleTable title="Цены за рейс">
-      <span>Погрузка экскаватором или погрузчиком — от {rub(P.machineLoading)} ₽. Подземный паркинг +{rub(P.parking)} ₽. От {N.wasteDiscountM3} м³ — скидка.</span>
+      <span>Погрузка экскаватором или погрузчиком — <Price s={`от ${rub(P.machineLoading)} ₽`} />. Подземный паркинг +{rub(P.parking)} ₽. От {N.wasteDiscountM3} м³ — скидка.</span>
     </VehicleTable>
     <div class="card tbl choose">
       <h3>Какую машину выбрать</h3>

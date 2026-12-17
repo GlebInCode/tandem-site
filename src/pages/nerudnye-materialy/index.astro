@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Materials hub with delivery (keeps the Tilda URL). Layout: docs/pages/materials.md (Hub); plan: docs/project/build-step-1.md.
 // Queries: нерудные материалы москва 123, продажа / поставка / доставка нерудных материалов 66–99; category queries go to category pages.
 // Prices: full catalog from data/prices.ts (prices.md → Full materials catalog). Unanswered client items (recycled price, quarries, photos) declined for now, D-107.
@@ -13,7 +14,7 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u, link } from '../../data/site';
-import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote, ot } from '../../data/prices';
+import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
 
@@ -99,7 +100,7 @@ const works = [
     <h2>Цены</h2>
     <span class="date">Прайс от {pricesDate}, цены с НДС</span>
     <ul class="cats">
-      {cats.map(c => <li class="ord"><a href={link(c.href)}><span class="nm">{c.name}</span><b class="n" set:html={ot(c.price)} /></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
+      {cats.map(c => <li class="ord"><a href={link(c.href)}><span class="nm">{c.name}</span><b class="n"><Price s={c.price} /></b></a><button class="row-go" type="button" data-order={c.name} data-price={`${c.price} + доставка`} aria-label={`Заказать: ${c.name}, ${c.price}`}>Заказать</button></li>)}
     </ul>
     <div class="foot"><span>{deliveryNote}</span><a class="more" href="#prajs">Весь прайс →</a></div>
   </div>
@@ -135,7 +136,7 @@ const works = [
                   <span class="pl-k"><b>{l.label[0].toUpperCase() + l.label.slice(1)}</b>{l.tags.length > 0 && <small>{l.tags.join(', ')}</small>}</span>
                   {l.price === null
                     ? <span class="pl-pr"><b>по запросу</b><small>за тонну</small></span>
-                    : <span class="pl-pr"><b class="n"><span class="ot">от</span> {rub(l.price)} ₽</b><small>за {per}</small></span>}
+                    : <span class="pl-pr"><b class="n"><Price s={`от ${rub(l.price)} ₽`} /></b><small>за {per}</small></span>}
                   <span class="pl-go" aria-hidden="true">Заказать</span>
                 </button></li>
               ))}

@@ -1,9 +1,10 @@
 ---
+import Price from '../components/Price.astro';
 // Home page. Block plan and SEO role: docs/pages/home.md. Style: docs/site/design-system.md (D-42).
 import GeoBlock from '../components/geo/GeoBlock.astro';
 import Base from '../layouts/Base.astro';
 import { company, u, link } from '../data/site';
-import { pricesDate, heroGroups, materials, P, S, N, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote, ot } from '../data/prices';
+import { pricesDate, heroGroups, materials, P, S, N, rub, minMaterial, minWaste, catalogSize, positions, wasteHref, deliveryNote } from '../data/prices';
 import VehicleTable from '../components/VehicleTable.astro';
 import Steps from '../components/Steps.astro';
 import LeadForm from '../components/LeadForm.astro';
@@ -56,7 +57,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <span class="date">Прайс от {pricesDate}, цены с НДС</span>
     {heroGroups.map(g => (<>
       <h3>{g.title}</h3>
-      <ul>{g.rows.map(r => { const [o, p] = heroOrder(g.title, r); return <li class="ord"><a href={link(r.href!)}>{r.name}</a><b class="n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={o} data-price={p} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></li>; })}</ul>
+      <ul>{g.rows.map(r => { const [o, p] = heroOrder(g.title, r); return <li class="ord"><a href={link(r.href!)}>{r.name}</a><b class="n"><Price s={r.price} /></b><button class="row-go" type="button" data-order={o} data-price={p} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></li>; })}</ul>
     </>))}
     <div class="foot"><span>Опасные отходы 3–5 класса — по&nbsp;заявке</span><a class="more" href="#ceny">Все цены →</a></div>
   </div></div>
@@ -69,12 +70,12 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-loader-gravel.jpg')} alt="Погрузчик набирает щебень на площадке" loading="lazy"></div>
       <div class="body">
-        <h3><a href={link(M)}>Нерудные материалы</a></h3><span class="pr n"><span class="ot">от</span> {rub(minMaterial)} ₽/т</span>
+        <h3><a href={link(M)}>Нерудные материалы</a></h3><span class="pr n"><Price s={`от ${rub(minMaterial)} ₽/т`} /></span>
         <ul>
           <li><a class="ln" href={link(M + 'shcheben/')}>Щебень</a> <a class="ln" href={link(M + 'shcheben/granitnyj/')}>гранитный</a>, <a class="ln" href={link(M + 'shcheben/gravijnyj/')}>гравийный</a>, <a class="ln" href={link(M + 'shcheben/izvestnyakovyj/')}>известняковый</a></li>
           <li><a class="ln" href={link(M + 'pesok/')}>Песок</a> <a class="ln" href={link(M + 'pesok/karernyj/')}>карьерный</a> и <a class="ln" href={link(M + 'pesok/mytyj/')}>мытый</a></li>
           <li><a class="ln" href={link(M + 'pgs/')}>ПГС</a>, <a class="ln" href={link(M + 'shchps/')}>ЩПС</a>, <a class="ln" href={link(M + 'otsev/')}>отсев</a>, <a class="ln" href={link(M + 'asfaltnaya-kroshka/')}>асфальтная крошка</a></li>
-          <li><a class="ln" href={link('/asfaltirovanie/')}>Асфальтирование</a> — горячий асфальт и крошка, укладка крошки от {rub(P.crumbLaying)} ₽ за м²</li>
+          <li><a class="ln" href={link('/asfaltirovanie/')}>Асфальтирование</a> — горячий асфальт и крошка, укладка крошки <Price s={`от ${rub(P.crumbLaying)} ₽`} /> за м²</li>
           <li><a class="ln" href={link(M + 'chernozem/')}>Чернозём</a>, <a class="ln" href={link(M + 'plodorodnyj-grunt/')}>плодородный грунт</a>, грунт для подсыпки участка</li>
         </ul>
         <p class="lic">Известняковый щебень напрямую с&nbsp;карьера: навалом, тонарами и&nbsp;большегрузами</p>
@@ -84,13 +85,13 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <article class="card dir">
       <div class="ph"><img src={u('/img/work-skip-bags.jpg')} alt="Бункер с мешками строительного мусора во дворе жилого дома" loading="lazy"></div>
       <div class="body">
-        <h3><a href={link(V)}>Вывоз мусора и грунта</a></h3><span class="pr n"><span class="ot">от</span> {rub(minWaste)} ₽</span>
+        <h3><a href={link(V)}>Вывоз мусора и грунта</a></h3><span class="pr n"><Price s={`от ${rub(minWaste)} ₽`} /></span>
         <ul>
           <li><a class="ln" href={link(V + 'gazel/')}>Газель</a> до {S.gazel} м³</li>
           <li>Контейнеры <a class="ln" href={link(V + 'kontejner-8-m3/')}>{S.container8}&nbsp;м³</a>, <a class="ln" href={link(V + 'kontejner-20-m3/')}>{S.container20}&nbsp;м³</a> и <a class="ln" href={link(V + 'kontejner-27-m3/')}>{S.container27}&nbsp;м³</a></li>
           <li>Самосвалы {S.dump20} и {S.dump30} м³</li>
           <li>Вывоз <a class="ln" href={link(wasteHref.flat)}>из квартиры</a>, <a class="ln" href={link(wasteHref.loaders)}>с грузчиками</a> и <a class="ln" href={link(wasteHref.furniture)}>старой мебели</a></li>
-          <li><a class="ln" href={link('/vyvoz-grunta/')}>Вывоз грунта</a> — от {rub(P.soil)} ₽ за м³</li>
+          <li><a class="ln" href={link('/vyvoz-grunta/')}>Вывоз грунта</a> — <Price s={`от ${rub(P.soil)} ₽`} /> за м³</li>
           <li><a class="ln" href={link('/razrabotka-kotlovana/')}>Разработка котлована</a> с вывозом грунта</li>
           <li><a class="ln" href={link('/vyvoz-snega/')}>Вывоз снега</a></li>
         </ul>
@@ -126,7 +127,7 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     </div>
     <div class="body">
       <h3><a href={link('/vyvoz-snega/')}>Вывоз снега с погрузкой</a></h3>
-      <span class="pr n"><span class="ot">от</span> {rub(P.snow)} ₽/м³</span>
+      <span class="pr n"><Price s={`от ${rub(P.snow)} ₽/м³`} /></span>
       <ul>
         <li><b>Погрузка своей техникой</b> — погрузчик и самосвалы {S.dump20} и {S.dump30} м³</li>
         <li><b>Круглосуточно</b> — ночью, в выходные и праздники, пока парковки свободны</li>
@@ -145,10 +146,10 @@ const heroOrder = (group: string, r: { name: string; price: string }): [string, 
     <div class="card tbl">
       <h3>Нерудные материалы</h3>
       <div class="th ord"><span>Материал</span><span>Цена</span><span></span></div>
-      {materials.map(r => <div class="tr ord"><span class="name"><a href={link(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n" set:html={ot(r.price)} /><button class="row-go" type="button" data-order={r.name} data-price={`${r.price} + доставка`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
+      {materials.map(r => <div class="tr ord"><span class="name"><a href={link(r.href!)}>{r.name}</a>{r.note && <small>{r.note}</small>}</span><span class="pr n"><Price s={r.price} /></span><button class="row-go" type="button" data-order={r.name} data-price={`${r.price} + доставка`} aria-label={`Заказать: ${r.name}, ${r.price}`}>Заказать</button></div>)}
       <div class="foot"><span>Доставка в любую точку Москвы, области и ближайшие города, есть пропуск в центр. {deliveryNote}.</span><a class="more" href={link(M)}>Весь прайс, {positions(catalogSize)} →</a></div>
     </div>
-    <VehicleTable><span>Вывоз и утилизация включены, подача за 60 минут. Погрузка техникой — от {rub(P.machineLoading)} ₽, грузчиками в Газель — от {rub(P.gazelLoading)} ₽. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
+    <VehicleTable><span>Вывоз и утилизация включены, подача за 60 минут. Погрузка техникой — <Price s={`от ${rub(P.machineLoading)} ₽`} />, грузчиками в Газель — <Price s={`от ${rub(P.gazelLoading)} ₽`} />. Подземный паркинг +{rub(P.parking)} ₽</span></VehicleTable>
   </div>
 </div></section>
 

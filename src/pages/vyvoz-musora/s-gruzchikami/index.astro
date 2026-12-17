@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Waste removal with loaders. Brief: docs/pages/briefs/s-gruzchikami.md; template: docs/pages/waste-type.md; pattern: iz-kvartiry.
 // D-68: generic «вывоз мусора с грузчиками» (1 056), строительного с грузчиками (255), цена (218), «с погрузкой» (129),
 // контейнер с ручной погрузкой without a size, гараж / офис / подвал. Apartment + loaders stays on /iz-kvartiry/ (D-67),
@@ -94,10 +95,10 @@ const order = { title: 'Вывоз мусора с грузчиками', price:
     <h2>Цена</h2>
     <span class="date">за рейс, вывоз и утилизация включены</span>
     <ul>
-      <li><span>Газель до {body}</span><b class="n"><span class="ot">от</span> {rub(P.gazel)} ₽</b></li>
-      <li><span>Грузчики к Газели</span><b>{G.loading}</b></li>
-      <li><span>Контейнер {S.container8}&nbsp;м³</span><b class="n"><span class="ot">от</span> {rub(P.container8)} ₽</b></li>
-      <li><span>Этаж без лифта</span><b>{G.floor}</b></li>
+      <li><span>Газель до {body}</span><b class="n"><Price s={`от ${rub(P.gazel)} ₽`} /></b></li>
+      <li><span>Грузчики к Газели</span><b><Price s={G.loading} /></b></li>
+      <li><span>Контейнер {S.container8}&nbsp;м³</span><b class="n"><Price s={`от ${rub(P.container8)} ₽`} /></b></li>
+      <li><span>Этаж без лифта</span><b><Price s={G.floor} /></b></li>
     </ul>
     <div class="foot"><span>Итог — по фото до выезда</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>

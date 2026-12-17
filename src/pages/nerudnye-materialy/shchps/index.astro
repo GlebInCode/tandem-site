@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Crushed stone and sand mix (ЩПС), one page (D-159, plan N5). Brief: docs/pages/briefs/shchps-pgs.md §7a; pack research/materials-2026-12/shchps-pgs/.
 // Queries (Москва и область, 14.11–13.12.2026): щпс 1 884, щебеночно песчаная смесь 779, щпс купить 100, цена 71, щпс с4 256, щпс с5 197.
 // Season: flatter than ПГС (contractors), peak Aug. Four rows from the prices.ts group shchps (sps_gv45, sps_gv6, sps_lm, sps_gr).
@@ -17,7 +18,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import type { Step } from '../../../components/Steps.astro';
 import type { FaqItem } from '../../../components/Faq.astro';
 import { link } from '../../../data/site';
-import { rub, N, S, ot, deliveryNote, groupMin } from '../../../data/prices';
+import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
 import { KR } from '../../../data/pesok';
@@ -34,15 +35,15 @@ const [gv45, , , gr] = spKinds;
 const granitePlus = rub(gr.p - gv45.p);
 
 const order = (k: typeof gr) => ({ order: k.name, orderPrice: `${t(k.p)} + доставка` });
-const heroRows = spKinds.map(k => ({ label: k.label, price: ot(t(k.p)), href: '#osnova', ...order(k) }));
+const heroRows = spKinds.map(k => ({ label: k.label, price: priceHtml(t(k.p)), href: '#osnova', ...order(k) }));
 
 // Brief §7a #2: four rows from the catalog group; ₽/м³ = price × draft density.
 const priceRows = spKinds.map(k => ({ name: k.label.split(',')[0], small: k.classes ? `класс ${k.classes}` : undefined,
-  c1: `<span class="ot">от</span> ${rub(k.p)} ₽`, c2: `≈ ${rub(perM3(k.p, spDensity))} ₽`, ...order(k) }));
+  c1: priceHtml(`от ${rub(k.p)} ₽`), c2: priceHtml(`≈ ${rub(perM3(k.p, spDensity))} ₽`), ...order(k) }));
 
 // Brief §7a #3: truck 20 м³ × price per tonne.
 const tripRows = spKinds.map(k => ({ name: `Машина ${S.matTruckM3} м³, ${k.label.split(',')[0].toLowerCase()}${k.classes ? ` ${k.classes}` : ''}`,
-  c1: `≈${nb}${mixLoadT}${nb}т`, c2: `от ${rub(mixLoadT * k.p)} ₽`,
+  c1: `≈${nb}${mixLoadT}${nb}т`, c2: priceHtml(`от ${rub(mixLoadT * k.p)} ₽`),
   order: `${k.name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(mixLoadT * k.p)} ₽ + доставка` }));
 
 // Brief §7a #8.
@@ -131,7 +132,7 @@ const schema = [
       const p = Math.min(...ks.map(k => k.p));
       return (
         <div class="card tile">
-          <span class="k" set:html={ot(t(p))} />
+          <span class="k"><Price s={t(p)} /></span>
           <b>{b.title}</b>
           <p>{b.use} Щебень в основе: {b.rock.strength}, {b.rock.frost}. См. <a class="ln" href={link(b.href)}>{b.link}</a>.</p>
           <button class="row-go tile-go" type="button" data-order={ks[0].name} data-price={`${t(p)} + доставка`}>Заказать</button>

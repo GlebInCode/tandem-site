@@ -1,4 +1,5 @@
 ---
+import Price from '../Price.astro';
 // Hub /asfaltirovanie/ (D-167): general asphalt page. TANDEM lays hot asphalt and crumb; the hot mix is brought only by the asphalt plant,
 // straight into the paver (TANDEM does not sell or deliver it). Brief: docs/pages/briefs/asfaltirovanie.md §7 hub table. Data: data/asphalt.ts.
 // Numbers: the crumb ones only (crumbLaying, crumbLayingMinM2 via prices.ts); hot asphalt has no price until gap asf-hot-price. Claims waiting on the client are <Gap asf-*>.
@@ -18,7 +19,7 @@ import AsphaltSide from './AsphaltSide.astro';
 import AsphaltCards from './AsphaltCards.astro';
 import AsphaltSplit from './AsphaltSplit.astro';
 import { link } from '../../data/site';
-import { P, N, rub, ot, groupMin } from '../../data/prices';
+import { P, N, rub, groupMin } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -61,8 +62,8 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
   facts={[`крошка ${laying}`, `крошка от ${min}${nb}м²`, 'Цены с НДС']} cta="Рассчитать асфальтирование" order={order.title}>
   <AsphaltSide slot="side" photo={['work-asphalt-paving.jpg', 'Самосвал выгружает горячую смесь в асфальтоукладчик, рядом работает каток']} order={order} more={['Два способа →', '#sposoby']}>
     <li><span>Горячий асфальт</span><b class="n"><Gap id="asf-hot-price">по смете</Gap></b></li>
-    <li><span>Укладка крошки</span><b class="n" set:html={ot(laying)} /></li>
-    <li><span>Крошка</span><b class="n" set:html={ot(crumbT)} /></li>
+    <li><span>Укладка крошки</span><b class="n"><Price s={laying} /></b></li>
+    <li><span>Крошка</span><b class="n"><Price s={crumbT} /></b></li>
   </AsphaltSide>
 </PageHero>
 
@@ -86,7 +87,7 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
         <li>Дешевле и быстрее</li>
         <li>Легковые машины и сезонная техника</li>
         <li>Чинится подсыпкой</li>
-        <li>Укладка <span class="n" set:html={ot(laying)} />, от {min}{nb}м²</li>
+        <li>Укладка <span class="n"><Price s={laying} /></span>, от {min}{nb}м²</li>
       </ul>
       <p class="as-more"><a class="ln" href={link(KRH)}>Крошка: цена, пример расчёта, калькулятор →</a></p>
     </div>

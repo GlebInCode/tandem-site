@@ -1,4 +1,5 @@
 ---
+import Price from '../../../../../components/Price.astro';
 // Gravel crushed stone 5-20, fraction sub-page (D-114). Brief: docs/pages/briefs/shcheben-gravij.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень гравийный 5 20 327 + «гравий 5 20» 366 (of it «сколько / самосвалом / тонна» ≈ 500),
 // фракция 5 20 72, купить 51, вес 21 + 11 + 8; «для бетона» 17 + «бетон на гравийном щебне» 33. All Yandex top-10 = 5-20 pages.
@@ -14,7 +15,7 @@ import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../../data/shcheben';
 
@@ -75,8 +76,8 @@ const schema = [
     <h2>Цена</h2>
     <span class="date">Прайс от {pricesDate}, с НДС</span>
     <ul class="cats">
-      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n" set:html={ot(price)} /></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽/м³</b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n"><Price s={price} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
+      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n"><Price s={`≈ ${rub(m3)} ₽/м³`} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
     </ul>
     <div class="foot"><span>{deliveryNote}</span><a class="more" href="#beton">Щебень для бетона →</a></div>
   </div>
@@ -89,7 +90,7 @@ const schema = [
   <div class="card tbl rk">
     <div class="th"><span>Бетон</span><span>Цемент : песок : щебень</span><span>Щебня на 1 м³</span><span>Для чего</span></div>
     {concrete.map(([mark, mix, need, use]) => <div class="tr"><span class="name">{mark}</span><span class="pr">{mix}</span><span class="pr">{need}</span><span class="pr">{use}</span></div>)}
-    <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}>от {rub(groupMin('pesok'))} ₽/т</a>.</span></div>
+    <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}><Price s={`от ${rub(groupMin('pesok'))} ₽/т`} /></a>.</span></div>
   </div>
   <PhotoSlot id="ph-gv-520" />
   </div>
@@ -103,8 +104,8 @@ const schema = [
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
-        <span class="pr n">от {rub(x.sum)} ₽</span>
+        <span class="pr n"><Price s={`${x.pre}${x.t} т`} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Price s={`от ${rub(x.sum)} ₽`} /></span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
     ))}
@@ -156,7 +157,7 @@ const schema = [
   <div class="grid" style="--c:2">
     {others.map(x => (
       <div class="card tile">
-        <span class="k" set:html={ot(t(x.p))} />
+        <span class="k"><Price s={t(x.p)} /></span>
         <b><a href={x.href}>Щебень гравийный {x.label}</a></b>
         <p>{x.use}.</p>
         <button class="row-go tile-go" type="button" data-order={`Щебень гравийный ${x.label}`} data-price={`${t(x.p)} + доставка`}>Заказать</button>

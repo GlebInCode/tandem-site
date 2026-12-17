@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Contaminated soil (client item G3, D-122). Brief: docs/pages/briefs/grunt-zagryaznennyj.md.
 // Queries (Москва и область, Nov 2026): order intent ≈ 80–100 (утилизация загрязнённых грунтов 24, вывоз 11, обезвреживание 31,
 // грунт 4 класса 13 + 13, вывоз грунта класса опасности 27, нефтезагрязнённый грунт 54) + B2B reference ≈ 1 000–1 500
@@ -16,7 +17,7 @@ import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, ot } from '../../../data/prices';
+import { P, S, N, rub } from '../../../data/prices';
 import { soilHref, soilDrafts as D } from '../../../data/soil';
 import { KT } from '../../../data/kotlovan';
 import { ZG, SM, fkkoSoil, clsName, zgKinds, zgSources } from '../../../data/zagr';
@@ -75,8 +76,8 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
     <span class="date">по паспорту отхода</span>
     <ul>
       <li><span>Загрязнённый грунт, 3–4 класс</span><b>по паспорту отхода</b></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-      <li><span>Чистый грунт, 5 класс</span><b class="n" set:html={ot(clean)} /></li>
+      <li><span>Погрузка экскаватором</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
+      <li><span>Чистый грунт, 5 класс</span><b class="n"><Price s={clean} /></b></li>
     </ul>
     <div class="foot"><span>Талоны, акты, АИС ОССиГ</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
   </div>
@@ -174,5 +175,5 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
   .split{margin-top:20px}
   .split>div>.sub:first-child{margin-top:0}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
-  .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+  .chips li{background:var(--card);border:1px solid var(--line);border-radius:var(--pill);padding:8px 16px;font-size:15px}
 </style>

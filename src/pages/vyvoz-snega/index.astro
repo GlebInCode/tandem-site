@@ -1,4 +1,5 @@
 ---
+import Price from '../../components/Price.astro';
 // Snow removal: one page for all removal queries (D-81). Brief: docs/pages/briefs/vyvoz-snega.md; blocks reuse the
 // waste-type components (components/waste/). Snow is priced per m³, loaded by a loader into dump trucks.
 // Queries (Wordstat Nov 2026): вывоз снега 4 721 (Jan 2026 19 611), в москве 767, уборка и вывоз 464, с погрузкой 400 + 251,
@@ -15,7 +16,7 @@ import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
-import { P, S, N, rub, ot } from '../../data/prices';
+import { P, S, N, rub } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { u } from '../../data/site';
 
@@ -98,7 +99,7 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
     <h2>Цены</h2>
     <span class="date">за кубометр снега, с НДС</span>
     <ul>
-      <li><span>Вывоз снега с погрузкой</span><b class="n" set:html={ot(perM3)} /></li>
+      <li><span>Вывоз снега с погрузкой</span><b class="n"><Price s={perM3} /></b></li>
       <li><span>Самосвалы</span><b class="n">{S.dump20} и {S.dump30} м³</b></li>
       <li><span>Минимальный заказ</span><b class="n">{N.snowMinM3} м³</b></li>
     </ul>
@@ -158,7 +159,7 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
       <li><span>Объём снега</span><b class="n">≈ {volume} м³</b></li>
       <li><span>Самосвал {S.dump20} м³</span><b class="n">{trips20} рейсов</b></li>
       <li><span>Самосвал {S.dump30} м³</span><b class="n">{trips30} рейсов</b></li>
-      <li><span>Стоимость, от {rub(P.snow)} ₽/м³</span><b class="n">от {rub(volume * P.snow)} ₽</b></li>
+      <li><span>Стоимость, <Price s={`от ${rub(P.snow)} ₽/м³`} /></span><b class="n"><Price s={`от ${rub(volume * P.snow)} ₽`} /></b></li>
     </ol>
   </div>
 </div></section>
