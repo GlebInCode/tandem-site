@@ -9,14 +9,13 @@ import { ASK, N, rub } from '../../data/prices';
 export type CalcItem = { label: string; price: number | null; density: number; k?: number };
 interface Props { title: string; sub?: string; items: CalcItem[]; selected?: number; note: string }
 const { title, sub, items, selected = 0, note } = Astro.props;
-const [first, ...rest] = title.split(' ');
 const ex = { l: 10, w: 10, cm: 20 };
 const it = items[selected];
 const hasK = items.some(x => x.k);
 const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = loose * it.density;
 ---
 <section class="s" id="kalkulyator"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <div class="card calc scalc" data-items={JSON.stringify(items)} data-ask={ASK.cell} data-trip={N.matTripMax} data-min={N.matMinT}>
     <div>

@@ -11,7 +11,7 @@ const t = (n: number) => `от ${rub(n)} ₽/т`;
 const rows = [...mixCompareRows, ['Цена за тонну', t(groupMin('pgs')), t(groupMin('shchps'))]];
 ---
 <section class="s" id="shchps-ili-pgs"><div class="in">
-  <h2><span class="or">ЩПС</span> или ПГС</h2>
+  <h2>ЩПС или ПГС</h2>
   <p class="sub">
     {page === 'shchps'
       ? <>Если по слою будут ездить, нужна ЩПС. Для засыпки и выравнивания хватит <a class="ln" href={link(PG)}>ПГС</a>: она дешевле.</>
