@@ -116,7 +116,7 @@ const schema = [
   facts={['Гранитный серый и розовый 0–5, гравийный', `Самосвалы до ${N.matTripMax} т`, 'Цены с НДС']}
   cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
 
-<Section id="ceny" title="Цены на отсев">
+<Section accent id="ceny" title="Цены на отсев">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {otDRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
   <OrderTable head={['Отсев', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Фракция гранитного — 0–5 мм; гравийного — <Gap id="ots-gravel-fr">уточняем при заказе</Gap>. Известняковый отсев привезём под заказ, цену назовём по запросу.</OrderTable>
 </Section>

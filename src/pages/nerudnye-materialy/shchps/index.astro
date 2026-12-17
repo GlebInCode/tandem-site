@@ -105,7 +105,7 @@ const schema = [
   facts={['На гравии, известняке и граните', 'Классы С4–С7', 'Цены с НДС']}
   cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
 
-<Section id="ceny" title="Цены на ЩПС">
+<Section accent id="ceny" title="Цены на ЩПС">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ <Gap id="mix-density">{spDRange}{nb}т</Gap> в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
   <OrderTable head={['ЩПС', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Классы — как в нашем прайсе: у ЩПС на граните класс не указываем.</OrderTable>
 </Section>

@@ -101,7 +101,7 @@ const schema = [
 </PageHero>
 
 <section class="s" id="gruppy"><div class="in">
-  <h2><span class="or">II и III</span> группа щебня 5–20</h2>
+  <h2>II и III группа щебня 5–20</h2>
   <p class="sub">В прайсе фракция 5–20 идёт двумя позициями: II и III группа.{samePrice ? ' Цена одна — скажите, для чего щебень, и подберём.' : ''}</p>
   <div class="grid" style="--c:2">
     {groups.map(g => (
@@ -116,7 +116,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="beton"><div class="in">
-  <h2><span class="or">Гранит 5–20</span> для бетона</h2>
+  <h2>Гранит 5–20 для бетона</h2>
   <p class="sub">На 1 м³ бетона уходит около {fmt1(perLo)}–{fmt1(perHi)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {range(ex.m3c)}{nb}т, одна машина.</p>
   <div class="split aside">
   <div class="card tbl rk">
@@ -146,7 +146,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="ves"><div class="in">
-  <h2><span class="or">Вес</span> куба гранитного щебня 5–20</h2>
+  <h2>Вес куба гранитного щебня 5–20</h2>
   <p class="sub">Щебень продаём на вес, а считают часто в кубах. Плотность насыпью зависит от влажности и укладки, точный вес партии — по накладной.</p>
   <div class="card tbl kv">
     {weights.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
@@ -165,7 +165,7 @@ const schema = [
   ]} />
 
 <section class="s" id="harakteristiki"><div class="in">
-  <h2><span class="or">Характеристики</span> щебня 5–20</h2>
+  <h2>Характеристики щебня 5–20</h2>
   <p class="sub">Гранитный щебень 5–20 — дроблёный гранит, камни от 5 до 20 мм.</p>
   <div class="card tbl kv">
     <div class="tr"><span class="name">Фракция</span><span class="pr">5–20 мм</span></div>
@@ -179,7 +179,7 @@ const schema = [
   note={`Вес — по примерной плотности ${gran.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
 <section class="s" id="dostavka"><div class="in">
-  <h2><span class="or">Доставка</span> щебня 5–20</h2>
+  <h2>Доставка щебня 5–20</h2>
   <div class="split wide" style="margin-top:20px">
     <div class="grid" style="--c:2">
       <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
@@ -193,7 +193,7 @@ const schema = [
 </div></section>
 
 <section class="s" id="frakcii"><div class="in">
-  <h2><span class="or">Другие</span> фракции гранита</h2>
+  <h2>Другие фракции гранита</h2>
   <div class="grid" style="--c:3">
     {others.map(x => (
       <div class="card tile">

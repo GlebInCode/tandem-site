@@ -12,9 +12,10 @@ import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import Partners from '../../components/Partners.astro';
 import OtherServices from '../../components/OtherServices.astro';
+import Works from '../../components/Works.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Video from '../../components/Video.astro';
-import { u, link } from '../../data/site';
+import { link } from '../../data/site';
 
 const H = '/utilizaciya-opasnyh-othodov/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Утилизация опасных отходов', href: H }];
@@ -97,15 +98,15 @@ const works = [
 </PageHero>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Классы</span> опасности, которые мы принимаем</h2>
+  <h2>Классы опасности, которые мы принимаем</h2>
   <p class="sub">Работаем с отходами 3–5 класса и промышленными отходами: 3 и 4 класс — по лицензии, 5 класс лицензии не требует. Отходы 1–2 класса и медицинские не принимаем.</p>
-  <div class="xlinks ways">
+  <div class="ways">
     {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
   </div>
 </div></section>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Какие</span> отходы утилизируем</h2>
+  <h2>Какие отходы утилизируем</h2>
   <p class="sub">Основные виды отходов, с которыми к нам обращаются. Нет вашего отхода в списке — пришлите описание, подскажем.</p>
   <div class="grid">
     {types.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
@@ -117,7 +118,7 @@ const works = [
 </div></section>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Что</span> мы делаем</h2>
+  <h2>Что мы делаем</h2>
   <div class="grid" style="margin-top:32px">
     {services.map(([t, d, g]) => <div class="card tile"><b>{t}</b><p>{d}</p>{g && <p><Gap id={g} /></p>}</div>)}
   </div>
@@ -125,7 +126,7 @@ const works = [
 </div></section>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Документы</span> для отчётности</h2>
+  <h2>Документы для отчётности</h2>
   <p class="sub">Всё, что нужно предприятию для отчёта об отходах и проверок Росприроднадзора.</p>
   <div class="grid" style="--c:4">
     <div class="card tile"><b>Лицензия</b><p>На транспортировку и утилизацию отходов 3 и 4 класса.</p></div>
@@ -137,14 +138,9 @@ const works = [
 
 <Steps title="мы работаем" steps={steps} />
 
-<section class="s"><div class="in">
-  <h2><span class="or">Наши</span> работы</h2>
-  <p class="sub"><Gap id="haz-objects" /></p>
-  <div class="works">
-    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
-    <Video name="slurry-site" w={384} h={686} caption="Площадка со шламом: экскаватор-погрузчик и биг-бэги" />
-  </div>
-</div></section>
+<Works gap="haz-objects" items={works}>
+  <Video name="slurry-site" w={384} h={686} caption="Площадка со шламом: экскаватор-погрузчик и биг-бэги" />
+</Works>
 
 <Partners />
 

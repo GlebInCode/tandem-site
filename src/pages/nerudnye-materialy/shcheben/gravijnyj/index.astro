@@ -90,7 +90,7 @@ const schema = [
   facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Напрямую с карьеров', 'Доставка день в день']}
   cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →" />
 
-<Section id="ceny" title="Цены на гравийный щебень">
+<Section accent id="ceny" title="Цены на гравийный щебень">
   <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {grav.dRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
   <OrderTable head={['Фракция', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {grav.dRange} т/м³. Фракции в продаже: 5–20, 20–40 и 40–70 мм. Под заказ: 3–10, 5–10, 10–20 — цена по запросу.</OrderTable>
 </Section>

@@ -100,9 +100,9 @@ const works: [string, string][] = [
 </PageHero>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Как</span> вывезти мусор</h2>
+  <h2>Как вывезти мусор</h2>
   <p class="sub">Выберите способ — на его странице размеры, цены и условия.</p>
-  <div class="xlinks ways">
+  <div class="ways">
     {ways.map(w => (
       <a class="card" href={w.href.startsWith('#') ? w.href : link(w.href)} data-order={'order' in w ? w.order : undefined} data-price={'order' in w ? w.price : undefined}>
         <b>{w.name}<span class="arr"> →</span></b>
@@ -145,7 +145,7 @@ const works: [string, string][] = [
 </InfoTiles>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Что</span> вывозим</h2>
+  <h2>Что вывозим</h2>
   <div class="grid" style="--c:2;margin-top:32px">
     <div class="card tile">
       <b>Берём</b>
@@ -177,7 +177,7 @@ const works: [string, string][] = [
 <Steps title="заказать вывоз мусора" steps={steps} />
 
 <section class="s"><div class="in">
-  <h2><span class="or">Документы</span> для отчётности</h2>
+  <h2>Документы для отчётности</h2>
   <p class="sub">Мусор вывозим на крупные полигоны, с которыми у нас договоры. Документы нужны строительным и управляющим компаниям для отчёта об отходах.</p>
   <div class="grid">
     <div class="card tile"><b>Договор</b><p>С юрлицами, ИП и частными заказчиками. Разовый вывоз или регулярный.</p></div>

@@ -128,7 +128,7 @@ const order = 'Расчёт стоимости доставки';
   cta="Рассчитать доставку" order={order} />
 
 <section class="s" id="uslugi"><div class="in">
-  <h2><span class="or">Что</span> привезём и вывезем</h2>
+  <h2>Что привезём и вывезем</h2>
   <p class="sub">Все услуги в одном месте. Цены «от», с НДС, без доставки материалов.</p>
   <div class="dl-two">
     {[['Привезём', bring], ['Вывезем', take]].map(([t, cards]) => (
@@ -148,7 +148,7 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="mashiny"><div class="in">
-  <h2><span class="or">Какие</span> машины</h2>
+  <h2>Какие машины</h2>
   <p class="sub">Машину подбираем под объём и подъезд. Чертежи — в одном масштабе, по типовым размерам.</p>
   <div class="dl-trucks">
     {trucks.map(v => (
@@ -168,7 +168,7 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="tonar"><div class="in">
-  <h2><span class="or">Тонар:</span> когда выгоднее</h2>
+  <h2>Тонар: когда выгоднее</h2>
   <p class="sub">Тонар везёт от {N.tonarMinT}{nb}т за рейс — на больших объёмах это дешевле за тонну, чем несколько самосвалов. Известняковый щебень возим именно тонарами — напрямую с карьера.</p>
   <div class="dl-two">
     <div class="tbl card dl-load">
@@ -197,7 +197,7 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="stoimost"><div class="in">
-  <h2><span class="or">Как</span> считаем стоимость</h2>
+  <h2>Как считаем стоимость</h2>
   <p class="sub">{deliveryNote}. Она зависит от четырёх вещей:</p>
   <div class="gm-how">
     {how.map(([t, p, d]) => <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg><b>{t}</b><p>{p}</p></div>)}
@@ -205,13 +205,13 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="karta"><div class="in">
-  <h2><span class="or">Где</span> работаем</h2>
+  <h2>Где работаем</h2>
   <p class="sub">Ездим везде: Москва — все округа, Зеленоград и Новая Москва, по области — все направления. Пропуска есть на все машины. На карте основные города.</p>
   <GeoMap />
 </div></section>
 
 <section class="s" id="minimum"><div class="in">
-  <h2><span class="or">Минимальный</span> заказ</h2>
+  <h2>Минимальный заказ</h2>
   <div style="height:20px"></div>
   <div class="grid" style="--c:3">
     <div class="card tile"><b>Материалы</b><p>От {N.matMinT}{nb}т, чернозём и грунт — от {N.matMinM3}{nb}м³.</p></div>
@@ -221,7 +221,7 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="priemka"><div class="in">
-  <h2><span class="or">Как</span> подготовить приёмку</h2>
+  <h2>Как подготовить приёмку</h2>
   <p class="sub">Чтобы машина не стояла и не уехала обратно, проверьте заранее.</p>
   <div class="dl-two">
     <div class="card tile">
@@ -247,7 +247,7 @@ const order = 'Расчёт стоимости доставки';
 </div></section>
 
 <section class="s" id="sroki"><div class="in">
-  <h2><span class="or">Сроки,</span> оплата и документы</h2>
+  <h2>Сроки, оплата и документы</h2>
   <div style="height:20px"></div>
   <div class="grid" style="--c:3">
     <div class="card tile"><b>Сроки</b><p>Заявки принимаем круглосуточно.</p><p>Приезжаем от {N.leadMin}{nb}минут после заявки.</p><p>Можно в день заказа или к нужному часу.</p></div>

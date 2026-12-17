@@ -149,7 +149,7 @@ const works = [
 </div></section>
 
 <section class="s" id="dostavka"><div class="in">
-  <div class="rowhead"><h2><span class="or">Доставка</span> материалов</h2><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></div>
+  <div class="rowhead"><h2>Доставка материалов</h2><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></div>
   <p class="sub">Доставка в любую точку Москвы, Московской области и ближайшие города. Есть пропуск в Москву и центр. {deliveryNote}.</p>
   <div class="grid">
     <div class="card tile"><b>Самосвалы</b><p>Машина {S.matTruckM3} м³; тонары — от {N.tonarMinT} т.</p></div>
@@ -179,11 +179,11 @@ const works = [
 <Steps title="заказать материалы" steps={steps} />
 
 <section class="s"><div class="in">
-  <h2><span class="or">Откуда</span> материал</h2>
+  <h2>Откуда материал</h2>
   <p class="sub">Прямые поставки с карьеров, без посредников: щебень приходит вагонами на площадку и сразу уходит самосвалами к заказчику.</p>
-  <div class="works">
+  <div class="gal" data-n={Math.min(works.length + 3, 6)}>
     <Video name="rail-unload" w={464} h={848} caption="Разгрузка щебня из железнодорожных вагонов" />
-    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy"><figcaption>{cap}</figcaption></figure>)}
+    {works.map(([img, cap]) => <figure><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy"><figcaption>{cap}</figcaption></figure>)}
     <Video name="crusher-concrete" w={1024} h={576} caption="Дробилка в работе: бой бетона становится вторичным щебнем" />
     <Video name="gravel-truck" w={GV.w} h={GV.h} caption="Крупный щебень в кузове самосвала" />
   </div>

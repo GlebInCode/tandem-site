@@ -13,12 +13,12 @@ import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
+import Works from '../../components/Works.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import PriceRows from '../../components/waste/PriceRows.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
 import { P, S, N, rub } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
-import { u } from '../../data/site';
 
 const nb = '\u00a0';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз снега', href: '/vyvoz-snega/' }];
@@ -120,16 +120,10 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
   Минимальный заказ — {N.snowMinM3}&nbsp;м³, один самосвал. Объём и подъезд посчитаем по адресу и фото.
 </PriceRows>
 
-<section class="s" id="raboty"><div class="in">
-  <h2><span class="or">Наши</span> работы по вывозу снега</h2>
-  <p class="sub">Фото с наших объектов этой зимы: погрузка, вывоз и площадки после уборки.</p>
-  <div class="works">
-    {works.map(([img, cap]) => <figure class="card"><img src={u('/img/' + img)} alt={cap} loading="lazy" width="1200" height="900"><figcaption>{cap}</figcaption></figure>)}
-  </div>
-</div></section>
+<Works title="работы по вывозу снега" sub="Фото с наших объектов этой зимы: погрузка, вывоз и площадки после уборки." items={works} />
 
 <section class="s" id="otkuda"><div class="in">
-  <h2><span class="or">Откуда</span> вывозим снег</h2>
+  <h2>Откуда вывозим снег</h2>
   <p class="sub">Вывозим снег с любых площадок, куда может заехать самосвал и погрузчик, по Москве и области: {snowTowns.join(', ')} и другие города.</p>
   <div class="grid" style="--c:5">
     {places.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
@@ -137,7 +131,7 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
 </div></section>
 
 <section class="s"><div class="in">
-  <h2><span class="or">Техника</span> для вывоза снега</h2>
+  <h2>Техника для вывоза снега</h2>
   <p class="sub">Снег грузит погрузчик, вывозят самосвалы или контейнеры. Технику подбираем под объём и подъезд.</p>
   <div class="grid">
     <div class="card tile"><span class="k">Погрузка</span><b>Погрузчики</b><p>Фронтальный погрузчик и экскаватор-погрузчик, в тесных дворах — мини-погрузчик.</p></div>
@@ -174,7 +168,7 @@ const order = { title: 'Вывоз снега', price: `${perM3}, с погру�
   ]} />
 
 <section class="s"><div class="in">
-  <h2><span class="or">Условия</span> работы</h2>
+  <h2>Условия работы</h2>
   <div class="grid" style="margin-top:32px">
     <div class="card tile"><b>Время подачи</b><p>Заявки принимаем круглосуточно, приезжаем в день заявки. Минимальный заказ — от {N.snowMinM3}&nbsp;м³.</p></div>
     <div class="card tile"><b>Разово или на сезон</b><p>Разовый вывоз после снегопада или договор на зиму с вывозом по вызову или по графику.</p></div>
