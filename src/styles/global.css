@@ -304,7 +304,7 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 /* the current row of a comparison («эта страница», the recommended truck): the opposite surface with 12 px ends inside the card padding */
 .tbl .tr.cur::before{content:"";position:absolute;inset:0 12px;z-index:-1;border-radius:var(--r-m);background:var(--sf2)}
 .tbl .tr.cur .name small{font-weight:500;color:var(--ink)}
-.tbl .tr.cur .row-go{background:var(--sf)}
+.tbl .tr.cur .row-go{--sf2:var(--sf)} /* white pill on the grey row; through --sf2 so hover / focus orange still wins */
 .tbl .tr.cur svg.mini{--sf:var(--sf2)}
 .tbl .foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px var(--px) 20px;font-size:var(--fs-sm);color:var(--ink2)}
 @media (max-width:900px){.tbl{--px:20px}.tbl h3{font-size:20px;padding:20px var(--px) 14px}.tbl .tr{min-height:52px}.tbl .pr{font-size:16px}.tbl .foot{padding:14px var(--px) 18px}}
