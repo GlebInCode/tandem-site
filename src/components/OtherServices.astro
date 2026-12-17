@@ -17,7 +17,7 @@ const rest = items.slice(3);
       <a class="card" href={link(c.href)}>
         <img src={u(c.img)} alt="" width="1200" height="900" loading="lazy" decoding="async">
         <div>
-          <div class="also-top"><b>{c.name}</b><span class="also-pr n">{c.price ? <Price s={c.price} /> : c.ask}</span></div>
+          <div class="also-top"><b>{c.name}</b><span class="also-pr n">{c.price ? <Price s={c.price} /> : <Price s={c.ask!} />}</span></div>
           {c.text && <span class="also-d">{c.text}</span>}
         </div>
       </a>

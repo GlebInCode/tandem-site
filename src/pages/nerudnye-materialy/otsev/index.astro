@@ -18,7 +18,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import type { Step } from '../../../components/Steps.astro';
 import type { FaqItem } from '../../../components/Faq.astro';
 import { link } from '../../../data/site';
-import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
+import { ASK, rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
 import { SH, GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
 import { KR, MY, PS } from '../../../data/pesok';
@@ -41,7 +41,7 @@ const heroRows = otKinds.map(k => ({ label: k.short, price: priceHtml(t(k.p)), h
 const priceRows = [
   ...otKinds.map(k => ({ name: k.short, small: k.tag,
     c1: priceHtml(`от ${rub(k.p)} ₽`), c2: priceHtml(`≈ ${rub(perM3(k.p, otDensity))} ₽`), ...order(k) })),
-  { name: 'Известня\u00adковый', small: 'под заказ', c1: 'по запросу', c2: '—', order: 'Отсев известняковый', orderPrice: 'уточнить цену' },
+  { name: 'Известня\u00adковый', small: 'под заказ', c1: priceHtml(ASK.cell), c2: '—', order: 'Отсев известняковый', orderPrice: 'уточнить цену' },
 ];
 
 // Brief §7.3: truck 20 м³ × price per tonne, per kind.
