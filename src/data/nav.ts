@@ -14,7 +14,7 @@ export type NavItem = {
   short?: string;                       // name on phones
   foot?: string | false;                // name in the footer; false = left out (the page is reached from a merged label)
 };
-export type NavGroup = { head?: string; items: NavItem[]; panelOnly?: boolean };
+export type NavGroup = { head?: string; items: NavItem[]; panelOnly?: boolean; unit?: string }; // unit: the column head says «за тонну»; cross-sell cards (data/crosssell.ts) need it spelled out
 export type NavJob = {
   id: 'materialy' | 'vyvoz' | 'raboty' | 'util';
   label: string;
@@ -35,21 +35,21 @@ const M = '/nerudnye-materialy/', W = '/vyvoz-musora/', A = '/asfaltirovanie/';
 const jobsAll: NavJob[] = [
   { id: 'materialy', label: 'Материалы', sub: 'щебень, песок, смеси, грунт',
     cols: [
-      [{ head: 'Щебень, за тонну', items: [
+      [{ head: 'Щебень, за тонну', unit: '/т', items: [
         { name: 'Гранитный', href: `${M}shcheben/granitnyj/`, ...group('shchebenGranite'), foot: false },
         { name: 'Гравийный', href: `${M}shcheben/gravijnyj/`, ...group('shchebenGravel'), foot: false },
         { name: 'Известняковый', href: `${M}shcheben/izvestnyakovyj/`, ...group('shchebenLimestone'), foot: false },
         { name: 'Вторичный', href: `${M}shcheben/vtorichnyj/`, ...group('shchebenRecycled'), foot: false },
         { name: 'Весь щебень', href: `${M}shcheben/`, foot: 'Щебень' },
       ] }],
-      [{ head: 'Песок и смеси, за тонну', items: [
+      [{ head: 'Песок и смеси, за тонну', unit: '/т', items: [
         { name: 'Песок', href: `${M}pesok/`, ...group('pesok') },
         { name: 'Отсев', href: `${M}otsev/`, ...group('otsev') },
         { name: 'ПГС', href: `${M}pgs/`, ...group('pgs') },
         { name: 'ЩПС', href: `${M}shchps/`, ...group('shchps') },
         { name: 'Асфальтная крошка', href: `${M}asfaltnaya-kroshka/`, ...group('asfalt') },
       ] }],
-      [{ head: 'Грунт для участка, за м³', items: [
+      [{ head: 'Грунт для участка, за м³', unit: '/м³', items: [
         { name: 'Чернозём', href: `${M}chernozem/`, ...group('chernozem') },
         { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, ...group('grunt') },
       ] }, { head: 'Доставка', panelOnly: true, items: [
@@ -62,20 +62,20 @@ const jobsAll: NavJob[] = [
 
   { id: 'vyvoz', label: 'Вывоз', sub: 'мусор, грунт, снег',
     cols: [
-      [{ head: 'Строительный мусор, за рейс', items: [
+      [{ head: 'Строительный мусор, за рейс', unit: ' за рейс', items: [
         { name: `Контейнер ${S.container8}\u00a0м³`, href: `${W}kontejner-8-m3/`, price: from(P.container8) },
         { name: `Контейнер ${S.container20}\u00a0м³`, href: `${W}kontejner-20-m3/`, price: from(P.container20) },
         { name: `Контейнер ${S.container27}\u00a0м³`, href: `${W}kontejner-27-m3/`, price: from(P.container27) },
         { name: 'Газель', href: `${W}gazel/`, price: from(P.gazel) },
         { name: `Самосвал ${S.dump20} и ${S.dump30}\u00a0м³`, href: `${W}samosvalom/`, price: from(P.dump20) },
       ] }],
-      [{ head: 'По ситуации', items: [
+      [{ head: 'По ситуации', unit: ' за рейс', items: [
         { name: 'Из квартиры', href: `${W}iz-kvartiry/`, price: from(P.gazel) },
         { name: 'С грузчиками', href: `${W}s-gruzchikami/`, price: `от ${rub(P.loaderHour)} ₽ в час` },
         { name: 'Мебель, КГМ', href: `${W}mebel/`, price: from(P.furniture) },
         { name: 'Бой бетона и кирпича', href: `${W}boj-betona/`, price: from(P.dump20), short: 'Бой бетона', foot: 'Бой бетона' },
       ] }],
-      [{ head: 'Грунт и снег, за м³', items: [
+      [{ head: 'Грунт и снег, за м³', unit: '/м³', items: [
         { name: 'Вывоз грунта', href: '/vyvoz-grunta/', price: from(P.soil) },
         { name: 'Загрязнённый грунт', href: '/vyvoz-grunta/zagryaznennyj/', ask: 'по заявке' },
         { name: 'Вывоз снега', href: '/vyvoz-snega/', price: from(P.snow), tag: 'сезон' },
@@ -116,6 +116,15 @@ const jobsAll: NavJob[] = [
       title: 'Работаем по лицензии', text: 'Вывоз, обезвреживание и утилизация отходов 3 и 4 класса по лицензии. Договор и акты для отчётности.', more: 'Как мы работаем' },
     all: { text: 'Вывоз, обезвреживание и утилизация по договору, с актами', more: 'Об утилизации', href: '/utilizaciya-opasnyh-othodov/' } },
 ];
+
+// The price a cross-sell card shows for a page (data/crosssell.ts): the same «от» price as the menu, with the unit of the column head spelled out.
+const tail = /₽(\S|\s(в|за)\s)/;
+const menuPrice = new Map<string, Pick<NavItem, 'price' | 'ask'>>();
+for (const j of jobsAll) for (const c of j.cols) for (const g of c) for (const i of g.items) {
+  if (menuPrice.has(i.href) || !(i.price || i.ask)) continue;
+  menuPrice.set(i.href, i.ask ? { ask: i.ask } : { price: tail.test(i.price!) ? i.price : i.price + (g.unit ?? '') });
+}
+export const menuPriceOf = (href: string) => menuPrice.get(href);
 
 // Only built pages stay (D-109); a group or column that lost every item goes too.
 const liveItems = (items: NavItem[]) => items.filter(i => live(i.href));
