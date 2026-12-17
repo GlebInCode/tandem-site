@@ -130,22 +130,3 @@ const dec = (n: number) => String(n).replace('.', ',');
 export const fmt1 = (n: number) => dec(Math.round(n * 10) / 10);
 // ₽ per m³ from ₽ per tonne and density, rounded to 10 ₽.
 export const perM3 = (perT: number, density: number) => Math.round(perT * density / 10) * 10;
-
-// Delivery tiles every crushed-stone page states (Delivery.astro): bold value, grey label; the words of the former «Доставка» rows.
-export const deliveryTiles = [
-  { b: `${N.matMinT}\u00a0т`, t: 'минимальный заказ' },
-  { b: 'Есть пропуск', t: 'Москва и центр' },
-  { b: 'День в день', t: 'срок' },
-  { b: 'Самовывоза нет', t: 'только доставка' },
-];
-
-// Trust strip items (Trust.astro, D-168 stage 5): each one is a fact the crushed-stone pages already state (hero facts, delivery rows, documents, FAQ).
-export const trust = {
-  direct: { icon: 'pile', b: 'Прямые поставки', t: 'с карьеров' },
-  trucks: { icon: 'truck', b: 'Свои самосвалы', t: '3- и 4-осные, тонары' },
-  cars: { icon: 'truck', b: 'Свои машины', t: 'самосвалы и тонары' },
-  carsFr: { icon: 'truck', b: 'Самосвалы', t: `машина ${S.matTruckM3}\u00a0м³, тонары от ${N.tonarMinT}\u00a0т` },
-  day: { icon: 'calendar', b: 'Доставка', t: 'день в день' },
-  gost: { icon: 'shield', b: 'ГОСТ 8267-93', t: 'паспорт качества по запросу' },
-  nds: { icon: 'receipt', b: 'Цены с НДС', t: 'договор и документы' },
-};

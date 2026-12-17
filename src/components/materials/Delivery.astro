@@ -1,21 +1,28 @@
 ---
 // Delivery block of a material page (D-168 stage 5): fact tiles (value 30/600 + grey line), a photo card, and the formula strip.
 // tiles: b = the number or short value, t = its label (words of the former «Доставка» rows). photo: a real photo with its caption (default: the alt).
-// formula: «Цена машины = цена тонны × вес + доставка» as pills; the slot holds the rest of that line or the cross-sell note, then the link to the delivery page (more = its path, false = no link).
+// formula: «Цена машины = цена тонны × вес + доставка» as pills (true), or three own parts for pages sold by the cube: ['объём', 'цена за м³', 'доставка']; the slot holds the rest of that line or the cross-sell note, then the link to the delivery page (more = its path, false = no link).
+// The tile count must be 3, 4, 6, 8 …: three columns for a multiple of three, otherwise two (checked at build time).
 // Replaces Specs on material pages (Specs stays for waste pages). Styles: global.css «delivery».
 import Section from '../Section.astro';
 import { u, link } from '../../data/site';
 export type DeliveryTile = { b: string; t: string };
-interface Props { title: string; sub?: string; tiles: DeliveryTile[]; photo?: { src: string; alt: string; caption?: string }; formula?: boolean; more?: string | false }
+interface Props { title: string; sub?: string; tiles: DeliveryTile[]; photo?: { src: string; alt: string; caption?: string }; formula?: boolean | [string, string, string]; more?: string | false }
 const { title, sub, tiles, photo, formula = false, more = '/dostavka/' } = Astro.props;
+// The tiles must fill the grid: three columns need a multiple of three, otherwise two columns an even count (phones: two columns, so an even count; three tiles stack).
+// A lone last tile stretched across the row (stage 5a look): the build stops instead.
+const n = tiles.length;
+if (n % 3 !== 0 && n % 2 !== 0) throw new Error(`Delivery: ${n} tiles leave a lone tile in the grid (need 3, 4, 6, 8 ...): ${title}`);
+const cols = n % 3 === 0 ? 3 : 2;
+const eq = formula === true ? ['цена тонны', 'вес', 'доставка'] : formula || null;
 ---
 <Section id="dostavka" title={title} sub={sub}>
   <div class:list={['dlv', { solo: !photo }]}>
-    <div class="dlv-f">{tiles.map(x => <div><b>{x.b}</b><span>{x.t}</span></div>)}</div>
+    <div class="dlv-f" style={`--dc:${cols};--dp:${n % 2 === 0 ? 2 : 1}`}>{tiles.map(x => <div><b>{x.b}</b><span>{x.t}</span></div>)}</div>
     {photo && <figure class="dlv-ph"><img src={u(photo.src)} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo.caption ?? photo.alt}</figcaption></figure>}
     {(formula || Astro.slots.has('default')) ? (
       <div class="dlv-fm">
-        {formula && <><b>Цена машины</b><span class="eq n"><span>цена тонны</span>×<span>вес</span>+<span>доставка</span></span></>}
+        {eq && <><b>Цена машины</b><span class="eq n"><span>{eq[0]}</span>×<span>{eq[1]}</span>+<span>{eq[2]}</span></span></>}
         {Astro.slots.has('default') && <div class="dlv-nt"><slot /></div>}
         {more !== false && <a class="more" href={link(more)}>Как работает доставка →</a>}
       </div>

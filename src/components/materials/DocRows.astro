@@ -1,15 +1,16 @@
 ---
 // Documents block of a material page (D-168 stage 5): one card, rows = icon tile · bold name · grey text. Replaces InfoTiles id="dokumenty" there.
-// Icon by the title (sprite): passport → certificate, payment → wallet, companies → briefcase, otherwise receipt.
+// Icon by the title (sprite): passport → certificate, payment → wallet, companies → briefcase, sieved → layers, otherwise receipt. The default slot goes under the card (a sub line, photos).
 import Section from '../Section.astro';
 import Icon from '../Icon.astro';
 export type DocRow = { t: string; p: string };
 interface Props { title?: string; sub?: string; items: DocRow[] }
 const { title = 'Документы и оплата', sub, items } = Astro.props;
-const iconOf = (t: string) => /паспорт/i.test(t) ? 'certificate' : /оплат/i.test(t) ? 'wallet' : /компани/i.test(t) ? 'briefcase' : 'receipt';
+const iconOf = (t: string) => /паспорт/i.test(t) ? 'certificate' : /оплат/i.test(t) ? 'wallet' : /компани/i.test(t) ? 'briefcase' : /сеян/i.test(t) ? 'layers' : 'receipt';
 ---
 <Section id="dokumenty" title={title} sub={sub}>
   <div class="card docs">
     {items.map(d => <div class="doc"><span class="ic"><Icon name={iconOf(d.t)} /></span><b>{d.t}</b><span>{d.p}</span></div>)}
   </div>
+  <slot />
 </Section>
