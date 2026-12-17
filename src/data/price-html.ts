@@ -6,6 +6,8 @@ const OT = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])/g;
 const PU = /(^|[\s(—])(от)(?=[\s\u00a0][\d≈])|(₽(?:\/[^\s,;.)]+)?(?:[\s\u00a0](?:за|в)(?:[\s\u00a0]\d+)?[\s\u00a0][\p{L}³²]+(?:[\s\u00a0]за[\s\u00a0][\p{L}³²]+)?)?)|(?<=\d[\s\u00a0])((?:т|м³|м²|кг|м)(?![\p{L}\d³²]))/gu;
 // A multi-word tail (`.pu.w`) may wrap between words; «за» / «в» stay glued to the next word, so no line ends in a preposition.
 // A string without ₽ (tonnage «от 20 т», spec cells that share a table with prices) keeps its look: only «от» is dimmed, no wrapper.
-export const priceHtml = (s: string) => s.includes('₽')
+// A price spot with words instead of a number («по запросу», «по заявке», ASK in prices.ts) is grey and regular, never bold: one class `.ask`.
+const ASK_RE = /^(?:цена )?по (?:запросу|заявке|фото|паспорту отхода)$/;
+export const priceHtml = (s: string) => ASK_RE.test(s) ? `<span class="ask">${esc(s)}</span>` : s.includes('₽')
   ? '<span class="pv">' + esc(s).replace(PU, (m, pre, ot, cur, unit) => ot ? `${pre}<span class="pu">${ot}</span>` : cur && /\s/.test(cur) ? `<span class="pu w">${cur.replace(/(^|\s)(за|в) /g, '$1$2\u00a0')}</span>` : `<span class="pu">${cur ?? unit}</span>`) + '</span>'
   : esc(s).replace(OT, '$1<span class="pu">$2</span>');
