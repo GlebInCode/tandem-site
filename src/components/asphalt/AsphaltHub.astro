@@ -14,8 +14,11 @@ import Shots from '../Shots.astro';
 import Video from '../Video.astro';
 import GeoBlock from '../geo/GeoBlock.astro';
 import InfoTiles from '../waste/InfoTiles.astro';
-import { u, link } from '../../data/site';
-import { P, N, rub, ot, pricesDate, groupMin } from '../../data/prices';
+import AsphaltSide from './AsphaltSide.astro';
+import AsphaltCards from './AsphaltCards.astro';
+import AsphaltSplit from './AsphaltSplit.astro';
+import { link } from '../../data/site';
+import { P, N, rub, ot, groupMin } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -37,7 +40,7 @@ const order = { title: name, price: `крошка: укладка ${laying}` };
 
 const schema = [
   serviceSchema('Асфальтирование', 'Асфальтирование', [{ name: 'Укладка асфальтовой крошки', price: P.crumbLaying, unit: 'м²', unitCode: 'MTK' }],
-    'Укладка горячего асфальта и асфальтовой крошки в Москве и Московской области: дороги, СНТ, участки, дворы, площадки и парковки. Горячую смесь привозит асфальтовый завод, цена асфальта — по смете после замера.'),
+    'Укладка горячего асфальта и асфальтовой крошки в Москве и Московской области: дороги, СНТ, участки, дворы, площадки и парковки. Горячую смесь привозит асфальтовый завод.'),
   faqSchema(faqHub),
 ];
 
@@ -56,25 +59,17 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 <PageHero crumbs={crumbs} h1="Асфальтирование в Москве и Московской области"
   lead="Укладываем горячий асфальт и асфальтовую крошку: дороги, СНТ, дворы, территории. Готовим основание из своего щебня, укатываем катками."
   facts={[`крошка ${laying}`, `крошка от ${min}${nb}м²`, 'Цены с НДС']} cta="Рассчитать асфальтирование" order={order.title}>
-  <div class="prices-side" slot="side">
-    <figure class="card as-hero"><img src={u('/img/work-asphalt-paving.jpg')} alt="Самосвал выгружает горячую смесь в асфальтоукладчик, рядом работает каток" width="1200" height="900" decoding="async" fetchpriority="high"></figure>
-    <div class="pc">
-      <h2>Цена</h2>
-      <span class="date">Прайс от {pricesDate}, с НДС</span>
-      <ul>
-        <li><span>Горячий асфальт</span><b class="n"><Gap id="asf-hot-price">по смете</Gap></b></li>
-        <li><span>Укладка крошки</span><b class="n" set:html={ot(laying)} /></li>
-        <li><span>Крошка</span><b class="n" set:html={ot(crumbT)} /></li>
-      </ul>
-      <div class="foot"><span>Доставка и основание — по расчёту</span><span class="go"><a class="more" href="#sposoby">Два способа →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-    </div>
-  </div>
+  <AsphaltSide slot="side" photo={['work-asphalt-paving.jpg', 'Самосвал выгружает горячую смесь в асфальтоукладчик, рядом работает каток']} order={order} more={['Два способа →', '#sposoby']}>
+    <li><span>Горячий асфальт</span><b class="n"><Gap id="asf-hot-price">по смете</Gap></b></li>
+    <li><span>Укладка крошки</span><b class="n" set:html={ot(laying)} /></li>
+    <li><span>Крошка</span><b class="n" set:html={ot(crumbT)} /></li>
+  </AsphaltSide>
 </PageHero>
 
 <section class="s" id="sposoby"><div class="in">
   <h2><span class="or">Два</span> способа асфальтирования</h2>
   <p class="sub">Горячий асфальт и крошка кладутся на одно и то же основание. Разница в прочности, цене и технике.</p>
-  <div class="as-two">
+  <div class="grid" style="--c:2">
     <div class="card tile acc ok">
       <b>Горячий асфальт</b>
       <ul class="list">
@@ -109,8 +104,11 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 <section class="s" id="etapy"><div class="in">
   <h2><span class="or">Как</span> укладываем асфальт</h2>
   <p class="sub">Прочность покрытия зависит от основания и укатки: без плотного основания асфальт просядет колеёй.</p>
-  <div class="as-split">
-    <div class="card tile"><ol class="list">
+  <AsphaltSplit pics={[
+    ['work-asphalt-base-roller.jpg', 'Каток уплотняет щебёночное основание', 'Уплотняем основание'],
+    ['work-asphalt-rolling.jpg', 'Два катка укатывают свежий горячий асфальт', 'Катки идут по горячему слою'],
+  ]}>
+    <ol class="list">
       <li><b>Замер и смета.</b> Приедем, измерим площадь, посмотрим подъезд и назовём сумму.</li>
       <li><b>Корыто.</b> Снимем дёрн и грунт, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
       <li><b>Основание.</b> Отсыпаем <a class="ln" href={link(SH)}>щебень</a> или <a class="ln" href={link(SP)}>ЩПС</a> слоем 15–20 см и укатываем. Цена основания — <Gap id="asf-base">по расчёту</Gap>.</li>
@@ -118,12 +116,8 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
       <li><b>Укладка.</b> Завод привозит горячую смесь прямо в укладчик, он кладёт слой <Gap id="asf-tech">4–6 см</Gap>.</li>
       <li><b>Укатка.</b> Катки уплотняют слой, пока смесь горячая.</li>
       <li><b>Приёмка.</b> Принимаем работу вместе с вами, <Gap id="asf-docs">акт подписываем</Gap>.</li>
-    </ol></div>
-    <div class="as-pics">
-      <figure class="card as-pic"><img src={u('/img/work-asphalt-base-roller.jpg')} alt="Каток уплотняет щебёночное основание" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Уплотняем основание</figcaption></figure>
-      <figure class="card as-pic"><img src={u('/img/work-asphalt-rolling.jpg')} alt="Два катка укатывают свежий горячий асфальт" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Катки идут по горячему слою</figcaption></figure>
-    </div>
-  </div>
+    </ol>
+  </AsphaltSplit>
 </div></section>
 
 <InfoTiles id="dorogi" title="Асфальтирование дорог" cols={4}
@@ -146,15 +140,8 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 
 <section class="s" id="obekty"><div class="in">
   <h2><span class="or">Какие</span> объекты берём</h2>
-  <p class="sub">У каждого объекта своя страница с выбором покрытия и примером расчёта, крошке посвящена отдельная. Адреса и площади наших объектов — <Gap id="asf-objects">добавим</Gap>.</p>
-  <div class="grid as-obj" style="--c:4">
-    {cards.map(o => (
-      <a class="card as-card" href={link(o.href)}>
-        <img src={u('/img/' + o.photo)} alt={o.alt} loading="lazy" decoding="async" width="1200" height="900">
-        <b>{o.h}<span class="arr"> →</span></b><span>{o.t}</span>
-      </a>
-    ))}
-  </div>
+  <p class="sub">Для каждого объекта — своя страница с выбором покрытия и примером расчёта, для крошки — отдельная. Адреса и площади наших объектов — <Gap id="asf-objects">добавим</Gap>.</p>
+  <AsphaltCards cards={cards} />
 </div></section>
 
 <Works title="работы" gap="asf-photos"
@@ -168,7 +155,7 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
   items={[
     { t: 'Горячий асфальт', gap: 'asf-season', draft: 'Кладём весной–осенью в сухую погоду: воздух не ниже +5 °C, осенью не ниже +10 °C.' },
     { t: 'Крошка', p: 'Привезём круглый год. Укладываем при плюсовой температуре в сухую погоду.', gap: 'asf-season', draft: 'Месяцы работ уточняем.' },
-    { t: 'Как быстро', p: `Крошку площадью от ${min}${nb}м² укладываем`, gap: 'asf-season', draft: 'за день.' },
+    { t: 'Как быстро', p: `Крошку на площадке ${min}${nb}м² укладываем`, gap: 'asf-season', draft: 'за день.' },
     { t: 'Что нужно на участке', p: 'Укладчику, катку и самосвалу нужен заезд:', gap: 'asf-tech', draft: 'ширину заезда уточняем.' },
   ]} />
 
@@ -201,22 +188,8 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 </Base>
 
 <style>
-  .prices-side{display:grid;gap:16px}
-  .as-hero{margin:0;overflow:hidden}
-  .as-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:300px;object-fit:cover}
   .as-layers{margin-top:20px}
-  .as-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
   .as-more{margin:12px 0 0}
   .as-plant{margin-top:20px;display:grid;gap:12px}
   .as-plant p{margin:0}
-  .as-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px}
-  .as-pics{display:grid;gap:16px}
-  .as-pic{margin:0;overflow:hidden}
-  .as-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:300px;object-fit:cover}
-  .as-card{display:grid;align-content:start;gap:6px;overflow:hidden;text-decoration:none;border:1px solid transparent}
-  .as-card:hover{border-color:var(--ink)}
-  .as-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
-  .as-card b{font-size:18px;font-weight:500;padding-inline:20px}
-  .as-card span:not(.arr){font-size:15px;color:var(--ink2);padding:0 20px 20px}
-  @media (max-width:760px){.as-two,.as-split{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>

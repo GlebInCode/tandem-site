@@ -1,0 +1,26 @@
+---
+// «Как укладываем» layout of the asphalt pages: the steps card (default slot) beside its photos; no photos → one column (object pages).
+import { u } from '../../data/site';
+interface Props { pics?: [file: string, alt: string, caption: string][] }
+const { pics = [] } = Astro.props;
+---
+<div class:list={['as-split', { one: !pics.length }]}>
+  <div class="card tile"><slot /></div>
+  {pics.length > 0 && (
+    <div class:list={['as-pics', { many: pics.length > 1 }]}>
+      {pics.map(([file, alt, caption]) => (
+        <figure class="card as-pic"><img src={u('/img/' + file)} alt={alt} loading="lazy" decoding="async" width="1200" height="900"><figcaption>{caption}</figcaption></figure>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .as-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px}
+  .as-split.one{grid-template-columns:minmax(0,1fr)}
+  .as-pics{display:grid;gap:16px}
+  .as-pic{margin:0;overflow:hidden}
+  .as-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover}
+  .many .as-pic img{max-height:300px}
+  @media (max-width:760px){.as-split{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
