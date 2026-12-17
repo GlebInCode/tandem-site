@@ -1,0 +1,8 @@
+---
+// Icon from the sprite public/icons.svg (v2 set, grid 24, stroke 1.6, colour = currentColor). Decorative: aria-hidden, the label sits on the parent.
+// size: s 16, m 18, default 24, l 28 (classes in global.css). Names: ids in public/icons.svg.
+import { u } from '../data/site';
+interface Props { name: string; size?: 's' | 'm' | 'l' }
+const { name, size } = Astro.props;
+---
+<svg class:list={['i', size]} aria-hidden="true"><use href={u(`/icons.svg#${name}`)} /></svg>

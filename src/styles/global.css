@@ -25,6 +25,11 @@ b,strong{font-weight:600}  /* Golos 700 is not loaded: avoid synthetic bold; exp
 img{display:block;max-width:100%}
 .in{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (max-width:400px){.in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+/* icons from the sprite (components/Icon.astro): outline, currentColor; sizes s 16 / m 18 / default 24 / l 28 */
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px;stroke-width:2}
+svg.i.m{width:18px;height:18px}
+svg.i.l{width:28px;height:28px}
 .n{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* price markup (D-168), made by priceHtml() / <Price>: number strong ink 600 tabular; «от», «₽», units small grey */
 .pv{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
