@@ -15,6 +15,7 @@
   --fs-body:17px; --fs-lead:20px; --fs-h2:40px; --fs-h2-m:28px; --fs-h1:50px; --fs-h1-m:34px;
   --f:"Golos Text","Segoe UI",Roboto,Arial,sans-serif;
   --hdr:64px; /* header height, 56 on phones */
+  --bar:52px; /* anchor bar height (AnchorBar) */
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -179,11 +180,12 @@ svg.i.l{width:28px;height:28px}
 .facts.lic{margin-top:6px;color:var(--ink);font-weight:500}
 .dirlinks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 /* side price card (hero .pc, D-168 stage 4): white 18 px card, head 22/600 + date 12 grey on one line, group heads 12 grey,
-   rows 52 px on hairlines: name 16/500 · price 17/600 · pill .row-go, foot 12 grey with its link 14. No photo on top (it comes with MaterialHero, stage 5) */
-.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:start;background:var(--card);border-radius:var(--r-l);padding:20px 24px 18px}
+   rows 52 px on hairlines: name 16/500 · price 17/600 · pill .row-go, foot 12 grey with its link 14. Material pages put a 16:9 photo on top (.pc-ph, MaterialHero) */
+.pc{--pc-x:24px;--pc-t:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:start;overflow:hidden;background:var(--card);border-radius:var(--r-l);padding:var(--pc-t) var(--pc-x) 18px}
 .pc>*{grid-column:1/-1}
+.pc-ph{grid-row:1;width:calc(100% + 2 * var(--pc-x));max-width:none;margin:calc(-1 * var(--pc-t)) calc(-1 * var(--pc-x)) var(--pc-t);aspect-ratio:16/9;height:auto;object-fit:cover} /* photo on top of the card: 16:9, edge to edge (stage 5) */
 .pc h2{grid-column:1;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
-.pc .date{grid-column:2;grid-row:1;align-self:baseline;font-size:12px;font-weight:400;color:var(--cap);text-align:right}
+.pc .date{grid-column:2;align-self:baseline;font-size:12px;font-weight:400;color:var(--cap);text-align:right}
 .pc h3{font-size:12px;line-height:1.3;font-weight:500;color:var(--cap);padding:14px 0 6px}
 .pc ul{list-style:none;margin:8px 0 0;padding:0}
 .pc li{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-top:1px solid var(--line)}
@@ -211,18 +213,19 @@ svg.i.l{width:28px;height:28px}
   .hero .act{margin-top:24px}
   .hero .act .btn{display:none}  /* on phones the bottom bar «Позвонить» is the primary action */
   .dirlinks{margin-top:0;flex-direction:column;gap:14px}
-  .pc{padding:16px 16px 14px}
+  .pc{--pc-x:16px;--pc-t:16px;padding-bottom:14px}
   .pc li b{font-size:16px}
 }
 .facts:not(.lic){display:flex;flex-wrap:wrap}
 @media (max-width:560px){
-  .pc .date{grid-column:1/-1;grid-row:2;text-align:left;margin:2px 0 8px}
+  .pc .date{grid-column:1/-1;text-align:left;margin:2px 0 8px}
   .pc li .row-go{width:92px}
   .pc ul.cats li.ord a{flex-direction:column;align-items:flex-start;gap:2px;min-height:0}
   .pc li.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center} /* phones: price under the name, the pill on the right */
   .pc li.ord>:first-child,.pc li.ord>b{grid-column:1}
   .pc li.ord>b{text-align:left}
   .pc li.ord>.row-go{grid-column:2;grid-row:1/span 2}
+  .pc li.ord>b{max-width:none}
   .hero .in{padding-top:24px}
   .hero h1{margin-bottom:12px}
   .hero h1 .where{font-size:16px;line-height:1.3;margin-top:4px}
@@ -238,6 +241,7 @@ svg.i.l{width:28px;height:28px}
    Counted from the end among section.s that are not the ink band: odd = white, even = grey, so the last section (lead form) is white next to the grey footer.
    --sf = a card or panel on this section (white on grey, grey on white), --sf2 = an inset on that card (field fills, tiles, pills). Needs main > section.s (check-build). */
 section.s{--sf:var(--card);--sf2:var(--page);background:var(--page);padding-block:88px;scroll-margin-top:72px}
+.abar~section.s{scroll-margin-top:calc(var(--hdr) + var(--bar) + 8px)} /* anchors land under the header and the anchor bar */
 section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
 section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--page)}
 /* section head: H2 40/600 (phones 28), grey sub 19, optional link right; raw page sections get the same from .s h2 / .s .sub */
@@ -485,9 +489,27 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{color:var(--ink)}
 
-.hero.inner h1{font-size:44px;line-height:1.1;margin-bottom:20px}
-@media (max-width:900px){.hero.inner h1{font-size:30px;line-height:1.15;margin-bottom:14px}.crumbs ol{margin-bottom:14px}}
-@media (max-width:560px){.hero.inner h1{font-size:26px}}
+/* inner hero (D-168 stage 5; one style for every PageHero page, the home hero keeps its own .hero rules until stage 8): crumbs 13 grey, H1 50/600 (phones 34),
+   lead 20 grey, icon facts (3 in a row, one column on phones), one orange button; no phone number. Side card: .pc */
+.hero.inner .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;padding-block:28px 64px}
+.hero.inner .crumbs ol{margin-bottom:20px;font-size:var(--fs-cap);color:var(--cap)}
+.hero.inner h1{font-size:var(--fs-h1);line-height:1.06;font-weight:600;letter-spacing:-.025em;margin:0;max-width:13em}
+.hero.inner .lead{font-size:var(--fs-lead);line-height:1.45;color:var(--mut);margin-top:20px;max-width:30em}
+.hero.inner .facts.lic{margin-top:16px;font-weight:400;color:var(--mut)}
+.hero.inner .facts.lic+.facts.lic{margin-top:6px}
+.hero.inner .act{margin-top:36px}
+.hfacts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hfacts li{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3;color:var(--mut)}
+.hfacts .ic{background:var(--card)}
+.hfacts b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+@media (max-width:900px){
+  .hero.inner .in{grid-template-columns:minmax(0,1fr);padding-block:16px 40px}
+  .hero.inner .crumbs ol{margin-bottom:14px}
+  .hero.inner h1{font-size:var(--fs-h1-m);line-height:1.1}
+  .hero.inner .lead{font-size:17px;margin-top:14px}
+  .hfacts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+}
+@media (max-width:374px){.hero.inner h1{font-size:28px}} /* 320 px: «крупногабаритного» (/vyvoz-musora/mebel/) does not fit at 34 */
 
 /* tiles: 2–4 equal cards with a title and text */
 .grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:20px}
@@ -740,7 +762,6 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .tbl.g3 .th,.tbl.g3 .tr{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
 .tbl.g3 .pr{text-align:left;font-size:15px;font-weight:500}
 @media (max-width:700px){.tbl.rk.two .th,.tbl.rk.two .tr{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));gap:8px}.tbl.g3 .th,.tbl.g3 .tr{gap:8px}.tbl.g3 .pr{font-size:var(--fs-sm)}}
-.tile.vt .pl-ph{display:block;width:100%;aspect-ratio:4/3;margin-bottom:14px}
 .tbl.rk .pr.cur{font-weight:600}
 @media (max-width:700px){
   .tbl.rk .th,.tbl.rk .tr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}
@@ -807,14 +828,9 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 
 /* Two-column text + photo/card block (moved from 5 gravel/limestone pages). Pages with another gap or alignment keep only their own `.split` rule in the page style (scoped selectors carry data-astro-cid and win). */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.split.wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .split.aside{grid-template-columns:minmax(0,7fr) minmax(0,3fr)}
-@media (max-width:900px){.split,.split.wide,.split.aside{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:900px){.split,.split.aside{grid-template-columns:minmax(0,1fr);gap:12px}}
 
-/* Photo card with caption in a .split (same look as .pic, no height:auto). */
-.dph{margin:0;overflow:hidden}
-.dph img{display:block;width:100%;aspect-ratio:4/3;max-height:420px;object-fit:cover}
-.dph figcaption{padding:12px 20px 16px;font-size:var(--fs-sm);color:var(--ink2)}
 
 /* Inline client photos (D-147): Shots = row of 1–3 cards under a block, Duo = text left + photo right.
    Mobile: Shots become a swipe row so the page does not turn into a column of big photos. */
@@ -851,3 +867,121 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .tbl.fkkow .code{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tbl.fkkow .m{display:none}
 @media (max-width:560px){.tbl.fkkow .th,.tbl.fkkow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-inline:14px}.tbl.fkkow .th span:not(:first-child){display:none}.tbl.fkkow .name{font-size:var(--fs-sm)}.tbl.fkkow .m{display:inline}.tbl.fkkow .pr small{display:inline;margin-left:6px}}
+
+/* ---------- material page blocks (D-168 stage 5) ---------- */
+/* icon tile 44 px: the opposite surface of the card it sits on (grey on white, white on grey; the hero facts set white by hand) and the pill chip */
+.ic{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-m);background:var(--sf2,var(--page));flex:none}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:4px 12px;border-radius:var(--pill);background:var(--sf2,var(--page));font-size:var(--fs-cap);line-height:1.25;font-weight:500;color:var(--ink2)}
+.btn.ink{height:36px;padding:0 16px;background:var(--ink);color:#fff;font-size:var(--fs-sm)}
+.btn.ink:hover{background:var(--dk4)}
+/* trust strip: white band under the first screen, 3–4 items (Trust.astro); not a section.s, so the surfaces of the sections keep alternating; the hairline keeps it apart from a white section */
+.trust{background:var(--card);border-bottom:1px solid var(--line)}
+.trust .in{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;padding-block:28px}
+.trust li{display:flex;gap:14px;align-items:center;min-width:0;font-size:14px;line-height:1.35;color:var(--mut)}
+.trust b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+@media (max-width:900px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-block:20px}.trust li{gap:10px;font-size:13px}.trust .ic{width:36px;height:36px;border-radius:10px}.trust b{font-size:14px}}
+@media (max-width:374px){.trust .in{grid-template-columns:minmax(0,1fr)}} /* 320 px: half a row left 4–5 lines for «паспорт качества по запросу» */
+/* anchor bar (AnchorBar.astro): sticky under the header, zero height so the page does not shift; shown by the script when the hero has left the screen.
+   z-index 30: under the header (50, with the mega panels and the phone menu) and the scrim (40) */
+.abar{position:sticky;top:var(--hdr);z-index:30;height:0;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}
+.abar.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .2s}
+.abar .wrap{position:absolute;left:0;right:0;top:0;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.abar .in{position:relative;display:flex;align-items:center;gap:2px;height:var(--bar)}
+.abar a.t{display:flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
+.abar a.t:hover{color:var(--ink)}
+.abar a.t.cur{background:var(--line);color:var(--ink);font-weight:500}
+.abar .sp{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:var(--fs-sm);color:var(--cap);white-space:nowrap}
+@media (max-width:900px){.abar .in{overflow-x:auto;scrollbar-width:none}.abar .in::-webkit-scrollbar{display:none}.abar .sp{display:none}}
+/* type cards (TypeCards.astro): photo 4:3 (16:9 on phones, one column), name 21/600, price 20/600 under it, grey text, fractions chip, soft pill */
+.tcard{display:flex;flex-direction:column;overflow:hidden}
+.tc-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--sf2)}
+.tc-ph img{width:100%;height:100%;object-fit:cover}
+.tc-b{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.tcard h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.tcard h3 a{text-decoration:none}
+.tcard h3 a:hover{color:var(--a-text)}
+.tc-pr{display:block;margin-top:4px;font-size:20px;line-height:1.2;font-weight:600}
+.tc-b p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--mut)}
+.tc-b .chip{align-self:flex-start;margin-bottom:20px}
+.tc-b .btn{margin-top:auto;background:var(--sf2)}
+.tc-b .btn:hover{background:var(--a)}
+.tc-order::after{content:none!important}
+@media (max-width:900px){.tc-b{padding:18px}}
+@media (max-width:560px){.tc-ph{aspect-ratio:16/9}}
+/* task cards (TaskCards.astro): header row icon tile + H3, the answer chip and the grey line run the full width under it; the last card is ink */
+.task{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:12px;align-content:start;padding:22px}
+.task h3{align-self:center;font-size:17px;line-height:1.3;font-weight:600}
+.task .chip{grid-column:1/-1;justify-self:start;background:var(--line);font-weight:600;color:var(--ink)}
+.task p{grid-column:1/-1;font-size:var(--fs-sm);line-height:1.45;color:var(--mut)}
+.task.ask{background:var(--dk);color:var(--page)}
+.task.ask .ic{background:var(--dk2)}
+.task.ask p{color:var(--dk-mut)}
+.task.ask a{grid-column:1/-1;align-self:end;justify-self:start;margin-top:auto;font-size:15px;color:#fff;border-bottom-color:var(--dk4)}
+.task.ask a:hover{color:var(--dk-mut)}
+@media (max-width:560px){.task{padding:18px}}
+/* calculator (Calc.astro): grey form panel on the left, ink result panel on the right; the form takes the opposite surface of its section (--sf) */
+.mc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.mc-form{min-width:0;background:var(--sf);border-radius:var(--r-xl);padding:36px}
+.mc-lbl{display:block;margin-bottom:8px;font-size:var(--fs-sm);font-weight:500;color:var(--ink2)}
+.mc-m{margin-bottom:24px;grid-template-columns:minmax(0,1fr)}
+.mc-seg{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:8px}
+.mc-seg label{position:relative;display:block;font-weight:400}
+.mc-seg input{position:absolute;opacity:0;pointer-events:none}
+.mc-seg label>span{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:68px;padding:10px 16px;border-radius:var(--r-m);background:var(--sf2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);cursor:pointer}
+.mc-seg small{font-size:13px;font-weight:400;color:var(--cap)}
+.mc-seg small .pv{font-weight:400;color:var(--cap)}
+.mc-seg input:checked+span{box-shadow:inset 0 0 0 2px var(--ink)}
+.mc-seg input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}
+.mc-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mc-dims input,.mc-m select{width:100%;min-width:0;font-size:16px;font-weight:500}
+.mc-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--cap)}
+.mc-presets button{height:32px;padding:0 14px;border:0;border-radius:var(--pill);background:var(--sf2);box-shadow:inset 0 0 0 1px var(--line);font:400 14px var(--f);color:var(--ink2);cursor:pointer}
+.mc-presets button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.mc-res{display:flex;flex-direction:column;padding:36px;border-radius:var(--r-xl);background:var(--dk);color:var(--page)}
+.mc-res dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.mc-res dt{font-size:13px;color:var(--dk-mut)}
+.mc-res dd{font-variant-numeric:tabular-nums;white-space:nowrap;margin:4px 0 0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.mc-res .sum{grid-column:1/-1;padding-top:22px;border-top:1px solid var(--dk3)}
+.mc-res .sum dd{font-size:42px}
+.mc-res .pv{color:inherit}
+.mc-res .pu,.mc-res .ask{color:var(--dk-mut)}
+.mc-res .pu{font-size:.45em}
+.mc-res .note,.mc-res .min{margin:16px 0 0;font-size:13px;line-height:1.45;color:var(--dk-mut)}
+.mc-res .btn{width:100%;margin-top:auto}
+.mc-res .note+.btn,.mc-res .min+.btn{margin-top:24px}
+@media (max-width:900px){.mc{grid-template-columns:minmax(0,1fr);gap:12px}.mc-form,.mc-res{padding:20px;border-radius:var(--r-l)}.mc-seg{grid-template-columns:minmax(0,1fr)}.mc-seg label>span{min-height:56px}.mc-res dd{font-size:24px}.mc-res .sum dd{font-size:32px}}
+/* delivery block (Delivery.astro): fact tiles + photo card + formula strip; a last tile alone in its row stretches */
+.dlv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.dlv.solo{grid-template-columns:minmax(0,1fr)}
+.dlv-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.dlv-f>div{padding:20px 22px;border-radius:var(--r-l);background:var(--sf)}
+.dlv-f>div:last-child:nth-child(3n+1){grid-column:1/-1}
+.dlv-f>div:last-child:nth-child(3n+2){grid-column:span 2}
+.dlv-f b{display:block;font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;line-height:1.12;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance} /* 30 px did not fit a third of the column («Самосвалы, тонары» ran under the photo) */
+.dlv-f span{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:var(--mut)}
+.dlv-ph{margin:0;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-l);background:var(--sf)}
+.dlv-ph img{flex:1;width:100%;min-height:0;aspect-ratio:4/3;height:auto;object-fit:cover}
+.dlv-ph figcaption{padding:14px 20px;font-size:var(--fs-sm);color:var(--mut)}
+.dlv-fm{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 22px;border-radius:var(--r-l);background:var(--sf);font-size:15px;color:var(--mut)}
+.dlv .eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600;color:var(--cap)}
+.dlv .eq>span{padding:6px 14px;border-radius:var(--pill);background:var(--sf2);color:var(--ink)}
+.dlv-more{grid-column:1/-1}
+.dlv-nt{flex:1 1 260px}
+.dlv-nt p+p{margin-top:6px}
+.dlv-fm .more{margin-left:auto}
+@media (max-width:900px){
+  .dlv{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dlv-f{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dlv-f>div{padding:16px}
+  .dlv-f>div:last-child:nth-child(3n+1),.dlv-f>div:last-child:nth-child(3n+2){grid-column:auto}
+  .dlv-f>div:last-child:nth-child(odd){grid-column:1/-1}
+  .dlv-f b{font-size:21px}
+  .dlv-fm .more{margin-left:0}
+}
+/* documents block (DocRows.astro): one card, rows icon tile · bold name · grey text; phones: icon and name in the header row, the text full width under */
+.docs{padding:6px 22px}
+.doc{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;padding:16px 0}
+.doc+.doc{border-top:1px solid var(--line)}
+.doc b{font-size:17px;font-weight:600}
+.doc>span:last-child{font-size:15px;color:var(--mut)}
+@media (max-width:900px){.docs{padding:4px 16px}.doc{grid-template-columns:44px minmax(0,1fr);gap:8px 14px}.doc>span:last-child{grid-column:1/-1}}

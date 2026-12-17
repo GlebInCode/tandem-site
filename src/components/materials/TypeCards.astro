@@ -1,0 +1,27 @@
+---
+// Type cards (D-168 stage 5): photo 4:3, name 21/600 as a link, price under it, short grey text, chip with the fractions, soft pill «Подробнее»
+// (a card without its own page gets the order button instead). Grid only: the page wraps it in <Section>. Styles: global.css «type cards».
+import Price from '../Price.astro';
+import { u } from '../../data/site';
+export type TypeCard = { name: string; href?: string; img?: string; price: string; use: string; chip?: string; order: { price: string; button: string } };
+interface Props { items: TypeCard[]; cols?: number }
+const { items, cols = 4 } = Astro.props;
+---
+<div class="grid" style={`--c:${cols}`}>
+  {items.map(c => (
+    <article class="card tcard">
+      {c.img && (c.href
+        ? <a class="tc-ph" href={c.href} tabindex="-1" aria-hidden="true"><img src={u(c.img)} alt="" width="480" height="360" loading="lazy" decoding="async"></a>
+        : <div class="tc-ph"><img src={u(c.img)} alt="" width="480" height="360" loading="lazy" decoding="async"></div>)}
+      <div class="tc-b">
+        <h3>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</h3>
+        <span class="tc-pr"><Price s={c.price} /></span>
+        <p>{c.use}.</p>
+        {c.chip && <span class="chip">{c.chip}</span>}
+        {c.href
+          ? <a class="btn soft" href={c.href}>Подробнее</a>
+          : <button class="btn soft tc-order" type="button" data-order={c.name} data-price={c.order.price}>{c.order.button}</button>}
+      </div>
+    </article>
+  ))}
+</div>

@@ -14,13 +14,13 @@ import MaterialHero from '../../../../components/materials/MaterialHero.astro';
 import OrderTable from '../../../../components/materials/OrderTable.astro';
 import MaterialTail from '../../../../components/materials/MaterialTail.astro';
 import Calc from '../../../../components/materials/Calc.astro';
-import Specs from '../../../../components/waste/Specs.astro';
+import Delivery from '../../../../components/materials/Delivery.astro';
 import type { Step } from '../../../../components/Steps.astro';
 import type { FaqItem } from '../../../../components/Faq.astro';
 import { link, u } from '../../../../data/site';
 import { ASK, rub, N, S, deliveryNote, groupFrom, wasteHref, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, GR, GV, LM, perM3, fmt1 } from '../../../../data/shcheben';
+import { SH, GR, GV, LM, perM3, fmt1, deliveryTiles, trust } from '../../../../data/shcheben';
 import { KR } from '../../../../data/kroshka';
 import { RC, rcGroup, rcDensity, rcDRange, rcReserve, rcSpecs, rcFractions, rcFractionPrice, rcFits, rcLimits, cmpCols } from '../../../../data/recycled';
 
@@ -107,8 +107,15 @@ const schema = [
 <MaterialHero crumbs={crumbs}
   h1="Вторичный щебень с доставкой по Москве и Московской области"
   lead="Дроблёный бетон — бой бетона после дробилки и грохота. Дешёвый материал для дорог, площадок и отсыпки там, где не нужна прочность гранита."
-  facts={[`Машина ${S.matTruckM3} м³ · от ${N.matMinT} т`, 'Навалом, самовывоза нет', 'Цены с НДС']}
-  cta={from === null ? ASK.button : 'Рассчитать машину'} order={from === null ? `Вторичный щебень — ${ASK.order}` : undefined} rows={heroRows} moreHref="#ceny" moreText="Цена и фракции →">
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `от ${N.matMinT}${nb}т` },
+    { icon: 'pile', b: 'Навалом', t: 'самовывоза нет' },
+    { icon: 'receipt', b: 'Цены', t: 'с НДС' },
+  ]}
+  cta={from === null ? ASK.button : 'Рассчитать машину'} order={from === null ? `Вторичный щебень — ${ASK.order}` : undefined} rows={heroRows} moreHref="#ceny" moreText="Цена и фракции →"
+  photo={{ src: '/img/work-recycled-closeup.jpg', alt: 'Куча вторичного щебня из дроблёного бетона крупным планом' }}
+  bar={{ name: 'Вторичный щебень', price: from === null ? ASK.card : t(from), tabs: [['ceny', 'Цены'], ['frakcii', 'Фракции'], ['sravnenie', 'Сравнение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[{ icon: 'truck', b: 'Свои самосвалы', t: `машина ${S.matTruckM3}${nb}м³` }, { icon: 'shield', b: 'ГОСТ 32495-2013', t: 'паспорт партии по запросу' }, trust.nds, trust.day]}>
   <p class="facts lic" slot="facts-extra"><Gap id="recycled-source">Из бетона и железобетона</Gap> · фракции <Gap id="recycled-fractions">5-20, 20-40, 40-70</Gap></p>
 </MaterialHero>
 
@@ -213,19 +220,15 @@ const schema = [
   sub={`Введите размеры и толщину слоя — посчитаем объём с запасом на уплотнение, вес и число рейсов. Пример: дорога на участок ${ex.l} × ${ex.w} м, слой ${ex.cm} см — ${exM3} м³, с запасом ≈ ${exLoose} м³, это около ${exTrucks} самосвалов. Меньше ${N.matMinT} т не возим.`}
   note={`Вес — по примерной плотности ${rcDRange} т/м³, точный — по накладной. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<Specs title="Доставка вторичного щебня"
+<Delivery title="Доставка вторичного щебня"
   sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
-  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
-  rows={[
-    { k: 'Самосвалы', v: `машина ${S.matTruckM3} м³` },
-    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
-    { k: 'Москва и центр', v: 'есть пропуск' },
-    { k: 'Срок', v: 'день в день' },
-    { k: 'Самовывоз', v: 'нет' },
-  ]}>
-  <b>Цена машины</b> = цена тонны × вес + доставка. {deliveryNote}: зависит от адреса и объёма.
-  <p style="margin-top:12px">Нужно вывезти бой бетона со стройки? <a class="more" href={link(wasteHref.boj)}>Вывоз боя бетона и кирпича →</a></p>
-</Specs>
+  tiles={[
+    { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'самосвалы' },
+    ...deliveryTiles,
+  ]} formula more={false}>
+  <p>{deliveryNote}: зависит от адреса и объёма.</p>
+  <p>Нужно вывезти бой бетона со стройки? <a class="more" href={link(wasteHref.boj)}>Вывоз боя бетона и кирпича →</a></p>
+</Delivery>
 
 <MaterialTail
   docs={{ items: [

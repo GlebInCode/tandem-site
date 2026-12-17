@@ -1,26 +1,37 @@
 ---
-// First screen of a material page: PageHero + the standard price card (.pc) and the «after facts» line.
+// First screen of a material page: anchor bar + PageHero + the standard price card (.pc, photo on top) + the «after facts» line + trust strip.
 // rows: label = visible name, price = HTML (priceHtml() output), order / orderPrice = what the order dialog shows.
 // order: what the hero button puts in the order dialog (default: the H1 without the region, see PageHero).
+// photo: a real photo the page already shows (alt from its caption), 16:9 on top of the price card.
+// bar: tabs (section id, short label), material name and lowest price for the anchor bar; trust: the strip under the first screen.
+// photo / bar / trust are optional only while the pages of stage 5b (sand, mixes, soil) still use the old first screen; facts: icon facts or strings (old line).
 // Slot facts-extra: extra grey lines above the standard «Приём заказов» line.
 // The button aria-label is built from order and orderPrice (without the « + доставка» tail).
-import PageHero from '../PageHero.astro';
+import PageHero, { type HeroFact } from '../PageHero.astro';
+import AnchorBar from '../AnchorBar.astro';
+import Trust from '../Trust.astro';
 import type { Crumb } from '../Crumbs.astro';
+import { u, heroOrder } from '../../data/site';
 import { ASK, deliveryNote, pricesDate } from '../../data/prices';
 export type HeroRow = { label: string; price: string; href: string; order: string; orderPrice: string; ask?: boolean };
 interface Props {
-  crumbs: Crumb[]; h1: string; lead: string; facts: string[]; cta: string;
+  crumbs: Crumb[]; h1: string; lead: string; facts: string[] | HeroFact[]; cta: string;
   order?: string; priceTitle?: string; priceNote?: string; rows: HeroRow[]; moreHref: string; moreText: string;
+  photo?: { src: string; alt: string };
+  bar?: { tabs: [id: string, label: string][]; name: string; price: string };
+  trust?: (HeroFact & { t: string })[];
 }
-const { crumbs, h1, lead, facts, cta, order, priceTitle = 'Цены', priceNote = 'за тонну, с НДС', rows, moreHref, moreText } = Astro.props;
+const { crumbs, h1, lead, facts, cta, order, priceTitle = 'Цены', priceNote = 'за тонну, с НДС', rows, moreHref, moreText, photo, bar, trust } = Astro.props;
 const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
 ---
+{bar && <AnchorBar {...bar} cta={cta} order={order ?? heroOrder(h1)} />}
 <PageHero crumbs={crumbs} h1={h1} lead={lead} facts={facts} cta={cta} order={order}>
   <Fragment slot="after-facts">
     <slot name="facts-extra" />
     <p class="facts lic">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
   </Fragment>
   <div class="pc" slot="side">
+    {photo && <img class="pc-ph" src={u(photo.src)} alt={photo.alt} width="1200" height="900" decoding="async">}
     <h2>{priceTitle}</h2>
     <span class="date">Прайс от {pricesDate}, {priceNote}</span>
     <ul class="cats">
@@ -29,3 +40,4 @@ const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
     <div class="foot"><span>{deliveryNote}</span><a class="more" href={moreHref}>{moreText}</a></div>
   </div>
 </PageHero>
+{trust && <Trust items={trust} />}

@@ -1,0 +1,24 @@
+---
+// Delivery block of a material page (D-168 stage 5): fact tiles (value 30/600 + grey line), a photo card, and the formula strip.
+// tiles: b = the number or short value, t = its label (words of the former «Доставка» rows). photo: a real photo with its caption (default: the alt).
+// formula: «Цена машины = цена тонны × вес + доставка» as pills; the slot holds the rest of that line or the cross-sell note, then the link to the delivery page (more = its path, false = no link).
+// Replaces Specs on material pages (Specs stays for waste pages). Styles: global.css «delivery».
+import Section from '../Section.astro';
+import { u, link } from '../../data/site';
+export type DeliveryTile = { b: string; t: string };
+interface Props { title: string; sub?: string; tiles: DeliveryTile[]; photo?: { src: string; alt: string; caption?: string }; formula?: boolean; more?: string | false }
+const { title, sub, tiles, photo, formula = false, more = '/dostavka/' } = Astro.props;
+---
+<Section id="dostavka" title={title} sub={sub}>
+  <div class:list={['dlv', { solo: !photo }]}>
+    <div class="dlv-f">{tiles.map(x => <div><b>{x.b}</b><span>{x.t}</span></div>)}</div>
+    {photo && <figure class="dlv-ph"><img src={u(photo.src)} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo.caption ?? photo.alt}</figcaption></figure>}
+    {(formula || Astro.slots.has('default')) ? (
+      <div class="dlv-fm">
+        {formula && <><b>Цена машины</b><span class="eq n"><span>цена тонны</span>×<span>вес</span>+<span>доставка</span></span></>}
+        {Astro.slots.has('default') && <div class="dlv-nt"><slot /></div>}
+        {more !== false && <a class="more" href={link(more)}>Как работает доставка →</a>}
+      </div>
+    ) : more !== false && <p class="dlv-more"><a class="more" href={link(more)}>Как работает доставка →</a></p>}
+  </div>
+</Section>

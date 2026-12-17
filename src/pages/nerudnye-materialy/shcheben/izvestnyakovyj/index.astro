@@ -13,12 +13,12 @@ import OrderTable from '../../../../components/materials/OrderTable.astro';
 import MaterialTail from '../../../../components/materials/MaterialTail.astro';
 import type { Step } from '../../../../components/Steps.astro';
 import type { FaqItem } from '../../../../components/Faq.astro';
-import Specs from '../../../../components/waste/Specs.astro';
+import Delivery from '../../../../components/materials/Delivery.astro';
 import Calc from '../../../../components/materials/Calc.astro';
 import { link, u } from '../../../../data/site';
 import { rub, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
+import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3, deliveryTiles, trust } from '../../../../data/shcheben';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -90,8 +90,15 @@ const schema = [
 <MaterialHero crumbs={crumbs}
   h1="Известняковый щебень с доставкой по Москве и Московской области"
   lead="Известняковый щебень — самый недорогой: им отсыпают дороги, площадки и парковки, засыпают ямы. Привозим самосвалами напрямую с карьеров и считаем, сколько тонн нужно."
-  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Напрямую с карьеров', 'Доставка день в день']}
-  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →">
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `тонар от ${N.tonarMinT}${nb}т` },
+    { icon: 'pile', b: 'Напрямую', t: 'с карьеров' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →"
+  photo={{ src: '/img/work-limestone-rail.jpg', alt: 'Известняковый щебень' }}
+  bar={{ name: 'Известняковый щебень', price: t(from), tabs: [['ceny', 'Цены'], ['frakcii', 'Фракции'], ['sravnenie', 'Сравнение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.direct, trust.cars, trust.gost, trust.nds]}>
   <p class="facts lic" slot="facts-extra">Возим тонарами от {N.tonarMinT} т — напрямую с карьера, выгоднее на больших объёмах</p>
 </MaterialHero>
 
@@ -146,23 +153,19 @@ const schema = [
 
 <Calc title="Сколько щебня нужно" items={fr.map(f => ({ label: `Известняковый ${f.label}`, price: f.p, density: lime.density }))} selected={1}
   sub="Введите размеры и толщину слоя — посчитаем объём, примерный вес и цену щебня. Обычный слой: дорожка 10–15 см, площадка и парковка 15–20 см, дорога 20–30 см."
+  presets={[['дорожка 10–15', 12], ['площадка и парковка 15–20', 18], ['дорога 20–30', 25]]}
   note={`Вес — по примерной плотности ${lime.dRange} т/м³, точный — в паспорте качества. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<Specs title="Доставка известнякового щебня"
+<Delivery title="Доставка известнякового щебня"
   sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
-  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   photo={{ src: '/img/work-limestone-truck.jpg', alt: 'Самосвал выгружает известняковый щебень на объекте в Москве' }}
-  rows={[
-    { k: 'Самосвалы', v: `машина ${S.matTruckM3} м³` },
-    { k: 'Тонар', v: `от ${N.tonarMinT} т за рейс` },
-    { k: 'Минимальный заказ', v: `${N.matMinT} т` },
-    { k: 'Москва и центр', v: 'есть пропуск' },
-    { k: 'Срок', v: 'день в день' },
-    { k: 'Самовывоз', v: 'нет' },
-  ]}>
-  <b>Для дороги</b> можно взять готовую смесь — <a class="ln" href={link(`${M}shchps/`)}>ЩПС на известняке</a>, <span><Price s={t(priceOf('sps_lm'))} /></span>. {deliveryNote}.
-  <p style="margin-top:12px"><a class="more" href={link('/dostavka/#tonar')}>Как работает доставка →</a></p>
-</Specs>
+  tiles={[
+    { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'самосвалы' },
+    { b: `От ${N.tonarMinT}${nb}т за рейс`, t: 'тонар' },
+    ...deliveryTiles,
+  ]} more="/dostavka/#tonar">
+  <p><b>Для дороги</b> можно взять готовую смесь — <a class="ln" href={link(`${M}shchps/`)}>ЩПС на известняке</a>, <span><Price s={t(priceOf('sps_lm'))} /></span>. {deliveryNote}.</p>
+</Delivery>
 
 <MaterialTail
   docs={{ items: [

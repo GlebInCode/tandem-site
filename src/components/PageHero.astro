@@ -1,10 +1,16 @@
 ---
 // First screen of an inner page: crumbs, H1, lead, facts, main button; right slot «side» (price card).
 import Crumbs, { type Crumb } from './Crumbs.astro';
+import Icon from './Icon.astro';
+import { heroOrder } from '../data/site';
 // points: short lines under the lead, [bold start, rest] (user 2026-12-06: Gazelle lead was a wall of text).
+// facts: strings (old grey line, pages not redesigned yet) or icon facts { icon: sprite id, b: bold line, t: grey line } (v2, material pages).
 // order: what the dialog shows as the position; defaults to the H1 without the region tail.
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; points?: [string, string][]; cta?: string; order?: string }
-const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = h1.replace(/ (в|по) Москв.*$/, '') } = Astro.props;
+export type HeroFact = { icon: string; b: string; t?: string };
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[] | HeroFact[]; points?: [string, string][]; cta?: string; order?: string }
+const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = heroOrder(h1) } = Astro.props;
+const icon = (facts as (string | HeroFact)[]).filter((f): f is HeroFact => typeof f !== 'string');
+const plain = (facts as (string | HeroFact)[]).filter((f): f is string => typeof f === 'string');
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
@@ -12,7 +18,8 @@ const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать �
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     {points.length > 0 && <ul class="pts">{points.map(([b, t]) => <li><b>{b}</b>{t}</li>)}</ul>}
-    {facts.length > 0 && <p class="facts">{facts.map(f => <span>{f}</span>)}</p>}
+    {icon.length > 0 && <ul class="hfacts">{icon.map(f => <li><span class="ic"><Icon name={f.icon} /></span><span><b>{f.b}</b>{f.t}</span></li>)}</ul>}
+    {plain.length > 0 && <p class="facts">{plain.map(f => <span>{f}</span>)}</p>}
     <slot name="after-facts" />
   </div>
   <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a></div>

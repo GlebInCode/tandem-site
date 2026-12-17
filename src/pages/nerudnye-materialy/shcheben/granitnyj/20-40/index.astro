@@ -6,7 +6,8 @@ import Price from '../../../../../components/Price.astro';
 // (same price for all three); density and specs are typical values (data/shcheben.ts; passport not published, D-135).
 // Open gaps: gr-tammisuo (what the quarry variant is), gr-truck (load of the 20 м³ truck).
 import Base from '../../../../../layouts/Base.astro';
-import PageHero from '../../../../../components/PageHero.astro';
+import MaterialHero from '../../../../../components/materials/MaterialHero.astro';
+import Delivery from '../../../../../components/materials/Delivery.astro';
 import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
 import Reviews from '../../../../../components/Reviews.astro';
 import OtherServices from '../../../../../components/OtherServices.astro';
@@ -15,9 +16,9 @@ import Gap from '../../../../../components/Gap.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, deliveryNote, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, priceHtml } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
-import { SH, GR, rock, grFractions, grSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
+import { SH, GR, rock, grFractions, grSpecs, trucksT, priceOf, perM3, trust } from '../../../../../data/shcheben';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -79,22 +80,23 @@ const schema = [
   description={`Гранитный щебень 20-40 серый, розовый и Таммисуо: цена за тонну и м³, сколько тонн в машине, доставка от ${N.matMinT} т. Для дорог, площадок и фундаментов.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Щебень гранитный фракции 20–40"
   lead="Самая ходовая фракция гранита: камни от 2 до 4 см для основания дорог и площадок под грузовики, подушки под фундамент, дренажа и массивного бетона. Серый, розовый и Таммисуо. Привозим самосвалом в день заказа."
-  facts={[`от ${N.matMinT} т`, 'Напрямую с карьеров', 'Доставка день в день']}
-  cta="Рассчитать машину" order={order.title}>
-  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">Прайс от {pricesDate}, с НДС</span>
-    <ul class="cats">
-      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n"><Price s={price} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n"><Price s={`≈ ${rub(m3)} ₽/м³`} /></b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-    </ul>
-    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#cena">Цена машины →</a></div>
-  </div>
-</PageHero>
+  facts={[
+    { icon: 'weight', b: `от ${N.matMinT}${nb}т` },
+    { icon: 'pile', b: 'Напрямую', t: 'с карьеров' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать машину" order={order.title} priceTitle="Цена" priceNote="с НДС"
+  rows={[
+    { label: 'За тонну', price: priceHtml(price), href: '#cena', order: order.title, orderPrice: order.price },
+    { label: 'За м³, примерно', price: priceHtml(`≈ ${rub(m3)} ₽/м³`), href: '#cena', order: order.title, orderPrice: order.price },
+  ]} moreHref="#cena" moreText="Цена машины →"
+  photo={{ src: '/img/work-granite-pink.jpg', alt: 'Розово-серый гранитный щебень крупно' }}
+  bar={{ name: 'Гранитный щебень 20–40', price, tabs: [['vidy', 'Виды'], ['cena', 'Цены'], ['harakteristiki', 'Характеристики'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.direct, trust.carsFr, trust.gost, trust.nds]}>
+</MaterialHero>
 
 <section class="s" id="vidy"><div class="in">
   <h2>Три вида гранитного щебня 20–40</h2>
@@ -149,19 +151,14 @@ const schema = [
   sub="Введите размеры площадки и толщину слоя: дорожка 10–15 см, площадка и парковка 15–20 см, дорога 20–30 см."
   note={`Вес — по примерной плотности ${gran.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<section class="s" id="dostavka"><div class="in">
-  <h2>Доставка щебня 20–40</h2>
-  <div class="split wide" style="margin-top:20px">
-    <div class="grid" style="--c:2">
-      <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
-      <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
-      <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.'}</p></div>
-      <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>
-    </div>
-    <figure class="card dph"><img src={u('/img/work-granite-base.jpg')} alt="Склад гранитного щебня на базе у железной дороги" width="900" height="674" loading="lazy" decoding="async"><figcaption>Гранитный щебень на базе</figcaption></figure>
-  </div>
-  <p style="margin-top:20px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
-</div></section>
+<Delivery title="Доставка щебня 20–40" more="/dostavka/"
+  photo={{ src: '/img/work-granite-base.jpg', alt: 'Склад гранитного щебня на базе у железной дороги', caption: 'Гранитный щебень на базе' }}
+  tiles={[
+    { b: 'Самосвалы', t: `Машина ${S.matTruckM3}${nb}м³; тонары — от ${N.tonarMinT}${nb}т.` },
+    { b: 'Срок', t: 'День в день, заказы принимаем круглосуточно.' },
+    { b: 'Москва и область', t: 'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.' },
+    { b: 'Документы', t: 'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.' },
+  ]} />
 
 <section class="s" id="frakcii"><div class="in">
   <h2>Другие фракции гранита</h2>
