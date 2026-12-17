@@ -2,7 +2,7 @@
 // the interactive map on /dostavka/ ([data-geomap="full"]) and the static mini-map in service blocks ([data-geomap="mini"]).
 // Projection: km from the Moscow centre with a soft fisheye r' = Rm·(r/Rm)^K, so towns near МКАД get room.
 // Contours: Douglas-Peucker + Chaikin smoothing (shape is recognisable, not exact — user 2026-12-09).
-import { outline, dirs, neighbours, keyTowns, objectClusters, objectsSpread } from '../data/geo';
+import { outline, dirs, areas, neighbours, keyTowns, objectClusters, objectsSpread } from '../data/geo';
 
 type P = [number, number];
 const C: P = [55.7558, 37.6173], CS = Math.cos(C[0] * Math.PI / 180), Rm = 175, K = 0.6;
@@ -42,6 +42,11 @@ function soften(ring: P[], tol: number, it: number): P[] {
 }
 const prj = (ring: P[]) => ring.map(([lo, la]) => pj(la, lo));
 const OB = soften(prj(outline.oblast), 4.5, 4), MO = soften(prj(outline.moscow), 2.6, 4), ZG = soften(prj(outline.zelenograd), .6, 3);
+// southern districts (D-165): light tint + name; Раменский keeps its holes (Жуковский, Бронницы) via evenodd
+const AR = areas.map(a => {
+  const rings = outline.districts[a.id].map(r => soften(prj(r), 1.2, 3)), o = rings[0];
+  return { ...a, rings, c: [o.reduce((s, q) => s + q[0], 0) / o.length, o.reduce((s, q) => s + q[1], 0) / o.length] as P };
+});
 const ell = (la: number, lo: number, a: number, b: number) => { const r: P[] = []; for (let i = 0; i < 72; i++) { const t = i / 72 * 2 * Math.PI; r.push(pj(la + a * Math.sin(t), lo + b * Math.cos(t))); } return r; };
 const MK = ell(55.745, 37.615, .17, .235), RT = fr(4.6); // МКАД (generalised) and ТТК radius in map km
 const inside = (q: P, poly: P[]) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > q[1]) !== (b[1] > q[1]) && q[0] < (b[0] - a[0]) * (q[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
@@ -131,12 +136,13 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   };
   const around = (side: number) => {
     const a = side > 0 ? ['start', 'end'] : ['end', 'start'], r: [number, number, string][] = [];
-    for (const d of [8, 14]) r.push([d * side, 5, a[0]], [-d * side, 5, a[1]], [0, -d - 1, 'middle'], [0, d + 11, 'middle'], [d * side, -d + 3, a[0]], [d * side, d + 9, a[0]], [-d * side, -d + 3, a[1]], [-d * side, d + 9, a[1]]);
+    for (const d of [8, 14, 20]) r.push([d * side, 5, a[0]], [-d * side, 5, a[1]], [0, -d - 1, 'middle'], [0, d + 11, 'middle'], [d * side, -d + 3, a[0]], [d * side, d + 9, a[0]], [-d * side, -d + 3, a[1]], [-d * side, d + 9, a[1]]);
     return r;
   };
 
   // base: oblast, city area (Moscow incl. New Moscow, Zelenograd)
   let s = `<path d="${ring(M(OB))}" fill="#fff" stroke="#c8c8c8" stroke-width="1.25" stroke-linejoin="round"/>` +
+    AR.map(a => `<path${cmp ? '' : ` class="hz" data-d="${a.dir}"`} d="${a.rings.map(r => ring(M(r))).join('')}" fill-rule="evenodd" fill="#fbe9dc" fill-opacity="${act && act !== a.dir ? .45 : 1}" stroke="#eab796" stroke-width=".9" stroke-dasharray="3 2.5" stroke-linejoin="round"/>`).join('') +
     `<path d="${ring(M(MO))}" fill="#e9e9e9" stroke="#cdcdcd" stroke-width=".75" stroke-linejoin="round"/><path d="${ring(M(ZG))}" fill="#e9e9e9" stroke="#cdcdcd" stroke-width=".75"/>`;
   const rT = RT * zk, showT = rT > 26;
   // roads: white casing, grey line; the active direction is drawn last in ink
@@ -161,22 +167,34 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   let dots = '', labels = '';
   const mfs = cmp ? (W < 480 ? 13 : 15) : phone ? 13 : 18;
   labels += place([['Москва', mfs, 600, '#171717']], c0[0], c0[1] + mfs * 0.36, [[0, 0, 'middle']], true);
-  for (const d of dirs) for (const t of d.towns) { const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
+  // overview maps (mini-map, phone without a direction) show only the towns they name plus town pages: unnamed circles crowd the south (D-165)
+  const shown = (n: string) => !(cmp || (phone && !act)) || keyTowns.includes(n) || !!o.links[n];
+  for (const d of dirs) for (const t of d.towns) { if (!shown(t.name)) continue; const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
   if (!cmp && !phone) {
     const nm = pj(55.43, 37.18); labels += place([['Новая Москва', 12, 400, '#6b6b6b']], X(nm), Y(nm), [[0, 0, 'middle'], [0, 10, 'middle']]);
     const zg = pj(55.985, 37.2); labels += place([['Зеленоград', 12, 400, '#6b6b6b']], X(zg), Y(zg), [[0, -11, 'middle'], [-12, 4, 'end'], [12, 4, 'start']]);
   }
   const tfs = cmp || phone ? 12 : 14;
+  // labels in keyTowns order (south first, D-165), so the key towns win the space on the mini-map and the phone
+  const rank = (n: string) => { const i = keyTowns.indexOf(n); return i < 0 ? 99 : i; }, jobs: { n: string; go: () => string }[] = [];
   for (const d of dirs) {
     const on = act === d.id, dim = act && !on;
     for (const t of d.towns) {
+      if (!shown(t.name)) continue;
       const q = pj(t.lat, t.lon), x = X(q), y = Y(q), page = !!o.links[t.name], r = (page ? 5.5 : 4) * (cmp ? .85 : 1);
       dots += `<circle${cmp ? '' : ` class="hz" data-d="${d.id}"`} cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${page ? '#171717' : '#fff'}" stroke="#171717" stroke-opacity="${dim ? .35 : 1}" fill-opacity="${dim && page ? .35 : 1}" stroke-width="${cmp ? 1.5 : 1.75}"/>`;
-      const key = keyTowns.includes(t.name);
-      if ((cmp || (phone && !act)) && !key) continue;
+      if ((cmp || (phone && !act)) && !keyTowns.includes(t.name)) continue; // a town page dot without a label
       if (phone && act && !on) continue;
-      labels += place([[t.name, tfs, on ? 600 : 400, dim ? '#a3a3a3' : '#171717']], x, y, around(x >= c0[0] ? 1 : -1), !(cmp || phone));
+      // the first four key towns always get a label, but only right next to their dot (never a far, misleading spot)
+      const must = (cmp || phone) && rank(t.name) < 4, cands = around(x >= c0[0] ? 1 : -1);
+      jobs.push({ n: t.name, go: () => place([[t.name, tfs, on ? 600 : 400, dim ? '#a3a3a3' : '#171717']], x, y, must ? cands.slice(0, 8) : cands, !(cmp || phone) || must) });
     }
+  }
+  jobs.sort((a, b) => rank(a.n) - rank(b.n)).forEach(j => labels += j.go());
+  if (!cmp && !phone) for (const a of AR) {
+    const dim = act && act !== a.dir, x = X(a.c), y = Y(a.c), c: [number, number, string][] = [[0, 0, 'middle']];
+    for (const d of [14, 26, 38]) c.push([0, -d, 'middle'], [0, d, 'middle'], [d, 0, 'start'], [-d, 0, 'end']);
+    labels += place([[a.name, 12, 600, dim ? '#c9a690' : '#a4552e']], x, y, c, true, a.dir);
   }
   if (!cmp && !phone) {
     dirs.forEach((d, i) => {
