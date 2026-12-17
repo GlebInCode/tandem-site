@@ -64,7 +64,7 @@ svg.i.l{width:28px;height:28px}
 .tel small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
 .msg{display:flex;padding-left:8px;border-left:1px solid var(--line)}
 .msg a{width:44px;height:44px;display:grid;place-items:center}
-.msg img{width:32px;height:32px} /* svg glyph sits in a 32 box with padding; 24 looked tiny (user 2026-12-06) */
+.msg img{width:36px;height:36px} /* glyph fills ~60% of its file: 36 px in a 44 px button, 40 px in 50–52 px ones (owner rule 2026-12-17) */
 .burger{display:none;background:none;border:0;padding:8px 9px;margin:0 -1px;cursor:pointer}  /* 44 px wide tap target, bars stay in place */
 .burger span{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0;transition:transform .2s,opacity .2s}
 .hdr.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -333,7 +333,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
   .dock a{height:52px;border-radius:var(--pill);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
   .dock .call{background:var(--a);color:#fff;font:600 15px var(--f)}
   .dock .ic{background:var(--card);border:1px solid var(--line)}
-  .dock .ic img{width:32px;height:32px}
+  .dock .ic img{width:40px;height:40px}
 }
 
 /* 404 */
@@ -482,7 +482,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px;display:flex}
 .odlg-f .btn{width:100%}
 .odlg-m{display:flex;align-items:center;gap:4px;margin-top:16px;font-size:var(--fs-sm);color:var(--ink2)}
 .odlg-m a{width:44px;height:44px;display:grid;place-items:center}
-.odlg-m img{width:32px;height:32px}
+.odlg-m img{width:36px;height:36px}
 .odlg-m span{margin-left:8px}
 @media (max-width:560px){
   .odlg{margin:auto 0 0;width:100%;max-width:none;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
