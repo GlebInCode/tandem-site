@@ -92,7 +92,7 @@ const schema = [
   rows={[
     { label: 'За тонну', price: priceHtml(t(p)), href: '#ceny', order: name, orderPrice: `${t(p)} + доставка` },
     { label: 'За м³, примерно', price: priceHtml(`≈ ${rub(m3)} ₽`), href: '#ceny', order: name, orderPrice: `${t(p)} + доставка` },
-    { label: `Машина ${S.matTruckM3} м³`, price: priceHtml(`от ${rub(cube20.t * p)} ₽`), href: '#ceny', order: `${name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(cube20.t * p)} ₽ + доставка` },
+    { label: `Машина ${S.matTruckM3}${nb}м³`, price: priceHtml(`от ${rub(cube20.t * p)} ₽`), href: '#ceny', order: `${name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(cube20.t * p)} ₽ + доставка` },
   ]}
   photo={{ src: '/img/work-sand-quarry.jpg', alt: 'Экскаватор у кучи карьерного песка на карьере' }}
   bar={{ name: 'Карьерный песок', price: t(p), tabs: [['ceny', 'Цены'], ['harakteristiki', 'Характеристики'], ['dlya-chego', 'Применение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
