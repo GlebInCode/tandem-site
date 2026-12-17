@@ -20,7 +20,8 @@ import type { FaqItem } from '../../../../components/Faq.astro';
 import { link, u } from '../../../../data/site';
 import { ASK, rub, N, S, deliveryNote, groupFrom, wasteHref, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, GR, GV, LM, perM3, fmt1, deliveryTiles, trust } from '../../../../data/shcheben';
+import { SH, GR, GV, LM, perM3, fmt1 } from '../../../../data/shcheben';
+import { deliveryTiles, trust } from '../../../../data/materials';
 import { KR } from '../../../../data/kroshka';
 import { RC, rcGroup, rcDensity, rcDRange, rcReserve, rcSpecs, rcFractions, rcFractionPrice, rcFits, rcLimits, cmpCols } from '../../../../data/recycled';
 
@@ -224,7 +225,8 @@ const schema = [
   sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
   tiles={[
     { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'самосвалы' },
-    ...deliveryTiles,
+    { b: 'Навалом', t: 'только навалом' },
+    ...deliveryTiles().slice(2),
   ]} formula more={false}>
   <p>{deliveryNote}: зависит от адреса и объёма.</p>
   <p>Нужно вывезти бой бетона со стройки? <a class="more" href={link(wasteHref.boj)}>Вывоз боя бетона и кирпича →</a></p>

@@ -18,7 +18,8 @@ import Calc from '../../../../components/materials/Calc.astro';
 import { link, u } from '../../../../data/site';
 import { rub, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3, deliveryTiles, trust } from '../../../../data/shcheben';
+import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
+import { deliveryTiles, trust } from '../../../../data/materials';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -162,7 +163,7 @@ const schema = [
   tiles={[
     { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'самосвалы' },
     { b: `От ${N.tonarMinT}${nb}т за рейс`, t: 'тонар' },
-    ...deliveryTiles,
+    ...deliveryTiles().slice(2),
   ]} more="/dostavka/#tonar">
   <p><b>Для дороги</b> можно взять готовую смесь — <a class="ln" href={link(`${M}shchps/`)}>ЩПС на известняке</a>, <span><Price s={t(priceOf('sps_lm'))} /></span>. {deliveryNote}.</p>
 </Delivery>

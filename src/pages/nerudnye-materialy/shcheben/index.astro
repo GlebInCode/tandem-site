@@ -26,7 +26,8 @@ import { link } from '../../../data/site';
 import { ASK, catalog, rub, N, deliveryNote, groupMin, groupFrom, minGravel, S, priceHtml } from '../../../data/prices';
 import { hasPage } from '../../../data/pages';
 import { faqSchema, serviceSchema } from '../../../data/schema';
-import { SH, rocks, rock, fractionMatrix, priceOf, perM3, deliveryTiles, trust } from '../../../data/shcheben';
+import { SH, rocks, rock, fractionMatrix, priceOf, perM3 } from '../../../data/shcheben';
+import { deliveryTiles, trust } from '../../../data/materials';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -181,12 +182,7 @@ const schema = [
 <Delivery title="Доставка щебня самосвалами"
   sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
   photo={{ src: '/img/work-limestone-truck.jpg', alt: 'Доставка известнякового щебня самосвалом' }}
-  tiles={[
-    { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'за рейс' },
-    { b: `Тонар от ${N.tonarMinT}${nb}т`, t: 'за рейс' },
-    { b: `3-${nb}и${nb}4-осные`, t: 'самосвалы, тонары' },
-    ...deliveryTiles,
-  ]} formula>
+  tiles={deliveryTiles({ fleet: true })} formula>
   <p>{deliveryNote}: зависит от адреса и объёма.</p>
 </Delivery>
 

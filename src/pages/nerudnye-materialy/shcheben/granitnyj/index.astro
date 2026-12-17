@@ -21,7 +21,8 @@ import Video from '../../../../components/Video.astro';
 import { link } from '../../../../data/site';
 import { rub, N, deliveryNote, groupMin, S, catalog, priceHtml } from '../../../../data/prices';
 import { faqSchema } from '../../../../data/schema';
-import { SH, GR, GV, LM, rocks, rock, grFractions, grFrom, grSpecs, trucksT, priceOf, perM3, fmt1, deliveryTiles, trust } from '../../../../data/shcheben';
+import { SH, GR, GV, LM, rocks, rock, grFractions, grFrom, grSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../data/shcheben';
+import { deliveryTiles, trust } from '../../../../data/materials';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -186,11 +187,7 @@ const schema = [
 <Delivery title="Доставка гранитного щебня"
   sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
   photo={{ src: '/img/work-granite-base.jpg', alt: 'Склад гранитного щебня на базе у железной дороги' }}
-  tiles={[
-    { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'за рейс' },
-    { b: `Тонар от ${N.tonarMinT}${nb}т`, t: 'за рейс' },
-    ...deliveryTiles,
-  ]}>
+  tiles={deliveryTiles()}>
   <p><b>Гранитный отсев</b> для дорожек и подсыпки — <a class="ln" href={link(`${M}otsev/#granitnyj`)}>отсев</a>, <span><Price s={t(Math.min(priceOf('ots_gray'), priceOf('ots_pink')))} /></span>. {deliveryNote}.</p>
 </Delivery>
 
