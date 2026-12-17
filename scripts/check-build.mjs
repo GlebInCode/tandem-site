@@ -28,6 +28,20 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   }
 }
 
+// Menus: every built page must be reachable from the desktop panels AND the phone menu (data/nav.ts feeds both, D-168 stage 2).
+// Left out on purpose: fraction pages and sand subpages, reached from their parent pages; the home page (logo).
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const fromParent = /^\/nerudnye-materialy\/(shcheben\/[^/]+\/(5-20|20-40)|pesok\/(karernyj|mytyj))\/$/;
+const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+const header = homeHtml.slice(homeHtml.indexOf('<header'), homeHtml.indexOf('</header>'));
+const [panels, phone] = header.split('class="mnav"');
+for (const f of walk(dist, '.html').filter(p => !skip(p))) {
+  const page = '/' + relative(dist, f).replace(/index\.html$/, '');
+  if (page === '/' || fromParent.test(page)) continue;
+  if (!panels.includes(`href="${base}${page}"`)) problems.push(`${page}: not in the desktop mega panels (add it to src/data/nav.ts)`);
+  if (!phone?.includes(`href="${base}${page}"`)) problems.push(`${page}: not in the phone menu (add it to src/data/nav.ts)`);
+}
+
 // Source: a ₽ amount typed as digits (not from prices.ts helpers), and internal links without link().
 for (const f of walk(join(site, 'src'), '.astro')) {
   const rel = relative(site, f);

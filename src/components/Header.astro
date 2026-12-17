@@ -54,6 +54,7 @@ import Icon from './Icon.astro';
               {i.price ? <span class="mp n" set:html={priceHtml(i.price)} /> : i.ask ? <span class="mp ask">{i.ask}</span> : <Icon name="arrow" size="s" />}</a></li>
           ))}</ul>
         </>))}
+        <a class="mmore" href={link(j.all.href)}>{j.all.more}<Icon name="arrow" size="s" /></a>
       </details>
     ))}
     <div class="plain">{quickLinks.map(l => <a href={link(l.href)}>{l.name}</a>)}</div>

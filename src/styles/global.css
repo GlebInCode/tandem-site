@@ -148,6 +148,7 @@ svg.i.l{width:28px;height:28px}
   .mnav .mp{font-size:16px;flex:none}
   .mnav .mp.ask{font-size:14px}
   .mnav li a svg{color:var(--line2)}
+  .mnav details>.mmore{margin:0 2px 18px;font-size:15px}
   .mnav .plain{display:flex;flex-direction:column;margin-top:6px}
   .mnav .plain a{padding:14px 2px;text-decoration:none;font-size:16px;color:var(--mut)}
   body:has(.hdr.open) .dock{display:none}
