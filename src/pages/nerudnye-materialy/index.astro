@@ -14,7 +14,7 @@ import Reviews from '../../components/Reviews.astro';
 import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { u, link } from '../../data/site';
-import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, P, N, deliveryNote } from '../../data/prices';
+import { S, catalog, catalogSize, positions, groupMin, priceLines, sections, pricesDate, rub, N, deliveryNote } from '../../data/prices';
 import MatThumb from '../../components/MatThumb.astro';
 import Video from '../../components/Video.astro';
 
@@ -204,7 +204,7 @@ const works = [
 
 <OtherServices items={[
   { name: 'Вывоз мусора', href: '/vyvoz-musora/' },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами, от ${rub(P.soil)} ₽ за м³.` },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Вывозим самосвалами с погрузкой.' },
   { name: 'Утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' },
 ]} />
 

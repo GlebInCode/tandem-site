@@ -22,7 +22,7 @@ import Specs from '../../../components/waste/Specs.astro';
 import Calc from '../../../components/materials/Calc.astro';
 import RefBlock from '../../../components/RefBlock.astro';
 import { link } from '../../../data/site';
-import { rub, P, N, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
+import { rub, N, deliveryNote, groupMin, pricesDate, S } from '../../../data/prices';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 import { perM3, fmt1 } from '../../../data/shcheben';
 import { PS, KR, MY, sandTypes, sandPrice, sandDensity, sandDRange, sandChoose, gostGroups, gostLimits, quarryTrips, washedTrips } from '../../../data/pesok';
@@ -215,10 +215,10 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы и услуги" items={[
-  { name: 'Щебень', href: `${M}shcheben/`, text: `Гранитный, гравийный, известняковый — для бетона и дорог.` },
-  { name: 'ПГС', href: `${M}pgs/`, text: `Песчано-гравийная смесь для засыпки и подсыпки — от ${rub(groupMin('pgs'))} ₽/т.` },
-  { name: 'Отсев', href: `${M}otsev/`, text: `Для дорожек и укладки плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт после выемки под фундамент — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'Щебень', href: `${M}shcheben/`, text: 'Гранитный, гравийный, известняковый — для бетона и дорог.' },
+  { name: 'ПГС', href: `${M}pgs/`, text: 'Песчано-гравийная смесь для засыпки и подсыпки.' },
+  { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и укладки плитки.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт после выемки под фундамент.' },
   { name: 'Все материалы', href: M, text: 'Прайс на щебень, песок, смеси и грунт.' },
 ]} />
 

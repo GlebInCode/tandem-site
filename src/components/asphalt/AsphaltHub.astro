@@ -19,7 +19,7 @@ import AsphaltSide from './AsphaltSide.astro';
 import AsphaltCards from './AsphaltCards.astro';
 import AsphaltSplit from './AsphaltSplit.astro';
 import { link } from '../../data/site';
-import { P, N, rub, groupMin } from '../../data/prices';
+import { P, N, rub } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -175,12 +175,12 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 <Faq items={faqHub} />
 
 <OtherServices title="услуги и материалы" items={[
-  { name: 'Укладка крошки', href: KRH, text: `Крошка — укладка ${laying}, пример расчёта и калькулятор.` },
-  { name: 'Асфальтная крошка', href: KR, text: `Привезём без укладки — ${crumbT}.` },
-  { name: 'Щебень', href: SH, text: `Основание под покрытие — известняковый, гранитный, гравийный, от ${rub(groupMin('shchebenLimestone'))}${nb}₽/т.` },
-  { name: 'ЩПС', href: SP, text: `Щебёночно-песчаная смесь для основания — от ${rub(groupMin('shchps'))}${nb}₽/т.` },
-  { name: 'Разработка котлована', href: KT, text: `Корыто под основание — от ${rub(P.pitDig)}${nb}₽/м³.` },
-  { name: 'Вывоз грунта', href: VG, text: `Грунт из корыта — от ${rub(P.soil)}${nb}₽/м³.` },
+  { name: 'Укладка крошки', href: KRH, text: 'Пример расчёта и калькулятор.' },
+  { name: 'Асфальтная крошка', href: KR, text: 'Привезём без укладки.' },
+  { name: 'Щебень', href: SH, text: 'Основание под покрытие — известняковый, гранитный, гравийный.' },
+  { name: 'ЩПС', href: SP, text: 'Щебёночно-песчаная смесь для основания.' },
+  { name: 'Разработка котлована', href: KT, text: 'Корыто под основание.' },
+  { name: 'Вывоз грунта', href: VG, text: 'Грунт из корыта.' },
 ]} />
 
 <LeadForm service="Асфальтирование" title="асфальтирование" comment={name}

@@ -5,7 +5,7 @@
   --ink:#1d1d1f; --ink2:#424245; --mut:#6e6e73; --cap:#86868b;
   --line:#e8e8ed; --line2:#d2d2d7;
   --page:#f5f5f7; --card:#fff;
-  --dk:#1d1d1f; --dk2:#2c2c2e; --dk3:#3a3a3c; --dk-mut:#a1a1a6; /* ink band (Steps), its panels, buttons on them, grey text on them */
+  --dk:#1d1d1f; --dk2:#2c2c2e; --dk3:#3a3a3c; --dk4:#48484a; --dk-mut:#a1a1a6; /* ink band (Steps), its panels, buttons on them, their hover, grey text on them */
   --a:#e85d2a; --a-hover:#d4511f; --a-soft:#fbece6; --a-text:#b8461c;
   /* radii: cards 18, big panels 28, tiles and fields 12, buttons and chips pill */
   --r-m:12px; --r-l:18px; --r-xl:28px; --pill:999px;
@@ -219,7 +219,7 @@ svg.i.l{width:28px;height:28px}
    --sf = a card or panel on this section (white on grey, grey on white), --sf2 = an inset on that card (field fills, tiles, pills). Needs main > section.s (check-build). */
 section.s{--sf:var(--card);--sf2:var(--page);background:var(--page);padding-block:88px;scroll-margin-top:72px}
 section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
-section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:#f5f5f7}
+section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--page)}
 /* section head: H2 40/600 (phones 28), grey sub 19, optional link right; raw page sections get the same from .s h2 / .s .sub */
 .s h2{font-size:var(--fs-h2);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .s>.in>h2:not(:has(+ .sub)){margin-bottom:32px}
@@ -359,7 +359,7 @@ section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:#f5f5f
 .steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
 .steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--dk2);font-size:18px;font-weight:600;position:relative;z-index:1}
 .steps li:last-child{padding-bottom:0}
-.steps li:last-child::before{background:#f5f5f7;color:var(--ink)}
+.steps li:last-child::before{background:var(--page);color:var(--ink)}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:44px;bottom:0;width:1px;background:var(--dk3)}
 .steps b{display:block;font-size:17px;font-weight:600;margin:10px 0 4px;color:#fff}
 .steps p{font-size:14px;line-height:1.45;color:var(--dk-mut)}
@@ -375,10 +375,10 @@ section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:#f5f5f
 .cta-tx b{display:block;font-size:20px;font-weight:600;color:#fff}
 .cta-tx span{font-size:14px;color:var(--dk-mut)}
 .btn.dk{background:var(--dk3);color:#fff}
-.btn.dk:hover{background:#48484a}
+.btn.dk:hover{background:var(--dk4)}
 .msgs{display:flex;gap:8px}
 .msgs a{display:grid;place-items:center;width:52px;height:52px;border-radius:var(--pill);background:var(--dk3)}
-.msgs a:hover{background:#48484a}
+.msgs a:hover{background:var(--dk4)}
 .msgs img{width:40px;height:40px;filter:invert(1)} /* the file's glyph is dark, drawn light on the dark button; 40 px glyph in a 52 px button (owner rule 2026-12-17) */
 @media (max-width:900px){.cta-row{gap:12px;padding:20px;border-radius:var(--r-l)}.cta-row .btn{width:100%}.cta-tx{margin-right:0;width:100%}.msgs{width:100%}.msgs a{flex:1;width:auto}}
 

@@ -15,7 +15,7 @@ import Gap from '../../../../../components/Gap.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GR, rock, grFractions, grSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -182,9 +182,9 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Гранитный щебень', href: GR, text: `Все фракции, цвета, характеристики — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
+  { name: 'Гранитный щебень', href: GR, text: 'Все фракции, цвета, характеристики.' },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
-  { name: 'Гравийный 20–40', href: `${SH}gravijnyj/20-40/`, text: `Дешевле для дорог к дому и подсыпки — от ${rub(priceOf('gv20_40'))} ₽/т.` },
+  { name: 'Гравийный 20–40', href: `${SH}gravijnyj/20-40/`, text: 'Дешевле для дорог к дому и подсыпки.' },
 ]} />
 
 <LeadForm service="Нерудные материалы" comment="Щебень гранитный, фракция 20–40, цвет (серый, розовый или Таммисуо): сколько тонн или размеры площадки, адрес" title="гранитный щебень 20–40 с доставкой"

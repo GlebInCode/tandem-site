@@ -39,12 +39,10 @@ const photo: Record<string, string> = {
   [`${W}s-gruzchikami/`]: 'work-bags-plot.jpg',
   [`${W}mebel/`]: 'work-plot-clearing.jpg',
   [`${W}boj-betona/`]: 'work-skip-bricks.jpg',
-  '#zayavka': 'work-skip-boards.jpg',
   [G]: 'work-soil-loading.jpg',
   [`${G}zagryaznennyj/`]: 'work-soil-bulldozer.jpg',
   '/vyvoz-snega/': 'snow-loading.jpg',
   '/razrabotka-kotlovana/': 'work-pit-dug.jpg',
-  '/razrabotka-kotlovana/#transhei': 'work-trench-backhoe.jpg',
   [A]: 'work-asphalt-paving.jpg',
   [`${A}kroshkoj/`]: 'work-asphalt-crumb-truck.jpg',
   [`${A}snt/`]: 'work-asphalt-lane.jpg',
@@ -72,7 +70,6 @@ const own: Record<string, Pick<Cross, 'price' | 'ask'>> = {
   [W]: { price: `от ${rub(P.gazel)} ₽ за рейс` }, // the hub's price card starts with the Gazelle
   [A]: { ask: 'по запросу' }, // hot asphalt: no price yet (gap asf-hot-price)
   '/utilizaciya-opasnyh-othodov/': { ask: 'по заявке' }, // priced per case, as its sub-page and the menu say
-  '#zayavka': { price: `от ${rub(P.floorDemolition)} ₽ за м²` }, // «Демонтаж полов с вывозом» on /vyvoz-musora/ (its own card shows the same)
 };
 
 export function crossOf(href: string): Cross {

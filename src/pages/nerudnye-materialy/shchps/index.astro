@@ -20,7 +20,7 @@ import type { FaqItem } from '../../../components/Faq.astro';
 import { link } from '../../../data/site';
 import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
 import { faqSchema } from '../../../data/schema';
-import { GR, GV, LM, perM3, fmt1, priceOf } from '../../../data/shcheben';
+import { GR, GV, LM, perM3, fmt1 } from '../../../data/shcheben';
 import { KR } from '../../../data/pesok';
 import { OT } from '../../../data/otsev';
 import { KR as CRUMB } from '../../../data/kroshka';
@@ -195,13 +195,13 @@ const schema = [
     sub: 'Доставляем ЩПС в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
   faq={faq}
   others={{ title: 'материалы и услуги', items: [
-    { name: 'ПГС', href: PG, text: `Засыпка и подсыпка — от ${rub(groupMin('pgs'))} ₽/т.` },
-    { name: 'Гравийный щебень', href: GV, text: `Бетон частного дома, подсыпка, дренаж — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
-    { name: 'Известняковый щебень', href: LM, text: `Отсыпка дорог и площадок — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
-    { name: 'Гранитный щебень', href: GR, text: `Для бетона высоких марок и дорог — от ${rub(groupMin('shchebenGranite'))} ₽/т.` },
-    { name: 'Отсев', href: OT, text: `Для дорожек и плитки — от ${rub(groupMin('otsev'))} ₽/т.` },
-    { name: 'Асфальтная крошка', href: CRUMB, text: `Подсыпка дорог и площадок — от ${rub(groupMin('asfalt'))} ₽/т.` },
-    { name: 'Песок карьерный', href: KR, text: `Засыпка и подсыпка — от ${rub(priceOf('snd_quarry'))} ₽/т.` },
+    { name: 'ПГС', href: PG, text: 'Засыпка и подсыпка.' },
+    { name: 'Гравийный щебень', href: GV, text: 'Бетон частного дома, подсыпка, дренаж.' },
+    { name: 'Известняковый щебень', href: LM, text: 'Отсыпка дорог и площадок.' },
+    { name: 'Гранитный щебень', href: GR, text: 'Для бетона высоких марок и дорог.' },
+    { name: 'Отсев', href: OT, text: 'Для дорожек и плитки.' },
+    { name: 'Асфальтная крошка', href: CRUMB, text: 'Подсыпка дорог и площадок.' },
+    { name: 'Песок карьерный', href: KR, text: 'Засыпка и подсыпка.' },
   ] }}
   lead={{ comment: 'ЩПС: основа (гравий, известняк, гранит) и класс, сколько тонн или размеры площадки, адрес', title: 'ЩПС с доставкой',
     text: 'Оставьте телефон и адрес — перезвоним, подберём ЩПС под задачу и назовём цену машины с доставкой.' }} />

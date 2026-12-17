@@ -15,7 +15,7 @@ import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import { u, link } from '../../../../../data/site';
-import { S, rub, N, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { S, rub, N, deliveryNote, pricesDate } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, LM, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../../data/shcheben';
 
@@ -167,9 +167,9 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Известняковый щебень', href: LM, text: `Все фракции, характеристики, сравнение с гранитом — от ${rub(groupMin('shchebenLimestone'))} ₽/т.` },
+  { name: 'Известняковый щебень', href: LM, text: 'Все фракции, характеристики, сравнение с гранитом.' },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
-  { name: 'ЩПС на известняке', href: `${M}shchps/`, text: `Готовая смесь для основания дороги — от ${rub(priceOf('sps_lm'))} ₽/т.` },
+  { name: 'ЩПС на известняке', href: `${M}shchps/`, text: 'Готовая смесь для основания дороги.' },
 ]} />
 
 <LeadForm service="Нерудные материалы" comment="Щебень известняковый, фракция 20–40: сколько тонн или размеры площадки, адрес" title="щебень 20–40 с доставкой"
