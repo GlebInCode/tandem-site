@@ -45,11 +45,11 @@ for (const f of [...walk(join(site, 'src'), '.astro'), ...walk(join(site, 'src')
   });
 }
 
-// Pages: the same CSS rule in the <style> of two pages → move it to global.css or the component (review-lessons «css-duplication»).
+// Pages and components: the same CSS rule in the <style> of two files → move it to global.css or a shared component (review-lessons «css-duplication»; components added after PR #21).
 // Legacy: the sand and crumb pages share a «.split» variant (gap 24, centred, 760 px breakpoint) — one shared class later, then drop this list.
 const cssLegacy = new Set(['asfaltnaya-kroshka', 'pesok', 'pesok/karernyj', 'pesok/mytyj'].map(p => `src/pages/nerudnye-materialy/${p}/index.astro`));
 const cssSeen = new Map();
-for (const f of walk(join(site, 'src/pages'), '.astro')) {
+for (const f of [...walk(join(site, 'src/pages'), '.astro'), ...walk(join(site, 'src/components'), '.astro')]) {
   const rel = relative(site, f);
   if (cssLegacy.has(rel)) continue;
   const css = [...readFileSync(f, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
