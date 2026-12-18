@@ -4,11 +4,11 @@
 // отходов предприятия 180, химических 203; reference: паспорт отходов 5 419, фкко 14 047. One page, no sub-pages by waste type.
 // No prices: «по заявке» (M36), no price IDs. No tank cleaning (M35). Passport by law: 3–4 класс, not 5 (89-ФЗ ст. 14 п. 3), data/promothody.ts.
 // Open gaps: ind-list, ind-price, ind-docs, ind-regular (new); haz-min, haz-objects (shared with the hub).
-import Price from '../../../components/Price.astro';
 import Base from '../../../layouts/Base.astro';
 import Shots from '../../../components/Shots.astro';
 import Works from '../../../components/Works.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Gap from '../../../components/Gap.astro';
 import RefBlock from '../../../components/RefBlock.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -19,6 +19,7 @@ import OtherServices from '../../../components/OtherServices.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import Video from '../../../components/Video.astro';
 import { link } from '../../../data/site';
+import { priceHtml } from '../../../data/prices';
 import { licenceFact } from '../../../data/waste';
 import { clsName } from '../../../data/zagr';
 import { PO, fkkoInd, indKinds, indWho, indPriceFactors } from '../../../data/promothody';
@@ -64,46 +65,47 @@ const schema = [
   description="Вывоз, обезвреживание и утилизация отходов производства 3–5 класса опасности для предприятий: нефтесодержащие, лакокрасочные, химические отходы. Договор, акты, лицензия."
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1={"Вывоз и утилизация промышленных отходов в Москве и Московской области"}
   lead="Забираем отходы производства 3–5 класса с площадки предприятия и вывозим на обезвреживание и утилизацию по лицензии. Заключаем договор, отдаём акты для отчётности."
-  facts={['Отходы 3–5 класса', 'Лицензия на 3 и 4 класс', 'Договор и акты']}
-  cta="Получить расчёт">
-  <p class="facts lic" slot="after-facts">{licenceFact}</p>
-  <div class="pc" slot="side">
-    <h2>Стоимость</h2>
-    <span class="date">считаем по виду и объёму отхода</span>
-    <ul>
-      <li><span>Промышленные отходы, 3–5 класс</span><b><Price s="по заявке" /></b></li>
-    </ul>
-    <p class="note">Для расчёта: вид отхода, класс или паспорт отхода, объём, тара, адрес.</p>
-  </div>
-</PageHero>
+  cta="Получить расчёт" line={licenceFact}
+  facts={[
+    { icon: 'shield', b: 'Отходы 3–5 класса' },
+    { icon: 'certificate', b: 'Лицензия на 3 и 4 класс' },
+    { icon: 'receipt', b: 'Договор и акты' },
+  ]}
+  photo={{ src: '/img/work-industrial-truck.jpg', alt: 'Промышленные отходы: грузим грейфером в кузов' }}
+  priceTitle="Стоимость" date="считаем по виду и объёму отхода"
+  footText="Для расчёта: вид отхода, класс или паспорт отхода, объём, тара, адрес." moreHref="#stoimost" moreText="Подробнее →"
+  rows={[{ label: 'Промышленные отходы, 3–5 класс', price: priceHtml('по заявке') }]}
+  bar={{ name: 'Промышленные отходы', price: 'по заявке', tabs: [['vidy', 'Виды отходов'], ['klassy', 'Классы'], ['fkko', 'Коды ФККО'], ['dokumenty', 'Документы'], ['stoimost', 'Стоимость'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'certificate', b: 'Паспорт отхода', t: 'составляет предприятие, для 3–4 класса' },
+    { icon: 'truck', b: 'Вывоз с площадки', t: 'в согласованное время' },
+    { icon: 'briefcase', b: 'Для предприятий', t: 'производствам, складам, автопредприятиям' },
+  ]} />
 
 <section class="s" id="chto-takoe"><div class="in">
   <h2>Что относится к промышленным отходам</h2>
   <p class="sub">Это отходы, которые остаются у предприятия от производства, ремонта техники, работы склада и очистных сооружений. Класс опасности определяют по ФККО или по паспорту отхода.</p>
-  <p class="sub" style="margin-top:14px"><b>Кому:</b> {indWho}.</p>
+  <p class="sub"><b>Кому:</b> {indWho}.</p>
 </div></section>
 
-<section class="s" id="vidy"><div class="in">
-  <h2>Какие отходы забираем</h2>
-  <p class="sub">Основные виды отходов, с которыми к нам обращаются. Класс — обычный для этого вида; точный указан в паспорте отхода.</p>
-  <div class="grid">
-    {indKinds.map(r => <div class="card tile"><span class="k">{r.k}</span><b>{r.t}</b><p>{r.p}</p></div>)}
-  </div>
-  <p class="sub" style="margin-top:20px">Строительные отходы предприятия — на странице <a class="ln" href={link('/vyvoz-musora/')}>вывоза мусора</a>. Нет вашего отхода в списке — пришлите паспорт или фото, ответим, берём ли. <Gap id="ind-list">Список выше — примеры; точный перечень видов — по лицензии.</Gap></p>
+<InfoTiles id="vidy" title="Какие отходы забираем" cols={3}
+  sub="Основные виды отходов, с которыми к нам обращаются. Класс — обычный для этого вида; точный указан в паспорте отхода."
+  items={indKinds.map(r => ({ k: r.k, t: r.t, p: r.p }))}>
+  <p class="sub it-x">Строительные отходы предприятия — на странице <a class="ln" href={link('/vyvoz-musora/')}>вывоза мусора</a>. Нет вашего отхода в списке — пришлите паспорт или фото, ответим, берём ли. <Gap id="ind-list">Список выше — примеры; точный перечень видов — по лицензии.</Gap></p>
   <Shots items={[
     ['work-drums-workshop.jpg', 'Бочки с отходами погружены в машину прямо в цехе'],
     ['work-ibc-site.jpg', 'Еврокубы с отходами на площадке'],
   ]} />
-</div></section>
+</InfoTiles>
 
 <section class="s" id="klassy"><div class="in">
   <h2>Классы опасности</h2>
   <p class="sub">3 и 4 класс — по лицензии на транспортировку и утилизацию. 5 класс лицензии не требует, тоже забираем. Отходы 1–2 класса (например, ртутные лампы) и медицинские не берём.</p>
   <div class="ways">
-    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
+    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i class="wk">{c.k}</i><span>{c.text}</span></a>)}
   </div>
 </div></section>
 
@@ -121,43 +123,37 @@ const schema = [
       ))}
     </div>
   </RefBlock>
-  <p class="sub" style="margin-top:20px">Коды сверены на сайте Росприроднадзора. <Gap id="ind-list">Это примеры; точный перечень видов — по лицензии.</Gap> Грунт с нефтепродуктами — <a class="ln" href={link('/vyvoz-grunta/zagryaznennyj/')}>отдельная страница</a>.</p>
+  <p class="sub it-x">Коды сверены на сайте Росприроднадзора. <Gap id="ind-list">Это примеры; точный перечень видов — по лицензии.</Gap> Грунт с нефтепродуктами — <a class="ln" href={link('/vyvoz-grunta/zagryaznennyj/')}>отдельная страница</a>.</p>
 </div></section>
 
-<section class="s" id="kak-vyvozim"><div class="in">
-  <h2>Как вывозим</h2>
-  <div class="grid" style="--c:2;margin-top:32px">
-    <div class="card tile"><b>Тара</b><p>Бочки, еврокубы, биг-бэги или навалом. <Gap id="haz-min">Жидкие отходы — только в закрытой таре, минимальный объём уточняется.</Gap></p></div>
-    <div class="card tile"><b>Крупные объёмы 4–5 класса</b><p>Смет, тара, строительный мусор — контейнерами и самосвалами, см. <a class="ln" href={link('/vyvoz-musora/')}>вывоз мусора</a>. <Gap id="ind-price">Цена — по заявке.</Gap></p></div>
-  </div>
-  <Shots items={[
-    ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
-    ['work-bigbags-row.jpg', 'Отходы в биг-бэгах на территории предприятия'],
-    ['work-industrial-truck.jpg', 'Промышленные отходы: грузим грейфером в кузов'],
+<InfoTiles id="kak-vyvozim" title="Как вывозим" cols={2}
+  items={[
+    { t: 'Тара', p: ['Бочки, еврокубы, биг-бэги или навалом. ', { gap: 'haz-min', draft: 'Жидкие отходы — только в закрытой таре, минимальный объём уточняется.' }] },
+    { t: 'Крупные объёмы 4–5 класса', p: ['Смет, тара, строительный мусор — контейнерами и самосвалами, см. ', { text: 'вывоз мусора', href: '/vyvoz-musora/' }, '. ', { gap: 'ind-price', draft: 'Цена — по заявке.' }] },
   ]} />
-</div></section>
 
-<section class="s" id="dokumenty"><div class="in">
-  <h2>Документы для отчётности</h2>
-  <p class="sub">Эти документы нужны для отчёта по отходам и проверок Росприроднадзора.</p>
-  <div class="grid" style="--c:4">
-    <div class="card tile"><b>Договор</b><p>На вывоз и утилизацию отходов.</p></div>
-    <div class="card tile"><b>Лицензия</b><p>На транспортировку и утилизацию отходов 3 и 4 класса.</p></div>
-    <div class="card tile"><b>Паспорт отхода</b><p>Составляет предприятие, у которого образовался отход, — для 3–4 класса. Для 5 класса не нужен (89-ФЗ, ст. 14).</p></div>
-    <div class="card tile"><b>Акты</b><p><Gap id="ind-docs">Приёма-передачи и утилизации отходов.</Gap></p></div>
-  </div>
-</div></section>
+<InfoTiles id="dokumenty" title="Документы для отчётности" cols={4}
+  sub="Эти документы нужны для отчёта по отходам и проверок Росприроднадзора."
+  items={[
+    { t: 'Договор', p: 'На вывоз и утилизацию отходов.' },
+    { t: 'Лицензия', p: 'На транспортировку и утилизацию отходов 3 и 4 класса.' },
+    { t: 'Паспорт отхода', p: 'Составляет предприятие, у которого образовался отход, — для 3–4 класса. Для 5 класса не нужен (89-ФЗ, ст. 14).' },
+    { t: 'Акты', gap: 'ind-docs', draft: 'Приёма-передачи и утилизации отходов.' },
+  ]} />
 
 <section class="s" id="stoimost"><div class="in">
   <h2><span class="or">Стоимость</span> вывоза и утилизации</h2>
   <p class="sub">Цена по заявке. Её задают: {indPriceFactors.join(', ')}, а также <Gap id="ind-regular">разовый вывоз или по графику</Gap>.</p>
-  <p class="sub" style="margin-top:14px">Пришлите паспорт отхода, фото или описание — посчитаем.</p>
-  <p style="margin-top:20px"><a class="btn p" href="#zayavka" data-order="Промышленные отходы">Получить расчёт</a></p>
+  <p class="sub">Пришлите паспорт отхода, фото или описание — посчитаем.</p>
+  <p><a class="btn p" href="#zayavka" data-order="Промышленные отходы">Получить расчёт</a></p>
 </div></section>
 
 <Steps title="мы работаем" steps={steps} />
 
-<Works items={[]} gap="haz-objects">
+<Works gap="haz-objects" items={[
+  ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
+  ['work-bigbags-row.jpg', 'Отходы в биг-бэгах на территории предприятия'],
+]}>
   <Video name="slurry-site" w={384} h={686} caption="Площадка со шламом: экскаватор-погрузчик и биг-бэги" />
 </Works>
 

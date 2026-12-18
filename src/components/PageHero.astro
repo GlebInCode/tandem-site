@@ -6,14 +6,12 @@ import Gap from './Gap.astro';
 import type { GapId } from '../data/gaps';
 import { heroOrder } from '../data/site';
 // points: short lines under the lead, [bold start, rest] (user 2026-12-06: Gazelle lead was a wall of text).
-// facts: strings (old grey line, pages not redesigned yet) or icon facts { icon: sprite id, b: bold line, t: grey line } (v2, material pages).
+// facts: icon facts { icon: sprite id, b: bold line, t: grey line } (v2; the string facts of the old grey line are gone since stage 7b).
 // order: what the dialog shows as the position; defaults to the H1 without the region tail.
 // gap: the bold line is a client gap (draft shown in yellow, as everywhere), e.g. «Перерабатываем бетон сами» on /vyvoz-musora/boj-betona/.
 export type HeroFact = { icon: string; b: string; t?: string; gap?: GapId };
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[] | HeroFact[]; points?: [string, string][]; cta?: string; order?: string }
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: HeroFact[]; points?: [string, string][]; cta?: string; order?: string }
 const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = heroOrder(h1) } = Astro.props;
-const icon = (facts as (string | HeroFact)[]).filter((f): f is HeroFact => typeof f !== 'string');
-const plain = (facts as (string | HeroFact)[]).filter((f): f is string => typeof f === 'string');
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
@@ -21,8 +19,7 @@ const plain = (facts as (string | HeroFact)[]).filter((f): f is string => typeof
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     {points.length > 0 && <ul class="pts">{points.map(([b, t]) => <li><b>{b}</b>{t}</li>)}</ul>}
-    {icon.length > 0 && <ul class="hfacts">{icon.map(f => <li><span class="ic"><Icon name={f.icon} /></span><span><b>{f.gap ? <Gap id={f.gap}>{f.b}</Gap> : f.b}</b>{f.t}</span></li>)}</ul>}
-    {plain.length > 0 && <p class="facts">{plain.map(f => <span>{f}</span>)}</p>}
+    {facts.length > 0 && <ul class="hfacts">{facts.map(f => <li><span class="ic"><Icon name={f.icon} /></span><span><b>{f.gap ? <Gap id={f.gap}>{f.b}</Gap> : f.b}</b>{f.t}</span></li>)}</ul>}
     <slot name="after-facts" />
   </div>
   <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a></div>
