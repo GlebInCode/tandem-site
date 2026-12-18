@@ -85,7 +85,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { icon: 'weight', b: 'Грузим', t: D.tonnes },
     { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
   ]}
-  photo={c.photo}
+  photo={{ src: '/img/' + c.works[0][0], alt: c.works[0][1] }}
   priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Договор, талоны и акты" moreHref="#ceny" moreText="Подробнее →"
   rows={[
     { label: name, price: priceHtml(price), order: order.title, orderPrice: order.price },

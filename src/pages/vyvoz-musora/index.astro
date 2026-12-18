@@ -98,7 +98,7 @@ const works: [string, string][] = [
     { icon: 'calendar', b: 'Работаем', t: '24/7' },
     { icon: 'shield', b: 'Лицензия', t: licenceFact.replace('Лицензия ', '') },
   ]}
-  photo={{ src: '/img/work-skip-boards.jpg', alt: 'Бункер у дома: грузите в своём темпе' }}
+  photo={{ src: '/img/' + works[0][0], alt: works[0][1] }}
   priceTitle="Цены" date="за рейс, вывоз и утилизация включены" footText={`Погрузка техникой — ${priceHtml(`от ${rub(P.machineLoading)} ₽`)}`} moreHref="#ceny" moreText="Подробнее →"
   rows={vehicles.map(v => ({ label: v.name, price: priceHtml(v.price), href: v.href ? link(v.href) : undefined, order: `Вывоз мусора: ${v.name}`, orderPrice: `${v.price} за рейс` }))}
   bar={{ name: 'Вывоз мусора', price: `от ${rub(minWaste)} ₽`, tabs: [['sposoby', 'Способы'], ['ceny', 'Цены'], ['samosval', 'Самосвал'], ['chto-vyvozim', 'Что вывозим'], ['faq', 'Вопросы']] }}
