@@ -1,16 +1,16 @@
 ---
 // «Наши работы» gallery (D-168): client photos, the first one big and the rest small (+ optional <Video> in the slot, a grid cell like the others), captions as blurred pills.
-// Plates and faces blurred (media-plan.md). `sub` = plain intro text; without it the intro is a gap mark (object descriptions wait for the client).
+// Plates and faces blurred (media-plan.md). `sub` = plain intro text; without it the intro is a gap mark (object descriptions wait for the client); `sub={false}` = no intro line at all (home).
 // Layout by the number of cells (data-n): global.css «gallery».
 import Gap from './Gap.astro';
 import type { GapId } from '../data/gaps';
 import { u } from '../data/site';
-interface Props { items: [file: string, caption: string][]; gap?: GapId; title?: string; sub?: string }
+interface Props { items: [file: string, caption: string][]; gap?: GapId; title?: string; sub?: string | false }
 const { items, gap = 'waste-objects', title = 'работы', sub } = Astro.props;
 const n = items.length + (Astro.slots.has('default') ? 1 : 0);
 ---
 <section class="s" id="raboty"><div class="in">
-  <div class="head"><div><h2>Наши {title}</h2><p class="sub">{sub ?? <Gap id={gap} />}</p></div></div>
+  <div class="head"><div><h2>Наши {title}</h2>{sub !== false && <p class="sub">{sub ?? <Gap id={gap} />}</p>}</div></div>
   <div class="gal" data-n={Math.min(n, 6)}>
     {items.map(([img, cap]) => <figure><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>)}
     <slot />

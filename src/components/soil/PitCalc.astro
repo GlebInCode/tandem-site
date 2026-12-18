@@ -5,8 +5,8 @@ import Section from '../Section.astro';
 // m³ in the ground (prismoid with СНиП 12-04 slopes) → digging ₽ at prices.ts pitDig (dense m³); × client loosening factor →
 // loose m³ → 20 m³ trucks → removal ₽ at prices.ts soil; total «от» = digging + removal. Hints below pitMinM3 / soilMinM3.
 // Own maths (materials/Calc has none of it), v2 markup of Calc: the .mc-* rules of global.css «calculator» (grey form panel, ink result panel).
-// Below the removal minimum the hint says «посчитаем по минимальному объёму», so the removal sum is billed at N.soilMinM3 (lesson calc-minimum); the digging hint only
-// says «Копаем заказы от …», it states no billing rule, so digging stays dense × price; the volume rows stay the real ones. The orange button opens the order dialog with the computed volume and the «от» sum (`order`: what it shows for an empty form).
+// Both sums are billed at least the minimum (lesson calc-minimum): removal at N.soilMinM3 (hint «посчитаем по минимальному объёму»), digging at N.pitMinM3 (hint «Копаем заказы от …», D-175);
+// the volume rows stay the real ones. The orange button opens the order dialog with the computed volume and the «от» sum (`order`: what it shows for an empty form).
 import { P, N, rub, soilPerTruck } from '../../data/prices';
 import { calcSoils, pitVolume, slopeAt } from '../../data/kotlovan';
 interface Props { title: string; sub?: string; order: { title: string; price: string } }
@@ -19,7 +19,7 @@ const dense = pitVolume(ex.l, ex.w, ex.h, m0), loose = dense * s0.k[1];
 const [lo, hi] = soilPerTruck.dump20;
 const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
 const k1000 = (n: number) => Math.round(n / 1000) * 1000;
-const dig = k1000(dense * P.pitDig), cost = k1000(Math.max(loose, N.soilMinM3) * P.soil);
+const dig = k1000(Math.max(dense, N.pitMinM3) * P.pitDig), cost = k1000(Math.max(loose, N.soilMinM3) * P.soil);
 const hints = [
   Math.round(dense) < N.pitMinM3 && `Копаем заказы от ${N.pitMinM3}${nb}м³.`,
   Math.round(loose) < N.soilMinM3 && `Минимальный вывоз — ${N.soilMinM3}${nb}м³: посчитаем по минимальному объёму.`,
@@ -81,8 +81,8 @@ const sum = `от ${rub(dig + cost)} ₽`;
       out('loose').textContent = `≈${nb}${fmt(loose)}${nb}м³`;
       const t1 = Math.ceil(loose / hi), t2 = Math.ceil(loose / lo);
       out('trucks').textContent = loose > 0 ? (t1 === t2 ? String(t1) : `${t1}–${t2}`) : '—';
-      // below the removal minimum the removal is billed at the minimum (the hint says so)
-      const dig = Math.round(dense * digPrice / 1000) * 1000, cost = Math.round(Math.max(loose, loose > 0 ? min : 0) * price / 1000) * 1000;
+      // below the minimums digging and removal are billed at the minimum (the hints say so)
+      const dig = Math.round(Math.max(dense, dense > 0 ? digMin : 0) * digPrice / 1000) * 1000, cost = Math.round(Math.max(loose, loose > 0 ? min : 0) * price / 1000) * 1000;
       const sum = `от ${fmt(dig + cost)} ₽`;
       out('cost').innerHTML = priceHtml(`≈ ${fmt(cost)} ₽`);
       out('dig').innerHTML = priceHtml(`≈ ${fmt(dig)} ₽`);

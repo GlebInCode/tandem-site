@@ -160,25 +160,20 @@ svg.i.l{width:28px;height:28px}
 
 /* hero: grey, text left, white price card right; on phones prices go right after the lead */
 .hero .in{display:grid;grid-template-columns:7fr 5fr;grid-template-areas:"text prices" "act prices";column-gap:64px;padding-block:64px 80px;align-items:start;align-content:start;grid-template-rows:auto 1fr}
-.hero .text{grid-area:text;container-type:inline-size}
-.hero .act{grid-area:act;margin-top:32px}
+.hero .text{grid-area:text}
+.hero .act{grid-area:act}
 .hero .prices{grid-area:prices}
-/* H1 ladder (D-45): each service stays on one line at any width; the longest line is 14.37em, so the size follows the text column */
-.hero h1{font-size:min(44px, 100cqi / 14.6);line-height:1.1;letter-spacing:-.01em;margin-bottom:20px}
 .hero h1 .l{display:block}
-.hero h1 .where{display:block;margin-top:12px;font-size:24px;line-height:1.3;font-weight:400}
-.hero .lead{font-size:18px;line-height:1.5;color:var(--ink2);max-width:560px}
-.hero .lead .l{display:block}
 .hero .pts{list-style:none;margin:16px 0 0;padding:0;max-width:560px;font-size:17px;line-height:1.45;color:var(--ink2)}
 .hero .pts li{position:relative;padding-left:22px}
 .hero .pts li+li{margin-top:8px}
 .hero .pts li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
 .hero .pts b{color:var(--ink);font-weight:600}
 .facts{margin-top:16px;font-size:var(--fs-sm);color:var(--ink2)}
-.facts span+span::before{content:"·";margin:0 8px;color:var(--mut)}
-.facts span{white-space:nowrap}
 .facts.lic{margin-top:6px;color:var(--ink);font-weight:500}
-.dirlinks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
+.facts span+span::before{content:"·";margin:0 8px;color:var(--mut)} /* the grey line under the facts of material pages («line», slot facts-extra): parts separated by a dot */
+.facts span{white-space:nowrap}
+.facts span span::before{content:none;display:none}
 /* side price card (hero .pc, D-168 stage 4): white 18 px card, head 22/600 + date 12 grey on one line, group heads 12 grey,
    rows 52 px on hairlines: name 16/500 · price 17/600 · pill .row-go, foot 12 grey with its link 14. Material pages put a 16:9 photo on top (.pc-ph, MaterialHero) */
 .pc{--pc-x:24px;--pc-t:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:start;overflow:hidden;background:var(--card);border-radius:var(--r-l);padding:var(--pc-t) var(--pc-x) 18px}
@@ -204,38 +199,34 @@ svg.i.l{width:28px;height:28px}
 .pc ul.cats li{padding:0}
 .pc ul.cats a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:51px;padding:8px 0}
 .pc ul.cats a:hover .nm{color:var(--a-text)}
-@media (max-width:900px){
-  .hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "prices" "act";padding-block:32px 56px}
-  .hero h1{font-size:min(30px, 100cqi / 14.6);line-height:1.15;margin-bottom:14px}
-  .hero h1 .where{font-size:18px;margin-top:8px}
-  .hero .lead{font-size:16px}
-  .hero .pts{font-size:16px;margin-top:12px}
-  .hero .prices{margin-top:24px}
-  .hero .act{margin-top:24px}
-  .hero .act .btn{display:none}  /* on phones the bottom bar «Позвонить» is the primary action */
-  .dirlinks{margin-top:0;flex-direction:column;gap:14px}
-  .pc{--pc-x:16px;--pc-t:16px;padding-bottom:14px}
-  .pc li b{font-size:16px}
-}
-.facts:not(.lic){display:flex;flex-wrap:wrap}
-@media (max-width:560px){
-  .pc .date{grid-column:1/-1;text-align:left;margin:2px 0 8px}
-  .pc li .row-go{width:92px}
+/* card rows stacked (price under the name, pill on the right): phones, and 901–1020 px where the card is only ≈ 330 px wide and name + price (≈ 90 px, nowrap) did not fit one line (D-175) */
+@media (max-width:560px),(min-width:901px) and (max-width:1020px){
   .pc ul.cats li.ord a{flex-direction:column;align-items:flex-start;gap:2px;min-height:0}
-  .pc li.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center} /* phones: price under the name, the pill on the right */
+  .pc li.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
   .pc li.ord>:first-child,.pc li.ord>b{grid-column:1}
   .pc li.ord>b,.pc ul.cats li.ord a>b{text-align:left} /* stacked price under the name: a wrapped ask text («по паспорту отхода») starts at the left edge */
   .pc li.ord>.row-go{grid-column:2;grid-row:1/span 2}
   .pc li.ord>b,.pc ul.cats li.ord a>b{max-width:none} /* stacked: the price gets the full column, not 40 % of it */
-  .hero .in{padding-top:24px}
-  .hero h1{margin-bottom:12px}
-  .hero h1 .where{font-size:16px;line-height:1.3;margin-top:4px}
-  .hero .lead .l{display:inline}  /* lead as running text on phones */
-  .facts:not(.lic){gap:2px 16px;margin-top:12px}
-  .facts span+span::before{content:none}
-  .facts:not(.lic) span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--mut);margin:0 8px 0 0;vertical-align:middle}
+}
+/* 901–1100 px: the price cell takes its own width instead of 40 % of the row (it was 1–19 px too narrow); a plain row keeps its name unsqueezed (D-175) */
+@media (min-width:901px) and (max-width:1100px){
+  .pc li b,.pc ul.cats a>b{max-width:none;flex:0 1 auto}
+  .pc li:not(.ord)>span:first-child{min-width:min-content}
+}
+@media (min-width:1021px) and (max-width:1100px){.pc ul.cats a{gap:8px}}
+@media (max-width:900px){
+  .hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "prices" "act";padding-block:32px 56px}
+  .hero .pts{font-size:16px;margin-top:12px}
+  .hero .prices{margin-top:24px}
+  .hero .act .btn{display:none}  /* on phones the bottom bar «Позвонить» is the primary action */
+  .pc{--pc-x:16px;--pc-t:16px;padding-bottom:14px}
+  .pc li b{font-size:16px}
+}
+@media (max-width:560px){
+  .pc .date{grid-column:1/-1;text-align:left;margin:2px 0 8px}
+  .pc li .row-go{width:92px}
   .facts.lic{text-wrap:balance}
-  .facts:not(.lic)>span{white-space:normal}  /* a long fact (licence) wraps instead of pushing the page sideways */
+  .facts span+span::before{content:none}
 }
 
 /* sections (D-168 stage 3): one rhythm; the surface follows the position, never a per-page choice.
@@ -243,7 +234,9 @@ svg.i.l{width:28px;height:28px}
    --sf = a card or panel on this section (white on grey, grey on white), --sf2 = an inset on that card (field fills, tiles, pills). Needs main > section.s (check-build). */
 section.s{--sf:var(--card);--sf2:var(--page);background:var(--page);padding-block:88px;scroll-margin-top:72px}
 .abar~section.s{scroll-margin-top:calc(var(--hdr) + var(--bar) + 8px)} /* anchors land under the header and the anchor bar */
-section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
+:where(main:not(.home)) section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
+/* home: two runs, counted separately from the end of each: before the ink band (gallery grey, numbers white, …, tiles white next to the grey hero) and after it (form white, geo grey, reviews white, partners grey), so no two neighbours share a surface */
+main.home section.s:nth-last-child(odd of section.s:not(.ink)):not(:has(~ .ink)),main.home section.s:nth-last-child(even of section.s:has(~ .ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
 section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--page)}
 /* section head: H2 40/600 (phones 28), grey sub 19, optional link right; raw page sections get the same from .s h2 / .s .sub */
 .s h2{font-size:var(--fs-h2);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
@@ -257,33 +250,6 @@ section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--
 .ink .head .sub{color:var(--dk-mut)}
 @media (max-width:900px){section.s{padding-block:56px}.s h2{font-size:var(--fs-h2-m);line-height:1.15}.s .sub{font-size:17px;margin-bottom:24px}.s>.in>h2:not(:has(+ .sub)){margin-bottom:24px}.head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}}
 .card{background:var(--sf,var(--card));border-radius:var(--r-l)}
-
-/* direction cards */
-.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.dir{display:flex;flex-direction:column;overflow:hidden}
-.dir .ph{aspect-ratio:3/2;position:relative;overflow:hidden}
-.dir .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dir .body{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
-.dir h3{font-size:var(--fs-h3);line-height:1.25}
-.dir h3 a{text-decoration:none}
-.dir .pr{font-size:20px;font-weight:600;margin-top:8px}
-.dir ul{list-style:none;margin:12px 0 20px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
-.dir .lic{margin:-6px 0 20px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-m);font-size:var(--fs-sm);line-height:1.4;font-weight:500;color:var(--ink)}
-.dir .btn{margin-top:auto}
-@media (max-width:900px){.dirs{grid-template-columns:1fr;gap:12px}.dir .ph{aspect-ratio:16/9}.dir .body{padding:20px}.dir .pr{font-size:18px}}
-/* home snow season block (user 2026-12-06): photos left (one big, two small), text right */
-.snow{display:grid;grid-template-columns:7fr 5fr;overflow:hidden}
-.snow .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:4px;aspect-ratio:4/3;align-self:start}
-.snow .ph img{width:100%;height:100%;min-height:0;object-fit:cover}
-.snow .ph .main{grid-column:1/-1}
-.snow .body{padding:28px 32px 32px;display:flex;flex-direction:column}
-.snow h3{font-size:var(--fs-h3);line-height:1.25}
-.snow h3 a{text-decoration:none}
-.snow .pr{font-size:20px;font-weight:600;margin-top:8px}
-.snow ul{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:12px;font-size:15px;color:var(--ink2)}
-.snow ul b{color:var(--ink);font-weight:500}
-.snow .dir-go{margin-top:auto}
-@media (max-width:900px){.snow{grid-template-columns:1fr}.snow .ph{aspect-ratio:auto;grid-template-rows:auto auto}.snow .ph .main{aspect-ratio:4/3}.snow .ph img:not(.main){aspect-ratio:1}.snow .body{padding:20px}.snow .pr{font-size:18px}}
 
 /* price tables and lists (D-168, stage 4): name 16/500 ink · price .pv 17/600 ink · «от», «₽», units, notes 12–13 grey (--cap);
    heads 12/500 grey over a --line2 rule, rows ≥ 52 px on --line hairlines; the order button is the pill .row-go (opposite surface, orange on row hover / focus) */
@@ -317,22 +283,6 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 @media (max-width:469px){.tbl .tr.veh.ord,.tbl .th.veh.ord{grid-template-columns:minmax(0,1fr) auto var(--go-w)}.tbl .tr.veh.ord .mini,.tbl .th.veh.ord>span:first-child{display:none}} /* measured: mini + name + price + pill keep every name on one line down to 470 px */
 @media (max-width:374px){.tbl .th.veh.ord{display:none}.tbl .tr.veh.ord{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.tbl .tr.veh.ord .name{grid-column:1/-1}.tbl .tr.veh.ord .pr{text-align:left}} /* 320: the name takes its own line, price and pill under it (as in .prow) */
 
-/* why: yard photo + 2×2 facts */
-.why{display:grid;grid-template-columns:5fr 7fr;gap:20px}
-.why figure{margin:0;overflow:hidden}
-.why figure img{width:100%;height:100%;min-height:300px;object-fit:cover}
-.why figcaption{padding:14px 20px;font-size:var(--fs-sm);color:var(--ink2)}
-.why .tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.why .tiles .card{padding:24px}
-.why .num{display:block;font-size:32px;line-height:1;font-weight:500}
-.why b{display:block;font-size:17px;font-weight:500;margin:12px 0 4px}
-.why p{font-size:var(--fs-sm);color:var(--ink2)}
-.why figure{display:flex;flex-direction:column}
-.why figure img{flex:1}
-.why .vid-box{flex:1;aspect-ratio:auto;min-height:300px}
-@media (max-width:900px){.why{grid-template-columns:minmax(0,1fr);gap:12px}.why .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.why figure img{min-height:0;aspect-ratio:16/9}.why .vid-box{min-height:0;aspect-ratio:16/9}.why .tiles{gap:12px}.why .tiles .card{padding:16px}.why .num{font-size:26px}.why b{font-size:15px;margin-top:8px}.why p{font-size:var(--fs-cap)}}
-@media (max-width:374px){.why .tiles .card{padding:14px}.why .num{font-size:22px}} /* 320 px: «Автопарк» fits the half-width tile (user 2026-12-17) */
-
 /* gallery (Works, D-168): 4 columns × 2 rows, the first cell big, the rest small, captions as blurred pills. data-n = cells (photos + video), 6 for six and more.
    n=5: big 2×2 + four small · n=4: the last small spans two columns · n=3: big + two stacked · n=2 / n=1: one row, cells two columns wide · n=6: equal thirds. figure:…-of-type, because Video adds a <script>. */
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:12px}
@@ -345,8 +295,9 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .gal[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gal[data-n="6"] figure{grid-column:auto;grid-row:auto}
 .gal img,.gal .vid-box{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.gal figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;pointer-events:none}
+.gal figcaption,.why2 .vid figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;pointer-events:none}
 .gal .vid-dur{left:auto;right:12px}
+.why2 .vid-dur{left:auto;right:12px;bottom:auto;top:12px} /* the long caption pill runs along the bottom */
 @media (max-width:900px){
   .gal,.gal[data-n="6"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px;gap:8px}
   .gal figure:first-of-type{grid-column:span 2;grid-row:span 2}
@@ -415,12 +366,6 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .msgs a:hover{background:var(--dk4)}
 .msgs img{width:40px;height:40px;filter:invert(1)} /* the file's glyph is dark, drawn light on the dark button; 40 px glyph in a 52 px button (owner rule 2026-12-17) */
 @media (max-width:900px){.cta-row{gap:12px;padding:20px;border-radius:var(--r-l)}.cta-row .btn{width:100%}.cta-tx{margin-right:0;width:100%}.msgs{width:100%}.msgs a{flex:1;width:auto}}
-
-/* partners */
-.partners{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.partners li{flex:0 0 calc((100% - 80px)/5);height:104px;display:flex;align-items:center;justify-content:center;padding:18px}
-.partners img{height:var(--h);width:auto;filter:grayscale(1);opacity:.75}
-@media (max-width:760px){.partners{gap:12px}.partners li{flex-basis:calc((100% - 24px)/3);height:76px;padding:10px}.partners img{height:calc(var(--h)*.7)}}
 
 /* geography */
 
@@ -499,6 +444,8 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .hero.inner .facts.lic{margin-top:16px;font-weight:400;color:var(--mut)}
 .hero.inner .facts.lic+.facts.lic{margin-top:6px}
 .hero.inner .act{margin-top:36px}
+.hero-ph{margin:0;background:var(--card);border-radius:var(--r-l);overflow:hidden} /* photo in the card column of a first screen without a side card (PageHero photo, /dostavka/, D-175) */
+.hero-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .hfacts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hfacts li{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3;color:var(--mut)}
 .hfacts .ic{background:var(--card)}
@@ -511,9 +458,98 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
   .hero.inner h1{font-size:var(--fs-h1-m);line-height:1.1}
   .hero.inner .lead{font-size:17px;margin-top:14px}
   .hfacts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+  .hero.inner .in:has(.hero-ph){grid-template-areas:"text" "act" "prices"} /* the photo goes under the CTA, 16:9 */
+  .hero-ph img{aspect-ratio:16/9}
   .hero.inner .prices:empty,.hero.inner .in:has(.prices:empty) .act{margin:0} /* a first screen without a side card (/dostavka/): no empty rows' margins under the facts */
 }
 @media (max-width:374px){.hero.inner h1{font-size:28px}} /* 320 px: «крупногабаритного» (/vyvoz-musora/mebel/) does not fit at 34 */
+
+/* ===== home (D-168 stage 8, prototype design/redesign/home.html). Cards take the opposite surface of their section (--sf), so the alternation of sections decides white or grey. ===== */
+/* hero: the inner first screen without crumbs; H1 line by line, the region line smaller and grey; 4 icon facts 2 × 2 */
+.hero.hh .in{padding-block:56px 32px}
+.hero.hh h1{max-width:none;line-height:1.08}
+.hero.hh h1 .w{margin-top:12px;font-size:.62em;font-weight:500;letter-spacing:-.01em;color:var(--cap)}
+/* hero card head: «Цены» keeps its width, the long date wraps (901–950 px: the h2 was 3–9 px narrower than its word) */
+.hero.hh .pc{grid-template-columns:auto minmax(0,1fr)}
+@media (min-width:901px){.hfacts.f4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;max-width:560px}}
+@media (max-width:900px){.hero.hh .in{padding-block:28px 16px}.hero.hh h1{font-size:32px;line-height:1.12}.hero.hh h1 .w{margin-top:8px;font-size:.6em}}
+@media (max-width:374px){.hero.hh h1{font-size:25px}} /* 320 px: «Утилизация отходов» in one line */
+/* service tiles #napravleniya: 8 tiles 4 × 2, 2 × 4 from 1100 px down; the photo is 16:10, the card keeps its natural height */
+.t8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tl{display:flex;flex-direction:column;background:var(--sf,var(--card));border-radius:var(--r-l);overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tl:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.tl:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.tl .im{display:block;aspect-ratio:16/10;overflow:hidden}
+.tl .im img{width:100%;height:100%;object-fit:cover}
+.tl .im img.up{object-position:50% 35%} /* the box-truck photo P07 stands in for the Газель (owner rule 2026-12-17) */
+.tl .tx{display:flex;flex-direction:column;gap:2px;padding:14px 18px 18px}
+.tl small{font-size:12px;font-weight:500;color:var(--cap)}
+.tl b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tl:hover b{color:var(--a-text)}
+.tl .pr{margin-top:6px;font-size:17px;white-space:normal} /* 2 columns at 320 px: «укладка от 500 ₽/м²» and «3–5 класс, по заявке» wrap between their parts */
+.tl .pr .ask{font-size:14px}
+@media (max-width:1100px){.t8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.t8{gap:10px}.tl .tx{padding:10px 12px 14px}.tl b{font-size:15px}.tl .pr{margin-top:2px;font-size:15px}.tl small{font-size:11px}}
+/* season card #sneg: 3 photos left, text right */
+.snow2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--sf,var(--card));border-radius:var(--r-xl);overflow:hidden}
+.ph3{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:4px;min-height:440px}
+.ph3 img{width:100%;height:100%;min-height:0;object-fit:cover}
+.ph3 .a{grid-row:span 2}
+.snow2 .tx{display:flex;flex-direction:column;padding:40px}
+.snow2 h2{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0}
+.snow2 h2 a{text-decoration:none}
+.snow2 .kick{display:block;margin-bottom:8px;font-size:14px;font-weight:500;color:var(--cap)}
+.snow2 .big{margin-top:10px;font-size:30px}
+.snow2 .sub{margin:12px 0 0;font-size:16px;line-height:1.45}
+.ticks{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:10px;font-size:15px;line-height:1.4;color:var(--mut)}
+.ticks svg{margin-top:3px;color:var(--a)}
+.ticks b{font-weight:600;color:var(--ink)}
+.go2{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:auto}
+@media (max-width:900px){
+  .snow2{grid-template-columns:minmax(0,1fr);border-radius:var(--r-l)}
+  .ph3{min-height:240px}
+  .snow2 .tx{padding:22px 20px}.snow2 h2{font-size:26px}.go2 .btn{width:100%}
+}
+/* scenarios #zadachi: 2 × 2 cards, header row (icon + title + grey line), numbered rows of the full card width; the last card is ink */
+.scen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sc{display:flex;flex-direction:column;padding:24px}
+.sc-h{display:flex;align-items:center;gap:14px}
+.sc-h h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.sc-h p{margin-top:4px;font-size:14px;color:var(--mut)}
+.sc ol{list-style:none;counter-reset:c;margin:16px 0 20px;padding:0}
+.sc li a{counter-increment:c;display:grid;grid-template-columns:22px minmax(6.5em,1fr) auto;gap:8px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:16px;font-weight:500;text-decoration:none}
+.sc li a::before{content:counter(c);font-size:12px;font-weight:500;color:var(--cap)}
+.sc li a:hover span:first-child{color:var(--a-text)}
+.sc li .pr{font-size:16px;text-align:right;white-space:normal}
+.sc li .pr .ask{font-size:13px}
+.sc .more{align-self:flex-start;margin-top:auto}
+.sc.dk{--sf2:var(--dk2);background:var(--dk);color:var(--page)}
+.sc.dk .sc-h p,.sc.dk li a::before,.sc.dk .pu,.sc.dk .ask{color:var(--dk-mut)}
+.sc.dk li a{border-color:var(--dk3)}
+.sc.dk .pv,.sc.dk .more{color:#fff}
+.sc.dk .more{border-bottom-color:var(--dk4)}
+.sc.dk li a:hover span:first-child,.sc.dk .more:hover{color:var(--dk-mut)}
+@media (max-width:900px){.scen{grid-template-columns:minmax(0,1fr);gap:12px}.sc{padding:20px}}
+/* numbers + video (Почему ТАНДЕМ): the video card takes the height of the 6 tiles */
+.why2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.why2 .vid{position:relative;min-height:300px}
+.why2 .vid-box{position:absolute;inset:0;height:100%;aspect-ratio:auto} /* the video covers the whole card, the caption is the pill over it (.gal figcaption) */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nums .card{padding:22px}
+.nums .nv{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.nums b{display:block;margin-top:10px;font-size:15px;font-weight:600}
+.nums p{margin-top:4px;font-size:14px;line-height:1.35;color:var(--mut)}
+@media (max-width:1100px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.why2{grid-template-columns:minmax(0,1fr);gap:12px}.why2 .vid{min-height:0;aspect-ratio:16/9}.nums .nv{font-size:22px}.nums .card{padding:16px}}
+@media (max-width:374px){.nums .card{padding:14px}.nums b,.nums p{overflow-wrap:anywhere;hyphens:auto}} /* 320 px: «Автопарк» fits the half-width tile */
+/* partners (Partners.astro): 5 grey tiles, logos grey and multiplied, colour on hover. 5 in a row down to 561 px, then 2 columns with the 5th across both */
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.logos li{display:grid;place-items:center;height:104px;padding:0 12px}
+.logos img{height:var(--h);width:auto;max-width:76%;object-fit:contain;filter:grayscale(1);opacity:.75;mix-blend-mode:multiply;transition:opacity .2s,filter .2s}
+.logos li:hover img{filter:none;opacity:1}
+@media (max-width:900px){.logos li{height:80px}}
+@media (max-width:560px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.logos li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* tiles: 2–4 equal cards with a title and text */
 .grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:20px}
@@ -741,7 +777,6 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 @media (max-width:900px){.ex-g{grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:12px}.ex-c{padding:20px}}
 @media (max-width:560px){.ex-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:374px){.ex-c li.tot b{font-size:18px}}
-.facts:not(.lic) span span::before,.facts span span::before{content:none;display:none}
 @media (max-width:560px){.prow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}.prow .pr{text-align:left}.prow .th span+span{display:none}}
 
 /* reviews (D-72): 3 cards, stars in ink (orange budget), «Оставить отзыв» as a text link-button */
@@ -763,8 +798,6 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .row-go,.pl-go{display:flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border:0;border-radius:var(--pill);background:var(--sf2,var(--page));font:600 14px var(--f);color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .row-go:hover,.row-go:focus-visible,.tr:hover .row-go,.pc li:hover .row-go,.pl-r:hover .pl-go,.pl-r:focus-visible .pl-go{background:var(--a);color:#fff}
 .row-go:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-.dir-go{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dir .dir-go .btn{margin-top:0}
 .tile .tile-go{display:inline-flex;margin-top:14px;padding:0 16px}
 
 /* links to pages not built yet render without href (D-109): plain text, no link affordance */

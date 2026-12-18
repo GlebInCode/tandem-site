@@ -108,10 +108,7 @@ const cards = [...objectCards.map(o => ({ href: pages[o.id].href, photo: o.photo
 <section class="s" id="etapy"><div class="in">
   <h2>Как укладываем асфальт</h2>
   <p class="sub">Прочность покрытия зависит от основания и укатки: без плотного основания асфальт просядет колеёй.</p>
-  <AsphaltSplit pics={[
-    ['work-asphalt-base-roller.jpg', 'Каток уплотняет щебёночное основание', 'Уплотняем основание'],
-    ['work-asphalt-rolling.jpg', 'Два катка укатывают свежий горячий асфальт', 'Катки идут по горячему слою'],
-  ]}>
+  <AsphaltSplit fill pics={[['work-asphalt-base-roller.jpg', 'Каток уплотняет щебёночное основание', 'Уплотняем основание']]}>
     <ol>
       <li><b>Замер и смета.</b> Приедем, измерим площадь, посмотрим подъезд и назовём сумму.</li>
       <li><b>Корыто.</b> Снимем дёрн и грунт, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
