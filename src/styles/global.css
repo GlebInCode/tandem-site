@@ -392,17 +392,19 @@ label.wide{grid-column:1/-1}
 /* consent checkbox (D-181, D-182): quiet grey line above the button, own box in the field style, ink when ticked (orange stays for the button);
    whole row is the tap target (44 px high), a submit without the tick tints the row and shows the hint, the button itself never greys out */
 .chk-wrap{grid-column:1/-1;display:grid;gap:2px;margin-top:2px}
-label.chk{display:flex;align-items:flex-start;gap:12px;margin:0 -10px;padding:12px 10px;border-radius:var(--r-m);font-weight:400;font-size:var(--fs-sm);line-height:20px;color:var(--mut);cursor:pointer;transition:background-color .2s}
+label.chk{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-weight:400;font-size:var(--fs-sm);line-height:20px;color:var(--mut);cursor:pointer}
 .chk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border:1.5px solid var(--line2);border-radius:var(--r-box);background:var(--card) center/12px 12px no-repeat;cursor:pointer;transition:border-color .15s,background-color .15s}
 .chk:hover input{border-color:var(--cap)}
 .chk input:checked{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .chk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .chk a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .chk a:hover{text-decoration-color:currentColor}
-.chk-note,.chk-err{padding-left:32px;text-align:left;font-size:var(--fs-cap);line-height:18px}
+.chk-wrap .chk-note,.chk-wrap .chk-err{padding-left:32px;text-align:left;font-size:var(--fs-cap);line-height:18px}
 .chk-note{color:var(--cap)}
 .chk-err{color:var(--a-text)}
-.chk-wrap.bad label.chk{background:color-mix(in srgb,var(--a) 10%,transparent)}
+/* tint grows 10 px past the text by a shadow, not by negative margins: no overflow inside narrow forms; 2 + 10 px = the field radius */
+.chk-wrap{border-radius:var(--r-xs)}
+.chk-wrap.bad{--tint:color-mix(in srgb,var(--a) 12%,var(--card));background:var(--tint);box-shadow:0 0 0 10px var(--tint)}
 .chk-wrap.bad .chk input{border-color:var(--a)}
 form .btn{grid-column:1/-1;justify-self:start}
 form small{grid-column:1/-1;color:var(--mut);font-size:var(--fs-cap)}
