@@ -194,6 +194,7 @@ svg.i.l{width:28px;height:28px}
 .pc li a:hover{color:var(--a-text)}
 .pc li b{max-width:40%;font-size:17px;font-weight:600;text-align:right}
 .pc li .row-go{flex:none;width:104px}
+.pc li b .ask{white-space:normal} /* «цена по запросу» wraps between words next to the button instead of running under it (1000–1100 px, stage 6a) */
 .pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--cap)}
 .pc .foot .more{font-size:14px;color:var(--ink)}
 .pc .foot .go{display:flex;align-items:center;gap:16px}
@@ -520,6 +521,18 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .tile p+p{margin-top:8px}
 @media (max-width:900px){.grid{grid-template-columns:repeat(min(var(--c,3),2),minmax(0,1fr));gap:12px}.tile{padding:18px}}
 @media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* info tiles (waste/InfoTiles.astro, stage 6a): white 18 px cards on a 12-column grid, spans set by the component so the count fills the grid; title 17/600, text 15 grey;
+   a priced tile shows the price 20/600 above the title and its «Заказать» pill at the bottom. Equal height inside a row, no photo stretching */
+.it-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.it{grid-column:span var(--sd);display:flex;flex-direction:column;padding:24px;overflow-wrap:break-word}
+.it>b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);hyphens:auto} /* 3 tiles at 561–700 px: a long title word («крупногабаритных») hyphenates instead of running out of the tile */
+.it p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--mut)}
+.it-k{display:block;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--cap)}
+.it-pr{display:block;margin-bottom:6px;font-size:20px;line-height:1.2;font-weight:600}
+.it:has(.it-go) p{flex:1;padding-bottom:16px}
+.it-go{align-self:flex-start;margin-top:auto;padding:0 18px}
+@media (max-width:900px){.it-g{gap:12px}.it{grid-column:span var(--st);padding:20px}}
+@media (max-width:560px){.it{grid-column:1/-1}}
 
 /* worked cost example (D-50) */
 .calc{padding:40px;display:grid;grid-template-columns:6fr 5fr;gap:40px}
@@ -560,16 +573,18 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .also-more{margin-top:20px;font-size:15px;color:var(--mut)}
 @media (max-width:900px){.also{grid-template-columns:minmax(0,1fr);gap:8px}.also a.card{grid-template-columns:88px minmax(0,1fr)}.also a.card>img{width:88px;height:88px}.also a.card>div{padding:12px 14px}}
 
-/* «ways» cards (three hub pages: how to haul / which classes): link cards with name, line and price */
+/* «ways» cards (hubs: how to haul / which classes; v2 stage 6a): white link cards, name 18/600 ink + arrow, text 15 grey; .wp = price at the bottom (waste hub); hover turns the name orange, no border jump */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ways a{display:grid;align-content:start;gap:6px;padding:24px;text-decoration:none;border:1px solid transparent}
-.ways a:hover{border-color:var(--ink)}
-.ways a:not([href]):hover{border-color:transparent}
-.ways b{font-size:18px;font-weight:500}
-.ways span{font-size:15px;color:var(--ink2)}
+.ways a{display:flex;flex-direction:column;gap:6px;padding:24px;text-decoration:none}
+.ways a:hover b{color:var(--a-text)}
+.ways a:not([href]):hover b{color:inherit}
+.ways b{font-size:18px;line-height:1.3;font-weight:600;color:var(--ink)}
+.ways a>span{font-size:15px;line-height:1.45;color:var(--mut)}
+.ways .arr{font-size:inherit;font-weight:400;color:var(--cap)}
 .ways i{font-style:normal;font-weight:600;margin-top:6px}
+.ways.wp i{margin-top:auto;padding-top:8px;font-size:17px}
 @media (max-width:1100px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.ways a{padding:18px 20px;gap:6px}.ways{gap:12px}}
+@media (max-width:900px){.ways a{padding:18px 20px}.ways{gap:12px}}
 @media (max-width:560px){.ways{grid-template-columns:1fr}}
 
 
@@ -659,24 +674,26 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .odlg-t:focus{outline:none}
 
 /* ---------- waste-type template (docs/pages/waste-type.md, components/waste/) ---------- */
-/* specs: drawing + rows + photo */
-.specs{display:grid;grid-template-columns:5fr 4fr 4fr;gap:20px;align-items:stretch}
-@media (min-width:761px){.specs:not(:has(.spec-photo)){grid-template-columns:5fr 4fr}} /* no client photo yet (Gazelle, M52) */
+/* specs (Specs.astro, stage 6a): three white cards. With a photo: drawing over rows on the left, the photo card (4:3) on the right; without: drawing | rows. Every card keeps its natural height, aligned to the top */
+.specs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.specs:has(.spec-photo){grid-template-areas:"dr ph" "rw ph"}
+.specs:has(.spec-photo) .spec-draw{grid-area:dr}
+.specs:has(.spec-photo) .spec-rows{grid-area:rw}
 .specs figure{margin:0;display:flex;flex-direction:column;overflow:hidden}
-.spec-draw .dr{flex:1;display:flex;align-items:center;padding:32px 28px 8px}
+.spec-draw .dr{display:flex;align-items:center;padding:28px 28px 8px}
 .spec-draw .dr svg{display:block;max-height:220px}
 .spec-draw .det{stroke:#9a9a9a}
-.specs figcaption{padding:12px 20px 16px;font-size:var(--fs-sm);color:var(--ink2)}
-.spec-rows{padding:8px 24px 20px}
+.specs figcaption{padding:12px 24px 16px;font-size:var(--fs-sm);color:var(--mut)}
+.spec-rows{padding:6px 24px 20px}
 .spec-rows dl{margin:0}
-.spec-rows dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.spec-rows dt{color:var(--ink2);font-size:15px}
-.spec-rows dd{margin:0;font-weight:600;text-align:right}
-.spec-note{margin-top:14px;font-size:var(--fs-sm);line-height:1.5;color:var(--ink2)}
+.spec-rows dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec-rows dt{color:var(--mut);font-size:15px}
+.spec-rows dd{margin:0;font-size:17px;font-weight:600;color:var(--ink);text-align:right}
+.spec-note{margin-top:14px;font-size:var(--fs-sm);line-height:1.5;color:var(--mut)}
 .spec-note b{color:var(--ink);font-weight:600}
-.spec-photo img{flex:1;width:100%;min-height:0;aspect-ratio:4/3;object-fit:cover}
-@media (max-width:1100px){.specs{grid-template-columns:1fr 1fr}.spec-photo{grid-column:1/-1}.spec-photo img{aspect-ratio:16/9}}
-@media (max-width:760px){.specs{grid-template-columns:minmax(0,1fr);gap:12px}.spec-draw .dr{padding:24px 16px 4px}.spec-rows{padding:4px 20px 18px}.spec-photo img{aspect-ratio:4/3}}
+.spec-photo{grid-area:ph;align-self:start}
+.sp-im img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:900px){.specs,.specs:has(.spec-photo){grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:12px}.specs:has(.spec-photo) .spec-draw,.specs:has(.spec-photo) .spec-rows,.spec-photo{grid-area:auto}.spec-draw .dr{padding:20px 16px 4px}.spec-rows{padding:4px 20px 16px}.spec-rows dl>div{padding:12px 0}}
 
 /* price rows: name + note left, price right; first row is the main price (name 18, price 20/600); text rows («в цене», gaps) grey and wrapping */
 .prow .tr.main .name{font-size:18px}
@@ -697,22 +714,36 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 @media (max-width:900px){.cmp .th{display:none}.cmp .tr.veh{grid-template-columns:48px minmax(0,1fr) auto;row-gap:4px;padding-block:14px}.cmp .why-txt{grid-column:2/-1;font-size:var(--fs-sm)}.cmp .tr.veh .pr{grid-row:1;grid-column:3}.cmp .tr.veh .row-go{grid-row:2;grid-column:3;padding:0 14px}}
 @media (max-width:560px){.cmp .tr.veh{gap:4px 12px}.cmp .why-txt{grid-column:1/-1}.cmp .tr.veh .row-go{grid-row:3;grid-column:3}}
 
-/* можно / нельзя */
-.acc.ok b::before,.acc.no b::before{display:inline-block;width:22px;font-weight:600}
-.acc.ok b::before{content:"✓";color:#2f7a3b}
-.acc.no b::before{content:"✕";color:var(--a-text)}
+/* можно / нельзя (Accepts.astro, stage 6a): two white cards; header row icon tile + title 21/600, the list full width under it on hairlines */
+.ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ac-grid.ac-ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ac-c{padding:24px}
+.ac-h{display:flex;align-items:center;gap:14px}
+.ac-h h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.ac-l{list-style:none;margin:16px 0 0;padding:0;font-size:16px;line-height:1.45;color:var(--ink2)}
+.ac-l li{padding:12px 0;border-top:1px solid var(--line)}
+@media (max-width:900px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ac-c{padding:20px}}
+@media (max-width:560px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:minmax(0,1fr)}}
+/* ✓ / ✕ glyph titles of the old tile cards: still used by the asphalt pages and /razrabotka-kotlovana/ (stage 7) */
+.acc.ok b::before{display:inline-block;width:22px;font-weight:600;content:"✓";color:#2f7a3b}
 
-/* cost examples */
-.ex .tile{display:flex;flex-direction:column}
-.ex ol{list-style:none;margin:12px 0 0;padding:0;margin-top:auto}
-.ex b+ol{margin-top:12px}
-.ex li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.ex li span{color:var(--ink2)}
-.ex li b{display:inline;font-size:15px;font-weight:600;margin:0;text-align:right}
-.ex li:not(.tot) b{white-space:normal}  /* long values («2 рейса контейнера…») wrap; the total stays on one line */
-.ex li.tot b{font-size:18px}
-@media (max-width:374px){.ex li.tot{flex-wrap:wrap;gap:2px 12px}.ex li.tot b{font-size:16px}} /* 320 px: the total drops under its label instead of widening the page */
+/* cost examples (Examples.astro, stage 6a): white cards of natural height; kicker 12 grey, title 18/600, rows label grey · value 600 on hairlines, total 20/600 */
+.ex-g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:20px;align-items:start}
+.ex-c{padding:24px}
+.ex-c .k{display:block;font-size:12px;font-weight:500;color:var(--cap);margin-bottom:8px}
+.ex-c>b{display:block;font-size:18px;font-weight:600;line-height:1.3}
+.ex-c ol{list-style:none;margin:16px 0 0;padding:0}
+.ex-c li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.ex-c li>span{color:var(--mut)}
+.ex-c li b{font-weight:600;color:var(--ink);text-align:right}
+.ex-c li:not(.tot) b{white-space:normal}  /* long values («2 рейса контейнера…») wrap; the total stays on one line */
+.ex-c li.tot{flex-wrap:wrap;row-gap:2px}  /* a long total drops under its label instead of running past the card (561–900 px, 3–4 cards at 1024) */
+.ex-c li.tot b{margin-left:auto;font-size:20px;white-space:normal}
+.ex-c li.tot .pv,.ex-add{white-space:nowrap}
 .ex-note{margin-top:16px;font-size:var(--fs-sm);color:var(--mut);max-width:760px}
+@media (max-width:900px){.ex-g{grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:12px}.ex-c{padding:20px}}
+@media (max-width:560px){.ex-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374px){.ex-c li.tot b{font-size:18px}}
 .facts:not(.lic) span span::before,.facts span span::before{content:none;display:none}
 @media (max-width:560px){.prow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}.prow .pr{text-align:left}.prow .th span+span{display:none}}
 
@@ -854,7 +885,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .acc-shot{margin:0;overflow:hidden;align-self:start}
 .acc-shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
 .acc-shot figcaption{padding:12px 18px 14px;font-size:var(--fs-sm);color:var(--ink2)}
-@media (max-width:900px){.acc-ph .acc-shot{grid-column:1/-1}}
+@media (max-width:900px){.ac-ph .acc-shot{grid-column:1/-1}}
 /* Comparison with four columns (recycled stone page, D-160): name + four stones. */
 .tbl.rk.four .th,.tbl.rk.four .tr{grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr))}
 @media (max-width:700px){.tbl.rk.four .th,.tbl.rk.four .tr{grid-template-columns:repeat(4,minmax(0,1fr))}.tbl.rk.four .pr{font-size:var(--fs-cap)}.tbl.rk.four .th,.tbl.rk.four .tr{column-gap:4px;padding-inline:12px;hyphens:auto;overflow-wrap:anywhere}.tbl.rk.four .th{font-size:10.5px}}
@@ -886,14 +917,19 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .abar{position:sticky;top:var(--hdr);z-index:30;height:0;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .abar.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .2s}
 .abar .wrap{position:absolute;left:0;right:0;top:0;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-.abar .in{position:relative;display:flex;align-items:center;gap:2px;height:var(--bar)}
-.abar a.t{position:relative;display:flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
+.abar .in{position:relative;display:flex;align-items:center;gap:16px;height:var(--bar)}
+.abar .tabs{position:relative;display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;height:100%;overflow-x:auto;scrollbar-width:none} /* own scrolling area: at 901–1100 px the tabs scroll, name + price + button stay (stage 6a) */
+.abar .tabs::-webkit-scrollbar{display:none}
+.abar a.t{position:relative;display:flex;flex:none;align-items:center;height:30px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
 .abar a.t::after{content:"";position:absolute;inset:-7px 0} /* the pill stays 30 px, the tap area is 44 */
 .abar a.t:hover{color:var(--ink)}
 .abar a.t.cur{background:var(--line);color:var(--ink);font-weight:500}
-.abar .sp{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:var(--fs-sm);color:var(--cap);white-space:nowrap}
-@media (max-width:1100px){.abar .wrap{overflow:hidden}.abar .sp>span{display:none}} /* 901–1100: the long name + price no longer fit next to six tabs (pushed the page 30 px wide at 1024) */
-@media (max-width:900px){.abar .in{overflow-x:auto;scrollbar-width:none}.abar .in::-webkit-scrollbar{display:none}.abar .sp{display:none}}
+.abar .sp{flex:none;display:flex;align-items:center;gap:16px;min-width:0;font-size:var(--fs-sm);color:var(--cap);white-space:nowrap}
+.abar .sp>span{display:flex;align-items:baseline;gap:6px;min-width:0}
+.abar .sp .nm{min-width:0;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.abar .sp .n{flex:none}
+@media (max-width:1100px){.abar .sp .nm{max-width:110px}.abar .sp{gap:12px}}
+@media (max-width:900px){.abar .in{gap:0}.abar .sp{display:none}}
 /* type cards (TypeCards.astro): photo 4:3 (16:9 on phones, one column), name 21/600, price 20/600 under it, grey text, fractions chip, soft pill */
 .tcard{display:flex;flex-direction:column;overflow:hidden}
 .tc-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--sf2)}

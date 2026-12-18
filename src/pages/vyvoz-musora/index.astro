@@ -7,7 +7,7 @@ import Video from '../../components/Video.astro';
 import Shots from '../../components/Shots.astro';
 import GeoBlock from '../../components/geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import MaterialHero from '../../components/materials/MaterialHero.astro';
 import Gap from '../../components/Gap.astro';
 import VehicleTable from '../../components/VehicleTable.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
@@ -17,9 +17,11 @@ import OtherServices from '../../components/OtherServices.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Works from '../../components/Works.astro';
 import InfoTiles from '../../components/waste/InfoTiles.astro';
+import Accepts from '../../components/waste/Accepts.astro';
+import DocRows from '../../components/materials/DocRows.astro';
 import { faqSchema } from '../../data/schema';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, vehicles, minWaste, wasteHref } from '../../data/prices';
+import { P, S, N, rub, vehicles, minWaste, wasteHref, priceHtml } from '../../data/prices';
 import { licenceFact, licensedWaste } from '../../data/waste';
 
 const V = '/vyvoz-musora/';
@@ -27,24 +29,24 @@ const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Вывоз му�
 
 // Ways to remove waste; order: Gazelle, containers, then the rest (client, 2026-12-01).
 const ways = [
-  { name: 'Газель', href: wasteHref.gazel, price: `от ${rub(P.gazel)} ₽`, text: `Кузов до ${S.gazel} м³. Мусор в мешках после ремонта, заезд в узкий двор.` },
-  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, price: `от ${rub(P.container8)} ₽`, text: 'Ставим у объекта, вы заполняете в своём темпе, забираем полный.' },
-  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, price: `от ${rub(P.container20)} ₽`, text: 'Для строек, демонтажа и тяжёлого мусора: бетон, кирпич.' },
-  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, price: `от ${rub(P.container27)} ₽`, text: 'Для объёмного лёгкого мусора: дерево, мебель, расчистка участка.' },
+  { name: 'Газель', href: wasteHref.gazel, price: `от ${rub(P.gazel)} ₽`, text: `Кузов до ${S.gazel} м³. Мусор в мешках после ремонта, заезд в узкий двор.` },
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, price: `от ${rub(P.container8)} ₽`, text: 'Ставим у объекта, вы заполняете в своём темпе, забираем полный.' },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, price: `от ${rub(P.container20)} ₽`, text: 'Для строек, демонтажа и тяжёлого мусора: бетон, кирпич.' },
+  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, price: `от ${rub(P.container27)} ₽`, text: 'Для объёмного лёгкого мусора: дерево, мебель, расчистка участка.' },
   { name: 'Самосвал', href: wasteHref.dump, price: `от ${rub(P.dump20)} ₽`, text: 'Много мусора в куче: снос, демонтаж, расчистка участка. Грузим экскаватором.' },
   // Meeting 2026-12-03: furniture + dismantling by area (M39); floors (M41); snow (M42). Loader per hour: client 2026-12-06.
   { name: 'Из квартиры', href: wasteHref.flat, price: `от ${rub(P.gazel)} ₽`, text: 'Мусор после ремонта и хлам с любого этажа: вынесем, погрузим, вывезем.' },
   { name: 'С грузчиками', href: wasteHref.loaders, price: `от ${rub(P.loaderHour)} ₽ в час`, text: 'Бригада для офиса, подвала, гаража или стройки: вынос и погрузка.' },
   { name: 'Старая мебель и КГМ', href: wasteHref.furniture, price: `от ${rub(P.furniture)} ₽`, text: 'Шкафы, диваны, техника, офисная мебель. Демонтаж мебели считаем отдельно, по площади.' },
   { name: 'Демонтаж полов с вывозом', href: '#zayavka', order: 'Демонтаж полов с вывозом и утилизацией', price: `от ${rub(P.floorDemolition)} ₽ за м²`, text: 'Снимем покрытие и стяжку, вывезем и утилизируем мусор.' },
-  { name: 'Из подземного паркинга', href: `${V}iz-parkinga/`, price: `+${rub(P.parking)} ₽ к рейсу`, text: `Подбираем машину под низкий въезд, высотой ${N.lowParkingH} м.` },
+  { name: 'Из подземного паркинга', href: `${V}iz-parkinga/`, price: `+${rub(P.parking)} ₽ к рейсу`, text: `Подбираем машину под низкий въезд, высотой ${N.lowParkingH} м.` },
   { name: 'Вывоз грунта', href: '/vyvoz-grunta/', price: `от ${rub(P.soil)} ₽/м³`, text: 'Самосвалами с площадок и котлованов, с погрузкой экскаватором.' },
   { name: 'Вывоз снега', href: '/vyvoz-snega/', price: `от ${rub(P.snow)} ₽/м³`, text: 'Самосвалы с погрузкой, ночью и в выходные. Сезон — с декабря по март.' },
 ] as const;
 
 // «Какую машину выбрать» (D-50).
 const choose = [
-  ['Газель', `до ${S.gazel} м³`, 'Ремонт квартиры или офиса, мусор в мешках, тесный двор.'],
+  ['Газель', `до ${S.gazel} м³`, 'Ремонт квартиры или офиса, мусор в мешках, тесный двор.'],
   [`Контейнер ${S.container8}\u00a0м³`, 'стоит у объекта', 'Ремонт дома или дачи, когда мусор копится несколько дней.'],
   [`Контейнер ${S.container20}–${S.container27}\u00a0м³`, 'стоит у объекта', 'Стройка, демонтаж, расчистка участка.'],
   [`Самосвал ${S.dump20}–${S.dump30}\u00a0м³`, 'с погрузкой экскаватором', 'Большой разовый объём: бой бетона и кирпича, остатки после сноса.'],
@@ -59,13 +61,13 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: 'Сколько стоит вывоз строительного мусора?', a: `Цена — за рейс машины, вывоз и утилизация на полигоне включены: Газель от ${rub(P.gazel)} ₽, контейнер ${S.container8} м³ от ${rub(P.container8)} ₽, самосвал ${S.dump30} м³ от ${rub(P.dump30)} ₽. Итог зависит от объёма, вида мусора и подъезда.` },
+  { q: 'Сколько стоит вывоз строительного мусора?', a: `Цена — за рейс машины, вывоз и утилизация на полигоне включены: Газель от ${rub(P.gazel)} ₽, контейнер ${S.container8} м³ от ${rub(P.container8)} ₽, самосвал ${S.dump30} м³ от ${rub(P.dump30)} ₽. Итог зависит от объёма, вида мусора и подъезда.` },
   { q: 'Можно заказать вывоз с погрузкой?', a: `Да, погрузка есть для любой машины, вы выбираете — с погрузкой или без. Погрузка экскаватором или погрузчиком — от ${rub(P.machineLoading)} ₽, грузчиками в Газель — от ${rub(P.gazelLoading)} ₽.` },
   { q: 'Как быстро приедете?', a: 'День в день, обычно за 60 минут. Заявки принимаем круглосуточно.' },
   { q: 'Сколько может стоять контейнер?', a: `От 2 часов до 2 дней — это входит в цену. Каждые следующие сутки — от ${rub(P.containerExtraDay)} ₽.` },
   { q: 'Нужно ли разрешение, чтобы поставить контейнер на улице?', a: 'Нет, разрешение не нужно.' },
   { q: 'Что нельзя выбрасывать в контейнер?', a: 'Бытовые и пищевые отходы — их вывозит региональный оператор. Грунт вывозим отдельно самосвалами. Шины, краски и шифер — отходы 3–4 класса: вывезем по лицензии и договору, цена по запросу.' },
-  { q: 'Есть скидки за большой объём?', a: `Да, при вывозе от ${N.wasteDiscountM3} м³ делаем скидку. Размер зависит от объёма — назовём при расчёте.` },
+  { q: 'Есть скидки за большой объём?', a: `Да, при вывозе от ${N.wasteDiscountM3} м³ делаем скидку. Размер зависит от объёма — назовём при расчёте.` },
   { q: 'Какие документы вы даёте?', a: 'Работаем по договору со строительными компаниями, управляющими компаниями и частными заказчиками. Выдаём талоны и утилизационные акты — мусор принимают крупные полигоны, с которыми у нас договоры.' },
 ];
 
@@ -83,26 +85,34 @@ const works: [string, string][] = [
 ];
 ---
 <Base orderCall="перезвоним, уточним адрес, объём и подъезд"
-  title={`Вывоз строительного мусора в Москве и МО — от ${rub(minWaste)} ₽, Газель, контейнеры ${S.container8}–${S.container27} м³ | ТАНДЕМ`}
-  description={`Вывоз строительного мусора Газелью, контейнерами ${S.container8}, ${S.container20} и ${S.container27} м³ и самосвалами. С погрузкой или без, утилизация на полигоне включена. Талоны и акты, 24/7.`}
+  title={`Вывоз строительного мусора в Москве и МО — от ${rub(minWaste)} ₽, Газель, контейнеры ${S.container8}–${S.container27} м³ | ТАНДЕМ`}
+  description={`Вывоз строительного мусора Газелью, контейнерами ${S.container8}, ${S.container20} и ${S.container27} м³ и самосвалами. С погрузкой или без, утилизация на полигоне включена. Талоны и акты, 24/7.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз строительного мусора в Москве и Московской области"
   lead="Вывозим мусор после ремонта, стройки и демонтажа Газелью, контейнерами и самосвалами. Подаём машину за 60 минут. С погрузкой или без, утилизация на полигоне включена в цену."
-  facts={['Подача за 60 минут', 'Работаем 24/7', licenceFact, 'Талоны и утилизационные акты']}>
-  <div class="pc" slot="side">
-    <h2>Цены</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>{vehicles.map(v => <li class="ord">{v.href ? <a href={link(v.href)}>{v.name}</a> : <span>{v.name}</span>}<b class="n"><Price s={v.price} /></b><button class="row-go" type="button" data-order={`Вывоз мусора: ${v.name}`} data-price={`${v.price} за рейс`} aria-label={`Заказать: ${v.name}, ${v.price}`}>Заказать</button></li>)}</ul>
-    <div class="foot"><span>Погрузка техникой — <Price s={`от ${rub(P.machineLoading)} ₽`} /></span><a class="more" href="#ceny">Подробнее →</a></div>
-  </div>
-</PageHero>
+  cta="Рассчитать стоимость" line={false}
+  facts={[
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+    { icon: 'calendar', b: 'Работаем', t: '24/7' },
+    { icon: 'shield', b: 'Лицензия', t: licenceFact.replace('Лицензия ', '') },
+  ]}
+  photo={{ src: '/img/' + works[0][0], alt: works[0][1] }}
+  priceTitle="Цены" date="за рейс, вывоз и утилизация включены" footText={`Погрузка техникой — ${priceHtml(`от ${rub(P.machineLoading)} ₽`)}`} moreHref="#ceny" moreText="Подробнее →"
+  rows={vehicles.map(v => ({ label: v.name, price: priceHtml(v.price), href: v.href ? link(v.href) : undefined, order: `Вывоз мусора: ${v.name}`, orderPrice: `${v.price} за рейс` }))}
+  bar={{ name: 'Вывоз мусора', price: `от ${rub(minWaste)} ₽`, tabs: [['sposoby', 'Способы'], ['ceny', 'Цены'], ['samosval', 'Самосвал'], ['chto-vyvozim', 'Что вывозим'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'certificate', b: 'Талоны', t: 'и утилизационные акты' },
+    { icon: 'receipt', b: 'Договор или счёт', t: 'для юрлиц и частных заказчиков' },
+    { icon: 'wallet', b: 'Цена за рейс', t: 'с НДС, вывоз и утилизация включены' },
+    { icon: 'discount', b: 'Скидка', t: `от\u00a0${N.wasteDiscountM3}\u00a0м³` },
+  ]} />
 
-<section class="s"><div class="in">
+<section class="s" id="sposoby"><div class="in">
   <h2>Как вывезти мусор</h2>
   <p class="sub">Выберите способ — на его странице размеры, цены и условия.</p>
-  <div class="ways">
+  <div class="ways wp">
     {ways.map(w => (
       <a class="card" href={w.href.startsWith('#') ? w.href : link(w.href)} data-order={'order' in w ? w.order : undefined} data-price={'order' in w ? w.price : undefined}>
         <b>{w.name}<span class="arr"> →</span></b>
@@ -124,7 +134,7 @@ const works: [string, string][] = [
   <p class="sub">Цена — за рейс, с НДС. Вывоз и утилизация на полигоне включены, погрузка — по желанию.</p>
   <div class="tables">
     <VehicleTable title="Цены за рейс">
-      <span>Погрузка экскаватором или погрузчиком — <Price s={`от ${rub(P.machineLoading)} ₽`} />. Подземный паркинг +{rub(P.parking)} ₽. От {N.wasteDiscountM3} м³ — скидка.</span>
+      <span>Погрузка экскаватором или погрузчиком — <Price s={`от ${rub(P.machineLoading)} ₽`} />. Подземный паркинг <Price s={`+${rub(P.parking)} ₽`} />. От {N.wasteDiscountM3}&nbsp;м³ — скидка.</span>
     </VehicleTable>
     <div class="card tbl choose">
       <h3>Какую машину выбрать</h3>
@@ -135,7 +145,7 @@ const works: [string, string][] = [
   </div>
 </div></section>
 
-<InfoTiles id="samosval" title={`Самосвал ${S.dump20} и ${S.dump30} м³`} cols={2}
+<InfoTiles id="samosval" title={`Самосвал ${S.dump20} и ${S.dump30} м³`} cols={2}
   sub="Самосвал приезжает и уезжает сразу: мусор грузят экскаватором или погрузчиком, пока машина стоит у объекта."
   items={[
     { k: `от ${rub(P.dump20)} ₽ за рейс`, order: { title: `Вывоз мусора: самосвал ${S.dump20}\u00a0м³`, price: `от ${rub(P.dump20)} ₽ за рейс` }, t: `Самосвал ${S.dump20}\u00a0м³`, p: 'Бой бетона и кирпича, остатки после демонтажа, мусор со стройплощадки.' },
@@ -144,47 +154,36 @@ const works: [string, string][] = [
   <p class="sub" style="margin-top:20px"><a class="ln" href={link(wasteHref.dump)}>Подробнее о самосвалах →</a> Если вывозите только бой — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. Мусор копится несколько дней — удобнее <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. Грунт — <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
 </InfoTiles>
 
-<section class="s"><div class="in">
-  <h2>Что вывозим</h2>
-  <div class="grid" style="--c:2;margin-top:32px">
-    <div class="card tile">
-      <b>Берём</b>
-      <ul class="list">
-        <li>Строительный мусор: <a class="ln" href={link(wasteHref.boj)}>бой кирпича и бетона</a>, штукатурка, плитка, гипсокартон</li>
-        <li>Мусор после ремонта квартир, офисов, домов</li>
-        <li>Дерево, двери, окна, старая мебель</li>
-        <li>Мусор после демонтажа и расчистки участков</li>
-        <li><a class="ln" href={link('/vyvoz-grunta/')}>Грунт</a> и <a class="ln" href={link('/vyvoz-snega/')}>снег</a></li>
-        <li>{licensedWaste}</li>
-      </ul>
-    </div>
-    <div class="card tile">
-      <b>Не берём в обычный вывоз</b>
-      <ul class="list">
-        <li>Бытовые отходы (ТКО) — их вывозит региональный оператор</li>
-        <li>Медицинские отходы</li>
-        <li>Опасные и промышленные отходы — вывозим отдельно, по лицензии: <a class="ln" href={link('/utilizaciya-opasnyh-othodov/')}>утилизация опасных отходов</a></li>
-      </ul>
-    </div>
-  </div>
+<Accepts id="chto-vyvozim" title="Что вывозим" yesTitle="Берём" noTitle="Не берём в обычный вывоз"
+  yes={[
+    { t: ['Строительный мусор: ', { text: 'бой кирпича и бетона', href: wasteHref.boj }, ', штукатурка, плитка, гипсокартон'] },
+    { t: 'Мусор после ремонта квартир, офисов, домов' },
+    { t: 'Дерево, двери, окна, старая мебель' },
+    { t: 'Мусор после демонтажа и расчистки участков' },
+    { t: [{ text: 'Грунт', href: '/vyvoz-grunta/' }, ' и ', { text: 'снег', href: '/vyvoz-snega/' }] },
+    { t: licensedWaste },
+  ]}
+  no={[
+    { t: 'Бытовые отходы (ТКО) — их вывозит региональный оператор' },
+    { t: 'Медицинские отходы' },
+    { t: 'Опасные и промышленные отходы — вывозим отдельно, по лицензии:', link: { text: 'утилизация опасных отходов', href: '/utilizaciya-opasnyh-othodov/' } },
+  ]}>
   <Shots items={[
     ['work-skip-bricks.jpg', 'Бой кирпича и мусор после ремонта в мешках'],
     ['work-container-garden.jpg', 'Контейнер с садовым мусором и землёй в мешках на участке'],
     ['work-skip-yard-bags.jpg', 'Старый бак и мешки с мусором во дворе'],
   ]} />
-</div></section>
+</Accepts>
 
 <Steps title="заказать вывоз мусора" steps={steps} />
 
-<section class="s"><div class="in">
-  <h2>Документы для отчётности</h2>
-  <p class="sub">Мусор вывозим на крупные полигоны, с которыми у нас договоры. Документы нужны строительным и управляющим компаниям для отчёта об отходах.</p>
-  <div class="grid">
-    <div class="card tile"><b>Договор</b><p>С юрлицами, ИП и частными заказчиками. Разовый вывоз или регулярный.</p></div>
-    <div class="card tile"><b>Талоны</b><p>Подтверждают, что мусор принят на полигоне.</p></div>
-    <div class="card tile"><b>Утилизационные акты</b><p>Для отчётности об отходах и проверок.</p></div>
-  </div>
-</div></section>
+<DocRows title="Документы для отчётности"
+  sub="Мусор вывозим на крупные полигоны, с которыми у нас договоры. Документы нужны строительным и управляющим компаниям для отчёта об отходах."
+  items={[
+    { t: 'Договор', p: 'С юрлицами, ИП и частными заказчиками. Разовый вывоз или регулярный.' },
+    { t: 'Талоны', p: 'Подтверждают, что мусор принят на полигоне.' },
+    { t: 'Утилизационные акты', p: 'Для отчётности об отходах и проверок.' },
+  ]} />
 
 <Works items={works}>
   <Video name="hooklift-village" w={464} h={832} caption="Мультилифт едет к участку по грунтовке в дачном посёлке" />

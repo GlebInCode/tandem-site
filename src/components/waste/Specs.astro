@@ -1,5 +1,6 @@
 ---
-// Waste-type block 2 «размеры и вес»: line drawing from real dimensions + spec rows + client photo.
+// Waste-type block 2 «размеры и вес» (v2, stage 6a): three white cards — line drawing from real dimensions, spec rows, client photo.
+// Desktop with a photo: drawing over rows on the left, the photo card (4:3) on the right; without a photo drawing and rows stand side by side. Phones: one column, drawing first.
 // A row value can be a gap draft (gap id) until the client confirms it. Slot: the rule under the rows (e.g. heavy waste).
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
@@ -23,6 +24,6 @@ const { title, sub, draw, caption, rows, photo } = Astro.props;
       </dl>
       <div class="spec-note"><slot /></div>
     </div>
-    {photo && <figure class="card spec-photo"><img src={u(photo.src)} alt={photo.alt} loading="lazy" decoding="async"><figcaption>{photo.alt}</figcaption></figure>}
+    {photo && <figure class="card spec-photo"><div class="sp-im"><img src={u(photo.src)} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"></div><figcaption>{photo.alt}</figcaption></figure>}
   </div>
 </div></section>
