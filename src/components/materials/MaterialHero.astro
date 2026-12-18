@@ -9,16 +9,19 @@
 // line: the grey line under the facts (default «Приём заказов круглосуточно. Есть пропуск в Москву и центр» is a material fact; waste pages pass line={false}: no line); footText: the grey text in the card foot (default deliveryNote; HTML, e.g. priceHtml()).
 // points: short lines under the lead (service pages, [bold start, rest]), passed to PageHero.
 // date: the whole grey date line of the card (soil pages: «за м³, цены с НДС»), default «Прайс от <date>, <priceNote>».
-// A row without order is a plain line (name + text, no button), e.g. «Доставка — рассчитывается индивидуально».
+// gap: the value is a client gap, `price` is its draft (plain text, shown in yellow), e.g. «1–2 предмета с выносом» on /vyvoz-musora/mebel/.
+// A row without order is a plain line (name + text, no button; href makes the name a link), e.g. «Доставка — рассчитывается индивидуально».
 // Slot facts-extra: extra grey lines above the standard «Приём заказов» line.
 // The button aria-label is built from order and orderPrice (without the « + доставка» tail).
 import PageHero, { type HeroFact } from '../PageHero.astro';
 import AnchorBar from '../AnchorBar.astro';
 import Trust from '../Trust.astro';
+import Gap from '../Gap.astro';
+import type { GapId } from '../../data/gaps';
 import type { Crumb } from '../Crumbs.astro';
 import { u, heroOrder } from '../../data/site';
 import { ASK, deliveryNote, pricesDate } from '../../data/prices';
-export type HeroRow = { label: string; price: string; href?: string; order?: string; orderPrice?: string; ask?: boolean };
+export type HeroRow = { label: string; price: string; href?: string; order?: string; orderPrice?: string; ask?: boolean; gap?: GapId };
 interface Props {
   crumbs: Crumb[]; h1: string; lead: string; facts: HeroFact[]; points?: [string, string][]; cta: string; line?: string | false; footText?: string; date?: string;
   order?: string; priceTitle?: string; priceNote?: string; rows: HeroRow[]; moreHref: string; moreText: string;
@@ -42,7 +45,7 @@ const lc = (s: string) => s[0].toLowerCase() + s.slice(1);
     <ul class="cats">
       {rows.map(r => r.order
         ? <li class="ord"><a href={r.href}><span class="nm">{r.label}</span><b class="n" set:html={r.price} /></a><button class="row-go" type="button" data-order={r.order} data-price={r.orderPrice} aria-label={`${r.ask ? ASK.button : 'Заказать'}: ${lc(r.order)}, ${r.orderPrice!.replace(' + доставка', '')}`}>{r.ask ? ASK.button : 'Заказать'}</button></li>
-        : <li><span class="nm">{r.label}</span><b set:html={r.price} /></li>)}
+        : <li><span class="nm">{r.href ? <a href={r.href}>{r.label}</a> : r.label}</span>{r.gap ? <b><Gap id={r.gap}>{r.price}</Gap></b> : <b set:html={r.price} />}</li>)}
     </ul>
     <div class="foot"><span set:html={footText} /><a class="more" href={moreHref}>{moreText}</a></div>
   </div>
