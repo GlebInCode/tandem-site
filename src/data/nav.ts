@@ -16,7 +16,7 @@ export type NavItem = {
 };
 export type NavGroup = { head?: string; items: NavItem[]; panelOnly?: boolean; unit?: string }; // unit: the column head says «за тонну»; cross-sell cards (data/crosssell.ts) need it spelled out
 export type NavJob = {
-  id: 'materialy' | 'vyvoz' | 'raboty' | 'util';
+  id: 'materialy' | 'vyvoz' | 'uslugi' | 'util';
   label: string;
   sub: string;                          // grey line under the title in the phone menu
   cols: NavGroup[][];                   // columns of the panel; every column holds one or two groups (head + rows)
@@ -85,7 +85,7 @@ const jobsAll: NavJob[] = [
       title: 'Вывоз снега — сезон', text: 'Самосвалы с погрузкой, ночью и в выходные. Талон пункта на каждый рейс.', more: 'Цены на вывоз снега' },
     all: { text: 'Вывоз и утилизация на полигоне включены в цену рейса', more: 'Все способы вывоза', href: W } },
 
-  { id: 'raboty', label: 'Работы', sub: 'котлован, траншеи, асфальт',
+  { id: 'uslugi', label: 'Услуги', sub: 'котлован, траншеи, асфальт',
     cols: [
       [{ head: 'Земляные работы', items: [
         { name: 'Разработка котлована', href: '/razrabotka-kotlovana/', price: from(P.pitDig, '/м³') },

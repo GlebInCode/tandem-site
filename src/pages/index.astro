@@ -55,8 +55,8 @@ const tiles: { job: string; name: string; price: string; href: string; img: stri
   { job: 'Вывоз', name: `Контейнер ${S.container8}–${S.container27}${nb}м³`, price: per(P.container8), href: '/vyvoz-musora/', img: 'work-skip-bags.jpg' },
   { job: 'Вывоз', name: `Газель до${nb}${S.gazel}${nb}м³`, price: per(P.gazel), href: wasteHref.gazel, img: 'work-night-loading.jpg', up: true },
   { job: 'Вывоз', name: 'Вывоз грунта', price: `${per(P.soil)}/м³`, href: '/vyvoz-grunta/', img: 'work-soil-loading.jpg' },
-  { job: 'Работы', name: 'Котлован', price: `${per(P.pitDig)}/м³`, href: '/razrabotka-kotlovana/', img: 'work-pit-dug.jpg' },
-  { job: 'Работы', name: `Асфальт и${nb}крошка`, price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
+  { job: 'Услуги', name: 'Котлован', price: `${per(P.pitDig)}/м³`, href: '/razrabotka-kotlovana/', img: 'work-pit-dug.jpg' },
+  { job: 'Услуги', name: `Асфальт и${nb}крошка`, price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
   { job: 'Утилизация', name: 'Опасные отходы', price: 'по заявке', ask: '3–5 класс, ', href: '/utilizaciya-opasnyh-othodov/', img: 'work-ibc-site.jpg' },
 ];
 // Scenarios (#zadachi): rows = [name, price, href]; a price with ask = grey words instead of a number.
