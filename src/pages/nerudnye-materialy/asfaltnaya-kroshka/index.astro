@@ -105,7 +105,7 @@ const schema = [
   <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
   <p class="sub">Продаём навалом: <b><Price s={t(p)} /></b>, за куб — <Price s={`≈ ${rub(m3)} ₽`} /> (≈ {crumbDRange}{nb}т в 1 м³, {crumbDNote}). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
   <div class="card tbl m3">
-    <div class="th"><span>Машина</span><span>Крошки</span><span>Материал</span><span></span></div>
+    <div class="th"><span>Машина</span><span>Вес</span><span>Материал</span><span></span></div>
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>

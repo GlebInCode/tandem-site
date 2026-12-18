@@ -56,7 +56,7 @@ const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!f.reportValidity()) return;
-      msg.textContent = 'Пробная версия: в рабочей отзыв уйдёт на проверку, после неё появится на сайте.';
+      msg.textContent = 'Пробная версия: в\u00a0рабочей отзыв уйдёт на\u00a0проверку, после неё появится на\u00a0сайте.';
     });
   }
 </script>

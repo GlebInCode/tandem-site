@@ -132,7 +132,7 @@ const schema = [
 
 <Section id="cena-mashiny" title="Сколько стоит машина гранитного щебня">
   <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Машина {S.matTruckM3} м³ вмещает ≈ {load.t}{nb}т, тонар — от {tonar.t}{nb}т.</Fragment>
-  <OrderTable head={['Машина', 'Щебня', 'Материал']} rows={tripRows}><Gap id="gr-truck">Вес рейса ориентировочный, точнее скажем при заказе</Gap>. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+  <OrderTable head={['Машина', 'Вес', 'Материал']} rows={tripRows}><Gap id="gr-truck">Вес рейса ориентировочный, точнее скажем при заказе</Gap>. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
 </Section>
 
 <Section id="frakcii" title="Фракции гранитного щебня и для чего они">

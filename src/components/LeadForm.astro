@@ -26,7 +26,7 @@ const { service = services[0], title = 'стоимость', text = 'Остав�
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const msg = f.querySelector('.msg-out');
-      if (msg) msg.textContent = 'Пробная версия: в рабочей заявка уйдёт менеджеру в Telegram.';
+      if (msg) msg.textContent = 'Пробная версия: в\u00a0рабочей заявка уйдёт менеджеру в\u00a0Telegram.';
     });
   }
 </script>

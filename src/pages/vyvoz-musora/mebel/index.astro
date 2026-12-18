@@ -175,7 +175,7 @@ const order = { title: 'Вывоз старой мебели', price: `${price} 
   <p class="sub">В Газель входит около {N.gazelFurnitureM3}{nb}м³ разобранной мебели. Цена — за рейс, а не за каждую вещь: чем больше увозим за раз, тем дешевле обходится каждый предмет. Объёмы примерные, точнее скажем по фото.</p>
   <div class="card tbl">
     <h3>Мебель и техника в кузове</h3>
-    <div class="th"><span>Предмет и что делаем</span><span>Место</span></div>
+    <div class="th"><span>Предмет и что делаем</span><span class="r">Место</span></div>
     {items.map(r => <div class="tr"><span class="name">{r.n}<small>{r.d}</small></span><span class="pr n">{r.v}</span></div>)}
     <div class="foot"><span>Рейс Газели — {price}: диван, шкаф, кровать и холодильник уезжают за одну поездку. {G.partial[0].toUpperCase()}{G.partial.slice(1)}.</span><span>Один-два предмета — <Gap id="bulky-item">{B.item}</Gap></span></div>
   </div>

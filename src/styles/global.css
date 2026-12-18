@@ -7,8 +7,10 @@
   --page:#f5f5f7; --card:#fff;
   --dk:#1d1d1f; --dk2:#2c2c2e; --dk3:#3a3a3c; --dk4:#48484a; --dk-mut:#a1a1a6; /* ink band (Steps), its panels, buttons on them, their hover, grey text on them */
   --a:#e85d2a; --a-hover:#d4511f; --a-text:#b8461c;
-  /* radii: cards 18, big panels 28, tiles and fields 12, buttons and chips pill */
-  --r-m:12px; --r-l:18px; --r-xl:28px; --pill:999px;
+  /* radii, the only source (scripts/check-build.mjs fails on a raw px): cards 18, big panels 28, tiles / fields / icon boxes 12, labels 14, marks 2, buttons and chips pill.
+     Nesting: an inner rounded box closer than 8 px to a corner of a rounded parent gets radius = parent - inset (tokens are concentric at the common insets: r-l 18 - 6 = r-m 12, r-xl 28 - 10 = r-l 18);
+     farther than 8 px the corners read apart and the inner box keeps its role token. */
+  --r-xs:2px; --r-s:14px; --r-m:12px; --r-l:18px; --r-xl:28px; --pill:999px;
   /* type sizes (v2 scale). Applied where a global rule already has this role at this size; the rest wait for the stage that resizes that block:
      body 17, lead 20, H2 40 (28 phones), H1 50 (34 phones) are stages 5/8 */
   --fs-cap:13px; --fs-sm:14px; --fs-h3:22px;
@@ -80,7 +82,7 @@ svg.i.l{width:28px;height:28px}
 .msg a:hover{background:var(--page)}
 .msg img{width:36px;height:36px} /* glyph fills ~60% of its file: 36 px in a 44 px button, 40 px in 50–52 px ones (owner rule 2026-12-17) */
 .burger{display:none;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:.2s}
+.burger span{display:block;width:20px;height:2px;border-radius:var(--r-xs);background:var(--ink);transition:.2s}
 .hdr.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .hdr.open .burger span:nth-child(2){opacity:0}
 .hdr.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -167,7 +169,7 @@ svg.i.l{width:28px;height:28px}
 .hero .pts{list-style:none;margin:16px 0 0;padding:0;max-width:560px;font-size:17px;line-height:1.45;color:var(--ink2)}
 .hero .pts li{position:relative;padding-left:22px}
 .hero .pts li+li{margin-top:8px}
-.hero .pts li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.hero .pts li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:var(--r-xs);background:var(--ink)}
 .hero .pts b{color:var(--ink);font-weight:600}
 .facts{margin-top:16px;font-size:var(--fs-sm);color:var(--ink2)}
 .facts.lic{margin-top:6px;color:var(--ink);font-weight:500}
@@ -258,9 +260,9 @@ section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--
 .tbl{--px:24px;--go-w:104px}
 .tbl h3{font-size:var(--fs-h3);line-height:1.25;padding:24px var(--px) 16px}
 .tbl .th,.tbl .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:0 var(--px)}
-.tbl .th{padding-block:0 10px;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.3;font-weight:500;color:var(--cap)}
-.tbl .th:first-child{padding-top:22px}
-.tbl .th.ord>span:nth-last-child(2){text-align:right}
+.tbl .th{padding-block:16px;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.3;font-weight:500;color:var(--cap)}
+.tbl h3:has(+.th){padding-bottom:0} /* h3 → head label stays 16 px (beats the ≤900 «.tbl h3» rule by the :has argument) */
+.tbl .th.ord>span:nth-last-child(2),.tbl .th>.r{text-align:right}
 .tbl .tr{position:relative;isolation:isolate;min-height:56px;padding-block:8px;border-bottom:1px solid var(--line)}
 .tbl .name{font-size:16px;font-weight:500;color:var(--ink)}
 .tbl .name a{text-decoration:none}
@@ -295,7 +297,7 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .gal[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gal[data-n="6"] figure{grid-column:auto;grid-row:auto}
 .gal img,.gal .vid-box{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.gal figcaption,.why2 .vid figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;pointer-events:none}
+.gal figcaption,.why2 .vid figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:var(--r-s);pointer-events:none}
 .gal .vid-dur{left:auto;right:12px}
 .why2 .vid-dur{left:auto;right:12px;bottom:auto;top:12px} /* the long caption pill runs along the bottom */
 @media (max-width:900px){
@@ -317,7 +319,7 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .vid .vid-box video,.vid .vid-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vid .vid-box img{transition:opacity .3s}
 .vid.live .vid-box img{opacity:0}
-.vid-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;padding-left:3px;background:rgba(0,0,0,.55);display:grid;place-items:center;transition:background .15s,transform .15s}
+.vid-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:var(--pill);padding-left:3px;background:rgba(0,0,0,.55);display:grid;place-items:center;transition:background .15s,transform .15s}
 .vid-box:hover .vid-play{background:rgba(0,0,0,.75);transform:scale(1.06)}
 .vid-box:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
 .vid-dur{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:var(--pill);background:rgba(0,0,0,.6);font:500 13px/1 var(--f);font-variant-numeric:tabular-nums}
@@ -335,14 +337,14 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .lb-frame img{pointer-events:none;transition:opacity .2s}
 .lb-frame.live video+img{opacity:0}
 .lb-cap{max-width:720px;text-align:center;font-size:15px;line-height:1.4;color:rgba(255,255,255,.85)}
-.lb-x{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-x{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border:0;border-radius:var(--pill);background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .lb-x:hover{background:rgba(255,255,255,.24)}
 .lb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* ink band (Steps): the one dark section of a page. Numbered circles linked by a line (last one light), then the CTA row. No phone number: «Позвонить» is a button. */
 .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
-.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--dk2);font-size:18px;font-weight:600;position:relative;z-index:1}
+.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--pill);background:var(--dk2);font-size:18px;font-weight:600;position:relative;z-index:1}
 .steps li:last-child{padding-bottom:0}
 .steps li:last-child::before{background:var(--page);color:var(--ink)}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:44px;bottom:0;width:1px;background:var(--dk3)}
@@ -428,7 +430,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 /* ---------- inner pages (build step 1, D-55) ---------- */
 
 /* gap: a fact only the client can give; listed on /probely/ */
-.gap{background:#fff1a8;box-shadow:0 0 0 2px #fff1a8;border-radius:2px;color:#5c4a00;cursor:help}
+.gap{background:#fff1a8;box-shadow:0 0 0 2px #fff1a8;border-radius:var(--r-xs);color:#5c4a00;cursor:help}
 
 .crumbs ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--mut)}
 .crumbs li+li::before{content:"/";margin:0 8px;color:var(--line2)}
@@ -555,6 +557,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:20px}
 .tile{padding:24px}
 .tile .k{display:block;font-size:var(--fs-cap);font-weight:500;color:var(--mut);margin-bottom:8px}
+.tile .k .pv{font-size:17px} /* a price in the kicker: number 17/600 ink, units stay .pu 13 grey; text kickers have no .pv */
 .tile b{display:block;font-size:18px;font-weight:500;line-height:1.3;margin-bottom:6px}
 .tile p{font-size:15px;color:var(--ink2)}
 .tile p+p{margin-top:8px}
@@ -798,7 +801,9 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .row-go,.pl-go{display:flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border:0;border-radius:var(--pill);background:var(--sf2,var(--page));font:600 14px var(--f);color:var(--ink);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .row-go:hover,.row-go:focus-visible,.tr:hover .row-go,.pc li:hover .row-go,.pl-r:hover .pl-go,.pl-r:focus-visible .pl-go{background:var(--a);color:#fff}
 .row-go:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-.tile .tile-go{display:inline-flex;margin-top:14px;padding:0 16px}
+.tile:has(.tile-go){display:flex;flex-direction:column;align-items:flex-start} /* the order pill sits at the bottom, so pills in one grid row line up; tiles without it keep their natural height */
+.tile:has(.tile-go)>:nth-last-child(2){margin-bottom:14px}
+.tile .tile-go{display:inline-flex;margin-top:auto;padding:0 16px}
 
 /* links to pages not built yet render without href (D-109): plain text, no link affordance */
 a:not([href]){cursor:auto;text-decoration:none;border-bottom-color:transparent}
@@ -851,7 +856,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .geo .note,.gm .note{font-size:14px;color:var(--cap);margin-top:16px}
 .gm-mini{height:360px}
 .gm-cap{display:flex;align-items:center;gap:8px;font-size:var(--fs-cap);color:var(--mut);margin-top:12px;padding-left:4px}
-.gm-cap i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.gm-cap i{flex:none;width:8px;height:8px;border-radius:var(--pill);background:var(--a)}
 .gm-cap i.t{width:10px;height:10px;margin-left:12px;background:#fff;box-shadow:inset 0 0 0 1.75px var(--ink)}
 .gm{padding:40px}
 .gm-legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:var(--fs-cap);color:var(--mut);margin-bottom:20px}
@@ -932,7 +937,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 /* ---------- material page blocks (D-168 stage 5) ---------- */
 /* icon tile 44 px: the opposite surface of the card it sits on (grey on white, white on grey; the hero facts set white by hand) and the pill chip */
 .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-m);background:var(--sf2,var(--page));flex:none}
-.chip{display:inline-flex;align-items:center;min-height:28px;padding:5px 12px;border-radius:14px;background:var(--sf2,var(--page));font-size:var(--fs-cap);line-height:1.3;font-weight:500;color:var(--ink2)} /* 14 px = a pill on one line, a rounded box when the text wraps */
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:5px 12px;border-radius:var(--r-s);background:var(--sf2,var(--page));font-size:var(--fs-cap);line-height:1.3;font-weight:500;color:var(--ink2)} /* 14 px = a pill on one line, a rounded box when the text wraps */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none} /* a row of chips (zagryaznennyj «Откуда вывозим»): fill #e8e8ed, 600, 15 px */
 .chips .chip{min-height:36px;padding:7px 16px;border-radius:var(--pill);background:var(--line);font-size:15px;font-weight:600;color:var(--ink)}
 .btn.ink{height:36px;padding:0 16px;background:var(--ink);color:#fff;font-size:var(--fs-sm)}
@@ -942,7 +947,7 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .trust .in{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;padding-block:28px}
 .trust li{display:flex;gap:14px;align-items:center;min-width:0;font-size:14px;line-height:1.35;color:var(--mut)}
 .trust b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
-@media (max-width:900px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-block:20px}.trust li{gap:10px;font-size:13px}.trust .ic{width:36px;height:36px;border-radius:10px}.trust b{font-size:14px}}
+@media (max-width:900px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding-block:20px}.trust li{gap:10px;font-size:13px}.trust .ic{width:36px;height:36px;border-radius:var(--r-m)}.trust b{font-size:14px}}
 @media (max-width:374px){.trust .in{grid-template-columns:minmax(0,1fr)}} /* 320 px: half a row left 4–5 lines for «паспорт качества по запросу» */
 /* anchor bar (AnchorBar.astro): sticky under the header, zero height so the page does not shift; shown by the script when the hero has left the screen.
    z-index 30: under the header (50, with the mega panels and the phone menu) and the scrim (40) */
