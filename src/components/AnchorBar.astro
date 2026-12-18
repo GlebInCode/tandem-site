@@ -1,14 +1,15 @@
 ---
 // Anchor bar of a material page (D-168 stage 5): sticky under the header, appears when the hero has left the screen.
-// Tabs = main sections by id, the current one is filled; right (≥ 901 px): material name + lowest price (<Price>) + a small button that opens the order dialog.
-// Phones: the tabs scroll sideways, the right part is hidden. It sits before the hero in <main>; styles: global.css «anchor bar».
+// Tabs = main sections by id, the current one is filled; right (≥ 901 px): name + lowest price (<Price>) + a small button that opens the order dialog.
+// Tabs sit in their own scrolling area (.tabs), so at 901–1100 px they scroll sideways while name + price + button stay; the name may ellipsize, the price never.
+// Phones: the right part is hidden. It sits before the hero in <main>; used by material and waste pages; styles: global.css «anchor bar».
 import Price from './Price.astro';
 interface Props { tabs: [id: string, label: string][]; name: string; price: string; cta: string; order: string }
 const { tabs, name, price, cta, order } = Astro.props;
 ---
 <nav class="abar" aria-label="Разделы страницы"><div class="wrap"><div class="in">
-  {tabs.map(([id, label]) => <a class="t" href={`#${id}`}>{label}</a>)}
-  <div class="sp"><span>{name} <span class="n"><Price s={price} /></span></span><a class="btn ink" href="#zayavka" data-order={order}>{cta}</a></div>
+  <div class="tabs">{tabs.map(([id, label]) => <a class="t" href={`#${id}`}>{label}</a>)}</div>
+  <div class="sp"><span><span class="nm">{name}</span> <span class="n"><Price s={price} /></span></span><a class="btn ink" href="#zayavka" data-order={order}>{cta}</a></div>
 </div></div></nav>
 
 <script>
@@ -17,7 +18,7 @@ const { tabs, name, price, cta, order } = Astro.props;
     if (hero) new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
     const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('a.t')];
     const secs = tabs.map(t => document.getElementById(t.hash.slice(1)));
-    const row = bar.querySelector<HTMLElement>('.in')!;
+    const row = bar.querySelector<HTMLElement>('.tabs')!;
     let last: HTMLElement | null = null;
     const mark = () => {
       const y = innerHeight * 0.35;

@@ -194,6 +194,7 @@ svg.i.l{width:28px;height:28px}
 .pc li a:hover{color:var(--a-text)}
 .pc li b{max-width:40%;font-size:17px;font-weight:600;text-align:right}
 .pc li .row-go{flex:none;width:104px}
+.pc li b .ask{white-space:normal} /* «цена по запросу» wraps between words next to the button instead of running under it (1000–1100 px, stage 6a) */
 .pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--cap)}
 .pc .foot .more{font-size:14px;color:var(--ink)}
 .pc .foot .go{display:flex;align-items:center;gap:16px}
@@ -886,14 +887,19 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .abar{position:sticky;top:var(--hdr);z-index:30;height:0;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}
 .abar.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s,transform .2s}
 .abar .wrap{position:absolute;left:0;right:0;top:0;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-.abar .in{position:relative;display:flex;align-items:center;gap:2px;height:var(--bar)}
-.abar a.t{position:relative;display:flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
+.abar .in{position:relative;display:flex;align-items:center;gap:16px;height:var(--bar)}
+.abar .tabs{position:relative;display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;height:100%;overflow-x:auto;scrollbar-width:none} /* own scrolling area: at 901–1100 px the tabs scroll, name + price + button stay (stage 6a) */
+.abar .tabs::-webkit-scrollbar{display:none}
+.abar a.t{position:relative;display:flex;flex:none;align-items:center;height:30px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:var(--fs-sm);color:var(--mut);white-space:nowrap}
 .abar a.t::after{content:"";position:absolute;inset:-7px 0} /* the pill stays 30 px, the tap area is 44 */
 .abar a.t:hover{color:var(--ink)}
 .abar a.t.cur{background:var(--line);color:var(--ink);font-weight:500}
-.abar .sp{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:var(--fs-sm);color:var(--cap);white-space:nowrap}
-@media (max-width:1100px){.abar .wrap{overflow:hidden}.abar .sp>span{display:none}} /* 901–1100: the long name + price no longer fit next to six tabs (pushed the page 30 px wide at 1024) */
-@media (max-width:900px){.abar .in{overflow-x:auto;scrollbar-width:none}.abar .in::-webkit-scrollbar{display:none}.abar .sp{display:none}}
+.abar .sp{flex:none;display:flex;align-items:center;gap:16px;min-width:0;font-size:var(--fs-sm);color:var(--cap);white-space:nowrap}
+.abar .sp>span{display:flex;align-items:baseline;gap:6px;min-width:0}
+.abar .sp .nm{min-width:0;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.abar .sp .n{flex:none}
+@media (max-width:1100px){.abar .sp .nm{max-width:110px}.abar .sp{gap:12px}}
+@media (max-width:900px){.abar .in{gap:0}.abar .sp{display:none}}
 /* type cards (TypeCards.astro): photo 4:3 (16:9 on phones, one column), name 21/600, price 20/600 under it, grey text, fractions chip, soft pill */
 .tcard{display:flex;flex-direction:column;overflow:hidden}
 .tc-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--sf2)}

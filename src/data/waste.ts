@@ -88,3 +88,12 @@ export const licensedWaste = 'Шины, краски, шифер — отход�
 export const licenceFact = 'Лицензия на транспортировку и утилизацию отходов';
 // Client 2026-12-06 (answer 0): overload «по договорённости, но особо не возим».
 export const overloadNote = 'Перегруженный контейнер везём только по договорённости и неохотно: лучше пришлите фото мусора заранее — подберём машину по весу.';
+
+// Trust-strip items of the waste pages (stage 6, D-168): icon from the sprite, bold line, grey line. Each one is a fact the page already states
+// (hero facts, price card foot, documents, steps, FAQ); a page lists only the items its own text states (review-lessons «shared-list-overreach»).
+export const wasteTrust = {
+  s60: { icon: 'clock', b: 'Подача', t: 'за 60 минут' },                   // «День в день, обычно за 60 минут» (FAQ, hero fact)
+  tickets: { icon: 'certificate', b: 'Талоны и акты', t: 'полигона' },     // price card foot, documents tile
+  contract: { icon: 'receipt', b: 'Договор', t: 'цены с НДС' },            // documents tiles, price rows
+  h24: { icon: 'phone', b: 'Заявки', t: 'принимаем круглосуточно' },       // FAQ, steps
+};

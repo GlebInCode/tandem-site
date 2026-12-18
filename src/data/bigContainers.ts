@@ -16,6 +16,7 @@ export type BigContainer = {
   title: string; description: string;   // <title>, meta description (brief §5)
   h1: string; lead: string;
   use: string;                           // hero fact: what the size is for, 2–4 words
+  useIcon: string;                       // its sprite icon
   specsSub: string;
   photo: { src: string; alt: string };   // specs block photo (client, processed: 4:3, faces and plates blurred)
   jobs: { title: string; sub: string; items: InfoTile[]; other: [string, string] }; // other: text before / after the link to the other size
@@ -50,6 +51,7 @@ export const bigContainers: Record<BigContainerId, BigContainer> = {
     h1: `Вывоз мусора контейнером ${m3(S.container20)} в Москве и Московской области`,
     lead: `Заказать контейнер ${S.container20} кубов для строительного мусора: демонтаж, капремонт, стройка. Поставим мультилифтом у объекта, заберём полный и утилизируем мусор на полигоне. Бетон и кирпич — в пределах веса.`,
     use: 'Демонтаж и стройка',
+    useIcon: 'building',
     specsSub: `Открытый контейнер (пухто) ${m3(S.container20)} ставит и забирает КамАЗ-мультилифт. Борта невысокие: удобно грузить вручную и тяжёлый мусор.`,
     photo: { src: '/img/work-bigcont-plot.jpg', alt: 'Рабочий загружает старые брёвна в большой контейнер на дачном участке' },
     jobs: {
@@ -97,6 +99,7 @@ export const bigContainers: Record<BigContainerId, BigContainer> = {
     h1: `Вывоз мусора контейнером ${m3(S.container27)} в Москве и Московской области`,
     lead: `Большой контейнер (пухто) на ${S.container27} кубов — для мусора, который занимает много места и весит мало: старая мебель, доски, разобранный сарай, ветки с участка. Поставим бункер мультилифтом, заберём полный и утилизируем мусор на полигоне.`,
     use: 'Лёгкий объёмный мусор',
+    useIcon: 'pile',
     specsSub: `Самый вместительный из наших контейнеров. Площадь та же, что у ${m3(S.container20)}, борта выше — за рейс уходит больше мусора. Ставит и забирает КамАЗ-мультилифт.`,
     photo: { src: '/img/work-bigcont-plot.jpg', alt: 'Открытый контейнер-пухто с брёвнами и досками на дачном участке' },
     jobs: {

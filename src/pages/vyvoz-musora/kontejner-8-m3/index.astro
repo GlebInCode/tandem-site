@@ -1,5 +1,4 @@
 ---
-import Price from '../../../components/Price.astro';
 // Waste removal by a container (skip) 8 m³. Brief: docs/pages/briefs/kontejner-8-m3.md; template: docs/pages/waste-type.md.
 // Also targets no-size «заказать контейнер для мусора» queries (D-62): «контейнер для мусора» wording + compare block.
 // Queries: контейнер 8 кубов 2 401, контейнер 8 м3 1 831, вывоз мусора контейнер 8 876, заказать контейнер для мусора 3 532.
@@ -8,7 +7,7 @@ import Price from '../../../components/Price.astro';
 import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
 import Reviews from '../../../components/Reviews.astro';
@@ -22,8 +21,8 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
-import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote } from '../../../data/waste';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
+import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote, wasteTrust } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -73,26 +72,24 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
   description={`Контейнер (бункер) ${S.container8} м³ для строительного мусора: ставим у объекта, вывозим и утилизируем на полигоне — от ${rub(P.container8)} ₽. Договор, талоны, 24/7.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1={`Вывоз мусора контейнером ${S.container8}\u00a0м³ в Москве и Московской области`}
   lead={`Поставим бункер-лодочку ${S.container8} кубов у дома, дачи или стройки. Заполняете его в своём темпе, мы забираем полный и везём на полигон. Заказать контейнер для мусора можно круглосуточно.`}
-  cta="Заказать контейнер">
-  <p class="facts" slot="after-facts">
-    <span>Бункер {S.container8}&nbsp;м³</span>
-    <span>Подача за 60 минут</span>
-    <span>{N.containerDays} суток у объекта — в цене</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>{name}</span><b class="n"><Price s={`от ${rub(P.container8)} ₽`} /></b></li>
-      <li><span>Погрузка техникой</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
-      <li><span>Лишние сутки</span><b class="n"><Price s={D.extraDay} /></b></li>
-    </ul>
-    <div class="foot"><span>Талоны и акты полигона</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать контейнер" line={false}
+  facts={[
+    { icon: 'container', b: `Бункер ${S.container8}\u00a0м³` },
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+    { icon: 'calendar', b: `${N.containerDays} суток у объекта`, t: 'в цене' },
+  ]}
+  photo={{ src: '/img/work-skip-bags.jpg', alt: 'Бункер с мешками строительного мусора на машине во дворе новостройки' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Талоны и акты полигона" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: name, price: priceHtml(price), order: order.title, orderPrice: order.price },
+    { label: 'Погрузка техникой', price: priceHtml(`от ${rub(P.machineLoading)} ₽`) },
+    { label: 'Лишние сутки', price: priceHtml(D.extraDay) },
+  ]}
+  bar={{ name: `Контейнер ${S.container8}\u00a0м³`, price, tabs: [['razmery', 'Размеры'], ['ceny', 'Цена'], ['sravnenie', 'Сравнение'], ['chto-mozhno', 'Что можно'], ['primery', 'Примеры'], ['faq', 'Вопросы']] }}
+  trust={[wasteTrust.s60, wasteTrust.tickets, wasteTrust.contract, wasteTrust.h24]} />
 
 <Specs title={`Размеры и вес бункера ${S.container8}\u00a0м³`}
   sub="Открытый бункер «лодочка»: ставим на землю у объекта, мусор можно забрасывать через борт."

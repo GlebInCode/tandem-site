@@ -1,5 +1,4 @@
 ---
-import Price from '../../../components/Price.astro';
 // Waste removal by a Gazelle. Brief: docs/pages/briefs/gazel.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Also targets «газель с грузчиками / с погрузкой» and «вывоз мусора в мешках» (D-63); generic «с грузчиками»,
 // «из квартиры» and furniture stay on their own pages (linked below).
@@ -9,7 +8,7 @@ import Price from '../../../components/Price.astro';
 import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Gap from '../../../components/Gap.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
@@ -24,8 +23,8 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
-import { licensedWaste, wasteDrafts } from '../../../data/waste';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
+import { licensedWaste, wasteDrafts, wasteTrust } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -79,7 +78,7 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
   description={`Газель до ${S.gazel} м³ для строительного мусора, мешков и старой мебели: подача, вывоз и утилизация на полигоне — от ${rub(P.gazel)} ₽ за рейс. Грузчики по запросу.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз мусора Газелью в Москве и Московской области"
   lead="Вывоз строительного мусора после ремонта, мешков и хлама из квартиры, гаража или с дачи."
   points={[
@@ -87,23 +86,21 @@ const order = { title: 'Вывоз мусора: Газель', price: `${price}
     ['Грузчики вынесут и погрузят', ' мешки и старые вещи'],
     ['Утилизируем мусор', ' на полигоне, отдадим талон'],
   ]}
-  cta="Заказать Газель">
-  <p class="facts" slot="after-facts">
-    <span>Кузов до {body}</span>
-    <span>Подача за 60 минут</span>
-    <span>Грузчики по запросу</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>Газель до {body}</span><b class="n"><Price s={`от ${rub(P.gazel)} ₽`} /></b></li>
-      <li><span>Погрузка</span><b class="n"><Price s={D.loading} /></b></li>
-      <li><span>Этаж без лифта</span><b><Price s={D.floor} /></b></li>
-    </ul>
-    <div class="foot"><span>Талоны и акты полигона</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать Газель" line={false}
+  facts={[
+    { icon: 'truck', b: 'Кузов', t: `до ${body}` },
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+    { icon: 'weight', b: 'Грузчики', t: 'по запросу' },
+  ]}
+  photo={{ src: '/img/work-night-loading.jpg', alt: 'Грузчики выносят и грузят мусор в машину' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Талоны и акты полигона" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: `Газель до ${body}`, price: priceHtml(price), order: order.title, orderPrice: order.price },
+    { label: 'Погрузка', price: priceHtml(D.loading) },
+    { label: 'Этаж без лифта', price: priceHtml(D.floor) },
+  ]}
+  bar={{ name: 'Газель', price, tabs: [['razmery', 'Размеры'], ['ceny', 'Цена'], ['gruzchiki', 'Грузчики'], ['sravnenie', 'Сравнение'], ['chto-mozhno', 'Что можно'], ['faq', 'Вопросы']] }}
+  trust={[wasteTrust.s60, wasteTrust.tickets, wasteTrust.contract, wasteTrust.h24]} />
 
 <Specs title="Газель: объём и вес"
   sub={`Кузов до ${body} — это мусор после ремонта комнаты или ванной, хлам из гаража или кладовки за одну поездку.`}
