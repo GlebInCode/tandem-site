@@ -42,7 +42,7 @@ const { callText = 'перезвоним и посчитаем стоимост�
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.querySelector('form')!.addEventListener('submit', (e) => {
       e.preventDefault();
-      msg.textContent = 'Пробная версия: в рабочей заявка с позицией уйдёт менеджеру в Telegram.';
+      msg.textContent = 'Пробная версия: в\u00a0рабочей заявка с\u00a0позицией уйдёт менеджеру в\u00a0Telegram.';
     });
   }
 </script>

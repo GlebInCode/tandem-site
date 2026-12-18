@@ -102,13 +102,13 @@ const perT = (x: CalcItem) => x.price !== null ? `от ${rub(x.price)} ₽/${uni
       const wt = box.querySelector<HTMLElement>('[data-o=t]');
       if (wt) wt.textContent = `≈\u00a0${dec(t)}\u00a0т`;
       if (!trucks.length) out('trips').textContent = t > 0 ? String(Math.ceil(t / trip)) : '—';
-      const sum = it.price === null ? null : exact ? `от ${fmt(Math.round((t > 0 ? Math.max(t, min) : 0) * it.price))} ₽` : `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;
+      const sum = it.price === null ? null : exact ? `от\u00a0${fmt(Math.round((t > 0 ? Math.max(t, min) : 0) * it.price))}\u00a0₽` : `≈ ${fmt(Math.round(t * it.price / 100) * 100)}\u00a0₽`;
       out('cost').innerHTML = priceHtml(sum ?? box.dataset.ask!);
       out('min').hidden = !(t > 0 && t < min);
       // the dialog gets the material and the computed amount; the price line is the sum without delivery (or the ask text)
       const go = out('go');
       const name = orderName ?? it.label;
-      go.dataset.order = t <= 0 ? name : cube ? `${name}, ${dec(m3)} м³` : `${name}, ≈ ${dec(t)} т (${dec(loose)} м³)`;
+      go.dataset.order = t <= 0 ? name : cube ? `${name}, ${dec(m3)}\u00a0м³` : `${name}, ≈ ${dec(t)}\u00a0т (${dec(loose)}\u00a0м³)`;
       go.dataset.price = t > 0 && sum ? (exact ? sum : `материал ${sum} + доставка`) : box.dataset.ask!;
     };
     box.addEventListener('input', run);
