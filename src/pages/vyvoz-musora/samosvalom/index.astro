@@ -7,7 +7,7 @@
 // Prices and sizes only from data/prices.ts (D-46). «Our works» block hidden: no photos (gap waste-objects, D-92).
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
@@ -23,7 +23,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { link } from '../../../data/site';
 import { drawing } from '../../../data/drawings';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
 import { licensedWaste, wasteDrafts } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
@@ -77,26 +77,28 @@ const order = { title: 'Вывоз мусора: самосвал', price: `${p2
   description={`Самосвалы ${S.dump20} и ${S.dump30} м³ для строительного мусора, боя бетона и остатков после сноса: погрузка экскаватором, вывоз и утилизация. Цены с НДС.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз мусора самосвалом в Москве и Московской области"
   lead={`Самосвал ${S.dump20} или ${S.dump30} м³ приезжает, наш экскаватор или погрузчик грузит мусор, машина сразу уезжает на полигон. Выгодно, когда мусора много и он уже собран в кучу: после сноса, демонтажа, расчистки участка.`}
-  cta="Заказать самосвал">
-  <p class="facts" slot="after-facts">
-    <span>3- и 4-осные самосвалы</span>
-    <span>Пропуск в центр у всех машин</span>
-    <span>Заказы 24/7</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>Самосвал {v20}</span><b class="n"><span class="ot">от</span> {rub(P.dump20)} ₽</b></li>
-      <li><span>Самосвал {v30}</span><b class="n"><span class="ot">от</span> {rub(P.dump30)} ₽</b></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-    </ul>
-    <div class="foot"><span>Цены с НДС, одна цена по области</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать самосвал" line={false}
+  facts={[
+    { icon: 'truck', b: '3- и 4-осные', t: 'самосвалы' },
+    { icon: 'pass', b: 'Пропуск в центр', t: 'у всех машин' },
+    { icon: 'calendar', b: 'Заказы', t: '24/7' },
+  ]}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Цены с НДС, одна цена по области" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: `Самосвал ${v20}`, price: priceHtml(p20), order: order.title, orderPrice: order.price },
+    { label: `Самосвал ${v30}`, price: priceHtml(p30) },
+    { label: 'Погрузка экскаватором', price: priceHtml(pLoad) },
+  ]}
+  bar={{ name: 'Самосвал', price: p20, tabs: [['ceny', 'Цена'], ['sravnenie', 'Сравнение'], ['razmery', 'Самосвалы'], ['primery', 'Примеры'], ['chto-mozhno', 'Что можно'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'excavator', b: 'Погрузка', t: 'нашим экскаватором или погрузчиком' },
+    { icon: 'certificate', b: 'Талоны и акты', t: 'полигона' },
+    { icon: 'receipt', b: 'Договор и безнал', t: 'цены с НДС' },
+    { icon: 'discount', b: 'Скидка', t: `от ${N.wasteDiscountM3}${nb}м³` },
+  ]} />
 
 <PriceRows title="Цена вывоза мусора самосвалом"
   sub="Цена — за рейс: подадим самосвал, вывезем мусор и утилизируем на полигоне. Погрузку техникой считаем отдельно."
@@ -202,11 +204,11 @@ const order = { title: 'Вывоз мусора: самосвал', price: `${p2
 <GeoBlock title="Вывоз мусора самосвалом по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
-  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Ставим у объекта, грузите сами — от ${rub(P.container20)} ₽.` },
-  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, text: `Для объёмного лёгкого мусора — от ${rub(P.container27)} ₽.` },
-  { name: 'Газель', href: gazel, text: `Мусор в мешках, грузчики по запросу — от ${rub(P.gazel)} ₽.` },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами с погрузкой экскаватором — от ${rub(P.soil)} ₽/м³.` },
-  { name: 'Вывоз снега', href: '/vyvoz-snega/', text: `Самосвалы с погрузкой, ночью и в выходные — от ${rub(P.snow)} ₽/м³.` },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: 'Ставим у объекта, грузите сами.' },
+  { name: `Контейнер ${S.container27} м³`, href: wasteHref.container27, text: 'Для объёмного лёгкого мусора.' },
+  { name: 'Газель', href: gazel, text: 'Мусор в мешках, грузчики по запросу.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Самосвалами с погрузкой экскаватором.' },
+  { name: 'Вывоз снега', href: '/vyvoz-snega/', text: 'Самосвалы с погрузкой, ночью и в выходные.' },
 ]} />
 
 <LeadForm service="Вывоз мусора" comment="Самосвал" title="вывоз самосвалом"

@@ -1,11 +1,13 @@
 ---
+import Price from '../../../../../components/Price.astro';
 // Gravel crushed stone 5-20, fraction sub-page (D-114). Brief: docs/pages/briefs/shcheben-gravij.md §6–7.
 // Queries (Москва и область, Nov 2026): щебень гравийный 5 20 327 + «гравий 5 20» 366 (of it «сколько / самосвалом / тонна» ≈ 500),
 // фракция 5 20 72, купить 51, вес 21 + 11 + 8; «для бетона» 17 + «бетон на гравийном щебне» 33. All Yandex top-10 = 5-20 pages.
 // Price gv5_20 from prices.ts; density and specs are typical values (data/shcheben.ts; passport not published, client 2026-12-09); comes washed and regular, washed price on request (client 2026-12-09).
 // Concrete proportions = common reference table for cement М500 by weight [hyp], marked «примерные» on the page.
 import Base from '../../../../../layouts/Base.astro';
-import PageHero from '../../../../../components/PageHero.astro';
+import MaterialHero from '../../../../../components/materials/MaterialHero.astro';
+import Delivery from '../../../../../components/materials/Delivery.astro';
 import Faq, { type FaqItem } from '../../../../../components/Faq.astro';
 import Reviews from '../../../../../components/Reviews.astro';
 import OtherServices from '../../../../../components/OtherServices.astro';
@@ -13,10 +15,11 @@ import LeadForm from '../../../../../components/LeadForm.astro';
 import InfoTiles from '../../../../../components/waste/InfoTiles.astro';
 import Calc from '../../../../../components/materials/Calc.astro';
 import PhotoSlot from '../../../../../components/PhotoSlot.astro';
-import { u, link } from '../../../../../data/site';
-import { S, rub, N, ot, deliveryNote, groupMin, pricesDate } from '../../../../../data/prices';
+import { link } from '../../../../../data/site';
+import { S, rub, N, deliveryNote, groupMin, priceHtml } from '../../../../../data/prices';
 import { faqSchema } from '../../../../../data/schema';
 import { SH, GV, rock, gvFractions, gvSpecs, trucksT, priceOf, perM3, fmt1 } from '../../../../../data/shcheben';
+import { trust } from '../../../../../data/materials';
 
 const nb = '\u00a0';
 const M = '/nerudnye-materialy/';
@@ -65,31 +68,32 @@ const schema = [
   description={`Гравийный щебень 5-20 для бетона, стяжки и дорожек: цена за тонну и м³, вес куба, доставка от ${N.matMinT} т по Москве и МО в день заказа.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Щебень гравийный фракции 5–20"
   lead="Мелкий гравийный щебень для бетона: фундамент частного дома, стяжка, отмостка, дорожки. Камни от 5 до 20 мм с острыми гранями хорошо держатся в растворе. Привозим самосвалом в день заказа."
-  facts={[`от ${N.matMinT} т`, 'Для бетона М200–М300', 'Доставка день в день']}
-  cta="Рассчитать машину" order={order.title}>
-  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Есть пропуск в Москву и центр</p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">Прайс от {pricesDate}, с НДС</span>
-    <ul class="cats">
-      <li class="ord"><a href="#cena"><span class="nm">За тонну</span><b class="n" set:html={ot(price)} /></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-      <li class="ord"><a href="#cena"><span class="nm">За м³, примерно</span><b class="n">≈ {rub(m3)} ₽/м³</b></a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></li>
-    </ul>
-    <div class="foot"><span>{deliveryNote}</span><a class="more" href="#beton">Щебень для бетона →</a></div>
-  </div>
-</PageHero>
+  facts={[
+    { icon: 'weight', b: `от ${N.matMinT}${nb}т` },
+    { icon: 'building', b: 'Для бетона', t: 'М200–М300' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать машину" order={order.title} priceTitle="Цена" priceNote="с НДС"
+  rows={[
+    { label: 'За тонну', price: priceHtml(price), href: '#cena', order: order.title, orderPrice: order.price },
+    { label: 'За м³, примерно', price: priceHtml(`≈ ${rub(m3)} ₽/м³`), href: '#cena', order: order.title, orderPrice: order.price },
+  ]} moreHref="#beton" moreText="Щебень для бетона →"
+  photo={{ src: '/img/work-gravel-delivery.jpg', alt: 'Доставка гравийного щебня самосвалом' }}
+  bar={{ name: 'Гравийный щебень 5–20', price, tabs: [['beton', 'Для бетона'], ['cena', 'Цены'], ['harakteristiki', 'Характеристики'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.day, trust.carsFr, trust.gost, trust.nds]}>
+</MaterialHero>
 
 <section class="s" id="beton"><div class="in">
-  <h2><span class="or">Гравий 5–20</span> для бетона</h2>
+  <h2>Гравий 5–20 для бетона</h2>
   <p class="sub">Примерные пропорции на цементе М500 по весу: цемент : песок : щебень. На 1 м³ бетона уходит около {fmt1(perConcreteT)}{nb}т щебня — на фундамент {ex.m3c} м³ это ≈ {fmt1(exT)}{nb}т, одна машина.</p>
   <div class="split aside">
   <div class="card tbl rk">
     <div class="th"><span>Бетон</span><span>Цемент : песок : щебень</span><span>Щебня на 1 м³</span><span>Для чего</span></div>
     {concrete.map(([mark, mix, need, use]) => <div class="tr"><span class="name">{mark}</span><span class="pr">{mix}</span><span class="pr">{need}</span><span class="pr">{use}</span></div>)}
-    <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}>от {rub(groupMin('pesok'))} ₽/т</a>.</span></div>
+    <div class="foot"><span>Пропорции — справочные, точный состав зависит от цемента и влажности песка. Для бетона М350 и выше берите <a class="ln" href={link(`${SH}granitnyj/`)}>гранитный щебень</a>. Песок для бетона — <a class="ln" href={link(`${M}pesok/`)}><Price s={`от ${rub(groupMin('pesok'))} ₽/т`} /></a>.</span></div>
   </div>
   <PhotoSlot id="ph-gv-520" />
   </div>
@@ -99,12 +103,12 @@ const schema = [
   <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
   <p class="sub">Щебень гравийный 5–20 — {price}, с НДС, без доставки. Куб — примерно {rub(m3)} ₽: в 1 м³ ≈ {grav.dRange}{nb}т. От {N.matDiscountT} тонн — скидка.</p>
   <div class="card tbl m3">
-    <div class="th"><span>Сколько</span><span>Щебня</span><span>Материал</span><span></span></div>
+    <div class="th"><span>Сколько</span><span>Вес</span><span>Материал</span><span></span></div>
     {trips.map(x => (
       <div class="tr ord">
         <span class="name">{x.name}</span>
-        <span class="pr n"><Fragment set:html={ot(`${x.pre}${x.t} т`)} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
-        <span class="pr n">от {rub(x.sum)} ₽</span>
+        <span class="pr n"><Price s={`${x.pre}${x.t} т`} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Price s={`от ${rub(x.sum)} ₽`} /></span>
         <button class="row-go" type="button" data-order={`${order.title}, ${x.t} т`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
       </div>
     ))}
@@ -123,7 +127,7 @@ const schema = [
   ]} />
 
 <section class="s" id="harakteristiki"><div class="in">
-  <h2><span class="or">Характеристики</span> щебня 5–20</h2>
+  <h2>Характеристики щебня 5–20</h2>
   <p class="sub">Гравийный щебень 5–20 — дроблёный гравий, камни от 5 до 20 мм.</p>
   <div class="card tbl kv">
     <div class="tr"><span class="name">Фракция</span><span class="pr">5–20 мм</span></div>
@@ -137,26 +141,21 @@ const schema = [
   sub="Для подсыпки введите размеры и толщину слоя. Для бетона: умножьте объём бетона на 1,2 — получите тонны щебня."
   note={`Вес — по примерной плотности ${grav.dRange} т/м³. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
 
-<section class="s" id="dostavka"><div class="in">
-  <h2><span class="or">Доставка</span> щебня 5–20</h2>
-  <div class="split wide" style="margin-top:20px">
-    <div class="grid" style="--c:2">
-      <div class="card tile"><b>Самосвалы</b><p>{`Машина ${S.matTruckM3} м³; тонары — от ${N.tonarMinT} т.`}</p></div>
-      <div class="card tile"><b>Срок</b><p>{'День в день, заказы принимаем круглосуточно.'}</p></div>
-      <div class="card tile"><b>Москва и область</b><p>{'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.'}</p></div>
-      <div class="card tile"><b>Документы</b><p>{'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.'}</p></div>
-    </div>
-    <figure class="card dph"><img src={u('/img/work-gravel-delivery.jpg')} alt="Доставка гравийного щебня самосвалом" width="900" height="674" loading="lazy" decoding="async"><figcaption>Доставка гравийного щебня самосвалом</figcaption></figure>
-  </div>
-  <p style="margin-top:20px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
-</div></section>
+<Delivery title="Доставка щебня 5–20" more="/dostavka/"
+  photo={{ src: '/img/work-gravel-delivery.jpg', alt: 'Доставка гравийного щебня самосвалом', caption: 'Доставка гравийного щебня самосвалом' }}
+  tiles={[
+    { b: 'Самосвалы', t: `Машина ${S.matTruckM3}${nb}м³; тонары — от ${N.tonarMinT}${nb}т.` },
+    { b: 'Срок', t: 'День в день, заказы принимаем круглосуточно.' },
+    { b: 'Москва и область', t: 'Есть пропуск в Москву и центр. Только навалом, самовывоза нет.' },
+    { b: 'Документы', t: 'Паспорт качества на партию (по запросу), накладная. Для компаний — договор и закрывающие документы.' },
+  ]} />
 
 <section class="s" id="frakcii"><div class="in">
-  <h2><span class="or">Другие</span> фракции гравия</h2>
+  <h2>Другие фракции гравия</h2>
   <div class="grid" style="--c:2">
     {others.map(x => (
       <div class="card tile">
-        <span class="k" set:html={ot(t(x.p))} />
+        <span class="k"><Price s={t(x.p)} /></span>
         <b><a href={x.href}>Щебень гравийный {x.label}</a></b>
         <p>{x.use}.</p>
         <button class="row-go tile-go" type="button" data-order={`Щебень гравийный ${x.label}`} data-price={`${t(x.p)} + доставка`}>Заказать</button>
@@ -170,8 +169,8 @@ const schema = [
 <Faq items={faq} />
 
 <OtherServices title="материалы" items={[
-  { name: 'Гравийный щебень', href: GV, text: `Все фракции, характеристики, сравнение с гранитом — от ${rub(groupMin('shchebenGravel'))} ₽/т.` },
-  { name: 'Песок', href: `${M}pesok/`, text: `Для бетона и раствора — от ${rub(groupMin('pesok'))} ₽/т.` },
+  { name: 'Гравийный щебень', href: GV, text: 'Все фракции, характеристики, сравнение с гранитом.' },
+  { name: 'Песок', href: `${M}pesok/`, text: 'Для бетона и раствора.' },
   { name: 'Весь щебень', href: SH, text: 'Гранитный, гравийный, известняковый: цены по фракциям.' },
 ]} />
 

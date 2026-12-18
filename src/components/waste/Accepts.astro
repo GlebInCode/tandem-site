@@ -1,28 +1,31 @@
 ---
-// Waste-type block «Можно / нельзя». Items: plain text, optional link at the end, optional client gap draft.
+// Waste-type block «Можно / нельзя» (v2, stage 6a): two white cards, header row = 44 px icon tile (sprite check / cross) + title, the list runs the full card width under it.
+// Items: text (or parts with inline links and prices), optional link at the end, optional client gap draft. photo: a client shot as a third card (D-147), [file, caption, alt?] (alt defaults to the caption).
+// noIcon: the second card's icon — 'cross' (default, «Нельзя») or 'check' when both lists are positive (asphalt hub, crumb page, pit scope, stage 7a). The default slot sits under the cards (a link line).
 import Gap from '../Gap.astro';
+import Price from '../Price.astro';
+import Icon from '../Icon.astro';
 import type { GapId } from '../../data/gaps';
 import { u, link } from '../../data/site';
-export type AcceptItem = { t: string; link?: { text: string; href: string }; gap?: GapId; draft?: string };
-// photo: a client shot of such waste as the third column (D-147).
-interface Props { title: string; sub?: string; yes: AcceptItem[]; no: AcceptItem[]; yesTitle?: string; noTitle?: string; photo?: [file: string, caption: string] }
-const { title, sub, yes, no, yesTitle = 'Можно', noTitle = 'Нельзя', photo } = Astro.props;
-const [first, ...rest] = title.split(' ');
-const lists = [[yesTitle, yes, 'ok'], [noTitle, no, 'no']] as const;
+export type AcceptPart = string | { text: string; href: string } | { price: string };
+export type AcceptItem = { t: string | AcceptPart[]; link?: { text: string; href: string }; gap?: GapId; draft?: string };
+interface Props { title: string; sub?: string; yes: AcceptItem[]; no: AcceptItem[]; yesTitle?: string; noTitle?: string; photo?: [file: string, caption: string, alt?: string]; id?: string; noIcon?: 'check' | 'cross' }
+const { title, sub, yes, no, yesTitle = 'Можно', noTitle = 'Нельзя', photo, id = 'chto-mozhno', noIcon = 'cross' } = Astro.props;
+const lists = [[yesTitle, yes, 'check'], [noTitle, no, noIcon]] as const;
 ---
-<section class="s" id="chto-mozhno"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+<section class="s" id={id}><div class="in">
+  <h2>{title}</h2>
   {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
-  <div class:list={['grid', { 'acc-ph': photo }]} style={`--c:${photo ? 3 : 2}`}>
-    {lists.map(([h, items, cls]) => (
-      <div class={`card tile acc ${cls}`}>
-        <b>{h}</b>
-        <ul class="list">
-          {items.map(it => <li>{it.t}{it.link && <> <a class="ln" href={link(it.link.href)}>{it.link.text}</a></>}{it.gap && <> {it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />}</>}</li>)}
+  <div class:list={['ac-grid', { 'ac-ph': photo }]}>
+    {lists.map(([h, items, icon]) => (
+      <div class="card ac-c">
+        <div class="ac-h"><span class="ic"><Icon name={icon} /></span><h3>{h}</h3></div>
+        <ul class="ac-l">
+          {items.map(it => <li>{(typeof it.t === 'string' ? [it.t] : it.t).map(p => typeof p === 'string' ? p : 'price' in p ? <Price s={p.price} /> : <a class="ln" href={link(p.href)}>{p.text}</a>)}{it.link && <> <a class="ln" href={link(it.link.href)}>{it.link.text}</a></>}{it.gap && <> {it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />}</>}</li>)}
         </ul>
       </div>
     ))}
-    {photo && <figure class="card shot acc-shot"><img src={u('/img/' + photo[0])} alt={photo[1]} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo[1]}</figcaption></figure>}
+    {photo && <figure class="card shot acc-shot"><img src={u('/img/' + photo[0])} alt={photo[2] ?? photo[1]} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo[1]}</figcaption></figure>}
   </div>
   <slot />
 </div></section>

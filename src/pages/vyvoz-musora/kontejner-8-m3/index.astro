@@ -7,7 +7,7 @@
 import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
 import Reviews from '../../../components/Reviews.astro';
@@ -21,8 +21,8 @@ import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref, ot } from '../../../data/prices';
-import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote } from '../../../data/waste';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
+import { licensedWaste, wasteDrafts, bagsPerM3, overloadNote, wasteTrust } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -34,9 +34,9 @@ const bags = bagsPerM3.map(n => n * S.container8); // full skip in 50–60 l bag
 
 // Cost examples (D-50): typical volumes, marked as estimates on the page.
 const examples = [
-  // «Ремонт квартиры 35–50 м² под ключ» removed (client, meeting 2026-12-03, M60).
+  // «Ремонт квартиры 35–50 м² под ключ» removed (client, meeting 2026-12-03, M60).
   { t: 'Уборка дачи: старая мебель, доски, хлам', rows: [['Мусор', `≈ ${S.container8}\u00a0м³`], ['Погрузка', 'сами, в своём темпе'], ['Контейнер', `1 × ${S.container8}\u00a0м³`]] as [string, string][], total: price },
-  { t: 'Разбор сарая или старого забора', rows: [['Мусор', '≈ 6–10 м³'], ['Контейнер', `1–2 рейса по ${S.container8}\u00a0м³`], ['Или', `1 контейнер ${S.container20}\u00a0м³`]] as [string, string][], total: `${rub(P.container8)}–${rub(2 * P.container8)} ₽` },
+  { t: 'Разбор сарая или старого забора', rows: [['Мусор', '≈ 6–10 м³'], ['Контейнер', `1–2 рейса по ${S.container8}\u00a0м³`], ['Или', `1 контейнер ${S.container20}\u00a0м³`]] as [string, string][], total: `${rub(P.container8)}–${rub(2 * P.container8)} ₽` },
 ];
 
 const steps: Step[] = [
@@ -48,50 +48,48 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: `Сколько тонн мусора входит в контейнер ${S.container8}\u00a0м³?`, a: `Бетон, кирпич и плитка весят 1,6–2 т в кубометре, поэтому такого мусора кладите не больше половины бункера. Грузоподъёмность бункера — ${D.tonnes}. ${overloadNote}` },
+  { q: `Сколько тонн мусора входит в контейнер ${S.container8}\u00a0м³?`, a: `Бетон, кирпич и плитка весят 1,6–2 т в кубометре, поэтому такого мусора кладите не больше половины бункера. Грузоподъёмность бункера — ${D.tonnes}. ${overloadNote}` },
   { q: `Какие размеры у контейнера ${S.container8}\u00a0м³?`, a: `Типовой бункер ${S.container8}\u00a0м³ — ${D.dims} (длина по верху, ширина, высота борта). Чертёж — в разделе «Размеры и вес». Если место для бункера тесное, пришлите фото — скажем, встанет ли.` },
   { q: 'Сколько дней может стоять контейнер и сколько стоит лишний день?', a: `От одного до двух суток у объекта входят в цену рейса, каждые следующие — ${D.extraDay}.` },
   { q: 'Нужно ли разрешение, чтобы поставить контейнер во дворе или на улице?', a: 'Нет, разрешение не нужно. Во дворе многоквартирного дома место лучше согласовать с управляющей компанией, чтобы бункер не мешал проезду.' },
   { q: 'Можно класть старую мебель?', a: 'Да, старую мебель можно класть в контейнер вместе со строительным мусором.' },
   { q: 'Что нельзя класть в контейнер?', a: 'Бытовые и пищевые отходы — их вывозит региональный оператор, и грунт — его вывозим отдельно самосвалами. Шины, краски и шифер — отходы 3–4 класса: вывезем по лицензии и договору, цена по запросу.' },
-  { q: `Хватит ли ${S.container8}\u00a0м³ после ремонта квартиры или лучше Газель?`, a: `После ремонта квартиры обычно остаётся 4–8 м³ мусора — это один контейнер ${S.container8}\u00a0м³ (от ${rub(P.container8)} ₽). Если мусор уже в мешках и его нужно вынести с этажа, удобнее Газель с погрузкой (от ${rub(P.gazel)} ₽). Больше ${S.container8}\u00a0м³ или много бетона — берите контейнер ${S.container20}\u00a0м³ (от ${rub(P.container20)} ₽).` },
+  { q: `Хватит ли ${S.container8}\u00a0м³ после ремонта квартиры или лучше Газель?`, a: `После ремонта квартиры обычно остаётся 4–8 м³ мусора — это один контейнер ${S.container8}\u00a0м³ (от ${rub(P.container8)} ₽). Если мусор уже в мешках и его нужно вынести с этажа, удобнее Газель с погрузкой (от ${rub(P.gazel)} ₽). Больше ${S.container8}\u00a0м³ или много бетона — берите контейнер ${S.container20}\u00a0м³ (от ${rub(P.container20)} ₽).` },
   { q: 'Как быстро привезёте контейнер?', a: 'День в день, обычно за 60 минут. Заявки принимаем круглосуточно.' },
   { q: 'Почему у частников на Авито дешевле?', a: `В нашу цену от ${rub(P.container8)} ₽ входят подача бункера, вывоз и утилизация на полигоне с талоном. Самые дешёвые объявления обычно означают час работы грузчика или машину без платы за полигон — итог потом выходит выше.` },
 ];
 
 const schema = [
-  serviceSchema(`Вывоз мусора контейнером ${S.container8} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${S.container8} м³, рейс с вывозом и утилизацией`, price: P.container8, unit: 'рейс' }],
-    `Контейнер (бункер) ${S.container8} м³ для строительного мусора: подача к объекту, вывоз и утилизация на полигоне.`),
+  serviceSchema(`Вывоз мусора контейнером ${S.container8} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${S.container8} м³, рейс с вывозом и утилизацией`, price: P.container8, unit: 'рейс' }],
+    `Контейнер (бункер) ${S.container8} м³ для строительного мусора: подача к объекту, вывоз и утилизация на полигоне.`),
   faqSchema(faq),
 ];
 // One order for the price table and the first-screen card (M23, 2026-12-04).
 const order = { title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` };
 ---
 <Base orderCall="перезвоним, уточним адрес и время подачи"
-  title={`Вывоз мусора контейнером ${S.container8} м³ в Москве и МО — от ${rub(P.container8)} ₽ за рейс | ТАНДЕМ`}
-  description={`Контейнер (бункер) ${S.container8} м³ для строительного мусора: ставим у объекта, вывозим и утилизируем на полигоне — от ${rub(P.container8)} ₽. Договор, талоны, 24/7.`}
+  title={`Вывоз мусора контейнером ${S.container8} м³ в Москве и МО — от ${rub(P.container8)} ₽ за рейс | ТАНДЕМ`}
+  description={`Контейнер (бункер) ${S.container8} м³ для строительного мусора: ставим у объекта, вывозим и утилизируем на полигоне — от ${rub(P.container8)} ₽. Договор, талоны, 24/7.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1={`Вывоз мусора контейнером ${S.container8}\u00a0м³ в Москве и Московской области`}
   lead={`Поставим бункер-лодочку ${S.container8} кубов у дома, дачи или стройки. Заполняете его в своём темпе, мы забираем полный и везём на полигон. Заказать контейнер для мусора можно круглосуточно.`}
-  cta="Заказать контейнер">
-  <p class="facts" slot="after-facts">
-    <span>Бункер {S.container8}&nbsp;м³</span>
-    <span>Подача за 60 минут</span>
-    <span>{N.containerDays} суток у объекта — в цене</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P.container8)} ₽</b></li>
-      <li><span>Погрузка техникой</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-      <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
-    </ul>
-    <div class="foot"><span>Талоны и акты полигона</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать контейнер" line={false}
+  facts={[
+    { icon: 'container', b: `Бункер ${S.container8}\u00a0м³` },
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+    { icon: 'calendar', b: `${N.containerDays} суток у объекта`, t: 'в цене' },
+  ]}
+  photo={{ src: '/img/work-skip-boards.jpg', alt: 'Бункер у жилого дома' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Талоны и акты полигона" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: name, price: priceHtml(price), order: order.title, orderPrice: order.price },
+    { label: 'Погрузка техникой', price: priceHtml(`от ${rub(P.machineLoading)} ₽`) },
+    { label: 'Лишние сутки', price: priceHtml(D.extraDay) },
+  ]}
+  bar={{ name: `Контейнер ${S.container8}\u00a0м³`, price, tabs: [['razmery', 'Размеры'], ['ceny', 'Цена'], ['sravnenie', 'Сравнение'], ['chto-mozhno', 'Что можно'], ['primery', 'Примеры'], ['faq', 'Вопросы']] }}
+  trust={[wasteTrust.s60, wasteTrust.tickets, wasteTrust.contract, wasteTrust.h24]} />
 
 <Specs title={`Размеры и вес бункера ${S.container8}\u00a0м³`}
   sub="Открытый бункер «лодочка»: ставим на землю у объекта, мусор можно забрасывать через борт."
@@ -102,9 +100,9 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { k: 'Тип', v: 'открытый бункер-лодочка' },
     { k: 'Размеры (Д × Ш × В)', v: D.dims },
     { k: 'Грузоподъёмность', v: D.tonnes },
-    { k: 'Мешков по 50–60 л', v: `≈ ${bags[0]}–${bags[1]}` },
+    { k: 'Мешков по 50–60\u00a0л', v: `≈ ${bags[0]}–${bags[1]}` },
   ]}>
-  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. Много боя — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. {overloadNote}
+  <b>Тяжёлый мусор.</b> Бетон, кирпич и плитка весят 1,6–2 т в кубометре: полный бункер такого мусора тяжелее допустимого. Заполняйте его наполовину или берите <a class="ln" href={link(wasteHref.container20)}>контейнер {S.container20}&nbsp;м³</a>. Много боя — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. {overloadNote}
 </Specs>
 
 <PriceRows title={`Цена вывоза контейнером ${S.container8}\u00a0м³`}
@@ -123,7 +121,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
 <Compare title={`Контейнер ${S.container8}\u00a0м³ или другой способ?`}
   sub={`Контейнеры для мусора бывают ${S.container8}, ${S.container20} и ${S.container27}\u00a0м³. Бункер ${S.container8}\u00a0м³ — самый ходовой: встаёт во двор и на участок, вмещает мусор после ремонта квартиры или дома.`}
   current="container8">
-  <span>Мусора около 6 м³ — всё равно берите {S.container8}&nbsp;м³: полупустой бункер стоит столько же, а запас пригодится.</span>
+  <span>Мусора около 6 м³ — всё равно берите {S.container8}&nbsp;м³: полупустой бункер стоит столько же, а запас пригодится.</span>
 </Compare>
 
 <InfoTiles id="kuda-postavit" title="Где поставить контейнер" cols={4}
@@ -132,7 +130,7 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
     { t: 'Участок или дача', p: 'Без согласований: ставим на участок или у ворот, на землю или твёрдое покрытие.' },
     { t: 'Двор многоквартирного дома', p: 'Место согласуйте с управляющей компанией: так бункер не помешает проезду и мусоровозу.' },
     { t: 'Разрешение', p: 'Не нужно: привезём и поставим контейнер на согласованное место.' },
-    { t: 'Подъезд для машины', p: 'Нужен проезд от 3 м, без низких проводов и арок.' },
+    { t: 'Подъезд для машины', p: 'Нужен проезд от 3 м, без низких проводов и арок.' },
   ]} >
   <Shots items={[
     ['work-skip-yard-bags.jpg', 'Бункер во дворе пятиэтажки'],
@@ -180,9 +178,9 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
 <GeoBlock title="Контейнер для мусора по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
-  { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${S.gazel}\u00a0м³, с погрузкой — от ${rub(P.gazel)} ₽.` },
-  { name: `Контейнер ${S.container20}\u00a0м³`, href: wasteHref.container20, text: `Для стройки и демонтажа — от ${rub(P.container20)} ₽.` },
-  { name: `Контейнер ${S.container27}\u00a0м³`, href: wasteHref.container27, text: `Для объёмного лёгкого мусора — от ${rub(P.container27)} ₽.` },
+  { name: 'Газель', href: wasteHref.gazel, text: `Кузов до ${S.gazel}\u00a0м³, с погрузкой.` },
+  { name: `Контейнер ${S.container20}\u00a0м³`, href: wasteHref.container20, text: 'Для стройки и демонтажа.' },
+  { name: `Контейнер ${S.container27}\u00a0м³`, href: wasteHref.container27, text: 'Для объёмного лёгкого мусора.' },
 ]} />
 
 <LeadForm service="Вывоз мусора" comment={`Контейнер ${S.container8}\u00a0м³`} title="вывоз контейнером"

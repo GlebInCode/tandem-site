@@ -9,7 +9,7 @@
 // Prices and sizes only from data/prices.ts (D-46). «Our works» block hidden: no photos (gap waste-objects, D-92).
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import Section from '../../../components/Section.astro';
@@ -26,7 +26,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { link } from '../../../data/site';
 import { drawing } from '../../../data/drawings';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
 import { wasteDrafts, heavyDensity, heavyFit, dumpT } from '../../../data/waste';
 import { weightRows, fkkoBoj } from '../../../data/boj';
 import { clsName } from '../../../data/zagr';
@@ -88,27 +88,29 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   description={`Вывоз и утилизация боя бетона, кирпича и ЖБИ после демонтажа: самосвалы ${S.dump20} и ${S.dump30} м³, погрузка экскаватором. Цены с НДС.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз боя бетона и кирпича в Москве и Московской области"
   lead={`Вывозим бой бетона, кирпича и ЖБИ после демонтажа: самосвал ${v20} или ${v30}, погрузка нашим экскаватором. Бой тяжёлый, поэтому машину заполняют по весу — сколько рейсов нужно, посчитаем по фото.`}
-  cta="Заказать вывоз">
-  <p class="facts" slot="after-facts">
-    <span>Своя техника и погрузка</span>
-    <span>Одна цена по Москве и области, с НДС</span>
-    <span>Заказы 24/7</span>
-    <span><Gap id="bb-recycle">Перерабатываем бетон сами</Gap></span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>Самосвал {v20}</span><b class="n"><span class="ot">от</span> {rub(P.dump20)} ₽</b></li>
-      <li><span>Самосвал {v30}</span><b class="n"><span class="ot">от</span> {rub(P.dump30)} ₽</b></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><span class="ot">от</span> {rub(P.machineLoading)} ₽</b></li>
-    </ul>
-    <div class="foot"><span>Цены с НДС, одна цена по области</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать вывоз" line={false}
+  facts={[
+    { icon: 'excavator', b: 'Своя техника', t: 'и погрузка' },
+    { icon: 'pin', b: 'Одна цена', t: 'по Москве и области, с НДС' },
+    { icon: 'calendar', b: 'Заказы', t: '24/7' },
+  ]}
+  photo={{ src: '/img/work-recycled-screening.jpg', alt: 'Грохот сортирует вторичный щебень из боя бетона' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Цены с НДС, одна цена по области" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: `Самосвал ${v20}`, price: priceHtml(p20), order: order.title, orderPrice: order.price },
+    { label: `Самосвал ${v30}`, price: priceHtml(p30) },
+    { label: 'Погрузка экскаватором', price: priceHtml(pLoad) },
+  ]}
+  bar={{ name: 'Бой бетона', price: p20, tabs: [['ceny', 'Цена'], ['ves', 'Вес'], ['primery', 'Примеры'], ['chto-mozhno', 'Что можно'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'pile', b: 'Перерабатываем бетон сами', gap: 'bb-recycle', t: '' },
+    { icon: 'shield', b: '5 класс отходов', t: 'паспорт отхода не нужен' },
+    { icon: 'receipt', b: 'Договор и безнал', t: 'закрывающие документы' },
+    { icon: 'certificate', b: 'Коды ФККО', t: 'сверены на сайте Росприроднадзора' },
+  ]} />
 
 <PriceRows title="Цена вывоза боя бетона и кирпича"
   sub="Цена — за рейс: подадим самосвал, вывезем бой и утилизируем. Погрузку экскаватором считаем отдельно."
@@ -203,7 +205,7 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   ]} />
 
 <section class="s" id="fkko"><div class="in">
-  <h2><span class="or">Коды</span> ФККО для боя бетона и кирпича</h2>
+  <h2>Коды ФККО для боя бетона и кирпича</h2>
   <p class="sub">Федеральный классификационный каталог отходов, сверено на сайте Росприроднадзора. Последняя цифра кода — класс опасности.</p>
   <div class="card tbl fkkow">
     <div class="th"><span>Код</span><span>Наименование по ФККО</span><span>Класс</span></div>
@@ -228,10 +230,10 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
 <GeoBlock title="Вывоз боя бетона и кирпича по Москве и Московской области" base="/vyvoz-musora/" />
 
 <OtherServices title="способы вывоза" items={[
-  { name: 'Самосвал', href: wasteHref.dump, text: `Для любого мусора с погрузкой экскаватором — от ${rub(P.dump20)} ₽ за рейс.` },
-  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: `Для небольшого объёма боя, грузите сами — от ${rub(P.container20)} ₽.` },
-  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: `Если боя после ремонта немного — от ${rub(P.container8)} ₽.` },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Самосвалами с погрузкой экскаватором — от ${rub(P.soil)} ₽/м³.` },
+  { name: 'Самосвал', href: wasteHref.dump, text: 'Для любого мусора с погрузкой экскаватором.' },
+  { name: `Контейнер ${S.container20} м³`, href: wasteHref.container20, text: 'Для небольшого объёма боя, грузите сами.' },
+  { name: `Контейнер ${S.container8} м³`, href: wasteHref.container8, text: 'Если боя после ремонта немного.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Самосвалами с погрузкой экскаватором.' },
   { name: 'Вторичный щебень', href: '/nerudnye-materialy/shcheben/vtorichnyj/', text: 'Дроблёный бетон для дорог и площадок, цена по запросу.' },
 ]} />
 

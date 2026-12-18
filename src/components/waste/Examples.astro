@@ -1,23 +1,25 @@
 ---
-import { ot } from '../../data/prices';
+import Price from '../Price.astro';
 // Worked cost examples (D-50) for waste-type pages: each card = a job, its volume and the resulting trip price.
-// Always marked as an estimate: volumes are typical, not measured.
+// Always marked as an estimate: volumes are typical, not measured. v2 (stage 6a): white cards of natural height, the count fills the grid (2 → two columns, 3 → three, phones one).
 export type Example = { t: string; rows: [string, string][]; total: string; totalLabel?: string };
 interface Props { title: string; sub?: string; items: Example[]; note: string }
 const { title, sub, items, note } = Astro.props;
-const [first, ...rest] = title.split(' ');
+const tab = items.length % 2 === 0 ? 2 : 1; // columns at 561–900 px: an odd count (3) stacks instead of leaving a lone card
+// A total with an add-on («от 8 000 ₽ + погрузка»): the price stays on one line, the add-on may drop under it in a narrow card.
+const cards = items.map(e => { const [price, ...add] = e.total.split(' + '); return { ...e, price, add: add.length ? `+ ${add.join(' + ')}` : '' }; });
 ---
 <section class="s" id="primery"><div class="in">
-  <h2><span class="or">{first}</span> {rest.join(' ')}</h2>
+  <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
-  <div class="grid ex" style={`--c:${items.length}`}>
-    {items.map(e => (
-      <div class="card tile">
+  <div class="ex-g" style={`--c:${items.length};--t:${tab}`}>
+    {cards.map(e => (
+      <div class="card ex-c">
         <span class="k">Пример расчёта</span>
         <b>{e.t}</b>
         <ol>
-          {e.rows.map(([k, v]) => <li><span>{k}</span><b class="n" set:html={ot(v)} /></li>)}
-          <li class="tot"><span>{e.totalLabel ?? 'Стоимость'}</span><b class="n" set:html={ot(e.total)} /></li>
+          {e.rows.map(([k, v]) => <li><span>{k}</span><b class="n"><Price s={v} /></b></li>)}
+          <li class="tot"><span>{e.totalLabel ?? 'Стоимость'}</span><b class="n"><Price s={e.price} />{e.add && <> <span class="ex-add">{e.add}</span></>}</b></li>
         </ol>
       </div>
     ))}

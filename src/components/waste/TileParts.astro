@@ -1,0 +1,10 @@
+---
+// Inline parts of an InfoTiles text (p / foot): plain strings, links via link(), prices through <Price>, client gaps with their draft.
+import Price from '../Price.astro';
+import Gap from '../Gap.astro';
+import { link } from '../../data/site';
+import type { TilePart } from './InfoTiles.astro';
+interface Props { parts: TilePart[] }
+const { parts } = Astro.props;
+---
+{parts.map(x => typeof x === 'string' ? x : 'price' in x ? <Price s={x.price} /> : 'gap' in x ? (x.draft ? <Gap id={x.gap}>{x.draft}</Gap> : <Gap id={x.gap} />) : <a class="ln" href={link(x.href)}>{x.text}</a>)}

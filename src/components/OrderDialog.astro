@@ -12,7 +12,7 @@ const { callText = 'перезвоним и посчитаем стоимост�
   <span class="odlg-k">Заказ</span>
   <h3 id="odlg-t" class="odlg-t" tabindex="-1" autofocus></h3>
   <p class="odlg-p"></p>
-  <a class="btn p odlg-call" href={company.phoneHref}>Позвонить {company.phone}</a>
+  <a class="btn p odlg-call" href={company.phoneHref}>Позвонить</a>
   <span class="odlg-or">или</span>
   <form class="odlg-f" novalidate>
     <input type="hidden" name="position">
@@ -42,7 +42,7 @@ const { callText = 'перезвоним и посчитаем стоимост�
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.querySelector('form')!.addEventListener('submit', (e) => {
       e.preventDefault();
-      msg.textContent = 'Пробная версия: в рабочей заявка с позицией уйдёт менеджеру в Telegram.';
+      msg.textContent = 'Пробная версия: в\u00a0рабочей заявка с\u00a0позицией уйдёт менеджеру в\u00a0Telegram.';
     });
   }
 </script>

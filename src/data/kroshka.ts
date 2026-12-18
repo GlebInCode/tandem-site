@@ -38,10 +38,11 @@ export const crumbUses: [string, string][] = [
 ];
 
 // Layer table for «Как уложить» (market norms, asfaltsneg / эко-щебень; [hyp] market values).
+// U+00A0 after «по» and before «см» (lesson hanging-preposition / nbsp-plain-space): «по» never ends a line in the 2-column cells; U+2060 around the dash of a range keeps «20–30» in one piece.
 export const crumbLayers: [string, string, string][] = [
-  ['Садовая дорожка', '5–7 см', 'песок 10 см'],
-  ['Подъезд и парковка для легковых', '10–15 см', 'щебень 20-40, 15 см'],
-  ['Дорога для грузовиков', '2 слоя по 8–10 см', 'щебень 20-40, 20–30 см'],
+  ['Садовая дорожка', '5\u2060–\u20607\u00a0см', 'песок 10\u00a0см'],
+  ['Подъезд и парковка для легковых', '10\u2060–\u206015\u00a0см', 'щебень 20-40, 15\u00a0см'],
+  ['Дорога для грузовиков', '2 слоя по\u00a08\u2060–\u206010\u00a0см', 'щебень 20-40, 20\u2060–\u206030\u00a0см'],
 ];
 
 // Worked examples for «сколько нужно» (brief §7.5): compacted volume × k = loose volume → tonnes by density.

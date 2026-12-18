@@ -1,10 +1,18 @@
 ---
 // First screen of an inner page: crumbs, H1, lead, facts, main button; right slot «side» (price card).
 import Crumbs, { type Crumb } from './Crumbs.astro';
+import Icon from './Icon.astro';
+import Gap from './Gap.astro';
+import type { GapId } from '../data/gaps';
+import { heroOrder, u } from '../data/site';
 // points: short lines under the lead, [bold start, rest] (user 2026-12-06: Gazelle lead was a wall of text).
+// facts: icon facts { icon: sprite id, b: bold line, t: grey line } (v2; the string facts of the old grey line are gone since stage 7b).
 // order: what the dialog shows as the position; defaults to the H1 without the region tail.
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: string[]; points?: [string, string][]; cta?: string; order?: string }
-const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = h1.replace(/ (в|по) Москв.*$/, '') } = Astro.props;
+// photo: a real photo in the right column when the page has no side card (/dostavka/, D-175): white 18 px figure in the column of the .pc card; ≤ 900 px under the CTA, 16:9.
+// gap: the bold line is a client gap (draft shown in yellow, as everywhere), e.g. «Перерабатываем бетон сами» on /vyvoz-musora/boj-betona/.
+export type HeroFact = { icon: string; b: string; t?: string; gap?: GapId };
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: HeroFact[]; points?: [string, string][]; cta?: string; order?: string; photo?: { src: string; alt: string } }
+const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = heroOrder(h1), photo } = Astro.props;
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
@@ -12,9 +20,9 @@ const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать �
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     {points.length > 0 && <ul class="pts">{points.map(([b, t]) => <li><b>{b}</b>{t}</li>)}</ul>}
-    {facts.length > 0 && <p class="facts">{facts.map(f => <span>{f}</span>)}</p>}
+    {facts.length > 0 && <ul class="hfacts">{facts.map(f => <li><span class="ic"><Icon name={f.icon} /></span><span><b>{f.gap ? <Gap id={f.gap}>{f.b}</Gap> : f.b}</b>{f.t}</span></li>)}</ul>}
     <slot name="after-facts" />
   </div>
   <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a></div>
-  <div class="prices"><slot name="side" /></div>
+  <div class="prices"><slot name="side" />{photo && <figure class="hero-ph"><img src={u(photo.src)} alt={photo.alt} width="1200" height="900" decoding="async"></figure>}</div>
 </div></section>

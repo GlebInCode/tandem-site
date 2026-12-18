@@ -24,7 +24,8 @@ const pages = new Set(Object.keys(import.meta.glob('/src/pages/**/*.astro'))
 // A link to a site page that is not built yet is switched off (user 2026-12-06, D-109): link() then returns undefined,
 // so <a href={link(p)}> renders without href (plain text, not clickable). It comes back by itself once the page exists.
 export const live = (path: string) => pages.has(path.split(/[#?]/)[0] || '/');
-export const link = (path: string) => (!path.startsWith('/') || live(path) ? u(path) : undefined);
+// A same-page anchor ('#kontakty') stays as it is: u() would put the base path in front and send the visitor to the home page.
+export const link = (path: string) => (path.startsWith('#') ? path : !path.startsWith('/') || live(path) ? u(path) : undefined);
 
 // Messenger links as on the live Tilda site (docs/site/tilda-vs-new.md).
 export const messengers = [
@@ -32,3 +33,6 @@ export const messengers = [
   { name: 'MAX', icon: 'max', href: 'https://max.ru/u/f9LHodD0cOK-bfAoAhrQ5gbfmUVuORiv1BLZsmTpSldIjFzBt09FaGCBAZc' },
   { name: 'WhatsApp', icon: 'wa', href: 'https://wa.me/79854474100' },
 ];
+
+// What the hero button (and the anchor bar button) puts in the order dialog by default: the H1 without the region tail.
+export const heroOrder = (h1: string) => h1.replace(/ (в|по) Москв.*$/, '');

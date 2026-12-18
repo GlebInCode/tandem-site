@@ -1,4 +1,5 @@
 ---
+import Price from '../../../components/Price.astro';
 // Fertile soil with delivery (D-79). Brief: docs/pages/briefs/chernozem-grunt.md; layout = materials hub + soil-removal blocks.
 // Queries: плодородный грунт 2 025 / Nov (64.3 k / 12 months), купить плодородный грунт 696, плодородная земля 290, земля с доставкой 479,
 // камаз земли 560, доставка грунта плодородного 307. Газонный (≈ 300) and для подсыпки участка (≈ 650 incl. планировочный, отсыпка)
@@ -6,20 +7,18 @@
 // Client 2026-12-06: from 10 m³ (N.matMinM3); fertile soil sieved, fill soil = unsieved ordinary topsoil. Origin, lawn-soil mix,
 // price per truck, photos declined for now (D-107). Prices only from prices.ts.
 import Shots from '../../../components/Shots.astro';
-import Works from '../../../components/Works.astro';
-import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Steps, { type Step } from '../../../components/Steps.astro';
-import Faq, { type FaqItem } from '../../../components/Faq.astro';
-import Reviews from '../../../components/Reviews.astro';
-import OtherServices from '../../../components/OtherServices.astro';
-import LeadForm from '../../../components/LeadForm.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
+import Calc from '../../../components/materials/Calc.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
-import Specs from '../../../components/waste/Specs.astro';
-import { u, link } from '../../../data/site';
-import { catalog, rub, P, N, ot, deliveryNote, groupMin, S } from '../../../data/prices';
+import { link } from '../../../data/site';
+import { deliveryTiles, trust } from '../../../data/materials';
+import { catalog, rub, N, deliveryNote, S, priceHtml } from '../../../data/prices';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const nb = '\u00a0';
@@ -40,9 +39,7 @@ const kinds = [
   { id: 'dlya-podsypki', k: m3(fill), t: 'Грунт для подсыпки участка', p: 'Несеяный верхний слой земли. Поднять и выровнять участок, засыпать яму или низину. Не для грядок — сверху кладут плодородный слой.', price: fill },
 ];
 
-const layers = [
-  { t: 'Огород, грядки', cm: '15–20' }, { t: 'Газон', cm: '10–15' }, { t: 'Сад, клумбы', cm: '20–30' }, { t: 'Подъём участка', cm: 'по разнице высот' },
-];
+// Worked example «газон 10 × 10 м, слой 15 см» (brief §7.5): the calculator opens with it.
 const ex = { w: 10, l: 10, layer: 0.15 };
 const exVolume = Math.round(ex.w * ex.l * ex.layer * 10) / 10;
 
@@ -77,21 +74,20 @@ const schema = [
   description="Плодородный, газонный и грунт для подсыпки участка с доставкой самосвалами. Цена за м³, расчёт объёма, доставка по Москве и области в день заказа."
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Плодородный грунт с доставкой по Москве и области"
   lead="Плодородный грунт для сада и огорода, газонный грунт и грунт для подсыпки участка. Привезём самосвалом и посчитаем, сколько кубов нужно."
-  facts={[`Машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, 'Есть пропуск в Москву и центр', 'Доставка день в день']}
-  cta="Заказать грунт">
-  <p class="facts lic" slot="after-facts">Приём заказов круглосуточно. Паспорт качества на материал</p>
-  <div class="pc" slot="side">
-    <h2>Цены</h2>
-    <span class="date">за м³, цены с НДС</span>
-    <ul class="cats">
-      {kinds.map(k => <li class="ord"><a href={`#${k.id}`}><span class="nm">{k.t.replace(' участка', '')}</span><b class="n" set:html={ot(k.k)} /></a><button class="row-go" type="button" data-order={k.t} data-price={`${k.k} + доставка`} aria-label={`Заказать: ${k.t}, ${k.k}`}>Заказать</button></li>)}
-    </ul>
-    <div class="foot"><span>Доставка: рассчитывается индивидуально</span><a class="more" href="#ceny">Подробнее →</a></div>
-  </div>
-</PageHero>
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `тонар от ${N.tonarMinT}${nb}т` },
+    { icon: 'pass', b: 'Есть пропуск', t: 'в Москву и центр' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Заказать грунт" line="Приём заказов круглосуточно. Паспорт качества на материал"
+  date="за м³, цены с НДС" footText="Доставка: рассчитывается индивидуально" moreHref="#ceny" moreText="Подробнее →"
+  rows={kinds.map(k => ({ label: k.t.replace(' участка', ''), price: priceHtml(k.k), href: `#${k.id}`, order: k.t, orderPrice: `${k.k} + доставка` }))}
+  photo={{ src: '/img/work-soil-hand.jpg', alt: 'Плодородный грунт в руке' }}
+  bar={{ name: 'Плодородный грунт', price, tabs: [['ceny', 'Цены'], ['vidy', 'Виды'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[trust.sieved, trust.passportQ, trust.cars, trust.ndsCash]} />
 
 <PriceRows title="Цена грунта за куб"
   sub="Продаём грунт навалом, самосвалами, цена за кубометр. Цены с НДС."
@@ -107,19 +103,19 @@ const schema = [
 </PriceRows>
 
 <section class="s" id="vidy"><div class="in">
-  <h2><span class="or">Какой</span> грунт выбрать</h2>
+  <h2>Какой грунт выбрать</h2>
   <p class="sub">Под грядки и сад — плодородный, под газон — газонный, чтобы поднять или выровнять участок — грунт для подсыпки, а сверху плодородный слой.</p>
   <div class="grid" style="--c:3">
     {kinds.map(k => (
       <div class="card tile" id={k.id}>
-        <span class="k" set:html={ot(k.k)} />
+        <span class="k"><Price s={k.k} /></span>
         <b>{k.t}</b>
         <p>{k.p}</p>
         <button class="row-go tile-go" type="button" data-order={k.t} data-price={`${k.k} + доставка`}>Заказать</button>
       </div>
     ))}
   </div>
-  <p class="sub" style="margin-top:20px">Плодородный грунт сеяный, грунт для подсыпки — несеяный верхний слой земли. Для грядок и теплиц лучше <a class="ln" href={link(`${M}chernozem/`)}>чернозём</a> — <span set:html={ot(m3(chern))} />.</p>
+  <p class="sub" style="margin-top:20px">Плодородный грунт сеяный, грунт для подсыпки — несеяный верхний слой земли. Для грядок и теплиц лучше <a class="ln" href={link(`${M}chernozem/`)}>чернозём</a> — <span><Price s={m3(chern)} /></span>.</p>
   <Shots items={[
     ['work-soil-screened.jpg', 'Сеяный грунт: мелкий, без камней и корней'],
     ['work-soil-hall.jpg', 'Просеянный грунт под крышей склада'],
@@ -144,71 +140,45 @@ const schema = [
   <p class="sub" style="margin-top:20px">Для подсыпки под дорожки и площадки берут <a class="ln" href={link(`${M}pesok/`)}>песок</a> или <a class="ln" href={link(`${M}pgs/`)}>ПГС</a>.</p>
 </InfoTiles>
 
-<section class="s" id="skolko-nuzhno"><div class="in">
-  <h2><span class="or">Сколько</span> грунта нужно</h2>
-  <p class="sub">Объём = площадь × толщина слоя. Толщина слоя — по обычным нормам для участка.</p>
-  <div class="card calc">
-    <div>
-      <h3>Пример: газон {ex.w} × {ex.l} м</h3>
-      <p>Пришлите площадь участка и для чего грунт — посчитаем объём и цену с доставкой.</p>
-      <p class="note">Для подъёма участка объём считаем по разнице высот: пришлите размеры и фото.</p>
-    </div>
-    <ol>
-      {layers.map(l => <li><span>{l.t}</span><b class="n">{/\d/.test(l.cm) ? `слой ${l.cm} см` : l.cm}</b></li>)}
-      <li><span>Газон {ex.w} × {ex.l} м, слой {ex.layer * 100} см</span><b class="n">{String(exVolume).replace('.', ',')} м³</b></li>
-    </ol>
-  </div>
-</div></section>
+<Calc unit="м³" title="Сколько грунта нужно" items={kinds.map(k => ({ label: k.t, price: k.price }))} selected={1}
+  start={{ l: ex.l, w: ex.w, cm: ex.layer * 100 }}
+  sub={`Объём = площадь × толщина слоя. Толщина слоя — по обычным нормам для участка. Пример: газон ${ex.w} × ${ex.l} м, слой ${ex.layer * 100} см — ${String(exVolume).replace('.', ',')} м³. Пришлите площадь участка и для чего грунт — посчитаем объём и цену с доставкой.`}
+  presets={[['огород, грядки 15–20', 18], ['газон 10–15', 12], ['сад, клумбы 20–30', 25]]}
+  note="Для подъёма участка объём считаем по разнице высот: пришлите размеры и фото." />
 
-<Specs title="Доставка грунта самосвалами"
+<Delivery title="Доставка грунта самосвалами"
   sub="Привозим грунт своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
-  draw="dump-truck-30" caption="Самосвал сбоку, по типовым размерам"
   photo={{ src: '/img/work-soil-screening.jpg', alt: 'Грохот просеивает плодородный грунт на площадке' }}
-  rows={[
-    { k: 'За рейс', v: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т` },
-    { k: 'Минимальный заказ', v: `${N.matMinM3} м³` },
-    { k: 'Цена машины', v: 'объём × цена за м³ + доставка' },
-    { k: 'Москва и центр', v: 'есть пропуск' },
-    { k: 'Срок', v: 'день в день' },
-  ]}>
-  <b>Подъезд.</b> Самосвалу нужен проезд к участку: пришлите фото въезда — скажем, где лучше выгрузить. {deliveryNote}.
-  <p style="margin-top:12px"><a class="more" href={link('/dostavka/')}>Как работает доставка →</a></p>
-</Specs>
+  tiles={deliveryTiles({ minM3: true })} formula={['объём', 'цена за м³', 'доставка']}>
+  <p><b>Подъезд.</b> Самосвалу нужен проезд к участку: пришлите фото въезда — скажем, где лучше выгрузить. {deliveryNote}.</p>
+</Delivery>
 
-<InfoTiles id="kachestvo" title="Качество и документы" cols={3}
-  items={[
+<MaterialTail
+  docs={{ title: 'Качество и документы', items: [
     { t: 'Паспорт качества', p: 'На каждую партию материала.' },
     { t: 'Сеяный плодородный', p: 'Без камней и корней — под газон, грядки и сад.' },
     { t: 'Для компаний', p: 'Договор, безнал, закрывающие документы, цены с НДС.' },
-  ]}>
-  <p class="sub" style="margin-top:20px">На большой объём — благоустройство, озеленение, застройку — скидка от {N.matDiscountT} тонн.</p>
-</InfoTiles>
-
-<Steps title="заказать грунт" steps={steps} />
-
-<GeoBlock title="Доставка грунта по Москве и Московской области"
-  sub="Доставляем грунт в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем." />
-
-<Works sub="Фото с участков заказчиков и с площадки, где грунт готовят к отгрузке." items={[
-  ['work-chernozem-plot.jpg', 'Грунт привезли на участок у дома'],
-  ['work-soil-hand.jpg', 'Плодородный грунт в руке'],
-  ['work-soil-mound.jpg', 'Грунт на площадке перед погрузкой'],
-]} />
-
-<Reviews service="Нерудные материалы" />
-
-<Faq items={faq} />
-
-<OtherServices title="материалы и услуги" items={[
-  { name: 'Чернозём', href: `${M}chernozem/`, text: `Для грядок, теплиц и клумб — ${m3(chern)}.` },
-  { name: 'Песок', href: `${M}pesok/`, text: `Для подсыпки и дренажа — от ${rub(groupMin('pesok'))} ₽/т.` },
-  { name: 'Отсев', href: `${M}otsev/`, text: 'Для садовых дорожек и плитки.' },
-  { name: 'ПГС', href: `${M}pgs/`, text: 'Для засыпки и подсыпки участка.' },
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Лишняя земля и глина после планировки — от ${rub(P.soil)} ₽/м³.` },
-  { name: 'Все материалы', href: M, text: 'Прайс на щебень, песок, смеси и грунт.' },
-]} />
-
-<LeadForm service="Нерудные материалы" comment="Грунт: какой (плодородный, газонный, для подсыпки), адрес, объём м³ или площадь участка" title="грунт с доставкой"
-  text="Оставьте телефон и адрес — перезвоним, подберём грунт под задачу, посчитаем объём и назовём цену с доставкой." />
+  ] }}
+  steps={steps} stepsTitle="заказать грунт"
+  geo={{ title: 'Доставка грунта по Москве и Московской области',
+    sub: 'Доставляем грунт в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  works={{ sub: 'Фото с участков заказчиков и с площадки, где грунт готовят к отгрузке.', items: [
+    ['work-chernozem-plot.jpg', 'Грунт привезли на участок у дома'],
+    ['work-soil-hand.jpg', 'Плодородный грунт в руке'],
+    ['work-soil-mound.jpg', 'Грунт на площадке перед погрузкой'],
+  ] }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'Чернозём', href: `${M}chernozem/`, text: 'Для грядок, теплиц и клумб.' },
+    { name: 'Песок', href: `${M}pesok/`, text: 'Для подсыпки и дренажа.' },
+    { name: 'Отсев', href: `${M}otsev/`, text: 'Для садовых дорожек и плитки.' },
+    { name: 'ПГС', href: `${M}pgs/`, text: 'Для засыпки и подсыпки участка.' },
+    { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Лишняя земля и глина после планировки.' },
+    { name: 'Все материалы', href: M, text: 'Прайс на щебень, песок, смеси и грунт.' },
+  ] }}
+  lead={{ comment: 'Грунт: какой (плодородный, газонный, для подсыпки), адрес, объём м³ или площадь участка', title: 'грунт с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, подберём грунт под задачу, посчитаем объём и назовём цену с доставкой.' }}>
+  <p slot="docs" class="sub" style="margin-top:20px">На большой объём — благоустройство, озеленение, застройку — скидка от {N.matDiscountT} тонн.</p>
+</MaterialTail>
 </main>
 </Base>

@@ -1,11 +1,11 @@
 ---
-// Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
+// Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
 // Brief: docs/pages/briefs/kontejner-20-27-m3.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46).
 import GeoBlock from '../geo/GeoBlock.astro';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../PageHero.astro';
+import MaterialHero from '../materials/MaterialHero.astro';
 import Gap from '../Gap.astro';
 import Steps, { type Step } from '../Steps.astro';
 import Faq, { type FaqItem } from '../Faq.astro';
@@ -15,7 +15,7 @@ import LeadForm from '../LeadForm.astro';
 import Works from '../Works.astro';
 import Shots from '../Shots.astro';
 import Video from '../Video.astro';
-import { licensedWaste, overloadNote } from '../../data/waste';
+import { licensedWaste, overloadNote, wasteTrust } from '../../data/waste';
 import Specs from './Specs.astro';
 import PriceRows from './PriceRows.astro';
 import Compare from './Compare.astro';
@@ -23,7 +23,7 @@ import InfoTiles from './InfoTiles.astro';
 import Accepts from './Accepts.astro';
 import Examples from './Examples.astro';
 import { u, link } from '../../data/site';
-import { P, S, N, rub, wasteHref, ot } from '../../data/prices';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../data/prices';
 import { wasteDrafts, wasteWays, heavyDensity } from '../../data/waste';
 import { bigContainer, heavyM3, type BigContainerId } from '../../data/bigContainers';
 import { faqSchema, serviceSchema } from '../../data/schema';
@@ -52,7 +52,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: `Грузоподъёмность контейнера — ${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
+  { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: `Грузоподъёмность контейнера — ${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
   { q: `Какие размеры у контейнера ${vol}?`, a: `Длина, ширина и высота борта: ${D.dims}. Чертёж — в разделе «Размеры и вес».` },
   { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: c.faqDiff },
   { q: `Можно ли грузить бетон и кирпич в контейнер ${vol}?`, ...c.faqHeavy },
@@ -66,37 +66,34 @@ const faq: FaqItem[] = [
 ];
 
 const schema = [
-  serviceSchema(`Вывоз мусора контейнером ${size} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${size} м³, рейс с вывозом и утилизацией`, price: P[id], unit: 'рейс' }], c.serviceDesc),
+  serviceSchema(`Вывоз мусора контейнером ${size} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${size} м³, рейс с вывозом и утилизацией`, price: P[id], unit: 'рейс' }], c.serviceDesc),
   faqSchema(faq),
 ];
 
 const others = [
-  ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: `${w.when} ${w.price}.` })),
-  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: `Грунт в контейнер не берём — вывозим самосвалами, от ${rub(P.soil)} ₽/м³.` },
+  ...wasteWays.filter(w => w.id !== id).map(w => ({ name: w.name, href: w.href ?? dumpHref, text: w.when })),
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт в контейнер не берём — вывозим самосвалами.' },
 ];
 // One order for the price table and the first-screen card (M23, 2026-12-04).
 const order = { title: `Вывоз мусора: ${name}`, price: `${price} за рейс, вывоз и утилизация включены` };
 ---
 <Base orderCall="перезвоним, уточним адрес, подъезд и время подачи" title={c.title} description={c.description} crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs} h1={c.h1} lead={c.lead} cta="Заказать контейнер">
-  <p class="facts" slot="after-facts">
-    <span>{c.use}</span>
-    <span>Грузим {D.tonnes}</span>
-    <span>Подача за 60 минут</span>
-    <span>{N.containerDays} суток у объекта — в цене</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>{name}</span><b class="n"><span class="ot">от</span> {rub(P[id])} ₽</b></li>
-      <li><span>Бетон и кирпич</span><b>{c.heavyCard}</b></li>
-      <li><span>Лишние сутки</span><b class="n" set:html={ot(D.extraDay)} /></li>
-    </ul>
-    <div class="foot"><span>Договор, талоны и акты</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+<MaterialHero crumbs={crumbs} h1={c.h1} lead={c.lead} cta="Заказать контейнер" line={false}
+  facts={[
+    { icon: c.useIcon, b: c.use },
+    { icon: 'weight', b: 'Грузим', t: D.tonnes },
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+  ]}
+  photo={{ src: '/img/' + c.works[0][0], alt: c.works[0][1] }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Договор, талоны и акты" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: name, price: priceHtml(price), order: order.title, orderPrice: order.price },
+    { label: 'Бетон и кирпич', price: c.heavyCard },
+    { label: 'Лишние сутки', price: priceHtml(D.extraDay) },
+  ]}
+  bar={{ name, price, tabs: [['razmery', 'Размеры'], ['ceny', 'Цена'], ['sravnenie', 'Сравнение'], ['chto-mozhno', 'Что можно'], ['primery', 'Примеры'], ['faq', 'Вопросы']] }}
+  trust={[{ icon: 'calendar', b: `${N.containerDays} суток у объекта`, t: 'в цене' }, wasteTrust.tickets, wasteTrust.contract, wasteTrust.h24]} />
 
 <Specs title={`Размеры и вес контейнера ${vol}`} sub={c.specsSub}
   draw={id === 'container20' ? 'container-20' : 'container-27'} caption={`Контейнер ${vol} сбоку, по типовым размерам`}
@@ -139,8 +136,8 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
   <InfoTiles id="beton" title="Бетон, кирпич и бой" cols={3}
     sub={`Тяжёлый мусор упирается в вес раньше, чем заполнит объём. Считаем по весу, а не по кубам.`}
     items={[
-      { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
-      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
+      { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
+      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
       { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Если боя много и он собран в кучу, удобнее самосвал ${S.dump20} или ${S.dump30}${nb}м³: его сразу грузит экскаватор.` },
     ]}>
     <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={link(dumpHref)}>вывоз мусора самосвалом</a>, о тяжёлом мусоре — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. Грунт в контейнер не берём: <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>

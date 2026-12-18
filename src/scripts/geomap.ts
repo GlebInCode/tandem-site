@@ -131,13 +131,13 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
   };
   const around = (side: number) => {
     const a = side > 0 ? ['start', 'end'] : ['end', 'start'], r: [number, number, string][] = [];
-    for (const d of [8, 14]) r.push([d * side, 5, a[0]], [-d * side, 5, a[1]], [0, -d - 1, 'middle'], [0, d + 11, 'middle'], [d * side, -d + 3, a[0]], [d * side, d + 9, a[0]], [-d * side, -d + 3, a[1]], [-d * side, d + 9, a[1]]);
+    for (const d of [8, 14, 20]) r.push([d * side, 5, a[0]], [-d * side, 5, a[1]], [0, -d - 1, 'middle'], [0, d + 11, 'middle'], [d * side, -d + 3, a[0]], [d * side, d + 9, a[0]], [-d * side, -d + 3, a[1]], [-d * side, d + 9, a[1]]);
     return r;
   };
 
   // base: oblast, city area (Moscow incl. New Moscow, Zelenograd)
-  let s = `<path d="${ring(M(OB))}" fill="#fff" stroke="#c8c8c8" stroke-width="1.25" stroke-linejoin="round"/>` +
-    `<path d="${ring(M(MO))}" fill="#e9e9e9" stroke="#cdcdcd" stroke-width=".75" stroke-linejoin="round"/><path d="${ring(M(ZG))}" fill="#e9e9e9" stroke="#cdcdcd" stroke-width=".75"/>`;
+  let s = `<path d="${ring(M(OB))}" fill="#fff" stroke="#d2d2d7" stroke-width="1.25" stroke-linejoin="round"/>` +
+    `<path d="${ring(M(MO))}" fill="#ececf0" stroke="#d2d2d7" stroke-width=".75" stroke-linejoin="round"/><path d="${ring(M(ZG))}" fill="#ececf0" stroke="#d2d2d7" stroke-width=".75"/>`;
   const rT = RT * zk, showT = rT > 26;
   // roads: white casing, grey line; the active direction is drawn last in ink
   const sw = cmp ? 1.75 : 2.5; let cas = '', rd = '', hot = '', hits = '';
@@ -146,38 +146,45 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
     for (const r of RD[i]) {
       const p = curve(M(r));
       cas += `<path d="${p}" fill="none" stroke="#fff" stroke-width="${sw + 3}" stroke-linecap="round"/>`;
-      const ln = `<path d="${p}" fill="none" stroke="${on ? '#171717' : dim ? '#dadada' : '#b9b9b9'}" stroke-width="${on ? sw + 1 : sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const ln = `<path d="${p}" fill="none" stroke="${on ? '#1d1d1f' : dim ? '#e5e5ea' : '#c7c7cc'}" stroke-width="${on ? sw + 1 : sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
       if (on) hot += ln; else rd += ln;
       if (!cmp) hits += `<path class="hz" data-d="${d.id}" d="${p}" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>`;
     }
   });
   s += cas + rd + hot;
   // inside МКАД the roads sit under a light veil: the city reads first, the radials still show through
-  s += `<path d="${ring(M(MK))}" fill="#e6e6e6" fill-opacity="${cmp ? .9 : .7}" stroke="#6b6b6b" stroke-width="${cmp ? 1.1 : 1.4}"/>` + hits;
-  if (showT) s += `<circle cx="${f1(c0[0])}" cy="${f1(c0[1])}" r="${f1(rT)}" fill="#e2e2e2" stroke="#a8a8a8" stroke-width="1"/>`;
+  s += `<path d="${ring(M(MK))}" fill="#ececf0" fill-opacity="${cmp ? .9 : .7}" stroke="#6e6e73" stroke-width="${cmp ? 1.1 : 1.4}"/>` + hits;
+  if (showT) s += `<circle cx="${f1(c0[0])}" cy="${f1(c0[1])}" r="${f1(rT)}" fill="#e5e5ea" stroke="#c7c7cc" stroke-width="1"/>`;
   // objects: small orange dots over roads and city, under towns and labels (user 2026-12-09, D-132)
   const orr = cmp ? 1.6 : phone ? (act ? 2.6 : 2) : 2.4;
   s += `<g fill="#e85d2a" fill-opacity="${act ? .45 : .85}" pointer-events="none">` + OBJ.map(q => `<circle cx="${f1(X(q))}" cy="${f1(Y(q))}" r="${orr}"/>`).join('') + '</g>';
   let dots = '', labels = '';
   const mfs = cmp ? (W < 480 ? 13 : 15) : phone ? 13 : 18;
-  labels += place([['Москва', mfs, 600, '#171717']], c0[0], c0[1] + mfs * 0.36, [[0, 0, 'middle']], true);
-  for (const d of dirs) for (const t of d.towns) { const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
+  labels += place([['Москва', mfs, 600, '#1d1d1f']], c0[0], c0[1] + mfs * 0.36, [[0, 0, 'middle']], true);
+  // overview maps (mini-map, phone without a direction) show only the towns they name plus town pages: unnamed circles crowd the south (D-165)
+  const shown = (n: string) => !(cmp || (phone && !act)) || keyTowns.includes(n) || !!o.links[n];
+  for (const d of dirs) for (const t of d.towns) { if (!shown(t.name)) continue; const q = pj(t.lat, t.lon), x = X(q), y = Y(q); dotB.push([x - 5, y - 5, x + 5, y + 5]); }
   if (!cmp && !phone) {
-    const nm = pj(55.43, 37.18); labels += place([['Новая Москва', 12, 400, '#6b6b6b']], X(nm), Y(nm), [[0, 0, 'middle'], [0, 10, 'middle']]);
-    const zg = pj(55.985, 37.2); labels += place([['Зеленоград', 12, 400, '#6b6b6b']], X(zg), Y(zg), [[0, -11, 'middle'], [-12, 4, 'end'], [12, 4, 'start']]);
+    const nm = pj(55.43, 37.18); labels += place([['Новая Москва', 12, 400, '#6e6e73']], X(nm), Y(nm), [[0, 0, 'middle'], [0, 10, 'middle']]);
+    const zg = pj(55.985, 37.2); labels += place([['Зеленоград', 12, 400, '#6e6e73']], X(zg), Y(zg), [[0, -11, 'middle'], [-12, 4, 'end'], [12, 4, 'start']]);
   }
   const tfs = cmp || phone ? 12 : 14;
+  // labels in keyTowns order (south first, D-165), so the key towns win the space on the mini-map and the phone
+  const rank = (n: string) => { const i = keyTowns.indexOf(n); return i < 0 ? 99 : i; }, jobs: { n: string; go: () => string }[] = [];
   for (const d of dirs) {
     const on = act === d.id, dim = act && !on;
     for (const t of d.towns) {
+      if (!shown(t.name)) continue;
       const q = pj(t.lat, t.lon), x = X(q), y = Y(q), page = !!o.links[t.name], r = (page ? 5.5 : 4) * (cmp ? .85 : 1);
-      dots += `<circle${cmp ? '' : ` class="hz" data-d="${d.id}"`} cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${page ? '#171717' : '#fff'}" stroke="#171717" stroke-opacity="${dim ? .35 : 1}" fill-opacity="${dim && page ? .35 : 1}" stroke-width="${cmp ? 1.5 : 1.75}"/>`;
-      const key = keyTowns.includes(t.name);
-      if ((cmp || (phone && !act)) && !key) continue;
+      dots += `<circle${cmp ? '' : ` class="hz" data-d="${d.id}"`} cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${page ? '#1d1d1f' : '#fff'}" stroke="#1d1d1f" stroke-opacity="${dim ? .35 : 1}" fill-opacity="${dim && page ? .35 : 1}" stroke-width="${cmp ? 1.5 : 1.75}"/>`;
+      if ((cmp || (phone && !act)) && !keyTowns.includes(t.name)) continue; // a town page dot without a label
       if (phone && act && !on) continue;
-      labels += place([[t.name, tfs, on ? 600 : 400, dim ? '#a3a3a3' : '#171717']], x, y, around(x >= c0[0] ? 1 : -1), !(cmp || phone));
+      // the first four key towns always get a label, but only right next to their dot (never a far, misleading spot)
+      const must = (cmp || phone) && rank(t.name) < 4, cands = around(x >= c0[0] ? 1 : -1);
+      jobs.push({ n: t.name, go: () => place([[t.name, tfs, on ? 600 : 400, dim ? '#aeaeb2' : '#1d1d1f']], x, y, must ? cands.slice(0, 8) : cands, !(cmp || phone) || must) });
     }
   }
+  jobs.sort((a, b) => rank(a.n) - rank(b.n)).forEach(j => labels += j.go());
   if (!cmp && !phone) {
     dirs.forEach((d, i) => {
       const on = act === d.id, dim = act && !on, end = (r: P[]) => Math.hypot(...r[r.length - 1]);
@@ -185,14 +192,14 @@ function drawMap(svg: SVGSVGElement, box: HTMLElement, o: Opts) {
       RD[i].forEach((r, j) => {
         const e = r[r.length - 1], x = X(e), y = Y(e), ux = x - c0[0], uy = y - c0[1], ul = Math.hypot(ux, uy), nx = ux / ul, ny = uy / ul,
           anc = Math.abs(nx) < .35 ? 'middle' : nx > 0 ? 'start' : 'end', ox = nx * 10, oy = ny * 12 + (anc === 'middle' ? (ny > 0 ? 10 : -4 - (j === lg ? 16 : 0)) : 4);
-        const ink = dim ? '#a3a3a3' : '#171717', mut = dim ? '#b5b5b5' : '#6b6b6b';
+        const ink = dim ? '#aeaeb2' : '#1d1d1f', mut = dim ? '#c7c7cc' : '#6e6e73';
         const lines: Line[] = j === lg ? [[d.name, 14, 600, ink], [d.roadNames[j], 12, 400, mut]] : [[d.roadNames[j], 12, 400, mut]];
         labels += place(lines, x, y, [[ox, oy, anc], [ox, oy - 18, anc], [ox, oy + 18, anc], [ox, oy - 34, anc], [ox, oy + 34, anc]], true, d.id);
       });
     });
-    for (const n of neighbours) { const q = pj(n[1], n[2]); labels += place([[n[0], 12, 400, '#a3a3a3']], X(q), Y(q), [[0, 0, 'middle'], [0, -14, 'middle'], [0, 14, 'middle']]); }
+    for (const n of neighbours) { const q = pj(n[1], n[2]); labels += place([[n[0], 12, 400, '#aeaeb2']], X(q), Y(q), [[0, 0, 'middle'], [0, -14, 'middle'], [0, 14, 'middle']]); }
   }
-  s += dots + labels + `<text x="${W - 8}" y="${H - 8}" text-anchor="end" font-size="${cfs}" fill="#9a9a9a" style="${halo};stroke:#f4f4f4">© OpenStreetMap</text>`;
+  s += dots + labels + `<text x="${W - 8}" y="${H - 8}" text-anchor="end" font-size="${cfs}" fill="#86868b" style="${halo};stroke:#f5f5f7">© OpenStreetMap</text>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
 }
 

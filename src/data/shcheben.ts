@@ -121,7 +121,7 @@ export const grSpecs = (): [string, string][] => { const g = rock('shchebenGrani
 // «Цена машины» rows: the 20 м³ truck (load per material, prices.md) and the тонар («от», prices.md `tonarMinT`).
 export type Truck = { name: string; t: number; pre: string; body: boolean };
 export const trucks = (load: number): Truck[] => [
-  { name: `Машина ${S.matTruckM3} м³`, t: load, pre: '≈ ', body: true },
+  { name: `Машина ${S.matTruckM3}\u00a0м³`, t: load, pre: '≈ ', body: true },
   { name: 'Тонар', t: N.tonarMinT, pre: 'от ', body: false },
 ];
 export const trucksT = trucks(N.truck20Shcheben);

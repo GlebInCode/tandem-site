@@ -52,7 +52,9 @@ export const rub = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' 
 const t = (n: number) => `от ${rub(n)} ₽/т`;
 const r = (n: number) => `от ${rub(n)} ₽`;
 
-type Row = { name: string; price: string; href?: string; note?: string; draw?: string };
+// Vehicle minis of the price rows: ids of the symbols in public/icons.svg (48×24, Icon component).
+export type MiniId = 'v-gazel' | 'v-skip8' | 'v-cont20' | 'v-cont27' | 'v-dump20' | 'v-dump30';
+type Row = { name: string; price: string; href?: string; note?: string; mini?: MiniId };
 
 const G = '/nerudnye-materialy/', W = '/vyvoz-musora/';
 // Waste-type page URLs (D-64: separate pages for 20 and 27 m³).
@@ -72,12 +74,12 @@ export const materials: Row[] = [
 
 // Order: Gazelle, containers, dump trucks (client, 2026-12-01).
 export const vehicles: Row[] = [
-  { name: 'Газель', note: `кузов до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/`, draw: 'gazelle' },
-  { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href, draw: 'skip-8' },
-  { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: wasteHref.container20, draw: 'container-20' },
-  { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: wasteHref.container27, draw: 'container-27' },
-  { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), href: wasteHref.dump, draw: 'dump-truck-debris' },
-  { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), href: wasteHref.dump, draw: 'dump-truck-30' },
+  { name: 'Газель', note: `кузов до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/`, mini: 'v-gazel' },
+  { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href, mini: 'v-skip8' },
+  { name: `Контейнер ${S.container20}\u00a0м³`, price: r(P.container20), href: wasteHref.container20, mini: 'v-cont20' },
+  { name: `Контейнер ${S.container27}\u00a0м³`, price: r(P.container27), href: wasteHref.container27, mini: 'v-cont27' },
+  { name: `Самосвал ${S.dump20}\u00a0м³`, price: r(P.dump20), href: wasteHref.dump, mini: 'v-dump20' },
+  { name: `Самосвал ${S.dump30}\u00a0м³`, price: r(P.dump30), href: wasteHref.dump, mini: 'v-dump30' },
 ];
 
 // Lowest prices for «от …» labels.
@@ -93,7 +95,7 @@ export const heroGroups: { title: string; rows: Row[] }[] = [
     { name: 'ПГС', price: t(P.pgs), href: `${G}pgs/` },
   ]},
   { title: 'Вывоз мусора, за рейс', rows: [
-    { name: `Газель, до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/` },
+    { name: `Газель, до ${S.gazel} м³`, price: r(P.gazel), href: `${W}gazel/` },
     { name: `Контейнер ${S.container8}\u00a0м³`, price: r(P.container8), href: container8Href },
     { name: 'Грунт', price: `от ${rub(P.soil)} ₽/м³`, href: '/vyvoz-grunta/' },
     { name: 'Снег', price: `от ${rub(P.snow)} ₽/м³`, href: '/vyvoz-snega/' },
@@ -200,6 +202,5 @@ export function priceLines(g: CatGroup): PriceLine[] {
   return out;
 }
 
-// Price string → HTML with a regular-weight «от» (bold numbers, light prefix; user 2026-12-04). Use with set:html.
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-export const ot = (s: string) => esc(s).replace(/(^|[\s(—])от(?=[\s ])/g, '$1<span class="ot">от</span>');
+// The one price markup (priceHtml, component <Price>, classes .pv / .pu) lives in price-html.ts so calculator scripts can import it without the price catalog.
+export { priceHtml } from './price-html';

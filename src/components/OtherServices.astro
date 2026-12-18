@@ -1,13 +1,27 @@
 ---
-// Cross-links block «Другие услуги» (structure.md → Internal linking).
+// Cross-sell block «Другие услуги» (D-168 stage 3, structure.md → Internal linking): the first 3 items as cards — square photo, name, price, grey line —
+// the rest as one line «Ещё: …». Photo and price per page: data/crosssell.ts (price = the one the menu shows); a link without them fails the build.
+import Price from './Price.astro';
 import { u, link } from '../data/site';
-export type Link = { name: string; href: string; text: string };
+import { crossOf } from '../data/crosssell';
+export type Link = { name: string; href: string; text?: string };
 interface Props { items: Link[]; title?: string }
 const { items, title = 'услуги' } = Astro.props;
+const cards = items.slice(0, 3).map(l => ({ ...l, ...crossOf(l.href) }));
+const rest = items.slice(3);
 ---
 <section class="s"><div class="in">
-  <h2><span class="or">Другие</span> {title}</h2>
-  <div class="xlinks">
-    {items.map(l => <a class="card" href={link(l.href)}><b>{l.name}<span class="arr"> →</span></b><span>{l.text}</span></a>)}
+  <div class="head"><div><h2>Другие {title}</h2></div></div>
+  <div class="also">
+    {cards.map(c => (
+      <a class="card" href={link(c.href)}>
+        <img src={u(c.img)} alt="" width="1200" height="900" loading="lazy" decoding="async">
+        <div>
+          <div class="also-top"><b>{c.name}</b><span class="also-pr n">{c.price ? <Price s={c.price} /> : <Price s={c.ask!} />}</span></div>
+          {c.text && <span class="also-d">{c.text}</span>}
+        </div>
+      </a>
+    ))}
   </div>
+  {rest.length > 0 && <p class="also-more">Ещё: {rest.map((l, i) => <>{i > 0 && ', '}<a class="ln" href={link(l.href)}>{l.name}</a></>)}.</p>}
 </div></section>
