@@ -367,8 +367,6 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .msgs img{width:40px;height:40px;filter:invert(1)} /* the file's glyph is dark, drawn light on the dark button; 40 px glyph in a 52 px button (owner rule 2026-12-17) */
 @media (max-width:900px){.cta-row{gap:12px;padding:20px;border-radius:var(--r-l)}.cta-row .btn{width:100%}.cta-tx{margin-right:0;width:100%}.msgs{width:100%}.msgs a{flex:1;width:auto}}
 
-
-
 /* geography */
 
 /* lead form (LeadForm, D-168): left H2 + grey text, right a panel with the fields. No phone number: the header carries it. */

@@ -53,10 +53,10 @@ const tiles: { job: string; name: string; price: string; href: string; img: stri
   { job: 'Материалы', name: 'Щебень', price: `${per(minGravel)}/т`, href: M + 'shcheben/', img: 'mat/shchebenGranite.webp' },
   { job: 'Материалы', name: 'Песок', price: `${per(P.sandQuarry)}/т`, href: M + 'pesok/', img: 'mat/pesok.webp' },
   { job: 'Вывоз', name: `Контейнер ${S.container8}–${S.container27}${nb}м³`, price: per(P.container8), href: '/vyvoz-musora/', img: 'work-skip-bags.jpg' },
-  { job: 'Вывоз', name: `Газель до ${S.gazel}${nb}м³`, price: per(P.gazel), href: wasteHref.gazel, img: 'work-night-loading.jpg', up: true },
+  { job: 'Вывоз', name: `Газель до${nb}${S.gazel}${nb}м³`, price: per(P.gazel), href: wasteHref.gazel, img: 'work-night-loading.jpg', up: true },
   { job: 'Вывоз', name: 'Вывоз грунта', price: `${per(P.soil)}/м³`, href: '/vyvoz-grunta/', img: 'work-soil-loading.jpg' },
   { job: 'Работы', name: 'Котлован', price: `${per(P.pitDig)}/м³`, href: '/razrabotka-kotlovana/', img: 'work-pit-dug.jpg' },
-  { job: 'Работы', name: 'Асфальт и крошка', price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
+  { job: 'Работы', name: `Асфальт и${nb}крошка`, price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
   { job: 'Утилизация', name: 'Опасные отходы', price: 'по заявке', ask: '3–5 класс, ', href: '/utilizaciya-opasnyh-othodov/', img: 'work-ibc-site.jpg' },
 ];
 // Scenarios (#zadachi): rows = [name, price, href]; a price with ask = grey words instead of a number.
@@ -66,7 +66,7 @@ const scen: { icon: string; t: string; sub: string; rows: Row[]; go: string; dk?
     ['Разработка котлована', `${per(P.pitDig)}/м³`, '/razrabotka-kotlovana/'],
     ['Вывоз грунта', `${per(P.soil)}/м³`, '/vyvoz-grunta/'],
     ['Щебень и песок', `${per(minMaterial)}/т`, M],
-    ['Асфальтная крошка у дома', `${per(P.crumbLaying)}/м²`, '/asfaltirovanie/kroshkoj/'],
+    [`Асфальтная крошка у${nb}дома`, `${per(P.crumbLaying)}/м²`, '/asfaltirovanie/kroshkoj/'],
   ] },
   { icon: 'container', t: 'Ремонт квартиры', sub: 'Мусор, старая мебель, грузчики.', go: 'Заказать вывоз', rows: [
     ['Вывоз из квартиры', per(P.gazel), wasteHref.flat],
@@ -77,14 +77,14 @@ const scen: { icon: string; t: string; sub: string; rows: Row[]; go: string; dk?
   { icon: 'road', t: 'Участок и СНТ', sub: 'Грунт, подсыпка, дорога.', go: 'Рассчитать участок', rows: [
     ['Плодородный грунт', `${per(groupMin('grunt'))}/м³`, M + 'plodorodnyj-grunt/'],
     ['Чернозём', `${per(groupMin('chernozem'))}/м³`, M + 'chernozem/'],
-    ['Щебень на подъезд', `${per(minGravel)}/т`, M + 'shcheben/'],
-    ['Дорога в СНТ крошкой', `${per(P.crumbLaying)}/м²`, '/asfaltirovanie/snt/'],
+    [`Щебень на${nb}подъезд`, `${per(minGravel)}/т`, M + 'shcheben/'],
+    [`Дорога в${nb}СНТ крошкой`, `${per(P.crumbLaying)}/м²`, '/asfaltirovanie/snt/'],
   ] },
   { icon: 'briefcase', t: 'Для компаний', sub: 'Договор, безнал, отчётность.', go: 'Запросить договор', dk: true, rows: [
     ['Опасные отходы 3–5 класса', 'по заявке', '/utilizaciya-opasnyh-othodov/'],
-    ['Снег по договору на сезон', `${per(P.snow)}/м³`, '/vyvoz-snega/'],
-    [`Материалы от ${N.matDiscountT}${nb}т`, 'скидка', M, true],
-    [`Вывоз мусора от ${N.wasteDiscountM3}${nb}м³`, 'скидка', '/vyvoz-musora/', true],
+    [`Снег по договору на${nb}сезон`, `${per(P.snow)}/м³`, '/vyvoz-snega/'],
+    [`Материалы от${nb}${N.matDiscountT}${nb}т`, 'скидка', M, true],
+    [`Вывоз мусора от${nb}${N.wasteDiscountM3}${nb}м³`, 'скидка', '/vyvoz-musora/', true],
   ] },
 ];
 // «Почему ТАНДЕМ»: value, bold name, grey text (words as before the redesign).
