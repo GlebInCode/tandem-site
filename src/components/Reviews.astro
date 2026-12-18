@@ -1,6 +1,6 @@
 ---
-// «Отзывы» block + «Оставить отзыв» dialog (D-72). Cards come from data/reviews.ts filtered by service: reviews with a place first,
-// newest first inside each group; the first 6 are shown, the rest stay in the HTML inside <details> «Показать все N отзывов»;
+// «Отзывы» block + «Оставить отзыв» dialog (D-72). Cards come from data/reviews.ts filtered by service, newest first
+// (owner 2026-12-18, D-179); the first 6 are shown, the rest stay in the HTML inside <details> «Показать все N отзывов»;
 // while there are none, only the invitation and the «Оставить отзыв» button (user 2026-12-06, D-107: no draft cards, no review links). Trial build: the form is not sent yet (D-41:
 // later it goes to the lead server and to moderation in Telegram, approved reviews rebuild the site).
 import { services } from './LeadForm.astro';
@@ -11,7 +11,7 @@ interface Props { service?: Review['service']; title?: string }
 const { service, title = 'клиентов' } = Astro.props;
 const SHOWN = 6;
 const list = reviews.filter(r => !service || r.service === service)
-  .sort((a, b) => Number(!!b.place) - Number(!!a.place) || b.date.localeCompare(a.date));
+  .sort((a, b) => b.date.localeCompare(a.date));
 const head = list.slice(0, SHOWN), rest = list.slice(SHOWN);
 const plural = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'отзывов' : ({ 1: 'отзыв', 2: 'отзыва', 3: 'отзыва', 4: 'отзыва' } as Record<number, string>)[n % 10] ?? 'отзывов';
 ---
