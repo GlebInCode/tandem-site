@@ -3,11 +3,10 @@
 // Scope: hazard classes 3–5 + industrial waste, no classes 1–2, no medical waste (D-32, D-33). Name always «Утилизация опасных отходов» (D-43).
 // Queries: утилизация промышленных отходов 628, по классам опасности 556, 4 класса ~770, утилизация опасных отходов 547, вывоз опасных отходов 153.
 // Meeting 2026-12-03: no tank cleaning (M35), price «по заявке» (M36), no ФККО codes per waste type (M37), waste passport: classes 3–4 only, not 5 (89-ФЗ ст. 14 п. 3; owner 2026-12-16 replaced the client's «3–5», M38).
-import Price from '../../components/Price.astro';
 import Base from '../../layouts/Base.astro';
 import Shots from '../../components/Shots.astro';
-import PageHero from '../../components/PageHero.astro';
-import Gap from '../../components/Gap.astro';
+import MaterialHero from '../../components/materials/MaterialHero.astro';
+import InfoTiles from '../../components/waste/InfoTiles.astro';
 import Steps, { type Step } from '../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../components/Faq.astro';
 import Reviews from '../../components/Reviews.astro';
@@ -17,6 +16,7 @@ import Works from '../../components/Works.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import Video from '../../components/Video.astro';
 import { link } from '../../data/site';
+import { priceHtml } from '../../data/prices';
 
 const H = '/utilizaciya-opasnyh-othodov/';
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Утилизация опасных отходов', href: H }];
@@ -79,63 +79,56 @@ const works = [
   description="Вывоз, обезвреживание и утилизация опасных и промышленных отходов 3–5 класса опасности по лицензии. Нефтешламы, кислоты, гальваношламы, лакокрасочные отходы. Договор и акты для Росприроднадзора."
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1={"Утилизация опасных отходов 3–\u20605 класса в Москве и Московской области"}
   lead="Вывозим, обезвреживаем и утилизируем опасные и промышленные отходы предприятий. Работаем по договору, отдаём акты для отчётности."
-  facts={['Отходы 3–5 класса', 'Промышленные отходы', 'Договор и акты']}
-  cta="Получить расчёт">
-  <p class="facts lic" slot="after-facts">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию отходов</p>
-  <div class="pc" slot="side">
-    <h2>Стоимость</h2>
-    <span class="date">считаем по виду и объёму отхода</span>
-    <ul>
-      <li><a href={link(`${H}3-klass/`)}>Отходы 3 класса</a><b><Price s="по заявке" /></b></li>
-      <li><a href={link(`${H}4-klass/`)}>Отходы 4 класса</a><b><Price s="по заявке" /></b></li>
-      <li><a href={link(`${H}5-klass/`)}>Отходы 5 класса</a><b><Price s="по заявке" /></b></li>
-      <li><a href={link(`${H}promyshlennye-othody/`)}>Промышленные отходы</a><b><Price s="по заявке" /></b></li>
-    </ul>
-    <p class="note">Для расчёта нужны вид отхода, объём и, если есть, паспорт отхода.</p>
-  </div>
-</PageHero>
+  cta="Получить расчёт" line={'Лицензия на\u00a0транспортировку и\u00a0утилизацию отходов'}
+  facts={[
+    { icon: 'shield', b: 'Отходы 3–5 класса' },
+    { icon: 'building', b: 'Промышленные отходы' },
+    { icon: 'receipt', b: 'Договор и акты' },
+  ]}
+  photo={{ src: '/img/work-drums-workshop.jpg', alt: 'Бочки с отходами погружены в машину прямо в цехе' }}
+  priceTitle="Стоимость" date="считаем по виду и объёму отхода"
+  footText="Для расчёта нужны вид отхода, объём и, если есть, паспорт отхода." moreHref="#klassy" moreText="Подробнее →"
+  rows={classes.map(c => ({ label: c.name, price: priceHtml('по заявке'), href: link(c.href) }))}
+  bar={{ name: 'Утилизация опасных отходов', price: 'по заявке', tabs: [['klassy', 'Классы'], ['vidy', 'Виды отходов'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'certificate', b: 'Паспорт отхода', t: 'нужен для 3–4 класса, для 5 класса — нет' },
+    { icon: 'truck', b: 'Вывоз с площадки', t: 'в согласованное время' },
+    { icon: 'chat', b: 'Класс опасности', t: 'подскажем, как определить без паспорта' },
+  ]} />
 
-<section class="s"><div class="in">
+<section class="s" id="klassy"><div class="in">
   <h2>Классы опасности, которые мы принимаем</h2>
   <p class="sub">Работаем с отходами 3–5 класса и промышленными отходами: 3 и 4 класс — по лицензии, 5 класс лицензии не требует. Отходы 1–2 класса и медицинские не принимаем.</p>
-  <div class="ways">
-    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
+  <div class="ways w4">
+    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i class="wk">{c.k}</i><span>{c.text}</span></a>)}
   </div>
 </div></section>
 
-<section class="s"><div class="in">
-  <h2>Какие отходы утилизируем</h2>
-  <p class="sub">Основные виды отходов, с которыми к нам обращаются. Нет вашего отхода в списке — пришлите описание, подскажем.</p>
-  <div class="grid">
-    {types.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
-  </div>
+<InfoTiles id="vidy" title="Какие отходы утилизируем" cols={3}
+  sub="Основные виды отходов, с которыми к нам обращаются. Нет вашего отхода в списке — пришлите описание, подскажем."
+  items={types.map(([t, p]) => ({ t, p }))}>
   <Shots items={[
     ['work-bigbags-row.jpg', 'Отходы в биг-бэгах на территории предприятия'],
     ['work-industrial-truck.jpg', 'Промышленные отходы: грузим грейфером в кузов'],
   ]} />
-</div></section>
+</InfoTiles>
 
-<section class="s"><div class="in">
-  <h2>Что мы делаем</h2>
-  <div class="grid" style="margin-top:32px">
-    {services.map(([t, d, g]) => <div class="card tile"><b>{t}</b><p>{d}</p>{g && <p><Gap id={g} /></p>}</div>)}
-  </div>
-  <p class="sub" style="margin:20px 0 0">Грунт с нефтепродуктами и химией тоже вывозим — см. <a class="ln" href={link('/vyvoz-grunta/zagryaznennyj/')}>загрязнённый грунт</a>: анализ в лаборатории, класс опасности, коды ФККО.</p>
-</div></section>
+<InfoTiles title="Что мы делаем" cols={2}
+  items={services.map(([t, p, g]) => ({ t, p, ...(g && { gap: g }) }))}>
+  <p class="sub it-x">Грунт с нефтепродуктами и химией тоже вывозим — см. <a class="ln" href={link('/vyvoz-grunta/zagryaznennyj/')}>загрязнённый грунт</a>: анализ в лаборатории, класс опасности, коды ФККО.</p>
+</InfoTiles>
 
-<section class="s"><div class="in">
-  <h2>Документы для отчётности</h2>
-  <p class="sub">Всё, что нужно предприятию для отчёта об отходах и проверок Росприроднадзора.</p>
-  <div class="grid" style="--c:4">
-    <div class="card tile"><b>Лицензия</b><p>На транспортировку и утилизацию отходов 3 и 4 класса.</p></div>
-    <div class="card tile"><b>Договор</b><p>На вывоз и утилизацию отходов.</p></div>
-    <div class="card tile"><b>Акты</b><p>Приёма-передачи и утилизации отходов.</p></div>
-    <div class="card tile"><b>Паспорт отхода</b><p>Для отходов 3–4 класса; для 5 класса не нужен.</p></div>
-  </div>
-</div></section>
+<InfoTiles id="dokumenty" title="Документы для отчётности" cols={4}
+  sub="Всё, что нужно предприятию для отчёта об отходах и проверок Росприроднадзора."
+  items={[
+    { t: 'Лицензия', p: 'На транспортировку и утилизацию отходов 3 и 4 класса.' },
+    { t: 'Договор', p: 'На вывоз и утилизацию отходов.' },
+    { t: 'Акты', p: 'Приёма-передачи и утилизации отходов.' },
+    { t: 'Паспорт отхода', p: 'Для отходов 3–4 класса; для 5 класса не нужен.' },
+  ]} />
 
 <Steps title="мы работаем" steps={steps} />
 
