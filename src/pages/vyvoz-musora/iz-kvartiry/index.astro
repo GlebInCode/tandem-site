@@ -1,5 +1,4 @@
 ---
-import Price from '../../../components/Price.astro';
 // Waste removal from an apartment. Brief: docs/pages/briefs/iz-kvartiry.md; template: docs/pages/waste-type.md; pattern: gazel.
 // D-67: also targets «из квартиры с грузчиками», «вынос мусора (с этажа, за мешок)», «после ремонта», «хлам из квартиры».
 // Generic «с грузчиками» stays on /s-gruzchikami/ (D-68), furniture on /mebel/ (D-69), Gazelle / bags on /gazel/ (D-63).
@@ -11,7 +10,7 @@ import Price from '../../../components/Price.astro';
 import Shots from '../../../components/Shots.astro';
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
 import Reviews from '../../../components/Reviews.astro';
@@ -23,9 +22,9 @@ import Compare from '../../../components/waste/Compare.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
-import { u, link } from '../../../data/site';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
-import { licensedWaste, wasteDrafts, bagsPerM3, heavyBagKg } from '../../../data/waste';
+import { link } from '../../../data/site';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
+import { licensedWaste, wasteDrafts, bagsPerM3, wasteTrust } from '../../../data/waste';
 import { faqSchema, serviceSchema } from '../../../data/schema';
 
 const V = '/vyvoz-musora/';
@@ -84,26 +83,29 @@ const order = { title: 'Вывоз мусора из квартиры', price: `
   description={`Вынесем строительный мусор после ремонта и хлам с любого этажа, погрузим и вывезем на полигон. Газель от ${rub(P.gazel)} ₽, контейнер ${S.container8} м³ от ${rub(P.container8)} ₽.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз мусора из квартиры в Москве и Московской области"
   lead="Вынос и вывоз строительного мусора после ремонта, старых вещей и хлама из квартиры: грузчики упакуют и спустят мешки, погрузят в Газель или контейнер у подъезда и отвезут на полигон."
-  cta="Заказать вывоз">
-  <p class="facts" slot="after-facts">
-    <span>С любого этажа</span>
-    <span>Подача за 60 минут</span>
-    <span>Талон полигона</span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>Газель до {body}</span><b class="n"><Price s={`от ${rub(P.gazel)} ₽`} /></b></li>
-      <li><span>Контейнер {S.container8}&nbsp;м³ у подъезда</span><b class="n"><Price s={`от ${rub(P.container8)} ₽`} /></b></li>
-      <li><span>Грузчики, вынос</span><b><Price s={G.loading} /></b></li>
-    </ul>
-    <div class="foot"><span>Цена по фото до выезда</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать вывоз" line={false}
+  facts={[
+    { icon: 'building', b: 'С любого', t: 'этажа' },
+    { icon: 'clock', b: 'Подача', t: 'за 60 минут' },
+    { icon: 'certificate', b: 'Талон', t: 'полигона' },
+  ]}
+  photo={{ src: '/img/work-night-loading.jpg', alt: 'Грузчики выносят и грузят мусор в машину' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Цена по фото до выезда" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: `Газель до ${body}`, price: priceHtml(price), order: order.title, orderPrice: order.price },
+    { label: `Контейнер ${S.container8}${nb}м³ у подъезда`, price: priceHtml(priceC8) },
+    { label: 'Грузчики, вынос', price: priceHtml(G.loading) },
+  ]}
+  bar={{ name: 'Вывоз из квартиры', price, tabs: [['chto-mozhno', 'Что можно'], ['ceny', 'Цена'], ['gruzchiki', 'Грузчики'], ['sravnenie', 'Сравнение'], ['primery', 'Примеры'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'weight', b: 'Грузчики', t: 'вынос и погрузка' },
+    { icon: 'receipt', b: 'Договор', t: 'безнал, цены с НДС' },
+    wasteTrust.h24,
+    { icon: 'container', b: 'Контейнер', t: 'у подъезда на время ремонта' },
+  ]} />
 
 <Accepts title="Что вывозим из квартиры"
   sub="Всё, что остаётся после ремонта или переезда, — за один рейс. Не знаете, можно ли что-то вывезти, — пришлите фото."
