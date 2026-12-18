@@ -47,7 +47,7 @@ const { callText = 'перезвоним и посчитаем стоимост�
       e.preventDefault();
       msg.textContent = 'Пробная версия: в\u00a0рабочей заявка с\u00a0позицией уйдёт менеджеру в\u00a0Telegram.';
       const box = dlg.querySelector<HTMLInputElement>('input[data-consent]');
-      if (box) { box.checked = false; box.dispatchEvent(new Event('change')); }
+      if (box) box.checked = false;
     });
   }
 </script>

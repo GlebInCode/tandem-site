@@ -73,7 +73,7 @@ const plural = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'отзывов' 
       e.preventDefault();
       if (!f.reportValidity()) return;
       msg.textContent = 'Пробная версия: в\u00a0рабочей отзыв уйдёт на\u00a0проверку, после неё появится на\u00a0сайте.';
-      for (const box of f.querySelectorAll<HTMLInputElement>('input[type=checkbox]')) { box.checked = false; box.dispatchEvent(new Event('change')); }
+      for (const box of f.querySelectorAll<HTMLInputElement>('input[type=checkbox]')) box.checked = false;
     });
   }
 </script>

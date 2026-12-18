@@ -22,6 +22,7 @@ const { page = '/soglasie/', text = 'согласие на обработку п
     wrap?.classList.toggle('bad', on);
     const err = wrap?.querySelector('.chk-err');
     if (err) err.textContent = on ? HINT : '';
+    if (on) box.setAttribute('aria-invalid', 'true'); else box.removeAttribute('aria-invalid');
   };
   document.addEventListener('submit', (e) => {
     const box = (e.target as HTMLFormElement).querySelector<HTMLInputElement>('input[data-consent]');

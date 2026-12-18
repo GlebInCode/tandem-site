@@ -389,11 +389,10 @@ textarea{height:96px;padding-top:12px;resize:vertical}
 /* Safari draws a native select with its own corner radius and ⌃⌄ arrows, ignoring --r-m: drop the native look, draw the sprite chevron «chev» (stroke = --mut #6e6e73; a data URL cannot read a token) */
 select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}
 label.wide{grid-column:1/-1}
-/* consent checkbox (D-181): native box 24 px, whole row is the tap target (≥ 44 px high), the link inside opens the consent text */
 /* consent checkbox (D-181, D-182): quiet grey line above the button, own box in the field style, ink when ticked (orange stays for the button);
-   a submit without the tick tints the row and shows the hint, the button itself never greys out */
+   whole row is the tap target (44 px high), a submit without the tick tints the row and shows the hint, the button itself never greys out */
 .chk-wrap{grid-column:1/-1;display:grid;gap:2px;margin-top:2px}
-label.chk{display:flex;align-items:flex-start;gap:12px;margin:0 -10px;padding:10px;border-radius:var(--r-m);font-weight:400;font-size:var(--fs-sm);line-height:20px;color:var(--mut);cursor:pointer;transition:background-color .2s}
+label.chk{display:flex;align-items:flex-start;gap:12px;margin:0 -10px;padding:12px 10px;border-radius:var(--r-m);font-weight:400;font-size:var(--fs-sm);line-height:20px;color:var(--mut);cursor:pointer;transition:background-color .2s}
 .chk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border:1.5px solid var(--line2);border-radius:var(--r-box);background:var(--card) center/12px 12px no-repeat;cursor:pointer;transition:border-color .15s,background-color .15s}
 .chk:hover input{border-color:var(--cap)}
 .chk input:checked{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -403,7 +402,6 @@ label.chk{display:flex;align-items:flex-start;gap:12px;margin:0 -10px;padding:10
 .chk-note,.chk-err{padding-left:32px;text-align:left;font-size:var(--fs-cap);line-height:18px}
 .chk-note{color:var(--cap)}
 .chk-err{color:var(--a-text)}
-.chk-err:empty{display:none}
 .chk-wrap.bad label.chk{background:color-mix(in srgb,var(--a) 10%,transparent)}
 .chk-wrap.bad .chk input{border-color:var(--a)}
 form .btn{grid-column:1/-1;justify-self:start}
