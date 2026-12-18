@@ -389,6 +389,17 @@ textarea{height:96px;padding-top:12px;resize:vertical}
 /* Safari draws a native select with its own corner radius and ⌃⌄ arrows, ignoring --r-m: drop the native look, draw the sprite chevron «chev» (stroke = --mut #6e6e73; a data URL cannot read a token) */
 select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}
 label.wide{grid-column:1/-1}
+/* consent checkbox (D-181): native box 22 px, whole row is the tap target (≥ 44 px high), the link inside opens the consent text */
+.chk-wrap{grid-column:1/-1;display:grid;gap:4px}
+label.chk{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:6px 0;font-weight:400;font-size:var(--fs-sm);line-height:1.4;color:var(--ink2);cursor:pointer}
+.chk input{flex:none;width:24px;height:24px;margin:0;padding:0;border:0;accent-color:var(--a);cursor:pointer}
+.chk input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.chk span{padding-top:2px}
+.chk-note{padding-left:36px;color:var(--mut);font-size:var(--fs-cap)}
+.leadf-form .chk-note{text-align:left}
+form .btn:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+form .btn:disabled:hover{background:var(--line);color:var(--mut)}
+form .btn.soft:disabled::after{opacity:.5}
 form .btn{grid-column:1/-1;justify-self:start}
 form small{grid-column:1/-1;color:var(--mut);font-size:var(--fs-cap)}
 @media (max-width:900px){.leadf{grid-template-columns:minmax(0,1fr);gap:24px}.leadf-tx p{font-size:17px}.leadf-form{padding:20px;border-radius:var(--r-l)}form{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}}

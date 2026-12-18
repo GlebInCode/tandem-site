@@ -5,8 +5,9 @@
 // later it goes to the lead server and to moderation in Telegram, approved reviews rebuild the site).
 import { services } from './LeadForm.astro';
 import { reviews, stars, type Review } from '../data/reviews';
-import { u, link } from '../data/site';
+import { u } from '../data/site';
 import Card from './ReviewCard.astro';
+import ConsentCheck from './ConsentCheck.astro';
 interface Props { service?: Review['service']; title?: string }
 const { service, title = 'клиентов' } = Astro.props;
 const SHOWN = 6;
@@ -51,8 +52,10 @@ const plural = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'отзывов' 
     <label><span>Где работали <i>— необязательно</i></span><input name="place"></label>
     <label>Отзыв<textarea name="text" required></textarea></label>
     <label><span>Телефон <i>— не публикуем</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="+7"></label>
+    <ConsentCheck page="/soglasie-otzyv/" />
+    <ConsentCheck page="/soglasie-otzyv/#publikaciya" text="согласие на публикацию отзыва с моим именем" name="publish" required={false} note="Без этой отметки отзыв не публикуется" />
     <button class="btn p" type="submit">Отправить отзыв</button>
-    <small class="odlg-msg">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={link('/privacy/')}>обработкой персональных данных</a>.</small>
+    <small class="odlg-msg"></small>
   </form>
 </dialog>
 
@@ -70,6 +73,7 @@ const plural = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'отзывов' 
       e.preventDefault();
       if (!f.reportValidity()) return;
       msg.textContent = 'Пробная версия: в\u00a0рабочей отзыв уйдёт на\u00a0проверку, после неё появится на\u00a0сайте.';
+      for (const box of f.querySelectorAll<HTMLInputElement>('input[type=checkbox]')) { box.checked = false; box.dispatchEvent(new Event('change')); }
     });
   }
 </script>

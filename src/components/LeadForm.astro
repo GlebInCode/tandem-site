@@ -1,6 +1,7 @@
 ---
 // Lead form (D-168): left H2 + grey text, no phone number (the header carries it); right a panel with the fields. Trial build: not wired to the lead server yet (D-41); later it posts to the Node server.
-import { link } from '../data/site';
+import { live, link } from '../data/site';
+import ConsentCheck from './ConsentCheck.astro';
 export const services = ['Нерудные материалы', 'Асфальтирование', 'Вывоз мусора', 'Вывоз грунта', 'Вывоз снега', 'Утилизация опасных отходов'] as const;
 // verb: the orange first word of the H2 (contacts: «Оставьте заявку»).
 // comment: prefilled position on type pages, e.g. «Контейнер 8 м³» (the visitor can edit it).
@@ -17,8 +18,10 @@ const { service = services[0], verb = 'Рассчитаем', title = 'стои�
     <label>Имя<input name="name" autocomplete="name"><i class="hint">необязательно</i></label>
     <label class="wide">Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
     <label class="wide">Комментарий<textarea name="comment">{comment && `${comment}. `}</textarea><i class="hint">адрес, объём, сроки</i></label>
+    <ConsentCheck />
     <button class="btn p" type="submit">Оставить заявку</button>
-    <small class="msg-out">Нажимая кнопку, вы соглашаетесь с <a class="ln" href={link('/privacy/')}>обработкой персональных данных</a>. Пробная версия: заявка пока не отправляется.</small>
+    <small class="msg-out">Пробная версия: заявка пока не отправляется.</small>
+    {live('/privacy/') && <small>Как мы обрабатываем данные — в <a class="ln" href={link('/privacy/')}>Политике</a></small>}
   </form>
 </div></section>
 
@@ -28,6 +31,8 @@ const { service = services[0], verb = 'Рассчитаем', title = 'стои�
       e.preventDefault();
       const msg = f.querySelector('.msg-out');
       if (msg) msg.textContent = 'Пробная версия: в\u00a0рабочей заявка уйдёт менеджеру в\u00a0Telegram.';
+      const box = f.querySelector<HTMLInputElement>('input[data-consent]');
+      if (box) { box.checked = false; box.dispatchEvent(new Event('change')); }
     });
   }
 </script>
