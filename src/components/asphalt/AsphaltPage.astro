@@ -1,11 +1,10 @@
 ---
-import Price from '../Price.astro';
 // Crumb page /asfaltirovanie/kroshkoj/ and the three object pages (СНТ, участок, территории), D-161 / D-167: one component, page data in
 // data/asphalt.ts, like BigContainerPage. The hub /asfaltirovanie/ is AsphaltHub.astro. Brief: docs/pages/briefs/asfaltirovanie.md.
 // Prices and numbers here are the CRUMB ones; hot asphalt has no price (gap asf-hot-price), the plant brings the mix to the paver.
 // Prices from prices.ts (crumbLaying, crumbLayingMinM2, pitDig) and the crumb catalog row (asph) via data/kroshka.ts; claims waiting on the client are <Gap asf-*>.
 import Base from '../../layouts/Base.astro';
-import PageHero from '../PageHero.astro';
+import MaterialHero from '../materials/MaterialHero.astro';
 import Gap from '../Gap.astro';
 import Faq from '../Faq.astro';
 import Reviews from '../Reviews.astro';
@@ -19,11 +18,11 @@ import Calc from '../materials/Calc.astro';
 import PriceRows from '../waste/PriceRows.astro';
 import Examples from '../waste/Examples.astro';
 import InfoTiles from '../waste/InfoTiles.astro';
-import AsphaltSide from './AsphaltSide.astro';
+import Accepts from '../waste/Accepts.astro';
 import AsphaltCards from './AsphaltCards.astro';
 import AsphaltSplit from './AsphaltSplit.astro';
 import { link } from '../../data/site';
-import { P, N, rub, deliveryNote } from '../../data/prices';
+import { P, N, rub, deliveryNote, priceHtml } from '../../data/prices';
 import { faqSchema, serviceSchema } from '../../data/schema';
 import { crumbPrice, crumbDensity, crumbDRange, crumbK, crumbLayers, KR } from '../../data/kroshka';
 import { SH } from '../../data/shcheben';
@@ -56,6 +55,12 @@ const ex = crumb ? examples : examples.filter(e => e.id === id);
 const order = { title: crumb ? name : page!.service, price: `крошка: укладка ${laying}` };
 const serviceName = crumb ? 'Укладка асфальтовой крошки' : page!.service;
 const lc = (t: string) => t[0].toLowerCase() + t.slice(1);
+// trust strip: what the page itself says it lays (lead / blocks), no claim that waits on the client
+const trustRoad = crumb ? { b: 'Укладка крошки', t: 'дороги, дворы, площадки' } : ({
+  snt: { b: 'Горячий асфальт и крошка', t: 'для дорог СНТ' },
+  uchastok: { b: 'Асфальт и крошка', t: 'двор, въезд, дорожки к дому' },
+  territorii: { b: 'Горячий асфальт и крошка', t: 'склады, стоянки, площадки' },
+} as Record<ObjId, { b: string; t: string }>)[id as ObjId];
 
 const schema = [
   serviceSchema(serviceName, crumb ? 'Укладка асфальтовой крошки' : 'Асфальтирование', [{ name: 'Укладка асфальтовой крошки', price: P.crumbLaying, unit: 'м²', unitCode: 'MTK' }],
@@ -77,41 +82,42 @@ const rows = [
   { name: 'Укладка асфальтовой крошки', note: `разравнивание и укатка катком, от ${min}${nb}м²`, price: laying },
   { name: 'Что входит в цену укладки', gap: 'asf-price-incl' as const, draft: 'укладка и укатка; крошка по цене за тонну — отдельно' },
   { name: 'Крошка для слоя', note: 'считаем по слою, привозим свою', price: crumbT },
-  { name: 'Основание из щебня', note: 'щебень 20-40, слой 15–20 см с укаткой', gap: 'asf-base' as const, draft: 'по расчёту' },
-  { name: 'Корыто и вывоз грунта', note: `глубина 20–30 см; на больших площадях — как копка котлована, от ${rub(P.pitDig)}${nb}₽/м³`, gap: 'asf-base' as const, draft: 'по расчёту' },
+  { name: 'Основание из щебня', note: 'щебень 20-40, слой 15–20 см с укаткой', gap: 'asf-base' as const, draft: 'по расчёту' },
+  { name: 'Корыто и вывоз грунта', note: `глубина 20–30 см; на больших площадях — как копка котлована, от ${rub(P.pitDig)}${nb}₽/м³`, gap: 'asf-base' as const, draft: 'по расчёту' },
   { name: 'Доставка', note: 'крошки и щебня', price: 'по адресу' },
   { name: 'Выезд и замер', gap: 'asf-docs' as const, draft: 'бесплатно' },
 ];
 ---
 <Base orderCall="перезвоним, уточним адрес, размеры и подъезд" title={title} description={description} crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs} h1={h1} lead={lead}
-  facts={[crumb ? laying : `крошка ${laying}`, crumb ? `от ${min}${nb}м²` : `крошка от ${min}${nb}м²`, 'Цены с НДС']} cta="Рассчитать укладку" order={order.title}>
-  <AsphaltSide slot="side" photo={heroPhoto} order={order} more={['Подробнее →', '#ceny']}>
-    {!crumb && <li><span>Горячий асфальт</span><b class="n"><Gap id="asf-hot-price">по смете</Gap></b></li>}
-    <li><span>{crumb ? 'Укладка' : 'Укладка крошки'}</span><b class="n"><Price s={laying} /></b></li>
-    <li><span>Крошка</span><b class="n"><Price s={crumbT} /></b></li>
-    <li><span>{crumb ? 'Площадь' : 'Площадь крошки'}</span><b class="n"><Price s={`от ${min}${nb}м²`} /></b></li>
-  </AsphaltSide>
-</PageHero>
+<MaterialHero crumbs={crumbs} h1={h1} lead={lead} cta="Рассчитать укладку" order={order.title} line={false}
+  facts={[
+    { icon: 'road', b: crumb ? `От ${rub(P.crumbLaying)}${nb}₽/м²` : `Крошка ${laying}` },
+    { icon: 'layers', b: crumb ? `От ${min}${nb}м²` : `Крошка от ${min}${nb}м²` },
+    { icon: 'receipt', b: 'Цены с НДС' },
+  ]}
+  photo={{ src: `/img/${heroPhoto[0]}`, alt: heroPhoto[1] }}
+  priceTitle="Цена" priceNote="с НДС" footText="Доставка и основание — по расчёту" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    ...(crumb ? [] : [{ label: 'Горячий асфальт', gap: 'asf-hot-price' as const, price: 'по смете' }]),
+    { label: crumb ? 'Укладка' : 'Укладка крошки', price: priceHtml(laying), order: order.title, orderPrice: order.price },
+    { label: 'Крошка', price: priceHtml(crumbT) },
+    { label: crumb ? 'Площадь' : 'Площадь крошки', price: priceHtml(`от ${min}${nb}м²`) },
+  ]}
+  bar={{ name: crumb ? 'Укладка крошки' : 'Асфальтирование', price: laying, tabs: crumb
+    ? [['ceny', 'Цена'], ['primery', 'Пример'], ['dorogi', 'Дороги'], ['etapy', 'Этапы'], ['kalkulyator', 'Калькулятор'], ['faq', 'Вопросы']]
+    : [['asfalt-ili-kroshka', 'Покрытие'], ['ceny', 'Цена'], ['primery', 'Пример'], ['etapy', 'Этапы'], ['kalkulyator', 'Калькулятор'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'layers', b: 'Основание из своего щебня', t: 'отсыпаем и укатываем' },
+    { icon: 'truck', b: 'Смесь привозит завод', t: 'горячей, прямо к укладчику' },
+    { icon: 'road', ...trustRoad },
+    { icon: 'pile', b: 'Крошку и щебень', t: 'привозим сами' },
+  ]} />
 
 {!crumb && (
-  <section class="s" id="asfalt-ili-kroshka"><div class="in">
-    <h2>Асфальт {page!.choice.title.replace('Асфальт ', '')}</h2>
-    <p class="sub">{page!.choice.sub}</p>
-    <div class="grid" style="--c:2">
-      {page!.choice.items.map(c => (
-        <div class="card tile">
-          <span class="k">{c.k}</span>
-          <b>{c.t}</b>
-          <p>{c.p}{c.gap && <>{' '}<Gap id={c.gap}>{c.draft}</Gap></>}</p>
-          <p class="as-price">{c.price === 'hot'
-            ? <>Цена — <Gap id="asf-hot-price">по смете после замера</Gap>.</>
-            : <>Укладка крошки — <span class="n"><Price s={laying} /></span>.</>}</p>
-        </div>
-      ))}
-    </div>
-  </div></section>
+  <InfoTiles id="asfalt-ili-kroshka" title={`Асфальт ${page!.choice.title.replace('Асфальт ', '')}`} sub={page!.choice.sub} cols={2}
+    items={page!.choice.items.map(c => ({ k: c.k, t: c.t, p: c.p, gap: c.gap, draft: c.draft,
+      foot: c.price === 'hot' ? ['Цена — ', { gap: 'asf-hot-price' as const, draft: 'по смете после замера' }, '.'] : ['Укладка крошки — ', { price: laying }, '.'] }))} />
 )}
 
 <PriceRows title={crumb ? 'Цена за м² и что в неё входит' : 'Цена крошки за м² и что в неё входит'} order={order} footLink="Прислать размеры и адрес →"
@@ -131,7 +137,7 @@ const rows = [
   <InfoTiles id="dorogi" title="Асфальтирование дорог крошкой" cols={4}
     sub="Крошка подходит для дорог, где нет постоянного потока фур: подъездов, дорог в СНТ и на дачах, проездов на территориях."
     items={roadUses}>
-    <div class="card tbl rk two as-layers">
+    <div class="card tbl rk two it-x">
       <div class="th"><span>Где</span><span>Слой после укатки</span><span>Основание</span></div>
       {crumbLayers.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
       <div class="foot"><span>Грунт из корыта <a class="ln" href={link(VG)}>вывезем</a>, <a class="ln" href={link(SH)}>щебень</a> для основания привезём тем же рейсом.</span></div>
@@ -142,44 +148,35 @@ const rows = [
 {!crumb && page!.blocks.map(b => <InfoTiles id={b.id} title={b.title} sub={b.sub} cols={b.cols} items={b.items} />)}
 
 {crumb && (
-  <section class="s" id="ili-asfalt"><div class="in">
-    <h2>Крошка или асфальт</h2>
-    <p class="sub">Крошка — это старый асфальт после фрезы: после укатки битум склеивает слой.</p>
-    <div class="grid" style="--c:2">
-      <div class="card tile acc ok">
-        <b>Асфальтовая крошка</b>
-        <ul class="list">
-          <li>Дешевле горячего асфальта</li>
-          <li>Кладём быстро</li>
-          <li>Держит легковые машины и сезонную технику</li>
-          <li>Чинится подсыпкой: яму засыпали крошкой и укатали</li>
-        </ul>
-      </div>
-      <div class="card tile acc ok">
-        <b>Горячий асфальт — кладём тоже</b>
-        <ul class="list">
-          <li>Ровнее и прочнее</li>
-          <li>Нужен под постоянный поток грузовиков</li>
-          <li>Дороже</li>
-          <li>Смесь привозит завод, мы её не продаём и не возим</li>
-        </ul>
-      </div>
-    </div>
-    <p class="as-say"><a class="ln" href={link(AS)}>Про горячий асфальт: цена, этапы и сезон →</a></p>
-  </div></section>
+  <Accepts id="ili-asfalt" title="Крошка или асфальт" sub="Крошка — это старый асфальт после фрезы: после укатки битум склеивает слой."
+    yesTitle="Асфальтовая крошка" noTitle="Горячий асфальт — кладём тоже" noIcon="check"
+    yes={[
+      { t: 'Дешевле горячего асфальта' },
+      { t: 'Кладём быстро' },
+      { t: 'Держит легковые машины и сезонную технику' },
+      { t: 'Чинится подсыпкой: яму засыпали крошкой и укатали' },
+    ]}
+    no={[
+      { t: 'Ровнее и прочнее' },
+      { t: 'Нужен под постоянный поток грузовиков' },
+      { t: 'Дороже' },
+      { t: 'Смесь привозит завод, мы её не продаём и не возим' },
+    ]}>
+    <p class="ac-more"><a class="ln" href={link(AS)}>Про горячий асфальт: цена, этапы и сезон →</a></p>
+  </Accepts>
 )}
 
 <section class="s" id="etapy"><div class="in">
   <h2>Как {crumb ? 'укладываем крошку' : 'укладываем'}</h2>
   <p class="sub">{crumb ? 'Главное в дороге из крошки — плотное основание и хорошая укатка: без них слой просядет колеёй.' : 'Основание и укатка одинаковы для обоих покрытий. Дальше идёт горячий асфальт или крошка.'}</p>
   <AsphaltSplit pics={crumb ? [['work-asphalt-layer.jpg', 'Проверяем толщину слоя рулеткой', 'Проверяем толщину слоя']] : []}>
-    <ol class="list">
+    <ol>
       <li><b>Замер и смета.</b> Приедем, измерим площадь, посмотрим подъезд и назовём сумму.</li>
-      <li><b>Корыто.</b> Снимем дёрн и грунт на 20–30 см, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
-      <li><b>Основание.</b> Отсыпаем <a class="ln" href={link(SH)}>щебень 20-40</a> слоем 15–20 см и укатываем, щебень привозим сами. Цена основания — <Gap id="asf-base">по расчёту</Gap>.</li>
+      <li><b>Корыто.</b> Снимем дёрн и грунт на 20–30 см, <a class="ln" href={link(KT)}>выкопаем корыто</a>, <a class="ln" href={link(VG)}>вывезем грунт</a>.</li>
+      <li><b>Основание.</b> Отсыпаем <a class="ln" href={link(SH)}>щебень 20-40</a> слоем 15–20 см и укатываем, щебень привозим сами. Цена основания — <Gap id="asf-base">по расчёту</Gap>.</li>
       {crumb
-        ? <li><b>Крошка.</b> Рассыпаем слоями по 5–10 см и разравниваем.</li>
-        : <li><b>Покрытие.</b> Горячий асфальт кладёт укладчик, смесь привозит завод. Крошку рассыпаем слоями по 5–10 см и разравниваем.</li>}
+        ? <li><b>Крошка.</b> Рассыпаем слоями по 5–10 см и разравниваем.</li>
+        : <li><b>Покрытие.</b> Горячий асфальт кладёт укладчик, смесь привозит завод. Крошку рассыпаем слоями по 5–10 см и разравниваем.</li>}
       <li><b>Укатка.</b> {crumb ? 'Укатываем катком до плотного слоя.' : 'Укатываем катками до плотного слоя, асфальт — пока смесь горячая.'}</li>
       <li><b>Эмульсия.</b> <Gap id="asf-tech">{crumb ? 'На дорогах и стоянках проливаем битумной эмульсией.' : 'Крошку на дорогах и стоянках проливаем битумной эмульсией, под асфальт основание обрабатываем ею перед укладкой.'}</Gap></li>
     </ol>
@@ -255,7 +252,4 @@ const rows = [
 
 <style>
   .ex-links{margin-top:16px}
-  .as-layers{margin-top:20px}
-  .as-say{margin:20px 0 0;font-size:17px}
-  .as-price{margin-top:auto;font-size:15px}
 </style>
