@@ -260,9 +260,9 @@ section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--
 .tbl{--px:24px;--go-w:104px}
 .tbl h3{font-size:var(--fs-h3);line-height:1.25;padding:24px var(--px) 16px}
 .tbl .th,.tbl .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:0 var(--px)}
-.tbl .th{padding-block:0 10px;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.3;font-weight:500;color:var(--cap)}
-.tbl .th:first-child{padding-top:22px}
-.tbl .th.ord>span:nth-last-child(2){text-align:right}
+.tbl .th{padding-block:16px;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.3;font-weight:500;color:var(--cap)}
+.tbl h3:has(+.th){padding-bottom:0} /* h3 → head label stays 16 px (beats the ≤900 «.tbl h3» rule by the :has argument) */
+.tbl .th.ord>span:nth-last-child(2),.tbl .th>.r{text-align:right}
 .tbl .tr{position:relative;isolation:isolate;min-height:56px;padding-block:8px;border-bottom:1px solid var(--line)}
 .tbl .name{font-size:16px;font-weight:500;color:var(--ink)}
 .tbl .name a{text-decoration:none}

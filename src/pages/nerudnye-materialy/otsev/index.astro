@@ -130,7 +130,7 @@ const schema = [
 
 <Section id="cena-mashiny" title="Сколько стоит машина отсева">
   <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Самосвал {S.matTruckM3}{nb}м³ вмещает ≈ <Gap id="ots-density">{otLoadT}{nb}т</Gap>.</Fragment>
-  <OrderTable head={['Машина', 'Отсева', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+  <OrderTable head={['Машина', 'Вес', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
 </Section>
 
 <Section id="granitnyj" title="Гранитный отсев серый и розовый">

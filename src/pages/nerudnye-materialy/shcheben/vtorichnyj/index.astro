@@ -127,7 +127,7 @@ const schema = [
 
 {tripRows.length > 0 && <Section id="cena-mashiny" title="Сколько стоит машина щебня">
   <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Самосвал {S.matTruckM3}{nb}м³ вмещает ≈ <Gap id="recycled-docs">{truckT}{nb}т</Gap>.</Fragment>
-  <OrderTable head={['Машина', 'Щебня', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+  <OrderTable head={['Машина', 'Вес', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
 </Section>}
 
 <Section id="chto-eto" title="Что такое вторичный щебень">
