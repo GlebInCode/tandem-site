@@ -1,16 +1,20 @@
 ---
 // «Как укладываем» layout of the asphalt pages (v2): the steps card (default slot, numbered list) beside its photo cards; no photos → one column (object pages).
+// fill (asphalt hub, D-175): one photo beside the card takes the card's height at ≥ 901 px (cropped by object-fit), so neither column leaves empty space; ≤ 900 px it is the usual 4:3 under the card.
 // The steps keep their own block (inline links and gaps; `Steps` is the one ink band of the page). Photos = the shared photo card (.acc-shot: 4:3, natural height, caption grey).
 import { u } from '../../data/site';
-interface Props { pics?: [file: string, alt: string, caption: string][] }
-const { pics = [] } = Astro.props;
+interface Props { pics?: [file: string, alt: string, caption: string][]; fill?: boolean }
+const { pics = [], fill = false } = Astro.props;
 ---
-<div class:list={['as-split', { one: !pics.length }]}>
+<div class:list={['as-split', { one: !pics.length, fill }]}>
   <div class="card as-steps"><slot /></div>
   {pics.length > 0 && (
     <div class="as-pics">
       {pics.map(([file, alt, caption]) => (
-        <figure class="card shot acc-shot"><img src={u('/img/' + file)} alt={alt} loading="lazy" decoding="async" width="1200" height="900"><figcaption>{caption}</figcaption></figure>
+        <figure class="card shot acc-shot">
+          {fill ? <div class="ph"><img src={u('/img/' + file)} alt={alt} loading="lazy" decoding="async" width="1200" height="900"></div> : <img src={u('/img/' + file)} alt={alt} loading="lazy" decoding="async" width="1200" height="900">}
+          <figcaption>{caption}</figcaption>
+        </figure>
       ))}
     </div>
   )}
@@ -24,5 +28,12 @@ const { pics = [] } = Astro.props;
   .as-steps :global(li::marker){color:var(--cap);font-weight:500}
   .as-steps :global(b){font-weight:600;color:var(--ink)}
   .as-pics{display:grid;gap:20px;align-items:start}
+  @media (min-width:901px){
+    .as-split.fill{align-items:stretch}
+    .as-split.fill .as-pics{align-items:stretch}
+    .as-split.fill .acc-shot{display:grid;grid-template-rows:minmax(0,1fr) auto;align-self:stretch}
+    .as-split.fill .ph{position:relative;min-height:200px}
+    .as-split.fill .ph img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  }
   @media (max-width:900px){.as-split{grid-template-columns:minmax(0,1fr);gap:12px}.as-steps{padding:20px}.as-pics{gap:12px}.as-steps :global(ol){gap:10px}}
 </style>
