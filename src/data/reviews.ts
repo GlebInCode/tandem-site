@@ -11,6 +11,7 @@ export type Review = {
   text: string;
   source?: { name: string; href: string }; // «Яндекс Карты», «Авито» when copied from there
 };
+export const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); // card rating and the form's select
 export const reviews: Review[] = [
   { name: 'Сергей К.', service: 'Вывоз снега', date: '2026-11-23', text: 'Заказывали вывоз снега с территории склада. Приехали на самосвалах, всё оперативно погрузили и вывезли. Работой довольны.' },
   { name: 'Андрей', service: 'Вывоз снега', date: '2026-11-24', text: 'Быстро договорились, техника приехала вовремя. Снег вывезли, никаких проблем.' },
