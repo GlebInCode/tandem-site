@@ -1,0 +1,15 @@
+---
+// One review card (used by Reviews.astro). Date arrives as ISO and is shown as «23 ноября 2026».
+import type { Review } from '../data/reviews';
+interface Props { r: Review }
+const { r } = Astro.props;
+const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const [y, m, d] = r.date.split('-').map(Number);
+const date = `${d} ${months[m - 1]} ${y}`;
+const stars = (n = 5) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+---
+<figure class="card tile rv">
+  {r.rating && <span class="rv-s" aria-label={`Оценка ${r.rating} из 5`}>{stars(r.rating)}</span>}
+  <blockquote>{r.text}</blockquote>
+  <figcaption><b>{r.name}</b><span>{[r.place, date].filter(Boolean).join(', ')}</span>{r.source && <a class="ln" href={r.source.href} rel="nofollow noopener" target="_blank">{r.source.name}</a>}</figcaption>
+</figure>
