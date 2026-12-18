@@ -12,7 +12,7 @@ const walk = (d, ext) => readdirSync(d).flatMap(n => {
 });
 
 // Pages that are not landing pages: 404, the internal gap list, redirect stubs.
-const skip = p => /^(404\.html|probely\/|geografiya\/)/.test(relative(dist, p));
+const skip = p => /^(404\.html|probely\/|geografiya\/|contacts\/)/.test(relative(dist, p));
 const seen = { title: new Map(), description: new Map() };
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
@@ -62,7 +62,8 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
 const fromParent = /^\/nerudnye-materialy\/(shcheben\/[^/]+\/(5-20|20-40)|pesok\/(karernyj|mytyj))\/$/;
 const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
 const base = (homeHtml.match(/<a class="logo" href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
-const header = homeHtml.slice(homeHtml.indexOf('<header'), homeHtml.indexOf('</header>'));
+// The desktop part starts at the utility row (class="util", «Доставка», «Контакты»), which sits above <header>.
+const header = homeHtml.slice(homeHtml.indexOf('class="util"'), homeHtml.indexOf('</header>'));
 const [panels, phone] = header.split('class="mnav"');
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const page = '/' + relative(dist, f).replace(/index\.html$/, '');

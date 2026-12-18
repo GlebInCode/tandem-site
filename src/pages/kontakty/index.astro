@@ -1,0 +1,85 @@
+---
+// Contacts (D-180). Brief: docs/pages/briefs/kontakty.md. Owner 2026-12-18: no address, office or map anywhere;
+// requisites live only on this page (the footer carries no legal line). Bank details are not shown (card on request).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Icon from '../../components/Icon.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { company, messengers, link, u } from '../../data/site';
+
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Контакты', href: '/kontakty/' }];
+const area = 'Москва и Московская область';
+// requisites: the licence is named without a number (client 2026-12-03).
+const requisites: [string, string][] = [
+  ['Исполнитель', company.legalName],
+  ['Бренд', company.name],
+  ['ИНН', company.inn],
+  ['ОГРНИП', company.ogrnip],
+  ['Лицензия', 'Лицензия на транспортировку и утилизацию отходов'],
+];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Organization', name: company.name, legalName: company.legalName, taxID: company.inn,
+  url: u('/'), email: company.email, telephone: company.phone,
+  contactPoint: [{
+    '@type': 'ContactPoint', contactType: 'customer service', telephone: company.phone, email: company.email, areaServed: area, availableLanguage: 'ru',
+    hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  }],
+}];
+---
+<Base title="Контакты ТАНДЕМ — телефон, мессенджеры, реквизиты"
+  description="Заявки на доставку нерудных материалов, вывоз мусора, грунта и снега, утилизацию отходов принимаем круглосуточно. Телефон, WhatsApp, Telegram, MAX, почта, реквизиты ИП."
+  crumbs={crumbs} schema={schema}>
+
+<PageHero crumbs={crumbs} h1="Контакты"
+  lead="Заявки принимаем круглосуточно, без выходных. Работаем по Москве и Московской области." />
+
+<Section title="Как связаться">
+  <div class="grid kg">
+    <div class="card it">
+      <span class="it-k">Телефон</span>
+      <b class="n"><a href={company.phoneHref}>{company.phone}</a></b>
+      <p>Круглосуточно, без выходных</p>
+    </div>
+    <div class="card it">
+      <span class="it-k">Мессенджеры</span>
+      <div class="kmsg">{messengers.map(m => <a href={m.href} target="_blank" rel="noopener"><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt="" width="28" height="28">{m.name}</a>)}</div>
+      <p>Пришлите фото объекта или материала — посчитаем</p>
+    </div>
+    <div class="card it">
+      <span class="it-k">Почта</span>
+      <b><a href={`mailto:${company.email}`}>{company.email}</a></b>
+      <p>Для документов, договоров и счетов</p>
+    </div>
+  </div>
+</Section>
+
+<Section title="Где работаем">
+  <p class="where">{area}, заезжаем по всей области. <a class="more" href={link('/dostavka/')}>Доставка и география →</a></p>
+</Section>
+
+<Section title="Реквизиты">
+  <div class="card it req">
+    <dl>{requisites.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <p>Карточку предприятия с банковскими реквизитами пришлём по запросу — по почте или в мессенджер.</p>
+    {link('/privacy/') && <p><a class="ln" href={link('/privacy/')}>Политика конфиденциальности</a></p>}
+  </div>
+</Section>
+
+<LeadForm title="заявку" comment="Что нужно, адрес объекта, объём и сроки" />
+</Base>
+
+<style>
+  .kg > .it > b{font-size:22px}
+  .kg a{border-bottom:0}
+  .kg b a:hover{color:var(--a-text)}
+  .kmsg{display:flex;flex-wrap:wrap;gap:8px}
+  .kmsg a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border-radius:var(--pill);background:var(--page);font-size:15px;font-weight:500}
+  .kmsg a:hover{color:var(--a-text)}
+  .where{font-size:17px;line-height:1.5}
+  .req dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:0}
+  .req dt{font-size:12px;font-weight:500;color:var(--cap)}
+  .req dd{margin:4px 0 0;font-size:17px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+  .req p{margin-top:20px}
+  @media (max-width:900px){.req dl{grid-template-columns:minmax(0,1fr)}}
+</style>

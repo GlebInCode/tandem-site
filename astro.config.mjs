@@ -8,7 +8,8 @@ export default defineConfig({
   base,
   // D-143: the geography page became the delivery section. The static build writes a meta-refresh page;
   // the real server adds a 301 (docs/project/timeweb-setup.md).
-  redirects: { '/geografiya/': `${base}dostavka/` },
+  // Tilda /contacts → /kontakty/ (D-180), same pattern.
+  redirects: { '/geografiya/': `${base}dostavka/`, '/contacts/': `${base}kontakty/` },
   trailingSlash: 'always',
   build: { format: 'directory' },
 });

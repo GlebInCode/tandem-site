@@ -144,9 +144,9 @@ export const footerJobs = navJobs.map(j => {
   return { label: j.label, items };
 });
 
-// Links under the jobs (utility row, phone menu) and the footer column «Компания». Contacts = the footer anchor on every page (no contacts page built, D-109).
+// Links under the jobs (utility row, phone menu) and the footer column «Компания». Contacts = /kontakty/ (D-180); it drops out by itself while the page is not built (D-109).
 export const quickLinks: { name: string; href: string }[] = [
   { name: 'Доставка', href: '/dostavka/' },
-  { name: 'Контакты', href: '#kontakty' },
-].filter(c => c.href.startsWith('#') || live(c.href));
+  { name: 'Контакты', href: '/kontakty/' },
+].filter(c => live(c.href));
 export const companyLinks = [...quickLinks, ...[{ name: 'Политика конфиденциальности', href: '/privacy/' }].filter(c => live(c.href))];
