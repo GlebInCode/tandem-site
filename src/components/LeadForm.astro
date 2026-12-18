@@ -32,7 +32,7 @@ const { service = services[0], verb = 'Рассчитаем', title = 'стои�
       const msg = f.querySelector('.msg-out');
       if (msg) msg.textContent = 'Пробная версия: в\u00a0рабочей заявка уйдёт менеджеру в\u00a0Telegram.';
       const box = f.querySelector<HTMLInputElement>('input[data-consent]');
-      if (box) { box.checked = false; box.dispatchEvent(new Event('change')); }
+      if (box) box.checked = false;
     });
   }
 </script>

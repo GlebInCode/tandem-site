@@ -1,25 +1,42 @@
 ---
 // Consent checkbox of a form (D-181, 152-ФЗ art. 9): unticked, separate from other texts, links to the consent text.
-// main (default): required, the submit button of the form stays disabled until it is ticked (script below).
-// Optional second box (review publication): `required={false}`, does not touch the button.
+// main (default): required. The submit button stays bright (D-182); a submit without the tick is stopped here and the row
+// is highlighted with a short hint until the box is ticked.
+// Optional second box (review publication): `required={false}`, never blocks the form.
 // Text: docs/site/legal/consents.md §D.
 import { link } from '../data/site';
 interface Props { page?: string; text?: string; name?: string; required?: boolean; note?: string }
 const { page = '/soglasie/', text = 'согласие на обработку персональных данных', name = 'consent', required = true, note } = Astro.props;
 ---
 <div class="chk-wrap">
-  <label class="chk"><input type="checkbox" name={name} required={required} data-consent={required ? '' : undefined}><span>Даю <a class="ln" href={link(page)} target="_blank" rel="noopener">{text}</a></span></label>
+  <label class="chk"><input type="checkbox" name={name} required={required} data-consent={required ? '' : undefined}><span>Даю <a href={link(page)} target="_blank" rel="noopener">{text}</a></span></label>
   {note && <small class="chk-note">{note}</small>}
+  {required && <small class="chk-err" aria-live="polite"></small>}
 </div>
 
 <script>
-  // The submit button follows the required consent box; a form calls resetConsent() after a successful «send».
-  const sync = (box: HTMLInputElement) => {
-    const btn = box.form?.querySelector<HTMLButtonElement>('button[type=submit]');
-    if (btn) btn.disabled = !box.checked;
+  // Runs before the forms' own submit handlers (capture on document): no tick → no send, highlight the consent row.
+  const HINT = 'Отметьте согласие, чтобы отправить';
+  const show = (box: HTMLInputElement, on: boolean) => {
+    const wrap = box.closest('.chk-wrap');
+    wrap?.classList.toggle('bad', on);
+    const err = wrap?.querySelector('.chk-err');
+    if (err) err.textContent = on ? HINT : '';
+    if (on) box.setAttribute('aria-invalid', 'true'); else box.removeAttribute('aria-invalid');
   };
-  for (const box of document.querySelectorAll<HTMLInputElement>('input[data-consent]')) {
-    sync(box);
-    box.addEventListener('change', () => sync(box));
-  }
+  document.addEventListener('submit', (e) => {
+    const box = (e.target as HTMLFormElement).querySelector<HTMLInputElement>('input[data-consent]');
+    if (!box || box.checked) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    show(box, false);
+    void box.offsetWidth; // restart the nudge on a repeated press
+    show(box, true);
+    box.focus({ preventScroll: true });
+    box.closest('.chk-wrap')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, true);
+  document.addEventListener('change', (e) => {
+    const box = e.target as HTMLInputElement;
+    if (box.matches?.('input[data-consent]') && box.checked) show(box, false);
+  });
 </script>
