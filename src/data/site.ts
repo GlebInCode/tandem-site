@@ -1,0 +1,38 @@
+// Company contacts and global flags. Placeholders («…») are waiting for the client (docs/project/client-facts.md).
+export const company = {
+  name: 'ТАНДЕМ',
+  phone: '+7 (985) 447-41-00',
+  phoneHref: 'tel:+79854474100',
+  hours: 'круглосуточно',
+  legal: 'ООО …, ИНН …, ОГРН …',
+  address: 'Адрес офиса / базы',
+};
+
+// Search engines may index the site only on the real host. Every preview build stays noindex.
+export const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+
+// Client preview build: only approved pages, gap marks in the old quiet style (npm run build:client).
+export const clientPreview = import.meta.env.PUBLIC_CLIENT === 'true';
+
+// Builds a link that works both at the domain root and under the GitHub Pages sub-path.
+export const u = (path: string) => (import.meta.env.BASE_URL.replace(/\/$/, '') + path);
+
+// Pages that exist in this build, from src/pages ('/x/index.astro' and '/x.astro' → '/x/'). 404 is not a page to link to.
+const pages = new Set(Object.keys(import.meta.glob('/src/pages/**/*.astro'))
+  .map(f => f.replace(/^\/src\/pages/, '').replace(/\.astro$/, '').replace(/\/index$/, '') + '/')
+  .filter(p => p !== '/404/'));
+// A link to a site page that is not built yet is switched off (user 2026-12-06, D-109): link() then returns undefined,
+// so <a href={link(p)}> renders without href (plain text, not clickable). It comes back by itself once the page exists.
+export const live = (path: string) => pages.has(path.split(/[#?]/)[0] || '/');
+// A same-page anchor ('#kontakty') stays as it is: u() would put the base path in front and send the visitor to the home page.
+export const link = (path: string) => (path.startsWith('#') ? path : !path.startsWith('/') || live(path) ? u(path) : undefined);
+
+// Messenger links as on the live Tilda site (docs/site/tilda-vs-new.md).
+export const messengers = [
+  { name: 'Telegram', icon: 'tg', href: 'https://t.me/+79150033156' },
+  { name: 'MAX', icon: 'max', href: 'https://max.ru/u/f9LHodD0cOK-bfAoAhrQ5gbfmUVuORiv1BLZsmTpSldIjFzBt09FaGCBAZc' },
+  { name: 'WhatsApp', icon: 'wa', href: 'https://wa.me/79854474100' },
+];
+
+// What the hero button (and the anchor bar button) puts in the order dialog by default: the H1 without the region tail.
+export const heroOrder = (h1: string) => h1.replace(/ (в|по) Москв.*$/, '');

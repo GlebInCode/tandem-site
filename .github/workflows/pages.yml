@@ -1,0 +1,55 @@
+# Preview on GitHub Pages: every push (merge) to develop rebuilds the site. main = production, released by the owner
+# (later deployed to the Russian host, docs/project/workflow.md in the project repo). Always noindex (PUBLIC_INDEXABLE is not set).
+# Two URLs in one Pages site, same full build (D-75: the client sees what the test version shows):
+#   /<repo>/            — client link: every page, yellow gap marks, /probely/
+#   /<repo>/test-7q4m/  — old test link, kept so it does not break
+# `npm run build:client` (quiet gaps, pruned pages) is kept for later but not used here.
+name: Preview on GitHub Pages
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - run: node scripts/check-build.mjs   # same checks as npm test; a red check stops the deploy
+      - run: npx astro build --outDir dist-test
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/test-7q4m/
+      - run: mkdir -p dist/test-7q4m && cp -R dist-test/. dist/test-7q4m/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

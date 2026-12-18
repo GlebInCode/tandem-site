@@ -1,0 +1,197 @@
+---
+import Price from '../../../../components/Price.astro';
+// Limestone crushed stone, type page (client item M1, D-111 / D-112). Brief: docs/pages/briefs/shcheben-izvestnyak.md.
+// Queries (Москва и область, Nov 2026): известняковый щебень 1 088, известковый 481 (35 % of the type demand → both spellings),
+// щебень известняк 193, купить 129 + 73, цена 102 + 50, с доставкой 66. 20-40 has its own sub-page; 5-20 and 40-70 are anchored
+// blocks (#5-20, #40-70) until the May 2027 re-check. Prices from prices.ts IDs lm5_20 / lm20_40 / lm40_70; specs and density
+// are typical values (data/shcheben.ts; passport not published, client 2026-12-09). Other fractions and limestone отсев: to order, price on request (client 2026-12-09).
+import Shots from '../../../../components/Shots.astro';
+import Base from '../../../../layouts/Base.astro';
+import Section from '../../../../components/Section.astro';
+import MaterialHero from '../../../../components/materials/MaterialHero.astro';
+import OrderTable from '../../../../components/materials/OrderTable.astro';
+import MaterialTail from '../../../../components/materials/MaterialTail.astro';
+import type { Step } from '../../../../components/Steps.astro';
+import type { FaqItem } from '../../../../components/Faq.astro';
+import Delivery from '../../../../components/materials/Delivery.astro';
+import Calc from '../../../../components/materials/Calc.astro';
+import { link, u } from '../../../../data/site';
+import { rub, N, deliveryNote, groupMin, S, priceHtml } from '../../../../data/prices';
+import { faqSchema } from '../../../../data/schema';
+import { SH, LM, rocks, rock, lmFractions, lmSpecs, trucksT, priceOf, perM3 } from '../../../../data/shcheben';
+import { deliveryTiles, trust } from '../../../../data/materials';
+
+const nb = '\u00a0';
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Щебень', href: SH }, { name: 'Известняковый', href: LM }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const lime = rock('shchebenLimestone');
+const from = groupMin('shchebenLimestone');
+const price = t(from);
+const fr = lmFractions.map(f => ({ ...f, p: priceOf(f.id), m3: perM3(priceOf(f.id), lime.density), href: `${LM}${f.anchor}/` }));
+const sub = (f: typeof fr[number]) => link(f.href);
+const orderOf = (f: typeof fr[number]) => ({ order: `Щебень известняковый ${f.label}`, orderPrice: `${t(f.p)} + доставка` });
+const heroRows = fr.map(f => ({ label: `Фракция ${f.label}`, price: priceHtml(t(f.p)), href: sub(f) ?? `#${f.anchor}`, ...orderOf(f) }));
+const priceRows = fr.map(f => ({ name: f.label, href: sub(f) ?? `#${f.anchor}`, small: f.use.split(',')[0], c1: priceHtml(`от ${rub(f.p)} ₽`), c2: priceHtml(`≈ ${rub(f.m3)} ₽`), ...orderOf(f) }));
+
+// Truck examples (brief §7.3): tonnes × price per fraction.
+const p2040 = priceOf('lm20_40');
+// Тонар first: the limestone pages stress it (client 2026-12-09).
+const trips = [...trucksT].sort((a, b) => Number(a.body) - Number(b.body)).map(x => ({ ...x, m3: x.body ? null : Math.round(x.t / lime.density), sum: x.t * p2040 }));
+
+const tripRows = trips.map(x => ({ name: x.name, small: x.name === 'Тонар' ? 'самое выгодное на объём' : undefined, cur: x.name === 'Тонар',
+  c1: priceHtml(`${x.pre}${x.t} т`), c1small: x.m3 ? `≈ ${x.m3} м³` : undefined, c2: priceHtml(`от ${rub(x.sum)} ₽`),
+  order: `Щебень известняковый 20–40 мм, ${x.name.toLowerCase()}`, orderPrice: `от ${rub(x.sum)} ₽ + доставка` }));
+
+// Comparison with granite and gravel (brief §7.6): same fraction 20–40.
+const cheaper = Math.round((1 - p2040 / priceOf('gr20_40g')) * 100 / 5) * 5; // % cheaper than granite 20–40
+const cmpRows: [string, (r: typeof rocks[number]) => string][] = [
+  ['Цена 20–40, за тонну', r => `от ${rub(priceOf({ shchebenGranite: 'gr20_40g', shchebenGravel: 'gv20_40', shchebenLimestone: 'lm20_40' }[r.id]))} ₽`],
+  ['Прочность, марка', r => r.strength],
+  ['Морозостойкость', r => r.frost],
+  ['Где лучше', r => ({ shchebenGranite: 'бетон М300+, дороги под грузовики', shchebenGravel: 'бетон частного дома, дренаж', shchebenLimestone: 'отсыпка дорог, площадок, засыпка ям' }[r.id])],
+];
+
+const steps: Step[] = [
+  ['Заявка', 'Фракция, сколько тонн или размеры площадки, адрес. Круглосуточно'],
+  ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
+  ['Доставка', 'Самосвалом в согласованное время, день в день'],
+  ['Документы', 'Паспорт качества на партию (по запросу), накладная'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Известковый или известняковый щебень — есть разница?', a: 'Нет, это одно и то же: щебень из дроблёного известняка. «Известковый» — просто другое название.' },
+  { q: 'Какие фракции известнякового щебня есть?', a: 'В продаже 5–20, 20–40 и 40–70 мм. Под заказ: 10–20, 70–150 и известняковый отсев — цена по запросу.' },
+  { q: 'Сколько тонн в кубе известнякового щебня?', a: `Примерно ${lime.dRange}${nb}т в 1 м³ насыпью. Вес зависит от фракции и влажности; точный вес партии — в паспорте качества и накладной.` },
+  { q: 'Какая марка прочности у известнякового щебня?', a: 'Обычно известняковый щебень — М400–М800. Точная марка — в паспорте качества, паспорт партии выдаём по запросу.' },
+  { q: 'Подходит ли известняковый щебень для бетона?', a: 'Для бетона до М200 — дорожек, отмостки, подготовки под фундамент — да, берут фракцию 5–20. Для несущих конструкций и бетона М300 и выше нужен гранитный щебень.' },
+  { q: 'Какой щебень взять на дорогу к дому?', a: `Нижний слой — 40–70 мм, верхний — 20–40 мм, щели заполняют фракцией 5–20. Для легковых машин известняка хватает. Ещё вариант — ЩПС на известняке, ${t(priceOf('sps_lm'))}.` },
+  { q: 'Можно заказать тонар щебня?', a: `Да, от ${N.tonarMinT}${nb}т за рейс. Для дорог, площадок и отсыпки участков это дешевле нескольких самосвалов.` },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Самовывоза нет, привозим своими машинами.` },
+  { q: 'Сколько стоит машина известнякового щебня с доставкой?', a: `Цена тонны × вес машины + доставка. Например, ${trips[0].t}${nb}т щебня 20–40 тонаром — от ${rub(trips[0].sum)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
+  { q: 'Какие документы даёте?', a: 'Паспорт качества на партию (по запросу), накладная. Для компаний — договор, счёт и закрывающие документы, цены с НДС.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'Щебень известняковый',
+    description: 'Известняковый (известковый) щебень фракций 5–20, 20–40, 40–70 мм навалом с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: Math.min(...fr.map(f => f.p)), highPrice: Math.max(...fr.map(f => f.p)), offerCount: fr.length,
+      offers: fr.map(f => ({ '@type': 'Offer', name: `Щебень известняковый ${f.label}`, price: f.p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: f.p, priceCurrency: 'RUB', unitText: 'т' } })) } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`Известняковый щебень купить с доставкой — цена от ${rub(from)} ₽/т | ТАНДЕМ`}
+  description={`Известняковый (известковый) щебень фракций 5-20, 20-40, 40-70 с доставкой самосвалами по Москве и области, доставка тонарами от ${N.tonarMinT} т. Цена за тонну и за куб, паспорт качества, цены с НДС.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Известняковый щебень с доставкой по Москве и Московской области"
+  lead="Известняковый щебень — самый недорогой: им отсыпают дороги, площадки и парковки, засыпают ямы. Привозим самосвалами напрямую с карьеров и считаем, сколько тонн нужно."
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `тонар от ${N.tonarMinT}${nb}т` },
+    { icon: 'pile', b: 'Напрямую', t: 'с карьеров' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →"
+  photo={{ src: '/img/work-limestone-rail.jpg', alt: 'Известняковый щебень' }}
+  bar={{ name: 'Известняковый щебень', price: t(from), tabs: [['ceny', 'Цены'], ['frakcii', 'Фракции'], ['sravnenie', 'Сравнение'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.direct, trust.cars, trust.gost, trust.nds]}>
+  <p class="facts lic" slot="facts-extra">Возим тонарами от {N.tonarMinT} т — напрямую с карьера, выгоднее на больших объёмах</p>
+</MaterialHero>
+
+<Section accent id="ceny" title="Цены на известняковый щебень">
+  <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ {lime.dRange}{nb}т в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
+  <OrderTable head={['Фракция', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Точный вес — в паспорте качества: плотность ≈ {lime.dRange} т/м³. Фракции в продаже: 5–20, 20–40 и 40–70 мм. Под заказ: 10–20, 70–150 и известняковый отсев — цена по запросу.</OrderTable>
+</Section>
+
+<Section id="cena-mashiny" title="Сколько стоит машина щебня">
+  <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Пример для фракции 20–40, {t(p2040)}.</Fragment>
+  <OrderTable head={['Машина', 'Щебня', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+</Section>
+
+<Section id="frakcii" title="Фракции известкового щебня и для чего они">
+  <Fragment slot="sub">Фракция — размер камней в миллиметрах. Мелкий щебень идёт в бетон и на расклинцовку, средний — на дороги и площадки, крупный — в нижний слой и засыпку.</Fragment>
+  <div class="grid" style="--c:3">
+    {fr.map(f => (
+      <div class="card tile" id={f.anchor}>
+        <span class="k"><Price s={t(f.p)} /></span>
+        <b>{sub(f) ? <a href={sub(f)}>Щебень известняковый {f.label}</a> : `Щебень известняковый ${f.label}`}</b>
+        <ul class="list">{f.uses.map(x => <li>{x[0].toUpperCase() + x.slice(1)}</li>)}</ul>
+        <button class="row-go tile-go" type="button" data-order={`Щебень известняковый ${f.label}`} data-price={`${t(f.p)} + доставка`}>Заказать</button>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section id="harakteristiki" title="Характеристики известнякового щебня">
+  <Fragment slot="sub">Известняк мягче гранита: щебень из него легче, дешевле и хорошо уплотняется катком. Для бетона высокой марки и дорог под грузовики он не годится — там нужен гранит.</Fragment>
+  <div class="split">
+  <div class="card tbl kv">
+    {lmSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Типичные значения по ГОСТ. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
+  </div>
+  <figure class="card pic"><img src={u('/img/work-limestone-closeup.jpg')} alt="Куча известнякового щебня на объекте" loading="lazy" decoding="async" width="800" height="600"><figcaption>Известняковый щебень на объекте</figcaption></figure>
+  </div>
+</Section>
+
+<Section id="sravnenie" title="Известняковый, гранитный или гравийный">
+  <Fragment slot="sub">Известняковый щебень 20–40 дешевле гранитного примерно на {cheaper} %. Если щебень идёт под отсыпку, переплачивать за гранит не нужно. Для бетона М300 и выше и для дорог под грузовики берите гранитный.</Fragment>
+  <div class="card tbl rk">
+    <div class="th"><span></span>{rocks.map(r => <span>{r.short}</span>)}</div>
+    {cmpRows.map(([k, f]) => <div class="tr"><span class="name">{k}</span>{rocks.map(r => <span class={`pr${r.id === 'shchebenLimestone' ? ' cur' : ''}`}><Price s={f(r)} /></span>)}</div>)}
+    <div class="foot"><span>Марки и морозостойкость — типичные значения по рынку. Все виды и фракции — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
+  </div>
+  <Shots items={[
+    ['work-limestone-rail.jpg', 'Известняковый щебень'],
+    ['work-granite-base.jpg', 'Гранитный щебень'],
+    ['work-gravel-plot.jpg', 'Гравийный щебень'],
+  ]} />
+</Section>
+
+<Calc title="Сколько щебня нужно" items={fr.map(f => ({ label: `Известняковый ${f.label}`, price: f.p, density: lime.density }))} selected={1}
+  sub="Введите размеры и толщину слоя — посчитаем объём, примерный вес и цену щебня. Обычный слой: дорожка 10–15 см, площадка и парковка 15–20 см, дорога 20–30 см."
+  presets={[['дорожка 10–15', 12], ['площадка и парковка 15–20', 18], ['дорога 20–30', 25]]}
+  note={`Вес — по примерной плотности ${lime.dRange} т/м³, точный — в паспорте качества. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<Delivery title="Доставка известнякового щебня"
+  sub="Привозим щебень своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
+  photo={{ src: '/img/work-limestone-truck.jpg', alt: 'Самосвал выгружает известняковый щебень на объекте в Москве' }}
+  tiles={[
+    { b: `Машина ${S.matTruckM3}${nb}м³`, t: 'самосвалы' },
+    { b: `От ${N.tonarMinT}${nb}т за рейс`, t: 'тонар' },
+    ...deliveryTiles().slice(2),
+  ]} more="/dostavka/#tonar">
+  <p><b>Для дороги</b> можно взять готовую смесь — <a class="ln" href={link(`${M}shchps/`)}>ЩПС на известняке</a>, <span><Price s={t(priceOf('sps_lm'))} /></span>. {deliveryNote}.</p>
+</Delivery>
+
+<MaterialTail
+  docs={{ items: [
+    { t: 'Паспорт качества', p: 'На партию, по запросу: фракция, марка, лещадность, морозостойкость. Щебень по ГОСТ 8267-93.' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+    { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
+  ] }}
+  steps={steps} stepsTitle="заказать щебень"
+  geo={{ title: 'Доставка известнякового щебня по Москве и Московской области', base: '/nerudnye-materialy/shcheben/',
+    sub: 'Доставляем известняковый щебень в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  works={{ sub: 'Фото с наших объектов: известняковый щебень, который мы привезли самосвалами и тонарами.', items: [
+    ['work-limestone-city.jpg', 'Известняковый щебень на стройплощадке в Москве'],
+    ['work-limestone-tonar.jpg', 'Тонар выгружает известняковый щебень'],
+    ['work-limestone-yard.jpg', 'Щебень у жилого дома'],
+  ] }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'Все виды щебня', href: SH, text: 'Гранитный, гравийный, известняковый.' },
+    { name: 'Гранитный щебень', href: rock('shchebenGranite').href, text: 'Для бетона и нагруженных дорог.' },
+    { name: 'Гравийный щебень', href: rock('shchebenGravel').href, text: 'Для бетона частного дома и дренажа.' },
+    { name: 'ЩПС', href: `${M}shchps/`, text: 'Готовая смесь для основания дорог.' },
+    { name: 'Отсев', href: `${M}otsev/`, text: 'Для дорожек и плитки.' },
+    { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт после выемки под дорогу.' },
+  ] }}
+  lead={{ comment: 'Известняковый щебень: фракция, сколько тонн или размеры площадки, адрес', title: 'известняковый щебень с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, подберём фракцию и назовём цену машины с доставкой.' }} />
+</main>
+</Base>

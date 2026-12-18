@@ -1,0 +1,13 @@
+---
+// Standard page section: H2 + optional grey intro, content in the slot. Surface (white / grey) comes from the position among the page's sections (global.css «surfaces»), never from a prop.
+// title = full H2 text; sub = plain intro text; for an intro with markup use <Fragment slot="sub">…</Fragment>.
+// accent: the first word of the H2 turns orange — opt-in, at most 3 orange H2 per page (the lead form and the reviews already use two).
+interface Props { title: string; id?: string; sub?: string; accent?: boolean }
+const { title, id, sub, accent = false } = Astro.props;
+const [first, ...rest] = title.split(' ');
+---
+<section class="s" id={id}><div class="in">
+  <h2>{accent ? <><span class="or">{first}</span> {rest.join(' ')}</> : title}</h2>
+  {sub ? <p class="sub">{sub}</p> : Astro.slots.has('sub') && <p class="sub"><slot name="sub" /></p>}
+  <slot />
+</div></section>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54.2 -168.8 443.5 181.2" data-scale="1:100" role="img" aria-label="Бункер 8 м³">
+  <title>Бункер 8 м³</title>
+  <line x1="-33.5" y1="0" x2="368.5" y2="0" class="edge ground" fill="none" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="62.5" y="-9.0" width="210.0" height="9.0" rx="0.0" class="edge" fill="#fff" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="52.5,-9.0 282.5,-9.0 335.0,-148.0 0.0,-148.0" class="sil" fill="#fff" stroke="#1d1d1b" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="48.3" y1="-137.0" x2="286.7" y2="-137.0" class="edge" fill="none" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="110.0" y1="-9.0" x2="110.0" y2="-137.0" class="det" fill="none" stroke="#1d1d1b" stroke-width="0.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="167.5" y1="-9.0" x2="167.5" y2="-137.0" class="det" fill="none" stroke="#1d1d1b" stroke-width="0.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="225.0" y1="-9.0" x2="225.0" y2="-137.0" class="det" fill="none" stroke="#1d1d1b" stroke-width="0.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="57.5" y="-115.0" width="14.0" height="14.0" rx="3.0" class="edge" fill="#fff" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="263.5" y="-115.0" width="14.0" height="14.0" rx="3.0" class="edge" fill="#fff" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="117.5" y="-83.0" width="100.0" height="38.0" rx="0.0" class="edge" fill="#fff" stroke="#1d1d1b" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="167.5" y="-56.0" font-family="Golos Text, Arial, sans-serif" font-weight="700" font-size="23.0" text-anchor="middle" fill="#1d1d1b">8 м³</text>
+</svg>

@@ -1,0 +1,104 @@
+---
+import Price from '../Price.astro';
+import Section from '../Section.astro';
+// Pit calculator (brief razrabotka-kotlovana.md §7.5): bottom L × W, depth, soil, slopes yes / no →
+// m³ in the ground (prismoid with СНиП 12-04 slopes) → digging ₽ at prices.ts pitDig (dense m³); × client loosening factor →
+// loose m³ → 20 m³ trucks → removal ₽ at prices.ts soil; total «от» = digging + removal. Hints below pitMinM3 / soilMinM3.
+// Own maths (materials/Calc has none of it), v2 markup of Calc: the .mc-* rules of global.css «calculator» (grey form panel, ink result panel).
+// Below the removal minimum the hint says «посчитаем по минимальному объёму», so the removal sum is billed at N.soilMinM3 (lesson calc-minimum); the digging hint only
+// says «Копаем заказы от …», it states no billing rule, so digging stays dense × price; the volume rows stay the real ones. The orange button opens the order dialog with the computed volume and the «от» sum (`order`: what it shows for an empty form).
+import { P, N, rub, soilPerTruck } from '../../data/prices';
+import { calcSoils, pitVolume, slopeAt } from '../../data/kotlovan';
+interface Props { title: string; sub?: string; order: { title: string; price: string } }
+const { title, sub, order } = Astro.props;
+const nb = ' ';
+const ex = { l: 10, w: 12, h: 2 };
+const s0 = calcSoils[0];
+const m0 = slopeAt(s0.m, ex.h) ?? 0;
+const dense = pitVolume(ex.l, ex.w, ex.h, m0), loose = dense * s0.k[1];
+const [lo, hi] = soilPerTruck.dump20;
+const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
+const k1000 = (n: number) => Math.round(n / 1000) * 1000;
+const dig = k1000(dense * P.pitDig), cost = k1000(Math.max(loose, N.soilMinM3) * P.soil);
+const hints = [
+  Math.round(dense) < N.pitMinM3 && `Копаем заказы от ${N.pitMinM3}${nb}м³.`,
+  Math.round(loose) < N.soilMinM3 && `Минимальный вывоз — ${N.soilMinM3}${nb}м³: посчитаем по минимальному объёму.`,
+].filter(Boolean).join(' ');
+const sum = `от ${rub(dig + cost)} ₽`;
+---
+<Section id="kalkulyator" title={title} sub={sub}>
+  <div class="mc mc-pit pcalc" data-soils={JSON.stringify(calcSoils)} data-price={P.soil} data-t={JSON.stringify([lo, hi])} data-min={N.soilMinM3} data-dig={P.pitDig} data-digmin={N.pitMinM3} data-order={order.title} data-oprice={order.price}>
+    <div class="mc-form">
+      <div class="mc-m">
+        <span class="mc-lbl" id="mc-soil">Грунт</span>
+        <div class="mc-seg sh" role="radiogroup" aria-labelledby="mc-soil" style={`--k:${calcSoils.length}`}>
+          {calcSoils.map((s, i) => <label><input type="radio" name="soil" value={i} checked={i === 0}><span>{s.label}</span></label>)}
+        </div>
+      </div>
+      <div class="mc-dims">
+        <label>Длина дна, м<input name="l" type="number" inputmode="decimal" min="0" step="0.5" value={ex.l}></label>
+        <label>Ширина дна, м<input name="w" type="number" inputmode="decimal" min="0" step="0.5" value={ex.w}></label>
+        <label>Глубина, м<input name="h" type="number" inputmode="decimal" min="0" step="0.1" value={ex.h}></label>
+      </div>
+      <label class="mc-chk"><input name="slope" type="checkbox" checked> С откосами без крепления (СНиП 12‑04‑2002)</label>
+      <p class="mc-note">Объём считаем по размерам дна и глубине, с откосами — по нормативной крутизне для грунта и глубины. Вывоз — по рыхлому грунту в кузовах, суглинок и глина берутся с верхним коэффициентом разрыхления. Расчёт примерный: точно посчитаем по плану или фото.</p>
+      <p class="mc-note" data-o="msg" hidden={!hints}>{hints}</p>
+    </div>
+    <div class="mc-res" aria-live="polite">
+      <dl>
+        <div><dt>Грунта в котловане</dt><dd data-o="dense">{fmt(dense)}{nb}м³</dd></div>
+        <div><dt>Откос</dt><dd data-o="slope">{m0 ? `1:${String(m0).replace('.', ',')}` : 'отвесно'}</dd></div>
+        <div><dt>Вывезти рыхлого, примерно</dt><dd data-o="loose">≈{nb}{fmt(loose)}{nb}м³</dd></div>
+        <div><dt>Самосвалов 20{nb}м³</dt><dd data-o="trucks">{Math.ceil(loose / hi)}–{Math.ceil(loose / lo)}</dd></div>
+        <div class="w"><dt>Вывоз и утилизация</dt><dd data-o="cost"><Price s={`≈ ${rub(cost)} ₽`} /></dd></div>
+        <div class="w"><dt>Копка с погрузкой</dt><dd data-o="dig"><Price s={`≈ ${rub(dig)} ₽`} /></dd></div>
+        <div class="sum"><dt>Копка и вывоз</dt><dd data-o="total"><Price s={sum} /></dd></div>
+      </dl>
+      <button class="btn p" type="button" data-o="go" data-order={`Разработка котлована, ${fmt(dense)}${nb}м³`} data-price={sum}>Заказать по этому расчёту</button>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { pitVolume, slopeAt } from '../../data/kotlovan';
+  import { priceHtml } from '../../data/price-html';
+  const nb = ' ';
+  const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
+  document.querySelectorAll<HTMLElement>('.pcalc').forEach(box => {
+    const soils = JSON.parse(box.dataset.soils!) as { k: [number, number]; m: number[] }[];
+    const price = Number(box.dataset.price), digPrice = Number(box.dataset.dig), digMin = Number(box.dataset.digmin), [lo, hi] = JSON.parse(box.dataset.t!) as [number, number], min = Number(box.dataset.min);
+    const val = (n: string) => Math.max(0, parseFloat((box.querySelector<HTMLInputElement>(`input[name=${n}]`)!.value || '0').replace(',', '.')) || 0);
+    const out = (k: string) => box.querySelector<HTMLElement>(`[data-o=${k}]`)!;
+    const run = () => {
+      const s = soils[Number(box.querySelector<HTMLInputElement>('input[name=soil]:checked')!.value)];
+      const h = val('h'), useSlope = box.querySelector<HTMLInputElement>('input[name=slope]')!.checked;
+      const m = useSlope ? slopeAt(s.m, h) : 0;
+      const hints: string[] = [];
+      if (m === null) hints.push('Глубже 5 м откосы и крепление назначают по проекту — посчитаем по документации.');
+      const dense = pitVolume(val('l'), val('w'), h, m ?? 0), loose = dense * s.k[1];
+      out('dense').textContent = `${fmt(dense)}${nb}м³`;
+      out('slope').textContent = !useSlope ? 'без откосов' : m === null ? 'по проекту' : m === 0 ? 'отвесно' : `1:${String(m).replace('.', ',')}`;
+      out('loose').textContent = `≈${nb}${fmt(loose)}${nb}м³`;
+      const t1 = Math.ceil(loose / hi), t2 = Math.ceil(loose / lo);
+      out('trucks').textContent = loose > 0 ? (t1 === t2 ? String(t1) : `${t1}–${t2}`) : '—';
+      // below the removal minimum the removal is billed at the minimum (the hint says so)
+      const dig = Math.round(dense * digPrice / 1000) * 1000, cost = Math.round(Math.max(loose, loose > 0 ? min : 0) * price / 1000) * 1000;
+      const sum = `от ${fmt(dig + cost)} ₽`;
+      out('cost').innerHTML = priceHtml(`≈ ${fmt(cost)} ₽`);
+      out('dig').innerHTML = priceHtml(`≈ ${fmt(dig)} ₽`);
+      out('total').innerHTML = priceHtml(sum);
+      if (dense > 0 && Math.round(dense) < digMin) hints.push(`Копаем заказы от ${digMin}${nb}м³.`);
+      if (loose > 0 && Math.round(loose) < min) hints.push(`Минимальный вывоз — ${min}${nb}м³: посчитаем по минимальному объёму.`);
+      const msg = out('msg');
+      msg.textContent = hints.join(' ');
+      msg.hidden = !hints.length;
+      // the dialog gets the computed volume and the sum; an empty form falls back to the page's own order text
+      const go = out('go');
+      go.dataset.order = dense > 0 ? `Разработка котлована, ${fmt(dense)}${nb}м³` : box.dataset.order!;
+      go.dataset.price = dense > 0 ? sum : box.dataset.oprice!;
+    };
+    box.addEventListener('input', run);
+    box.addEventListener('change', run);
+    run();
+  });
+</script>

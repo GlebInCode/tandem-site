@@ -1,0 +1,28 @@
+---
+// «Как укладываем» layout of the asphalt pages (v2): the steps card (default slot, numbered list) beside its photo cards; no photos → one column (object pages).
+// The steps keep their own block (inline links and gaps; `Steps` is the one ink band of the page). Photos = the shared photo card (.acc-shot: 4:3, natural height, caption grey).
+import { u } from '../../data/site';
+interface Props { pics?: [file: string, alt: string, caption: string][] }
+const { pics = [] } = Astro.props;
+---
+<div class:list={['as-split', { one: !pics.length }]}>
+  <div class="card as-steps"><slot /></div>
+  {pics.length > 0 && (
+    <div class="as-pics">
+      {pics.map(([file, alt, caption]) => (
+        <figure class="card shot acc-shot"><img src={u('/img/' + file)} alt={alt} loading="lazy" decoding="async" width="1200" height="900"><figcaption>{caption}</figcaption></figure>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .as-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+  .as-split.one{grid-template-columns:minmax(0,1fr)}
+  .as-steps{padding:28px 32px}
+  .as-steps :global(ol){margin:0;padding:0 0 0 22px;display:grid;gap:12px;font-size:16px;line-height:1.5;color:var(--ink2)}
+  .as-steps :global(li::marker){color:var(--cap);font-weight:500}
+  .as-steps :global(b){font-weight:600;color:var(--ink)}
+  .as-pics{display:grid;gap:20px;align-items:start}
+  @media (max-width:900px){.as-split{grid-template-columns:minmax(0,1fr);gap:12px}.as-steps{padding:20px}.as-pics{gap:12px}.as-steps :global(ol){gap:10px}}
+</style>

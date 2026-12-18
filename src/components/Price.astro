@@ -1,0 +1,8 @@
+---
+// The one price markup (D-168): number strong ink, «от», «₽» and units small grey. `s` is a price string built from prices.ts helpers,
+// e.g. `от ${rub(P.gazel)} ₽` or a ready string like t(p). Classes `.pv` / `.pu` live in global.css.
+import { priceHtml } from '../data/prices';
+interface Props { s: string }
+const { s } = Astro.props;
+---
+<Fragment set:html={priceHtml(s)} />

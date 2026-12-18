@@ -1,0 +1,56 @@
+---
+import Price from '../Price.astro';
+import DocRows from '../materials/DocRows.astro';
+import TileParts from './TileParts.astro';
+// Tiles block for waste-type pages: «Где поставить», «Документы и оплата» and similar (v2, stage 6a). A tile text can end with a
+// client gap (draft shown in yellow). Optional id for anchors, cols = tiles per row on desktop (2–4).
+// id="dokumenty" (tiles without a `k` line) renders as DocRows, the document block of the material pages.
+// Tile: white 18 px card, title 17/600, text 15 grey; k with a price («от … ₽») = the price 20/600 above the title; order = «Заказать» pill at the bottom.
+// The tile count fills the grid (layout rule, no build error): the component picks the column count so no tile stands alone in the last row
+// (preferred cols, then fewer / more; a last row of 2 or 3 tiles stretches over the row; none fits → one column), separately for desktop and 561–900 px.
+import Gap from '../Gap.astro';
+import type { GapId } from '../../data/gaps';
+import { u } from '../../data/site';
+// order: a tile with a price that has no page of its own gets «Заказать» (M23, user 2026-12-04).
+// p: a string, or parts with inline links, prices ({ price } goes through <Price>) and client gaps ({ gap, draft }); list: bullet lines (shared .list) between the title and the text (грунт с мусором).
+// foot: a last line of the tile pinned to its bottom (stage 7a: «Цена — по смете после замера.» / «Укладка крошки — от … ₽/м².»), the same parts as p.
+// photo: [file, alt, caption] — the tiles stack in one column on the left, a photo card on the right (4:3, natural height, align start); phones: tiles, then the photo (stage 7a, котлован «Техника»).
+export type TilePart = string | { text: string; href: string } | { price: string } | { gap: GapId; draft?: string };
+export type InfoTile = { t: string; p?: string | TilePart[]; foot?: TilePart[]; list?: string[]; gap?: GapId; draft?: string; k?: string; order?: { title: string; price: string } };
+interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string; photo?: [file: string, alt: string, caption: string] }
+const { title, sub, items, cols = 3, id, photo } = Astro.props;
+const n = items.length;
+// A column count c works when rows are full or the last row holds 2–3 tiles (it then spans 12 / r of the 12-column grid).
+const ok = (c: number) => c <= n && (n % c === 0 || n % c >= 2);
+const pick = (...cs: number[]) => cs.find(ok) ?? 1;
+const cd = photo ? 1 : pick(Math.min(cols, n), 4, 3, 2);      // desktop (with a photo: one column)
+const ct = photo ? 1 : pick(2, 3);                             // 561–900 px
+const span = (c: number, i: number) => 12 / (n - (n % c) <= i && n % c ? n % c : c);
+const Wrap = photo ? 'div' : Fragment; // the photo layout needs a wrapper; without a photo the markup stays as before
+const docs = id === 'dokumenty' && !items.some(it => it.k);
+const priced = (k?: string) => !!k && k.includes('₽');
+---
+{docs ? (
+  <DocRows title={title} sub={sub} items={items}><slot /></DocRows>
+) : (
+<section class="s" id={id}><div class="in">
+  <h2>{title}</h2>
+  {sub ? <p class="sub">{sub}</p> : <div style="height:20px" />}
+  <Wrap {...(photo ? { class: 'it-w' } : {})}>
+    <div class="it-g">
+      {items.map((it, i) => (
+        <div class="card it" style={`--sd:${span(cd, i)};--st:${span(ct, i)}`}>
+          {it.k && (priced(it.k) ? <span class="it-pr"><Price s={it.k} /></span> : <span class="it-k"><Price s={it.k} /></span>)}
+          <b>{it.t}</b>
+          {it.list && <ul class="list">{it.list.map(x => <li>{x}</li>)}</ul>}
+          {(it.p || it.gap) && <p>{typeof it.p === 'string' ? it.p : it.p && <TileParts parts={it.p} />}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>}
+          {it.foot && <p class="it-ft"><TileParts parts={it.foot} /></p>}
+          {it.order && <button class="row-go it-go" type="button" data-order={it.order.title} data-price={it.order.price}>Заказать</button>}
+        </div>
+      ))}
+    </div>
+    {photo && <figure class="card shot acc-shot"><img src={u('/img/' + photo[0])} alt={photo[1]} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{photo[2]}</figcaption></figure>}
+  </Wrap>
+  <slot />
+</div></section>
+)}

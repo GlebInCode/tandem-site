@@ -1,0 +1,161 @@
+---
+import Price from '../../../components/Price.astro';
+// Chernozem with delivery (D-79). Brief: docs/pages/briefs/chernozem-grunt.md; layout = materials hub + soil-removal blocks.
+// Queries: купить чернозем 1 475 / Nov (72.8 k / 12 months, peaks Apr–May and Aug–Sep), доставка чернозема 598, чернозем цена 262,
+// куб / машина / камаз чернозема ≈ 500, для огорода / грядок ≈ 170. Price per m³ (tonnes = reference line only).
+// Client 2026-12-06: from 10 m³ (N.matMinM3), chernozem is sieved. Origin, price per truck, photos declined for now (D-107). Prices only from prices.ts.
+import Shots from '../../../components/Shots.astro';
+import Video from '../../../components/Video.astro';
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import TaskCards, { type Task } from '../../../components/materials/TaskCards.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
+import Calc from '../../../components/materials/Calc.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
+import PriceRows from '../../../components/waste/PriceRows.astro';
+import { link } from '../../../data/site';
+import { deliveryTiles, trust } from '../../../data/materials';
+import { catalog, rub, N, deliveryNote, groupMin, S, priceHtml } from '../../../data/prices';
+import { faqSchema, serviceSchema } from '../../../data/schema';
+
+const nb = '\u00a0';
+const M = '/nerudnye-materialy/';
+const name = 'Чернозём';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name, href: `${M}chernozem/` }];
+const priceOf = (id: string) => catalog.flatMap(g => g.rows).find(r => r.id === id)!.price!;
+const chern = priceOf('chern');
+const price = `от ${rub(chern)} ₽/м³`;
+const fertMin = groupMin('grunt');
+const order = { title: 'Чернозём', price: `${price} + доставка` };
+
+// «Огород 6 × 10 м, слой 20 см» is the worked example (brief §7.5): the calculator opens with it.
+const ex = { w: 6, l: 10, layer: 0.2 };
+const exVolume = Math.round(ex.w * ex.l * ex.layer * 10) / 10;
+const dens = '0,75–0,9'; // t per m³ of loose chernozem, market reference (ekogrunty) [hyp]
+
+// «Для чего берут чернозём»: task, layer (the answer chip), what it is for; icons from the sprite
+const uses: Task[] = [
+  { icon: 'layers', task: 'Огород и грядки', answer: 'Слой 15–20 см', why: 'Овощи, ягоды, высокие грядки. Чернозём можно смешать с родной землёй или песком' },
+  { icon: 'house', task: 'Теплица', answer: 'Слой 20–25 см', why: 'Замена старой земли в теплице раз в несколько лет' },
+  { icon: 'pile', task: 'Клумбы и сад', answer: 'Слой 20–30 см', why: 'Цветники, приствольные круги, посадка кустов и деревьев' },
+  { icon: 'layers', task: 'Газон', answer: 'Слой 10–15 см', why: 'Под посев и рулонный газон. Дешевле — плодородный или газонный грунт' },
+];
+
+const steps: Step[] = [
+  ['Заявка', 'По телефону или в мессенджере, круглосуточно: адрес участка, площадь и сколько кубов нужно'],
+  ['Расчёт', 'Считаем объём по площади и слою, называем цену чернозёма и доставки'],
+  ['Доставка', 'Самосвал приезжает в согласованное время, день в день'],
+  ['Выгрузка', 'Высыпаем чернозём там, куда подъедет самосвал'],
+  ['Документы', 'Паспорт качества; для компаний — договор и закрывающие документы'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Сколько стоит машина чернозёма?', a: `Чернозём — ${price}, цена машины = объём × цена за куб. Например, ${N.matMinM3}${nb}м³ — от ${rub(chern * N.matMinM3)} ₽ за материал. Доставку считаем отдельно, по адресу и объёму.` },
+  { q: 'Сколько чернозёма нужно на огород или газон?', a: `Площадь × толщина слоя. Для грядок берут слой 15–20 см, для газона — 10–15 см, для клумб — 20–30 см. Огород ${ex.w} × ${ex.l} м со слоем ${ex.layer * 100} см — это ${String(exVolume).replace('.', ',')}${nb}м³ чернозёма.` },
+  { q: 'Сколько тонн в кубе чернозёма?', a: `Примерно ${dens} т в 1${nb}м³ насыпного чернозёма: зависит от влажности и состава. Продаём и считаем чернозём в кубометрах.` },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinM3}${nb}м³ чернозёма.` },
+  { q: 'Чем чернозём отличается от плодородного грунта?', a: 'В чернозёме больше гумуса: его берут для грядок, теплиц и клумб. Плодородный грунт дешевле и подходит для сада, газона и общего плодородного слоя.' },
+  { q: 'Можно ли поднять участок чернозёмом?', a: 'Невыгодно: для подъёма и выравнивания участка берут грунт для подсыпки или песок, а чернозём или плодородный грунт кладут сверху слоем 15–20 см.' },
+  { q: 'Есть ли документы на чернозём?', a: 'Да, паспорт качества на материал. Для компаний — договор, счёт и закрывающие документы, цены с НДС.' },
+  { q: 'Можно забрать самовывозом?', a: 'Нет, самовывоза нет — только доставка нашими самосвалами.' },
+  { q: 'Чернозём сеяный?', a: 'Да, продаём сеяный чернозём: без камней, корней и крупных комков — его сразу можно раскладывать по грядкам.' },
+];
+
+const schema = [
+  serviceSchema('Чернозём с доставкой', 'Продажа и доставка чернозёма', [{ name: 'Чернозём, за м³', price: chern, unit: 'м³' }],
+    'Чернозём для огорода, сада, клумб и газона с доставкой самосвалами по Москве и Московской области.'),
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним, уточним адрес и объём"
+  title={`Чернозём купить с доставкой в Москве и МО — ${price} | ТАНДЕМ`}
+  description={`Сеяный чернозём для огорода, сада и газона от ${N.matMinM3} м³. Доставка самосвалами по Москве и области, пропуск в центр, паспорт качества. Цена за куб и за машину.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Чернозём с доставкой по Москве и Московской области"
+  lead="Сеяный чернозём для огорода, грядок, теплиц, клумб и газона. Привезём самосвалом на участок в Москве и области, посчитаем, сколько кубов нужно."
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `тонар от ${N.tonarMinT}${nb}т` },
+    { icon: 'pass', b: 'Есть пропуск', t: 'в Москву и центр' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Заказать чернозём" line="Приём заказов круглосуточно. Паспорт качества на материал"
+  priceTitle="Цена" date="за м³, цены с НДС" footText={`Заказ от ${N.matMinM3} м³`} moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: 'Чернозём', price: priceHtml(price), href: '#ceny', order: order.title, orderPrice: order.price },
+    { label: 'Доставка', price: 'рассчитывается индивидуально' },
+  ]}
+  photo={{ src: '/img/work-soil-screened.jpg', alt: 'Чернозём после грохота: мелкий, без камней и корней' }}
+  bar={{ name: 'Чернозём', price, tabs: [['ceny', 'Цена'], ['dlya-chego', 'Для чего'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[trust.sieved, trust.passportQ, trust.cars, trust.ndsCash]} />
+
+<PriceRows title="Цена чернозёма за куб"
+  sub="Продаём чернозём навалом, самосвалами, цена за кубометр. Цены с НДС."
+  order={order}
+  rows={[
+    { name: 'Чернозём сеяный', note: 'для огорода, сада, клумб и газона', price },
+    { name: 'Доставка самосвалом', note: `машина ${S.matTruckM3} м³ · тонар от ${N.tonarMinT} т`, price: 'рассчитывается индивидуально' },
+    { name: 'Большой объём', note: 'благоустройство, озеленение, застройщики', price: `скидка от ${N.matDiscountT} т` },
+  ]}>
+  Минимальный заказ — {N.matMinM3} м³. {deliveryNote}.
+</PriceRows>
+
+<Section id="dlya-chego" title="Для чего берут чернозём"
+  sub="Чернозём — самая плодородная почва: в нём много гумуса, он держит влагу и подходит почти для всех культур.">
+  <TaskCards items={uses} />
+  <p class="sub" style="margin-top:20px">Чернозём сеяный: без камней и корней, рассыпчатый. Для газона и общего слоя дешевле <a class="ln" href={link(`${M}plodorodnyj-grunt/`)}>плодородный грунт</a> — <span><Price s={`от ${rub(fertMin)} ₽/м³`} /></span>.</p>
+</Section>
+
+<Calc unit="м³" title="Сколько чернозёма нужно" items={[{ label: name, price: chern }]} selected={0}
+  start={{ l: ex.l, w: ex.w, cm: ex.layer * 100 }}
+  sub={`Объём = площадь × толщина слоя. Толщина слоя — по обычным нормам для участка. Пример: огород ${ex.w} × ${ex.l} м, слой ${ex.layer * 100} см — ${String(exVolume).replace('.', ',')} м³. Пришлите площадь участка и что сажаете — посчитаем объём и цену с доставкой.`}
+  presets={[['огород, грядки 15–20', 18], ['газон 10–15', 12], ['клумбы, цветники 20–30', 25], ['теплица 20–25', 22]]}
+  note={`1 м³ насыпного чернозёма весит примерно ${dens} т — зависит от влажности.`} />
+
+<Delivery title="Доставка чернозёма самосвалами"
+  sub="Привозим чернозём своими самосвалами в любую точку Москвы, Московской области и ближайшие города."
+  photo={{ src: '/img/work-chernozem-plot.jpg', alt: 'Чернозём выгружен на участке у дома' }}
+  tiles={deliveryTiles({ minM3: true })} formula={['объём', 'цена за м³', 'доставка']}>
+  <p><b>Подъезд.</b> Самосвалу нужен проезд к участку: пришлите фото въезда — скажем, где лучше выгрузить. {deliveryNote}.</p>
+</Delivery>
+
+<MaterialTail
+  docs={{ title: 'Качество и документы', items: [
+    { t: 'Паспорт качества', p: 'На каждую партию материала.' },
+    { t: 'Сеяный', p: 'Без камней, корней и крупных комков — можно сразу раскладывать по грядкам.' },
+    { t: 'Для компаний', p: 'Договор, безнал, закрывающие документы, цены с НДС.' },
+  ] }}
+  steps={steps} stepsTitle="заказать чернозём"
+  geo={{ title: 'Доставка чернозёма по Москве и Московской области',
+    sub: 'Доставляем чернозём в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  works={{ sub: 'Фото и видео с площадки, где грунт просеивают и грузят в самосвалы.', items: [
+    ['work-soil-screening.jpg', 'Грохот просеивает грунт'],
+    ['work-soil-hall.jpg', 'Просеянный грунт под крышей'],
+    ['work-soil-mound.jpg', 'Грунт на площадке перед погрузкой'],
+  ] }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'Плодородный грунт', href: `${M}plodorodnyj-grunt/`, text: 'Для сада, газона и подсыпки участка.' },
+    { name: 'Песок', href: `${M}pesok/`, text: 'Для подсыпки и дренажа.' },
+    { name: 'Отсев', href: `${M}otsev/`, text: 'Для садовых дорожек и плитки.' },
+    { name: 'ПГС', href: `${M}pgs/`, text: 'Для засыпки и подсыпки участка.' },
+    { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Лишняя земля и глина после планировки.' },
+    { name: 'Все материалы', href: M, text: 'Прайс на щебень, песок, смеси и грунт.' },
+  ] }}
+  lead={{ comment: 'Чернозём: адрес, объём м³ или площадь участка', title: 'чернозём с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, посчитаем объём по площади участка и назовём цену с доставкой.' }}>
+  <Fragment slot="docs">
+    <p class="sub" style="margin-top:20px">На большой объём — благоустройство, озеленение, застройку — скидка от {N.matDiscountT} тонн.</p>
+    <Shots items={[
+      ['work-soil-screened.jpg', 'Чернозём после грохота: мелкий, без камней и корней'],
+    ]}>
+      <Video name="soil-hand" w={480} h={640} caption="Чернозём в руке" />
+    </Shots>
+  </Fragment>
+</MaterialTail>
+</main>
+</Base>

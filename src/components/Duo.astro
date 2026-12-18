@@ -1,0 +1,10 @@
+---
+// Text or tiles on the left, one client photo on the right (D-147). Use inside a section's .in.
+import { u } from '../data/site';
+interface Props { photo: [file: string, caption: string]; flip?: boolean }
+const { photo: [img, cap], flip } = Astro.props;
+---
+<div class:list={['duo', { flip }]}>
+  <div class="duo-t"><slot /></div>
+  <figure class="card shot"><img src={u('/img/' + img)} alt={cap} width="1200" height="900" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>
+</div>

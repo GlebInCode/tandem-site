@@ -1,0 +1,238 @@
+---
+import Price from '../../../components/Price.astro';
+// Asphalt crumb (client item M3, D-118 / D-119). Brief: docs/pages/briefs/asfaltnaya-kroshka.md.
+// Queries (Москва и область, Nov 2026): асфальтная крошка 2 998, асфальтовая 2 372, купить 687 + 431, куб 279 + 149, цена 246 + 254,
+// укладка 211 + 81 (service SERP: DIY block only), как уложить / своими руками / эмульсия ≈ 300, снт 78, тонна 106.
+// Price per tonne from prices.ts row asph; kinds, laying service and all-year supply are client facts (2026-12-09);
+// compaction factor and specs are typical values (data/kroshka.ts); passport not published (client 2026-12-09).
+import Works from '../../../components/Works.astro';
+import Video from '../../../components/Video.astro';
+import Base from '../../../layouts/Base.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
+import Calc from '../../../components/materials/Calc.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
+import { link, u } from '../../../data/site';
+import { rub, P, N, deliveryNote, S, priceHtml } from '../../../data/prices';
+import { faqSchema } from '../../../data/schema';
+import { deliveryTiles, trust } from '../../../data/materials';
+import { perM3, fmt1, priceOf, SH, LM } from '../../../data/shcheben';
+import { KRH } from '../../../data/asphalt';
+import { PS } from '../../../data/pesok';
+import { KR, crumbKinds, crumbPrice, crumbDensity, crumbDRange, crumbDNote, crumbK, crumbSpecs, crumbUses, crumbLayers, crumbExamples, crumbTrips } from '../../../data/kroshka';
+
+const nb = '\u00a0';
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'Асфальтная крошка', href: KR }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const p = crumbPrice();
+const m3 = perM3(p, crumbDensity);
+const lm = priceOf('lm20_40');
+const name = 'Асфальтная крошка';
+const trips = crumbTrips().map(x => ({ ...x, sum: x.t * p }));
+const big = trips[0]; // the 20 м³ truck
+
+const howTo: Step[] = [
+  ['Корыто', 'Снять дёрн и грунт на 20–30 см, выровнять дно с уклоном для воды'],
+  ['Геотекстиль', 'Застелить дно: основание не уйдёт в грунт'],
+  ['Основание', 'Щебень 20-40 слоем 15–20 см, укатать'],
+  ['Крошка', 'Рассыпать слоями по 5–10 см, разровнять'],
+  ['Эмульсия', 'Пролить битумной эмульсией 0,3–0,7 л на м²'],
+  ['Каток', 'Укатать катком 4–10 т, на дорожке — виброплитой'],
+];
+
+const cmpRows: [string, string, string][] = [
+  ['Цена', `${t(p)}`, `${t(lm)} (известняковый 20-40)`],
+  ['Пыль', 'после укатки почти нет: битум связывает слой', 'пылит в сухую погоду'],
+  ['Под колёсами', 'не раскатывается, держит форму', 'камни расползаются без бордюра'],
+  ['Как основание', 'верхний слой дороги или площадки', 'лучше как нижний слой под крошку или асфальт'],
+];
+
+const steps: Step[] = [
+  ['Заявка', 'Сколько тонн или размеры дороги, адрес. Круглосуточно'],
+  ['Расчёт', 'Считаем объём с запасом на укатку и называем цену с доставкой'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
+  ['Доставка', 'Самосвалом в согласованное время, день в день'],
+  ['Выгрузка', 'Выгружаем в точку, которую покажете'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Асфальтная или асфальтовая крошка — есть разница?', a: 'Нет, это одно и то же: срезка старого асфальта дорожной фрезой или дроблёный асфальт. Её ещё называют фрезерованным асфальтом и асфальтовым гранулятом.' },
+  { q: 'Сколько тонн в кубе асфальтной крошки?', a: `Около ${crumbDRange} т в 1 м³ насыпью (${crumbDNote}), в 1 тонне — около ${fmt1(1 / crumbDensity)} м³. Точный вес партии — в накладной.` },
+  { q: 'Сколько крошки нужно на 1 м²?', a: `При слое 10 см после укатки — около ${fmt1(0.1 * crumbK)} м³ насыпью: крошка садится примерно в ${fmt1(crumbK)} раза. Посчитать вашу дорогу можно в калькуляторе выше.` },
+  { q: 'Чем крошка лучше щебня?', a: 'Битум в крошке на солнце и под катком связывает слой: дорога меньше пылит и не расползается под колёсами. Щебень лучше как основание под крошку.' },
+  { q: 'Нужно ли проливать крошку эмульсией?', a: 'На дорогах и парковках — да, 0,3–0,7 литра битумной эмульсии на м²: слой схватывается быстрее и не размывается. На садовой дорожке можно без эмульсии.' },
+  { q: 'Можно ли укладывать крошку зимой?', a: 'Крошка есть круглый год. Укладывать лучше в сухую погоду при плюсовой температуре: на морозе битум не связывает слой.' },
+  { q: 'Вы укладываете крошку?', a: `Да, своей техникой: укладка от ${rub(P.crumbLaying)} ₽/м², площадь от ${N.crumbLayingMinM2} м².`, more: ['Укладка асфальтовой крошки', KRH] },
+  { q: 'Какой минимальный заказ?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём навалом, без мешков; самовывоза нет.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name,
+    description: 'Асфальтная (асфальтовая) крошка навалом для дорог, парковок и площадок с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'Offer', price: p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: p, priceCurrency: 'RUB', unitText: 'т' } } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`Асфальтная крошка купить с доставкой — цена за тонну и куб от ${rub(p)} ₽ | ТАНДЕМ`}
+  description={`Асфальтовая крошка (срезка, фрезерованный асфальт) с доставкой по Москве и области — от ${rub(p)} ₽ за тонну. Расчёт на дорогу и площадку, укладка своей техникой, НДС.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Асфальтовая крошка с доставкой по Москве и Московской области"
+  lead="Срезка старого асфальта для дорог в СНТ, парковок, подъездов и площадок. Дешевле щебня, после укатки почти не пылит. Привозим самосвалами и считаем объём с запасом на укатку."
+  facts={[
+    { icon: 'truck', b: `Машина ${S.matTruckM3}${nb}м³`, t: `тонар от ${N.tonarMinT}${nb}т` },
+    { icon: 'receipt', b: 'Цены с НДС' },
+    { icon: 'calendar', b: 'Доставка', t: 'день в день' },
+  ]}
+  cta="Рассчитать машину" priceTitle="Цена" priceNote="с НДС" moreHref="#ceny" moreText="Все машины →"
+  rows={[
+    { label: 'За тонну', price: priceHtml(t(p)), href: '#ceny', order: name, orderPrice: `${t(p)} + доставка` },
+    { label: 'За м³, примерно', price: priceHtml(`≈ ${rub(m3)} ₽`), href: '#ceny', order: name, orderPrice: `${t(p)} + доставка` },
+    { label: big.name, price: priceHtml(`от ${rub(big.sum)} ₽`), href: '#ceny', order: `${name}, машина ${big.t} т`, orderPrice: `от ${rub(big.sum)} ₽ + доставка` },
+  ]}
+  photo={{ src: '/img/work-crumb-pile.jpg', alt: 'Асфальтная крошка в кузове самосвала крупно' }}
+  bar={{ name, price: t(p), tabs: [['ceny', 'Цены'], ['dlya-chego', 'Применение'], ['kalkulyator', 'Калькулятор'], ['kak-ulozhit', 'Укладка'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.cars, trust.laying, trust.passport, trust.nds]} />
+
+<section class="s" id="ceny"><div class="in">
+  <h2><span class="or">Цена</span> за тонну, куб и машину</h2>
+  <p class="sub">Продаём навалом: <b><Price s={t(p)} /></b>, за куб — <Price s={`≈ ${rub(m3)} ₽`} /> (≈ {crumbDRange}{nb}т в 1 м³, {crumbDNote}). Цена машины = вес × цена тонны + доставка. От {N.matDiscountT} тонн — скидка.</p>
+  <div class="card tbl m3">
+    <div class="th"><span>Машина</span><span>Крошки</span><span>Материал</span><span></span></div>
+    {trips.map(x => (
+      <div class="tr ord">
+        <span class="name">{x.name}</span>
+        <span class="pr n"><Price s={`${x.pre}${x.t} т`} />{x.m3 && <small>≈ {x.m3} м³</small>}</span>
+        <span class="pr n"><Price s={`от ${rub(x.sum)} ₽`} /></span>
+        <button class="row-go" type="button" data-order={`${name}, ${x.name.toLowerCase()}`} data-price={`от ${rub(x.sum)} ₽ + доставка`}>Заказать</button>
+      </div>
+    ))}
+    <div class="foot"><span>Цены с НДС, без доставки. {deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т. Цена одна для всех видов крошки.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="chto-eto"><div class="in">
+  <h2>Что такое асфальтная крошка</h2>
+  <div class="split">
+    <div>
+      <p class="sub">Асфальтная крошка — это старый асфальт, снятый с дорог при ремонте. Дорожная фреза срезает верхний слой, получается чёрная крошка из щебня, песка и битума. Её ещё называют срезкой, фрезерованным асфальтом и асфальтовым гранулятом.</p>
+      <p class="sub">Битум в крошке — главное отличие от щебня. На солнце и под катком он размягчается и склеивает слой. Через несколько недель дорога из крошки становится плотной, почти не пылит и не размывается дождём.</p>
+      <p class="sub">У нас есть крошка {crumbKinds}. Цена одна — <b><Price s={t(p)} /></b>.</p>
+    </div>
+    <figure class="card pic"><img src={u('/img/work-crumb-pile.jpg')} alt="Асфальтная крошка в кузове самосвала крупно" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Асфальтная крошка в нашем самосвале</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="s" id="dlya-chego"><div class="in">
+  <h2>Для чего нужна асфальтная крошка</h2>
+  <p class="sub">Крошку берут, когда асфальт дорог, а щебень пылит и расползается. Не подходит под тротуарную плитку и на детские площадки: битум пачкает и пахнет в жару.</p>
+  <div class="grid" style="--c:3">
+    {crumbUses.map(([h, d]) => <div class="card tile"><b>{h}</b><p>{d}</p></div>)}
+  </div>
+</div></section>
+
+<Calc title="Сколько крошки нужно" items={[{ label: name, price: p, density: crumbDensity, k: crumbK }]} selected={0}
+  sub="Введите размеры дороги или площадки и толщину слоя после укатки — посчитаем, сколько крошки завезти насыпью, вес и цену."
+  note={`Примеры: ${crumbExamples.map(e => `${e.what.toLowerCase()} = ${fmt1(e.m3)} м³ после укатки ≈ ${fmt1(e.loose)} м³ насыпью ≈ ${e.t} т`).join('; ')}. Крошка садится при укатке примерно в ${fmt1(crumbK)} раза, вес — по плотности ≈ ${crumbDRange} т/м³ (${crumbDNote}). Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<section class="s" id="kak-ulozhit"><div class="in">
+  <h2>Как уложить асфальтную крошку</h2>
+  <p class="sub">Крошку укладывают в сухую погоду при плюсовой температуре. Главное — плотное основание и хорошая укатка: без них дорога просядет колеёй.</p>
+  <div class="split laid">
+    <div class="card tile"><ol class="list">
+      {howTo.map(([h, d]) => <li><b>{h}.</b> {d}</li>)}
+    </ol></div>
+    <figure class="card pic"><img src={u('/img/work-asphalt-base.jpg')} alt="Укатанное основание из щебня и каток на площадке" loading="lazy" decoding="async" width="1200" height="900"><figcaption>Основание из щебня укатано катком — на него кладут крошку</figcaption></figure>
+  </div>
+  <div class="card tbl rk two">
+    <div class="th"><span>Где</span><span>Слой крошки после укатки</span><span>Основание</span></div>
+    {crumbLayers.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr">{a}</span><span class="pr">{b}</span></div>)}
+    <div class="foot"><span>Грунт из корыта <a class="ln" href={link('/vyvoz-grunta/')}>вывезем</a>, <a class="ln" href={link(SH)}>щебень</a> для основания привезём в тот же день. Не хотите укладывать сами — <a class="ln" href="#ukladka">уложим своей техникой</a>.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="ukladka"><div class="in">
+  <h2>Уложим крошку своей техникой</h2>
+  <a class="card tile uk" href={link(KRH)}>
+    <span class="k">Укладка крошки</span>
+    <b class="n"><Price s={`от ${rub(P.crumbLaying)} ₽/м², от ${N.crumbLayingMinM2} м²`} /></b>
+    <p>Дороги в СНТ, дворы, участки и площадки: привезём крошку и уложим или только уложим.</p>
+    <span class="more">Цена, пример расчёта и этапы →</span>
+  </a>
+</div></section>
+
+<Works title="работы по асфальтированию" sub="Своя техника для укладки: асфальтоукладчик, катки и самосвалы. На фото — наши работы на территории склада." items={[
+  ['work-asphalt-road.jpg', 'Новое покрытие рядом с подготовленным основанием'],
+  ['work-asphalt-paving.jpg', 'Асфальтоукладчик, каток и самосвал на площадке'],
+  ['work-asphalt-layer.jpg', 'Проверяем толщину слоя'],
+]}>
+  <Video name="asphalt-rollers" w={480} h={848} caption="Катки укатывают свежий асфальт" />
+</Works>
+
+<section class="s" id="ili-shcheben"><div class="in">
+  <h2>Крошка или щебень</h2>
+  <p class="sub">Для верхнего слоя дороги или парковки крошка выгоднее щебня. Для основания под неё нужен щебень.</p>
+  <div class="card tbl rk two">
+    <div class="th"><span></span><span>Асфальтная крошка</span><span>Щебень</span></div>
+    {cmpRows.map(([k, a, b]) => <div class="tr"><span class="name">{k}</span><span class="pr"><Price s={a} /></span><span class="pr"><Price s={b} /></span></div>)}
+    <div class="foot"><span>Все виды и фракции щебня — на странице <a class="ln" href={link(SH)}>щебень</a>.</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="harakteristiki"><div class="in">
+  <h2>Характеристики асфальтной крошки</h2>
+  <div class="card tbl kv">
+    {crumbSpecs.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Типичные значения. Точные — в паспорте качества на партию, выдаём с материалом или по запросу.</span></div>
+  </div>
+</div></section>
+
+<Delivery title="Доставка асфальтной крошки"
+  sub="Привозим крошку своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом."
+  tiles={deliveryTiles()}>
+  <p><b>Основание под крошку</b> — <a class="ln" href={link(LM)}>известняковый щебень</a> 20-40, <span><Price s={t(lm)} /></span>, привезём тем же рейсом или следом. {deliveryNote}.</p>
+</Delivery>
+
+<MaterialTail
+  docs={{ items: [
+    { t: 'Паспорт и накладная', p: 'Паспорт качества на партию (по запросу), накладная с весом, при необходимости — договор поставки.' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+    { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
+  ] }}
+  steps={steps} stepsTitle="заказать крошку"
+  geo={{ title: 'Доставка асфальтной крошки по Москве и Московской области',
+    sub: 'Доставляем асфальтную крошку в любую точку Москвы и Московской области и в ближайшие города: в СНТ, коттеджные посёлки, на стройки и склады. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+  { name: 'Известняковый щебень', href: LM, text: 'Основание под крошку и дорогу.' },
+  { name: 'Укладка асфальтовой крошки', href: KRH, text: 'Привезём крошку и уложим своей техникой.' },
+  { name: 'Щебень', href: SH, text: 'Гранитный, гравийный, известняковый, вторичный — для основания дорог.' },
+  { name: 'ЩПС', href: `${M}shchps/`, text: 'Щебёночно-песчаная смесь для основания.' },
+  { name: 'Песок', href: PS, text: 'Подушка под дорожки и площадки.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Грунт из корыта под дорогу.' },
+] }}
+  lead={{ comment: 'Асфальтная крошка: сколько тонн или размеры дороги, адрес, нужна ли укладка', title: 'асфальтная крошка с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, посчитаем объём с запасом на укатку и назовём цену машины с доставкой.' }} />
+</main>
+</Base>
+
+<style>
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+  .split .sub{margin:0 0 12px}
+  .split .sub:last-child{margin-bottom:0}
+  .split>.card{margin:0}
+  .pic{margin:0;overflow:hidden}
+  .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:420px;object-fit:cover;object-position:50% 60%}
+  @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:16px}}
+  .laid{margin:0 0 16px}
+  .uk{display:block;text-decoration:none;border:1px solid transparent;margin-top:20px}
+  .uk:hover{border-color:var(--ink)}
+  .uk .more{display:inline-block;margin-top:12px}
+</style>

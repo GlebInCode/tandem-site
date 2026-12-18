@@ -1,0 +1,208 @@
+---
+import Price from '../../../components/Price.astro';
+// Crushed stone and sand mix (ЩПС), one page (D-159, plan N5). Brief: docs/pages/briefs/shchps-pgs.md §7a; pack research/materials-2026-12/shchps-pgs/.
+// Queries (Москва и область, 14.11–13.12.2026): щпс 1 884, щебеночно песчаная смесь 779, щпс купить 100, цена 71, щпс с4 256, щпс с5 197.
+// Season: flatter than ПГС (contractors), peak Aug. Four rows from the prices.ts group shchps (sps_gv45, sps_gv6, sps_lm, sps_gr).
+// Density, classes, ГОСТ and truck load are typical values (data/mixes.ts, passport not published, D-135). Anchor #klassy for С4/С5 queries.
+// Open gaps: mix-density, shchps-class, mix-docs, mix-photo (no photo, no placeholder).
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import Gap from '../../../components/Gap.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
+import OrderTable from '../../../components/materials/OrderTable.astro';
+import MaterialTail from '../../../components/materials/MaterialTail.astro';
+import MixCompare from '../../../components/materials/MixCompare.astro';
+import Calc from '../../../components/materials/Calc.astro';
+import InfoTiles from '../../../components/waste/InfoTiles.astro';
+import Delivery from '../../../components/materials/Delivery.astro';
+import type { Step } from '../../../components/Steps.astro';
+import type { FaqItem } from '../../../components/Faq.astro';
+import { link } from '../../../data/site';
+import { deliveryTiles, trust } from '../../../data/materials';
+import { rub, N, S, deliveryNote, groupMin, priceHtml } from '../../../data/prices';
+import { faqSchema } from '../../../data/schema';
+import { GR, GV, LM, perM3, fmt1 } from '../../../data/shcheben';
+import { KR } from '../../../data/pesok';
+import { OT } from '../../../data/otsev';
+import { KR as CRUMB } from '../../../data/kroshka';
+import { SP, PG, spKinds, spDensity, spDRange, spK, spKRange, mixLoadT, spBases, spClasses, spGost } from '../../../data/mixes';
+
+const nb = '\u00a0';
+const M = '/nerudnye-materialy/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Нерудные материалы', href: M }, { name: 'ЩПС', href: SP }];
+const t = (n: number) => `от ${rub(n)} ₽/т`;
+const from = groupMin('shchps');
+const [gv45, , , gr] = spKinds;
+const granitePlus = rub(gr.p - gv45.p);
+
+const order = (k: typeof gr) => ({ order: k.name, orderPrice: `${t(k.p)} + доставка` });
+const heroRows = spKinds.map(k => ({ label: k.label, price: priceHtml(t(k.p)), href: '#osnova', ...order(k) }));
+
+// Brief §7a #2: four rows from the catalog group; ₽/м³ = price × draft density.
+const priceRows = spKinds.map(k => ({ name: k.label.split(',')[0], small: k.classes ? `класс ${k.classes}` : undefined,
+  c1: priceHtml(`от ${rub(k.p)} ₽`), c2: priceHtml(`≈ ${rub(perM3(k.p, spDensity))} ₽`), ...order(k) }));
+
+// Brief §7a #3: truck 20 м³ × price per tonne.
+const tripRows = spKinds.map(k => ({ name: `Машина ${S.matTruckM3} м³, ${k.label.split(',')[0].toLowerCase()}${k.classes ? ` ${k.classes}` : ''}`,
+  c1: `≈${nb}${mixLoadT}${nb}т`, c2: priceHtml(`от ${rub(mixLoadT * k.p)} ₽`),
+  order: `${k.name}, машина ${S.matTruckM3} м³`, orderPrice: `от ${rub(mixLoadT * k.p)} ₽ + доставка` }));
+
+// Brief §7a #8.
+const unitRows: [string, string][] = [
+  ['1 м³ ЩПС', `≈ ${spDRange}${nb}т насыпью`],
+  ['1 тонна ЩПС', `≈ ${fmt1(1 / spDensity)}${nb}м³`],
+  [`Самосвал ${S.matTruckM3}${nb}м³`, `≈ ${mixLoadT}${nb}т`],
+  ['После укатки', `слой садится, берите на четверть больше: коэффициент уплотнения ≈ ${spKRange}`],
+];
+
+const uses = [
+  { t: 'Основание дороги и проезда к дому', p: 'Класс С4 в нижний слой, С5 сверху. Для легковых — на известняке, под грузовики — на гравии или граните.' },
+  { t: 'Площадки, стоянки, парковки', p: 'Плотный слой не проседает под колёсами, колеи не остаётся. Для грузовых площадок берут гранит.' },
+  { t: 'Подушка под фундамент или плиту', p: 'Слой ЩПС после укатки не проседает под бетоном. Берут на гравии или граните.' },
+  { t: 'Основание под асфальт и тротуарную плитку', p: 'Под асфальт — С4 и С5, под плитку — мелкая С6 или С7: поверхность получается ровной.' },
+  { t: 'Обочины и обратная засыпка', p: 'Укрепляют обочину и засыпают траншею, когда сверху будет нагрузка. Под траву хватит и ПГС.' },
+];
+
+const calcItems = spKinds.map(k => ({ label: k.label, price: k.p, density: spDensity, k: spK }));
+const ex = { m3: 3 * 20 * 0.2 };
+
+const steps: Step[] = [
+  ['Заявка', 'Какая ЩПС и класс, сколько тонн или размеры площадки, адрес. Круглосуточно'],
+  ['Расчёт', 'Считаем тонны и машины, называем цену с доставкой'],
+  ['Счёт или договор', 'Для частных заказчиков и организаций, цены с НДС'],
+  ['Доставка', 'Самосвалом в согласованное время, день в день'],
+  ['Документы', 'Паспорт на партию (по запросу), накладная'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Чем отличаются С4 и С5?', a: 'Наибольшим зерном: С4 — до 80 мм, её кладут в нижний слой основания. С5 — до 40 мм, для основания и верхнего слоя проезда. Цифра после «С» — номер смеси по ГОСТ, а не размер зерна.', gap: 'shchps-class', draft: 'Фракции обычные, точнее скажем при заказе.' },
+  { q: 'Какую ЩПС взять на дорогу к дому?', a: 'Для легковых хватит ЩПС на известняке, под грузовики берут на гравии или граните. Слой 15–25 см, каждый слой уплотняют катком или виброплитой.' },
+  { q: 'Сколько тонн в кубе ЩПС?', a: 'Зависит от основы и влажности. Точный вес партии — по накладной.', gap: 'mix-density', draft: `Примерно ${spDRange}${nb}т насыпью.` },
+  { q: 'Сколько ЩПС в машине?', a: `Самосвал ${S.matTruckM3}${nb}м³ — около ${mixLoadT}${nb}т, точнее скажем при заказе. На гравии такая машина — от ${rub(mixLoadT * gv45.p)} ₽ за материал. ${deliveryNote}: зависит от адреса.` },
+  { q: 'Сколько брать с запасом на уплотнение?', a: 'Примерно на четверть больше объёма слоя: после укатки он садится. Калькулятор ниже считает с этим запасом.' },
+  { q: 'ЩПС или щебень — что лучше для основания?', a: 'В ЩПС уже есть песок, поэтому слой после укатки плотнее. Щебень берут, когда нужен дренажный слой, через который уходит вода.' },
+  { q: 'Какой минимальный заказ? Есть ли в мешках?', a: `От ${N.matMinT} тонн — это один самосвал. Продаём только навалом: мешков и самовывоза нет.` },
+  { q: 'Есть ли паспорт и сертификат?', a: 'Паспорт на партию даём по запросу вместе с накладной.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: 'ЩПС',
+    description: 'Щебёночно-песчаная смесь на гравии, известняке и граните, классы С4–С7, навалом с доставкой по Москве и Московской области.',
+    brand: { '@type': 'Organization', name: 'ТАНДЕМ' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: from, highPrice: Math.max(...spKinds.map(k => k.p)), offerCount: spKinds.length,
+      offers: spKinds.map(k => ({ '@type': 'Offer', name: k.name, price: k.p, priceCurrency: 'RUB', availability: 'https://schema.org/InStock',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: k.p, priceCurrency: 'RUB', unitText: 'т' } })) } },
+  faqSchema(faq),
+];
+---
+<Base orderCall="перезвоним и посчитаем машину с доставкой"
+  title={`ЩПС С4, С5 — щебёночно-песчаная смесь, цена от ${rub(from)} ₽/т | ТАНДЕМ`}
+  description={`Щебёночно-песчаная смесь на гравии, известняке и граните навалом, классы С4–С7. Доставка самосвалами по Москве и области от ${N.matMinT} т, цена за тонну, куб и машину, с НДС.`}
+  crumbs={crumbs} schema={schema}>
+<main>
+<MaterialHero crumbs={crumbs}
+  h1="Щебёночно-песчаная смесь (ЩПС) с доставкой по Москве и Московской области"
+  lead="Готовая смесь щебня и песка для основания дорог, площадок и стоянок. Привозим самосвалами навалом, считаем тонны и цену машины."
+  facts={[
+    { icon: 'pile', b: 'На гравии, известняке и граните' },
+    { icon: 'certificate', b: 'Классы С4–С7' },
+    { icon: 'receipt', b: 'Цены с НДС' },
+  ]}
+  cta="Рассчитать машину" rows={heroRows} moreHref="#ceny" moreText="За тонну и куб →"
+  bar={{ name: 'ЩПС', price: t(from), tabs: [['ceny', 'Цены'], ['klassy', 'Классы'], ['osnova', 'Основа'], ['kalkulyator', 'Калькулятор'], ['dostavka', 'Доставка'], ['faq', 'Вопросы']] }}
+  trust={[trust.cars, trust.passport, trust.day, trust.nds]} />
+
+<Section accent id="ceny" title="Цены на ЩПС">
+  <Fragment slot="sub">Продаём на вес, за тонну, навалом. Цена куба — примерная: тонна × насыпная плотность, ≈ <Gap id="mix-density">{spDRange}{nb}т</Gap> в 1 м³. От {N.matDiscountT} тонн — скидка.</Fragment>
+  <OrderTable head={['ЩПС', 'За тонну', 'За м³, примерно']} rows={priceRows}>Цены с НДС, без доставки. Классы — как в нашем прайсе: у ЩПС на граните класс не указываем.</OrderTable>
+</Section>
+
+<Section id="cena-mashiny" title="Сколько стоит машина ЩПС">
+  <Fragment slot="sub">Цена машины = вес × цена тонны + доставка. Самосвал {S.matTruckM3}{nb}м³ вмещает ≈ <Gap id="mix-density">{mixLoadT}{nb}т</Gap>.</Fragment>
+  <OrderTable head={['Машина', 'ЩПС', 'Материал']} rows={tripRows}>{deliveryNote}: зависит от адреса и объёма. Минимальный заказ — {N.matMinT} т.</OrderTable>
+</Section>
+
+<Section id="klassy" title="Что такое ЩПС и классы С4, С5, С6, С7">
+  <Fragment slot="sub">ЩПС — готовая смесь щебня и песка с подобранным зерновым составом. Привозим готовой, на месте смешивать не нужно: слоями укладывают и уплотняют катком или виброплитой. Класс — номер смеси по ГОСТ, а не размер зерна.</Fragment>
+  <div class="card tbl rk two">
+    <div class="th"><span>Класс</span><span>Наибольшее зерно</span><span>Где берут</span></div>
+    {spClasses.map(([c, f, u]) => <div class="tr"><span class="name">{c}</span><span class="pr"><Gap id="shchps-class">{f}</Gap></span><span class="pr">{u}</span></div>)}
+    <div class="foot"><span>Типичное применение по рынку. Какой класс нужен под ваш слой — скажем при заказе.</span></div>
+  </div>
+</Section>
+
+<Section id="osnova" title="На какой основе ЩПС">
+  <Fragment slot="sub">Основа — порода щебня в смеси. От неё зависят прочность и цена: гранит прочнее, но дороже гравия на {granitePlus}{nb}₽ за тонну.</Fragment>
+  <div class="grid" style="--c:3">
+    {spBases.map(b => {
+      const ks = spKinds.filter(k => (b.ids as readonly string[]).includes(k.id));
+      const p = Math.min(...ks.map(k => k.p));
+      return (
+        <div class="card tile">
+          <span class="k"><Price s={t(p)} /></span>
+          <b>{b.title}</b>
+          <p>{b.use} Щебень в основе: {b.rock.strength}, {b.rock.frost}. См. <a class="ln" href={link(b.href)}>{b.link}</a>.</p>
+          <button class="row-go tile-go" type="button" data-order={ks[0].name} data-price={`${t(p)} + доставка`}>Заказать</button>
+        </div>
+      );
+    })}
+  </div>
+</Section>
+
+<InfoTiles id="dlya-chego" title="Для чего нужна ЩПС" items={uses} />
+
+<MixCompare page="shchps" />
+
+<Section id="kub-tonna" title="Сколько тонн в кубе ЩПС и в машине">
+  <Fragment slot="sub">Вес зависит от основы и влажности. <Gap id="mix-density">Значения ориентировочные</Gap>, точный вес партии — в накладной. Уплотнение: после укатки слой садится, заказывайте с запасом примерно на четверть.</Fragment>
+  <div class="card tbl kv">
+    {unitRows.map(([k, v]) => <div class="tr"><span class="name">{k}</span><span class="pr">{v}</span></div>)}
+    <div class="foot"><span>Цена машины по каждому виду — в блоке <a class="ln" href="#cena-mashiny">«Сколько стоит машина ЩПС»</a>.</span></div>
+  </div>
+</Section>
+
+<Section id="harakteristiki" title="Характеристики ЩПС">
+  <Fragment slot="sub">Типичные значения; паспорт партии — по запросу.</Fragment>
+  <div class="card tbl kv">
+    <div class="tr"><span class="name">Стандарт</span><span class="pr"><Gap id="mix-docs">{spGost}</Gap></span></div>
+    <div class="tr"><span class="name">Классы</span><span class="pr">С4, С5, С6, С7</span></div>
+    <div class="tr"><span class="name">Основа</span><span class="pr">гравий, известняк или гранит</span></div>
+    {spBases.map(b => <div class="tr"><span class="name">ЩПС {b.title.toLowerCase()}</span><span class="pr">{b.rock.strength}, {b.rock.frost}</span></div>)}
+    <div class="tr"><span class="name">Насыпная плотность</span><span class="pr"><Gap id="mix-density">{spDRange} т/м³</Gap></span></div>
+    <div class="foot"><span>Типичные значения для ЩПС. Паспорт партии — по запросу.</span></div>
+  </div>
+</Section>
+
+<Calc title="Сколько ЩПС нужно" items={calcItems} selected={0}
+  sub={`Введите размеры и толщину слоя — посчитаем объём, вес и цену с запасом на уплотнение. Пример: проезд 3 × 20 м, слой 20 см — ${fmt1(ex.m3)} м³, с запасом ≈ ${fmt1(ex.m3 * spK)} м³. Меньше ${N.matMinT} т не возим.`}
+  note={`Вес — по примерной плотности ${spDRange} т/м³, точный — по накладной. Запас на уплотнение — четверть объёма слоя. Минимальный заказ ${N.matMinT} т. ${deliveryNote}.`} />
+
+<Delivery title="Доставка ЩПС"
+  sub="Привозим ЩПС своими самосвалами в любую точку Москвы, Московской области и ближайшие города. Только навалом, без мешков."
+  tiles={deliveryTiles()} formula>
+  <p>{deliveryNote}: зависит от адреса и объёма.</p>
+</Delivery>
+
+<MaterialTail
+  docs={{ items: [
+    { t: 'Паспорт на партию', p: 'По запросу, вместе с накладной: класс смеси, основа, насыпная плотность.' },
+    { t: 'Оплата', p: 'До или после доставки, наличными или переводом. Цены с НДС.' },
+    { t: 'Для компаний', p: `Договор, счёт, закрывающие документы. От ${N.matDiscountT} тонн — скидка.` },
+  ] }}
+  steps={steps} stepsTitle="заказать ЩПС"
+  geo={{ title: 'Доставка ЩПС по Москве и Московской области', base: M,
+    sub: 'Доставляем ЩПС в любую точку Москвы и Московской области и в ближайшие города. Есть пропуск в Москву и центр. Стоимость доставки зависит от адреса — назовите адрес, рассчитаем.' }}
+  faq={faq}
+  others={{ title: 'материалы и услуги', items: [
+    { name: 'ПГС', href: PG, text: 'Засыпка и подсыпка.' },
+    { name: 'Гравийный щебень', href: GV, text: 'Бетон частного дома, подсыпка, дренаж.' },
+    { name: 'Известняковый щебень', href: LM, text: 'Отсыпка дорог и площадок.' },
+    { name: 'Гранитный щебень', href: GR, text: 'Для бетона высоких марок и дорог.' },
+    { name: 'Отсев', href: OT, text: 'Для дорожек и плитки.' },
+    { name: 'Асфальтная крошка', href: CRUMB, text: 'Подсыпка дорог и площадок.' },
+    { name: 'Песок карьерный', href: KR, text: 'Засыпка и подсыпка.' },
+  ] }}
+  lead={{ comment: 'ЩПС: основа (гравий, известняк, гранит) и класс, сколько тонн или размеры площадки, адрес', title: 'ЩПС с доставкой',
+    text: 'Оставьте телефон и адрес — перезвоним, подберём ЩПС под задачу и назовём цену машины с доставкой.' }} />
+</main>
+</Base>

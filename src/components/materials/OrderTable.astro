@@ -1,0 +1,21 @@
+---
+// Order table of a material page (#ceny, #cena-mashiny): name, two value columns, «Заказать» button per row.
+// c1 / c2 are HTML strings (priceHtml() output works); name, small, c1small are plain text. Foot text = default slot.
+// cur marks the recommended row. href turns the name into a link. ask = row without a price (ASK in prices.ts): button «Узнать цену».
+import { ASK } from '../../data/prices';
+export type OrderRow = { name: string; href?: string; small?: string; c1: string; c1small?: string; c2: string; order: string; orderPrice: string; cur?: boolean; ask?: boolean };
+interface Props { head: [string, string, string]; rows: OrderRow[] }
+const { head, rows } = Astro.props;
+---
+<div class="card tbl m3">
+  <div class="th"><span>{head[0]}</span><span>{head[1]}</span><span>{head[2]}</span><span></span></div>
+  {rows.map(r => (
+    <div class={`tr ord${r.cur ? ' cur' : ''}`}>
+      <span class="name">{r.href ? <a href={r.href}>{r.name}</a> : r.name}{r.small && <small>{r.small}</small>}</span>
+      <span class="pr n"><Fragment set:html={r.c1} />{r.c1small && <small>{r.c1small}</small>}</span>
+      <span class="pr n" set:html={r.c2} />
+      <button class="row-go" type="button" data-order={r.order} data-price={r.orderPrice}>{r.ask ? ASK.button : 'Заказать'}</button>
+    </div>
+  ))}
+  <div class="foot"><span><slot /></span></div>
+</div>

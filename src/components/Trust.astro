@@ -1,0 +1,12 @@
+---
+// Trust strip under the first screen (D-168 stage 5): white band, 3–4 items, icon tile + bold line + grey line.
+// Items only from facts the page already states (its facts, delivery rows, documents, FAQ); never invented. Styles: global.css «trust».
+import Icon from './Icon.astro';
+import Gap from './Gap.astro';
+import type { HeroFact } from './PageHero.astro';
+interface Props { items: (HeroFact & { t: string })[] }
+const { items } = Astro.props;
+---
+<div class="trust"><ul class="in" style={`--n:${items.length}`}>
+  {items.map(i => <li><span class="ic"><Icon name={i.icon} /></span><span><b>{i.gap ? <Gap id={i.gap}>{i.b}</Gap> : i.b}</b>{i.t}</span></li>)}
+</ul></div>

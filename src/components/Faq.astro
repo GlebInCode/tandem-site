@@ -1,0 +1,24 @@
+---
+// FAQ as <details>. Answers waiting for the client carry a gap and are left out of FAQPage JSON-LD (see faqSchema).
+// Layout (D-168): left H2 + a grey line (no phone number: the header carries it), right the accordion; phones: one column.
+import Gap from './Gap.astro';
+import Icon from './Icon.astro';
+import type { GapId } from '../data/gaps';
+import { link } from '../data/site';
+// draft: text inside the gap mark (defaults to the gap's own draft).
+// more: [text, href] — a link after the answer (not in JSON-LD).
+export type FaqItem = { q: string; a?: string; gap?: GapId; draft?: string; more?: [text: string, href: string] };
+interface Props { items: FaqItem[]; title?: string }
+const { items, title = 'вопросы' } = Astro.props;
+---
+<section class="s" id="faq"><div class="in faq">
+  <div class="faq-aside"><h2>Частые {title}</h2><p>Не нашли ответ — позвоните или напишите, подскажем.</p></div>
+  <div class="faq-list">
+    {items.map(it => (
+      <details>
+        <summary>{it.q}<Icon name="plus" /></summary>
+        <p>{it.a}{it.more && <>{' '}<a class="ln" href={link(it.more[1])}>{it.more[0]}</a></>}{it.a && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>
+      </details>
+    ))}
+  </div>
+</div></section>

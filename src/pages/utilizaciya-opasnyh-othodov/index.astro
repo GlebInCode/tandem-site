@@ -1,0 +1,161 @@
+---
+// Hazardous waste hub (keeps the Tilda URL). Layout: docs/pages/hazardous.md; plan: docs/project/build-step-1.md.
+// Scope: hazard classes 3–5 + industrial waste, no classes 1–2, no medical waste (D-32, D-33). Name always «Утилизация опасных отходов» (D-43).
+// Queries: утилизация промышленных отходов 628, по классам опасности 556, 4 класса ~770, утилизация опасных отходов 547, вывоз опасных отходов 153.
+// Meeting 2026-12-03: no tank cleaning (M35), price «по заявке» (M36), no ФККО codes per waste type (M37), waste passport: classes 3–4 only, not 5 (89-ФЗ ст. 14 п. 3; owner 2026-12-16 replaced the client's «3–5», M38).
+import Price from '../../components/Price.astro';
+import Base from '../../layouts/Base.astro';
+import Shots from '../../components/Shots.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gap from '../../components/Gap.astro';
+import Steps, { type Step } from '../../components/Steps.astro';
+import Faq, { type FaqItem } from '../../components/Faq.astro';
+import Reviews from '../../components/Reviews.astro';
+import Partners from '../../components/Partners.astro';
+import OtherServices from '../../components/OtherServices.astro';
+import Works from '../../components/Works.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Video from '../../components/Video.astro';
+import { link } from '../../data/site';
+
+const H = '/utilizaciya-opasnyh-othodov/';
+const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Утилизация опасных отходов', href: H }];
+
+// Hazard classes by Приказ Минприроды № 536; examples are typical.
+const classes = [
+  { name: 'Отходы 3 класса', href: `${H}3-klass/`, k: 'умеренно опасные', text: 'Например, отработанные моторные и индустриальные масла, нефтешламы.' },
+  { name: 'Отходы 4 класса', href: `${H}4-klass/`, k: 'малоопасные', text: 'Например, промасленная ветошь и опилки, грунт с нефтепродуктами, отходы лакокрасочных материалов.' },
+  { name: 'Отходы 5 класса', href: `${H}5-klass/`, k: 'практически неопасные', text: 'Например, отходы бетона, кирпича, древесины и другие отходы производства.' },
+  { name: 'Промышленные отходы', href: `${H}promyshlennye-othody/`, k: 'отходы производства', text: 'Отходы предприятий и производств 3–5 класса: вывоз, обезвреживание, утилизация.' },
+];
+
+// Waste types from the current client site (/utilizaciya-opasnyh-othodov on Tilda) + contaminated soil (client, Q13).
+const types = [
+  ['Кислоты и щёлочи', 'Отработанные растворы и электролиты'],
+  ['Гальванические шламы', 'Отходы гальванических производств'],
+  ['Нефтешламы и нефтесодержащие отходы', 'Шламы, обводнённые нефтепродукты, промасленные материалы'],
+  ['Лакокрасочные отходы', 'Остатки красок, лаков, растворителей'],
+  ['Загрязнённый грунт', 'Грунт с химией и нефтепродуктами'],
+  ['Промышленные отходы', 'Отходы производства 3–5 класса'],
+];
+
+const services = [
+  ['Вывоз', 'Забираем отходы с вашей площадки в согласованное время.', null],
+  ['Обезвреживание и утилизация', 'По лицензии на транспортировку и утилизацию отходов.', 'haz-disposal'],
+] as const;
+
+const steps: Step[] = [
+  ['Заявка', 'Вид отхода, объём, класс опасности или паспорт отхода'],
+  ['Расчёт', 'Стоимость по виду, классу и объёму отхода'],
+  ['Договор', 'Договор на вывоз и утилизацию с лицензированной организацией'],
+  ['Вывоз', 'С вашей площадки, в согласованное время'],
+  ['Документы', 'Акты для отчётности и проверок'],
+];
+
+const faq: FaqItem[] = [
+  { q: 'Какие классы опасности вы принимаете?', a: 'Отходы 3, 4 и 5 класса опасности и промышленные отходы. Лицензия — на отходы 3 и 4 класса; для 5 класса лицензия по закону не нужна. Отходы 1 и 2 класса и медицинские отходы мы не принимаем.' },
+  { q: 'Как узнать класс опасности отхода?', a: 'Класс указан в паспорте отхода. Если паспорта нет, класс определяют расчётом или биотестированием — подскажем, как это сделать.' },
+  { q: 'Нужен ли паспорт отхода?', a: 'Для отходов 3–4 класса — да. Для отходов 5 класса паспорт не нужен (89-ФЗ, ст. 14).' },
+  { q: 'Какие документы нужны для Росприроднадзора?', a: 'Договор с организацией, у которой есть лицензия на обращение с отходами, и акты приёма-передачи отходов. По ним вы заполняете отчётность — например, форму 2-ТП (отходы).' },
+  { q: 'Сколько стоит утилизация?', a: 'Цена по заявке: зависит от вида отхода, класса опасности, объёма и упаковки. Пришлите описание отхода — посчитаем.' },
+  { q: 'Какой минимальный объём и в какой таре вы забираете?', gap: 'haz-min' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Утилизация опасных отходов 3–5 класса', serviceType: 'Утилизация опасных отходов',
+    areaServed: ['Москва', 'Московская область'], provider: { '@type': 'Organization', name: 'ТАНДЕМ' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.filter(f => f.a && !f.gap).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+const works = [
+  ['work-drums-workshop.jpg', 'Бочки с отходами погружены в машину прямо в цехе'],
+  ['work-ibc-site.jpg', 'Еврокубы с отходами на площадке'],
+  ['work-bigbags-truck.jpg', 'Отходы в биг-бэгах на бортовой машине'],
+];
+---
+<Base orderCall="перезвоним, уточним вид отходов, объём и тару"
+  title="Утилизация опасных отходов 3–5 класса в Москве и МО — по лицензии, договор и акты | ТАНДЕМ"
+  description="Вывоз, обезвреживание и утилизация опасных и промышленных отходов 3–5 класса опасности по лицензии. Нефтешламы, кислоты, гальваношламы, лакокрасочные отходы. Договор и акты для Росприроднадзора."
+  crumbs={crumbs} schema={schema}>
+<main>
+<PageHero crumbs={crumbs}
+  h1={"Утилизация опасных отходов 3–\u20605 класса в Москве и Московской области"}
+  lead="Вывозим, обезвреживаем и утилизируем опасные и промышленные отходы предприятий. Работаем по договору, отдаём акты для отчётности."
+  facts={['Отходы 3–5 класса', 'Промышленные отходы', 'Договор и акты']}
+  cta="Получить расчёт">
+  <p class="facts lic" slot="after-facts">Лицензия на&nbsp;транспортировку и&nbsp;утилизацию отходов</p>
+  <div class="pc" slot="side">
+    <h2>Стоимость</h2>
+    <span class="date">считаем по виду и объёму отхода</span>
+    <ul>
+      <li><a href={link(`${H}3-klass/`)}>Отходы 3 класса</a><b><Price s="по заявке" /></b></li>
+      <li><a href={link(`${H}4-klass/`)}>Отходы 4 класса</a><b><Price s="по заявке" /></b></li>
+      <li><a href={link(`${H}5-klass/`)}>Отходы 5 класса</a><b><Price s="по заявке" /></b></li>
+      <li><a href={link(`${H}promyshlennye-othody/`)}>Промышленные отходы</a><b><Price s="по заявке" /></b></li>
+    </ul>
+    <p class="note">Для расчёта нужны вид отхода, объём и, если есть, паспорт отхода.</p>
+  </div>
+</PageHero>
+
+<section class="s"><div class="in">
+  <h2>Классы опасности, которые мы принимаем</h2>
+  <p class="sub">Работаем с отходами 3–5 класса и промышленными отходами: 3 и 4 класс — по лицензии, 5 класс лицензии не требует. Отходы 1–2 класса и медицинские не принимаем.</p>
+  <div class="ways">
+    {classes.map(c => <a class="card" href={link(c.href)}><b>{c.name}<span class="arr"> →</span></b><i style="font-weight:500;color:var(--mut);margin:0">{c.k}</i><span>{c.text}</span></a>)}
+  </div>
+</div></section>
+
+<section class="s"><div class="in">
+  <h2>Какие отходы утилизируем</h2>
+  <p class="sub">Основные виды отходов, с которыми к нам обращаются. Нет вашего отхода в списке — пришлите описание, подскажем.</p>
+  <div class="grid">
+    {types.map(([t, d]) => <div class="card tile"><b>{t}</b><p>{d}</p></div>)}
+  </div>
+  <Shots items={[
+    ['work-bigbags-row.jpg', 'Отходы в биг-бэгах на территории предприятия'],
+    ['work-industrial-truck.jpg', 'Промышленные отходы: грузим грейфером в кузов'],
+  ]} />
+</div></section>
+
+<section class="s"><div class="in">
+  <h2>Что мы делаем</h2>
+  <div class="grid" style="margin-top:32px">
+    {services.map(([t, d, g]) => <div class="card tile"><b>{t}</b><p>{d}</p>{g && <p><Gap id={g} /></p>}</div>)}
+  </div>
+  <p class="sub" style="margin:20px 0 0">Грунт с нефтепродуктами и химией тоже вывозим — см. <a class="ln" href={link('/vyvoz-grunta/zagryaznennyj/')}>загрязнённый грунт</a>: анализ в лаборатории, класс опасности, коды ФККО.</p>
+</div></section>
+
+<section class="s"><div class="in">
+  <h2>Документы для отчётности</h2>
+  <p class="sub">Всё, что нужно предприятию для отчёта об отходах и проверок Росприроднадзора.</p>
+  <div class="grid" style="--c:4">
+    <div class="card tile"><b>Лицензия</b><p>На транспортировку и утилизацию отходов 3 и 4 класса.</p></div>
+    <div class="card tile"><b>Договор</b><p>На вывоз и утилизацию отходов.</p></div>
+    <div class="card tile"><b>Акты</b><p>Приёма-передачи и утилизации отходов.</p></div>
+    <div class="card tile"><b>Паспорт отхода</b><p>Для отходов 3–4 класса; для 5 класса не нужен.</p></div>
+  </div>
+</div></section>
+
+<Steps title="мы работаем" steps={steps} />
+
+<Works gap="haz-objects" items={works}>
+  <Video name="slurry-site" w={384} h={686} caption="Площадка со шламом: экскаватор-погрузчик и биг-бэги" />
+</Works>
+
+<Partners />
+
+<Reviews service="Утилизация опасных отходов" />
+
+<Faq items={faq} />
+
+<OtherServices items={[
+  { name: 'Загрязнённый грунт', href: '/vyvoz-grunta/zagryaznennyj/', text: 'Грунт с нефтепродуктами и химией 3–4 класса: анализ в лаборатории, лицензия, ФККО.' },
+  { name: 'Вывоз грунта', href: '/vyvoz-grunta/', text: 'Чистый грунт, земля и глина самосвалами.' },
+  { name: 'Вывоз мусора', href: '/vyvoz-musora/', text: 'Строительный мусор: Газель, контейнеры, самосвалы.' },
+  { name: 'Нерудные материалы', href: '/nerudnye-materialy/', text: 'Щебень, песок, ПГС с доставкой.' },
+]} />
+
+<LeadForm service="Утилизация опасных отходов" title="утилизацию" text="Оставьте телефон — перезвоним, уточним вид отхода, класс и объём и пришлём расчёт и договор." />
+</main>
+</Base>

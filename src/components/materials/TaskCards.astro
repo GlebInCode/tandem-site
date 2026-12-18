@@ -1,0 +1,27 @@
+---
+// Task cards (D-168 stage 5): a grid of cards «task → what to take». Header row = icon tile + H3, the answer chip and the grey line run the full card width.
+// The last card is ink (optional, only where the section has the «not sure — describe the task» sentence): split into a bold part and a grey part, and its link (order dialog).
+// cols: 4 for eight cards (seven tasks + ask), 3 for nine. Icons from the sprite (public/icons.svg). Grid only: the page wraps it in <Section>. Styles: global.css «task cards».
+import Icon from '../Icon.astro';
+export type Task = { icon: string; task: string; answer: string; why: string };
+interface Props { items: Task[]; ask?: { icon: string; t: string; p: string; cta: string; order: string }; cols?: number }
+const { items, ask, cols = 4 } = Astro.props;
+---
+<div class="grid" style={`--c:${cols}`}>
+  {items.map(x => (
+    <div class="card task">
+      <span class="ic"><Icon name={x.icon} /></span>
+      <h3>{x.task}</h3>
+      <span class="chip">{x.answer}</span>
+      <p>{x.why}.</p>
+    </div>
+  ))}
+  {ask && (
+    <div class="card task ask">
+      <span class="ic"><Icon name={ask.icon} /></span>
+      <h3>{ask.t}</h3>
+      <p>{ask.p}</p>
+      <a class="ln" href="#zayavka" data-order={ask.order}>{ask.cta}</a>
+    </div>
+  )}
+</div>
