@@ -448,6 +448,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .hero.inner .facts.lic{margin-top:16px;font-weight:400;color:var(--mut)}
 .hero.inner .facts.lic+.facts.lic{margin-top:6px}
 .hero.inner .act{margin-top:36px}
+.hero .act-pr{display:none}
 .hero-ph{margin:0;background:var(--card);border-radius:var(--r-l);overflow:hidden} /* photo in the card column of a first screen without a side card (PageHero photo, /dostavka/, D-175) */
 .hero-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .hfacts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -464,6 +465,11 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
   .hfacts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
   .hero.inner .in:has(.hero-ph){grid-template-areas:"text" "act" "prices"} /* the photo goes under the CTA, 16:9 */
   .hero-ph img{aspect-ratio:16/9}
+  /* ctaPrice (snow): the button stays on phones, dark (the bottom bar keeps the orange), price beside it, card below */
+  .hero.inner .in:has(.act-pr){grid-template-areas:"text" "act" "prices"}
+  .hero.inner .act:has(.act-pr){display:flex;align-items:center;gap:16px;margin-top:24px}
+  .hero .act:has(.act-pr) .btn{display:inline-flex;flex:0 1 auto;padding:0 24px;background:var(--dk3)}
+  .hero .act-pr{display:block;flex:none;font-size:22px;white-space:nowrap} /* .pv: number ink 600, «от» and units grey */
   .hero.inner .prices:empty,.hero.inner .in:has(.prices:empty) .act{margin:0} /* a first screen without a side card (/dostavka/): no empty rows' margins under the facts */
 }
 @media (max-width:374px){.hero.inner h1{font-size:28px}} /* 320 px: «крупногабаритного» (/vyvoz-musora/mebel/) does not fit at 34 */
