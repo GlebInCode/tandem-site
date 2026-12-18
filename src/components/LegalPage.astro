@@ -1,0 +1,28 @@
+---
+// Plain text page for the legal documents (consents, D-181): Base + crumbs + one H1 + readable text width.
+// Text source: docs/site/legal/consents.md (project repo). Not in the menus (build check exempts these pages).
+import Base from '../layouts/Base.astro';
+import Crumbs, { type Crumb } from './Crumbs.astro';
+interface Props { title: string; description: string; h1: string; crumbs: Crumb[] }
+const { title, description, h1, crumbs } = Astro.props;
+---
+<Base title={title} description={description} crumbs={crumbs}>
+<main><section class="s legal"><div class="in">
+  <Crumbs items={crumbs} />
+  <h1>{h1}</h1>
+  <div class="legal-tx"><slot /></div>
+</div></section></main>
+</Base>
+
+<style is:global>
+  .legal h1{font-size:var(--fs-h1);line-height:1.1;font-weight:600;letter-spacing:-.025em;margin:0 0 28px;max-width:16em}
+  .legal-tx{max-width:46em;font-size:var(--fs-body);line-height:1.55;color:var(--ink2)}
+  .legal-tx h2{font-size:var(--fs-h3);line-height:1.25;font-weight:600;letter-spacing:0;margin:40px 0 16px;scroll-margin-top:96px}
+  .legal-tx p{margin:0 0 16px}
+  .legal-tx ol{margin:0 0 16px;padding-left:1.4em}
+  .legal-tx li{margin-bottom:12px}
+  .legal-tx b{color:var(--ink);font-weight:600}
+  .legal-tx a{border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+  .legal-tx a:hover{color:var(--a-text);border-bottom-color:var(--a-text)}
+  @media (max-width:900px){.legal h1{font-size:var(--fs-h1-m)}.legal-tx h2{margin-top:32px}}
+</style>

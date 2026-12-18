@@ -9,10 +9,11 @@ import { heroOrder, u } from '../data/site';
 // facts: icon facts { icon: sprite id, b: bold line, t: grey line } (v2; the string facts of the old grey line are gone since stage 7b).
 // order: what the dialog shows as the position; defaults to the H1 without the region tail.
 // photo: a real photo in the right column when the page has no side card (/dostavka/, D-175): white 18 px figure in the column of the .pc card; ≤ 900 px under the CTA, 16:9.
+// ctaPrice: price HTML (priceHtml()) next to the button; set → the button also shows on phones, before the price card (snow, owner 2026-12-18).
 // gap: the bold line is a client gap (draft shown in yellow, as everywhere), e.g. «Перерабатываем бетон сами» on /vyvoz-musora/boj-betona/.
 export type HeroFact = { icon: string; b: string; t?: string; gap?: GapId };
-interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: HeroFact[]; points?: [string, string][]; cta?: string; order?: string; photo?: { src: string; alt: string } }
-const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', order = heroOrder(h1), photo } = Astro.props;
+interface Props { crumbs: Crumb[]; h1: string; lead: string; facts?: HeroFact[]; points?: [string, string][]; cta?: string; ctaPrice?: string; order?: string; photo?: { src: string; alt: string } }
+const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать стоимость', ctaPrice, order = heroOrder(h1), photo } = Astro.props;
 ---
 <section class="hero inner"><div class="in">
   <div class="text">
@@ -23,6 +24,6 @@ const { crumbs, h1, lead, facts = [], points = [], cta = 'Рассчитать �
     {facts.length > 0 && <ul class="hfacts">{facts.map(f => <li><span class="ic"><Icon name={f.icon} /></span><span><b>{f.gap ? <Gap id={f.gap}>{f.b}</Gap> : f.b}</b>{f.t}</span></li>)}</ul>}
     <slot name="after-facts" />
   </div>
-  <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a></div>
+  <div class="act"><a class="btn p" href="#zayavka" data-order={order}>{cta}</a>{ctaPrice && <span class="act-pr" set:html={ctaPrice} />}</div>
   <div class="prices"><slot name="side" />{photo && <figure class="hero-ph"><img src={u(photo.src)} alt={photo.alt} width="1200" height="900" decoding="async"></figure>}</div>
 </div></section>

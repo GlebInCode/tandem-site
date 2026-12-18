@@ -55,8 +55,8 @@ const tiles: { job: string; name: string; price: string; href: string; img: stri
   { job: 'Вывоз', name: `Контейнер ${S.container8}–${S.container27}${nb}м³`, price: per(P.container8), href: '/vyvoz-musora/', img: 'work-skip-bags.jpg' },
   { job: 'Вывоз', name: `Газель до${nb}${S.gazel}${nb}м³`, price: per(P.gazel), href: wasteHref.gazel, img: 'work-night-loading.jpg', up: true },
   { job: 'Вывоз', name: 'Вывоз грунта', price: `${per(P.soil)}/м³`, href: '/vyvoz-grunta/', img: 'work-soil-loading.jpg' },
-  { job: 'Работы', name: 'Котлован', price: `${per(P.pitDig)}/м³`, href: '/razrabotka-kotlovana/', img: 'work-pit-dug.jpg' },
-  { job: 'Работы', name: `Асфальт и${nb}крошка`, price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
+  { job: 'Услуги', name: 'Котлован', price: `${per(P.pitDig)}/м³`, href: '/razrabotka-kotlovana/', img: 'work-pit-dug.jpg' },
+  { job: 'Услуги', name: `Асфальт и${nb}крошка`, price: `${per(P.crumbLaying)}/м²`, pre: 'укладка', href: '/asfaltirovanie/', img: 'work-asphalt-paving.jpg' },
   { job: 'Утилизация', name: 'Опасные отходы', price: 'по заявке', ask: '3–5 класс, ', href: '/utilizaciya-opasnyh-othodov/', img: 'work-ibc-site.jpg' },
 ];
 // Scenarios (#zadachi): rows = [name, price, href]; a price with ask = grey words instead of a number.
@@ -140,11 +140,11 @@ const nums: [string, string, string][] = [
       <span class="kick">Сезон — с декабря по март</span>
       <h2><a href={link('/vyvoz-snega/')}>Вывоз снега с погрузкой</a></h2>
       <div class="pr big n"><Price s={`от ${rub(P.snow)} ₽/м³`} /></div>
-      <p class="sub">Грузим и вывозим снег с территорий предприятий, парковок, дворов и участков. Разово после снегопада или по договору на всю зиму.</p>
+      <p class="sub">Грузим и вывозим снег с территорий складов и предприятий, парковок, дворов и участков. Разово после снегопада или по договору на всю зиму.</p>
       <ul class="ticks">
         <li><Icon name="check" size="s" /><span><b>Погрузка своей техникой</b> — погрузчик и самосвалы {S.dump20} и {S.dump30}&nbsp;м³</span></li>
         <li><Icon name="check" size="s" /><span><b>Круглосуточно</b> — ночью, в выходные и праздники, пока парковки свободны</span></li>
-        <li><Icon name="check" size="s" /><span><b>Договор на сезон</b> — для УК, ТСЖ и предприятий: по вызову или по графику</span></li>
+        <li><Icon name="check" size="s" /><span><b>Договор на сезон</b> — для УК, ТСЖ, складов и предприятий: по вызову или по графику</span></li>
         <li><Icon name="check" size="s" /><span><b>Сдаём на пункты приёма</b> — акт и закрывающие документы, цены с НДС</span></li>
       </ul>
       <div class="go2"><button class="btn p" type="button" data-order="Вывоз снега" data-price={`от ${rub(P.snow)} ₽/м³, с погрузкой`}>Заказать</button><a class="more" href={link('/vyvoz-snega/')}>Подробнее →</a></div>

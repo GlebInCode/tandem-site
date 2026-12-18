@@ -12,7 +12,7 @@ const walk = (d, ext) => readdirSync(d).flatMap(n => {
 });
 
 // Pages that are not landing pages: 404, the internal gap list, redirect stubs.
-const skip = p => /^(404\.html|probely\/|geografiya\/)/.test(relative(dist, p));
+const skip = p => /^(404\.html|probely\/|geografiya\/|contacts\/)/.test(relative(dist, p));
 const seen = { title: new Map(), description: new Map() };
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
@@ -56,17 +56,34 @@ for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   if (cards !== prices) problems.push(`${page}: cross-sell card without a price (${cards} cards, ${prices} prices)`);
 }
 
+// Consent (D-181, 152-ФЗ art. 9): no «Нажимая кнопку…» wording; every form with a phone or name field carries an input type=checkbox
+// whose label links to the consent text (/soglasie/ or /soglasie-otzyv/), and the consent checkbox is required.
+for (const f of walk(dist, '.html')) {
+  const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
+  if (/Нажимая кнопку/.test(html)) problems.push(`${page}: «Нажимая кнопку…» — consent must be a separate unticked checkbox (D-181)`);
+  for (const m of html.matchAll(/<form\b[\s\S]*?<\/form>/g)) {
+    if (!/<input[^>]*name="(phone|name)"/.test(m[0])) continue;
+    const box = m[0].match(/<label[^>]*>(?:(?!<\/label>)[\s\S])*?<input[^>]*type="checkbox"[^>]*>(?:(?!<\/label>)[\s\S])*?<\/label>/g) ?? [];
+    const consent = box.find(b => /href="[^"]*\/soglasie(?:-otzyv)?\/"/.test(b));
+    if (!consent) problems.push(`${page}: form with phone/name has no consent checkbox linking to /soglasie/ (D-181)`);
+    else if (!/<input[^>]*\brequired\b[^>]*>/.test(consent) || /<input[^>]*\bchecked\b/.test(consent)) problems.push(`${page}: consent checkbox must be required and unticked`);
+  }
+}
+
 // Menus: every built page must be reachable from the desktop panels AND the phone menu (data/nav.ts feeds both, D-168 stage 2).
 // Left out on purpose: fraction pages and sand subpages, reached from their parent pages; the home page (logo).
 // The base path comes from the build itself (logo link = base + '/'), not from env: CI runs this step without BASE_PATH.
 const fromParent = /^\/nerudnye-materialy\/(shcheben\/[^/]+\/(5-20|20-40)|pesok\/(karernyj|mytyj))\/$/;
 const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
 const base = (homeHtml.match(/<a class="logo" href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
-const header = homeHtml.slice(homeHtml.indexOf('<header'), homeHtml.indexOf('</header>'));
+// The desktop part starts at the utility row (class="util", «Доставка», «Контакты»), which sits above <header>.
+const header = homeHtml.slice(homeHtml.indexOf('class="util"'), homeHtml.indexOf('</header>'));
 const [panels, phone] = header.split('class="mnav"');
+// Legal texts (consents, D-181) are reached from the form checkboxes only, like the gap list.
+const legal = /^\/soglasie(-otzyv)?\/$/;
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const page = '/' + relative(dist, f).replace(/index\.html$/, '');
-  if (page === '/' || fromParent.test(page)) continue;
+  if (page === '/' || fromParent.test(page) || legal.test(page)) continue;
   if (!panels.includes(`href="${base}${page}"`)) problems.push(`${page}: not in the desktop mega panels (add it to src/data/nav.ts)`);
   if (!phone?.includes(`href="${base}${page}"`)) problems.push(`${page}: not in the phone menu (add it to src/data/nav.ts)`);
 }
@@ -106,13 +123,13 @@ for (const f of [...walk(join(site, 'src/pages'), '.astro'), ...walk(join(site, 
   }
 }
 
-// Radii come from one place (global.css :root tokens): every border-radius is var(--r-xs|s|m|l|xl) / var(--pill), 0 or a calc() of those. The token definitions are the only raw px.
+// Radii come from one place (global.css :root tokens): every border-radius is var(--r-xs|box|s|m|l|xl) / var(--pill), 0 or a calc() of those. The token definitions are the only raw px.
 // SVG rx (drawings, icon sprite) is geometry, not a UI radius, and is not scanned.
-const radiusOk = v => v.replace(/var\(--(?:r-xs|r-s|r-m|r-l|r-xl|pill)\)/g, '').replace(/\b0\b/g, '').replace(/calc\(|\)|!important|[\s+*/-]/g, '') === '';
+const radiusOk = v => v.replace(/var\(--(?:r-xs|r-box|r-s|r-m|r-l|r-xl|pill)\)/g, '').replace(/\b0\b/g, '').replace(/calc\(|\)|!important|[\s+*/-]/g, '') === '';
 for (const f of [...walk(join(site, 'src'), '.css'), ...walk(join(site, 'src'), '.astro'), ...walk(join(site, 'src'), '.ts')]) {
   readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     for (const m of line.matchAll(/(?:border(?:-[a-z]+)*-radius|borderRadius)["']?\s*[:=]\s*["'`{]?([^;}"'`]+)/g)) {
-      if (!radiusOk(m[1])) problems.push(`${relative(site, f)}:${i + 1}: raw border-radius «${m[1].trim()}» — use var(--r-xs|--r-s|--r-m|--r-l|--r-xl|--pill)`);
+      if (!radiusOk(m[1])) problems.push(`${relative(site, f)}:${i + 1}: raw border-radius «${m[1].trim()}» — use var(--r-xs|--r-box|--r-s|--r-m|--r-l|--r-xl|--pill)`);
     }
   });
 }
