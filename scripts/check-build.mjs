@@ -127,6 +127,8 @@ for (const [from, to] of [
 ]) if (typoText(from) !== to) problems.push(`typo.ts: «${from}» → «${typoText(from)}», expected «${to}»`);
 const raw = '<a title="в доме" href="/x">с домом</a><script>var a="в доме"</script><code>в коде</code><title>в доме</title>';
 if (typoHtml(raw) !== `<a title="в доме" href="/x">с${NB}домом</a><script>var a="в доме"</script><code>в коде</code><title>в доме</title>`) problems.push('typo.ts: typoHtml touched an attribute, script, code or title, or missed a text node');
+if (typoHtml('согласны с <a href="/p/">условиями</a> и <br>дом') !== `согласны с${NB}<a href="/p/">условиями</a> и <br>дом`) problems.push('typo.ts: a short word before an inline tag is not glued (or one before <br> is)');
+const hangTag = new RegExp(`(?<=[\\s(«„"\u2014${NB}>])(?:${SHORT_WORDS.join('|')}) <(?:a|b|i|em|strong|span|small|mark|abbr|sup|sub)\\b`, 'iu');
 const hangWord = new RegExp(`(?<=^|[\\s(«„"\u2014${NB}])(?:${SHORT_WORDS.join('|')}) \\S`, 'iu');
 const hangUnit = new RegExp(`\\d (?:${UNITS.join('|')})(?=$|[\\s.,;:!?)/»"\u2014${NB}])`, 'u');
 const hangDash = / \u2014/;
@@ -134,6 +136,8 @@ for (const f of walk(dist, '.html')) {
   const html = readFileSync(f, 'utf8'), page = '/' + relative(dist, f).replace(/index\.html$/, '');
   const bare = html.replace(/<!--[\s\S]*?-->|<(script|style|textarea|pre|code|title)\b[\s\S]*?<\/\1\s*>/gi, '');
   let n = 0;
+  const t = bare.match(hangTag);
+  if (t) problems.push(`${page}: plain space between a short word and an inline tag: «${bare.slice(Math.max(0, t.index - 20), t.index + 30).replace(/\s+/g, ' ')}»`);
   for (const text of bare.split(/<\/?[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/)) {
     const m = text.match(hangWord) || text.match(hangUnit) || text.match(hangDash);
     if (m && n++ < 3) problems.push(`${page}: plain space after a short word / inside number + unit / before a dash (typographer off?): «${text.slice(Math.max(0, m.index - 20), m.index + 20).replace(/\s+/g, ' ')}»`);

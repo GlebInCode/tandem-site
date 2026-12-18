@@ -9,6 +9,9 @@ export const UNITS = ['мин', 'мм', 'см', 'км', 'кг', 'т', 'м³', '�
 const WORD = new RegExp(`(?<=^|[\\s(«„"\\u2014${NB}])(${SHORT_WORDS.join('|')}) (?=\\S)`, 'giu');
 const UNIT = new RegExp(`(\\d) (?=(?:${UNITS.join('|')})(?=$|[\\s.,;:!?)/»"\\u2014${NB}]))`, 'gu');
 const DASH = / (?=—)/g;
+// a short word that ends a text node before an inline tag («с <a>обработкой…»): the glue goes on that last space
+const TAIL = new RegExp(`(?<=^|[\\s(«„"\\u2014${NB}])(${SHORT_WORDS.join('|')}) $`, 'iu');
+const INLINE = /^<(?:a|b|i|em|strong|span|small|mark|abbr|sup|sub)\b/i;
 
 export const typoText = (text: string): string =>
   text.replace(WORD, `$1${NB}`).replace(UNIT, `$1${NB}`).replace(DASH, NB);
@@ -19,7 +22,8 @@ const SKIP = /<!--[\s\S]*?-->|<(script|style|textarea|pre|code|title)\b[\s\S]*?<
 export const typoHtml = (html: string): string => {
   let out = '', last = 0;
   for (const m of html.matchAll(SKIP)) {
-    out += typoText(html.slice(last, m.index)) + m[0];
+    const text = typoText(html.slice(last, m.index));
+    out += (INLINE.test(m[0]) ? text.replace(TAIL, `$1${NB}`) : text) + m[0];
     last = m.index + m[0].length;
   }
   return out + typoText(html.slice(last));
