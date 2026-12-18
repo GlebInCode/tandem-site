@@ -1,17 +1,18 @@
 ---
 import Price from '../Price.astro';
 // Worked cost examples (D-50) for waste-type pages: each card = a job, its volume and the resulting trip price.
-// Always marked as an estimate: volumes are typical, not measured.
+// Always marked as an estimate: volumes are typical, not measured. v2 (stage 6a): white cards of natural height, the count fills the grid (2 → two columns, 3 → three, phones one).
 export type Example = { t: string; rows: [string, string][]; total: string; totalLabel?: string };
 interface Props { title: string; sub?: string; items: Example[]; note: string }
 const { title, sub, items, note } = Astro.props;
+const tab = items.length % 2 === 0 ? 2 : 1; // columns at 561–900 px: an odd count (3) stacks instead of leaving a lone card
 ---
 <section class="s" id="primery"><div class="in">
   <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
-  <div class="grid ex" style={`--c:${items.length}`}>
+  <div class="ex-g" style={`--c:${items.length};--t:${tab}`}>
     {items.map(e => (
-      <div class="card tile">
+      <div class="card ex-c">
         <span class="k">Пример расчёта</span>
         <b>{e.t}</b>
         <ol>

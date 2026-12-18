@@ -1,5 +1,5 @@
 ---
-// Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
+// Whole page for a large hook-lift container (20 or 27 м³), D-64: one component, page data in data/bigContainers.ts.
 // Brief: docs/pages/briefs/kontejner-20-27-m3.md; template: docs/pages/waste-type.md; pattern: kontejner-8-m3.
 // Client facts not known yet are <Gap> marks with market drafts (data/gaps.ts, data/waste.ts → wasteDrafts).
 // Prices and sizes only from data/prices.ts (D-46).
@@ -52,7 +52,7 @@ const steps: Step[] = [
 ];
 
 const faq: FaqItem[] = [
-  { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: `Грузоподъёмность контейнера — ${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
+  { q: `Сколько тонн можно загрузить в контейнер ${vol}?`, a: `Грузоподъёмность контейнера — ${D.tonnes}. Бетон и кирпич весят ${dens} т в кубометре: по весу их входит примерно ${h[0]}–${h[1]}${nb}м³.` },
   { q: `Какие размеры у контейнера ${vol}?`, a: `Длина, ширина и высота борта: ${D.dims}. Чертёж — в разделе «Размеры и вес».` },
   { q: `Чем контейнер ${S.container27}${nb}м³ отличается от ${S.container20}${nb}м³ и какой выбрать?`, a: c.faqDiff },
   { q: `Можно ли грузить бетон и кирпич в контейнер ${vol}?`, ...c.faqHeavy },
@@ -66,7 +66,7 @@ const faq: FaqItem[] = [
 ];
 
 const schema = [
-  serviceSchema(`Вывоз мусора контейнером ${size} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${size} м³, рейс с вывозом и утилизацией`, price: P[id], unit: 'рейс' }], c.serviceDesc),
+  serviceSchema(`Вывоз мусора контейнером ${size} м³`, 'Вывоз строительного мусора', [{ name: `Контейнер ${size} м³, рейс с вывозом и утилизацией`, price: P[id], unit: 'рейс' }], c.serviceDesc),
   faqSchema(faq),
 ];
 
@@ -136,8 +136,8 @@ const order = { title: `Вывоз мусора: ${name}`, price: `${price} за
   <InfoTiles id="beton" title="Бетон, кирпич и бой" cols={3}
     sub={`Тяжёлый мусор упирается в вес раньше, чем заполнит объём. Считаем по весу, а не по кубам.`}
     items={[
-      { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
-      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
+      { k: 'Вес', t: `${dens} т в 1 м³`, p: 'Столько весит кубометр боя бетона, кирпича или стяжки.' },
+      { k: `В контейнер ${vol}`, t: `≈ ${h[0]}–${h[1]} м³ боя`, p: `Остальное место — под лёгкий мусор: доски, гипсокартон, упаковку. Бой — ${B.heavy}.` },
       { k: 'Много боя', t: `Самосвал от ${rub(P.dump20)} ₽`, p: `Если боя много и он собран в кучу, удобнее самосвал ${S.dump20} или ${S.dump30}${nb}м³: его сразу грузит экскаватор.` },
     ]}>
     <p class="sub" style="margin-top:20px">Подробнее о самосвалах — <a class="ln" href={link(dumpHref)}>вывоз мусора самосвалом</a>, о тяжёлом мусоре — <a class="ln" href={link(wasteHref.boj)}>вывоз боя бетона и кирпича</a>. Грунт в контейнер не берём: <a class="ln" href={link('/vyvoz-grunta/')}>вывоз грунта</a>.</p>
