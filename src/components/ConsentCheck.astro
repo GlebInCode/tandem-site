@@ -1,0 +1,25 @@
+---
+// Consent checkbox of a form (D-181, 152-ФЗ art. 9): unticked, separate from other texts, links to the consent text.
+// main (default): required, the submit button of the form stays disabled until it is ticked (script below).
+// Optional second box (review publication): `required={false}`, does not touch the button.
+// Text: docs/site/legal/consents.md §D.
+import { link } from '../data/site';
+interface Props { page?: string; text?: string; name?: string; required?: boolean; note?: string }
+const { page = '/soglasie/', text = 'согласие на обработку персональных данных', name = 'consent', required = true, note } = Astro.props;
+---
+<div class="chk-wrap">
+  <label class="chk"><input type="checkbox" name={name} required={required} data-consent={required ? '' : undefined}><span>Даю <a class="ln" href={link(page)} target="_blank" rel="noopener">{text}</a></span></label>
+  {note && <small class="chk-note">{note}</small>}
+</div>
+
+<script>
+  // The submit button follows the required consent box; a form calls resetConsent() after a successful «send».
+  const sync = (box: HTMLInputElement) => {
+    const btn = box.form?.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) btn.disabled = !box.checked;
+  };
+  for (const box of document.querySelectorAll<HTMLInputElement>('input[data-consent]')) {
+    sync(box);
+    box.addEventListener('change', () => sync(box));
+  }
+</script>
