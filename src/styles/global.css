@@ -234,7 +234,9 @@ svg.i.l{width:28px;height:28px}
    --sf = a card or panel on this section (white on grey, grey on white), --sf2 = an inset on that card (field fills, tiles, pills). Needs main > section.s (check-build). */
 section.s{--sf:var(--card);--sf2:var(--page);background:var(--page);padding-block:88px;scroll-margin-top:72px}
 .abar~section.s{scroll-margin-top:calc(var(--hdr) + var(--bar) + 8px)} /* anchors land under the header and the anchor bar */
-section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
+:where(main:not(.home)) section.s:nth-last-child(odd of section.s:not(.ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
+/* home: two runs, counted separately from the end of each: before the ink band (gallery grey, numbers white, …, tiles white next to the grey hero) and after it (form white, geo grey, reviews white, partners grey), so no two neighbours share a surface */
+main.home section.s:nth-last-child(odd of section.s:not(.ink)):not(:has(~ .ink)),main.home section.s:nth-last-child(even of section.s:has(~ .ink)){--sf:var(--page);--sf2:var(--card);background:var(--card)}
 section.s.ink{--sf:var(--dk2);--sf2:var(--dk3);background:var(--dk);color:var(--page)}
 /* section head: H2 40/600 (phones 28), grey sub 19, optional link right; raw page sections get the same from .s h2 / .s .sub */
 .s h2{font-size:var(--fs-h2);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
@@ -293,8 +295,9 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .gal[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gal[data-n="6"] figure{grid-column:auto;grid-row:auto}
 .gal img,.gal .vid-box{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.gal figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;pointer-events:none}
+.gal figcaption,.why2 .vid figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;pointer-events:none}
 .gal .vid-dur{left:auto;right:12px}
+.why2 .vid-dur{left:auto;right:12px;bottom:auto;top:12px} /* the long caption pill runs along the bottom */
 @media (max-width:900px){
   .gal,.gal[data-n="6"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px;gap:8px}
   .gal figure:first-of-type{grid-column:span 2;grid-row:span 2}
@@ -532,17 +535,16 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 @media (max-width:900px){.scen{grid-template-columns:minmax(0,1fr);gap:12px}.sc{padding:20px}}
 /* numbers + video (Почему ТАНДЕМ): the video card takes the height of the 6 tiles */
 .why2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
-.why2 .vid{display:flex;flex-direction:column}
-.why2 .vid-box{flex:1;aspect-ratio:auto;min-height:300px}
+.why2 .vid{position:relative;min-height:300px}
+.why2 .vid-box{position:absolute;inset:0;height:100%;aspect-ratio:auto} /* the video covers the whole card, the caption is the pill over it (.gal figcaption) */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nums .card{padding:22px}
 .nums .nv{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
 .nums b{display:block;margin-top:10px;font-size:15px;font-weight:600}
 .nums p{margin-top:4px;font-size:14px;line-height:1.35;color:var(--mut)}
-.nums b,.nums p{overflow-wrap:anywhere;hyphens:auto} /* 320 px: «Транспортировка», «контейнеровозы» are wider than the half-width tile */
 @media (max-width:1100px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.why2{grid-template-columns:minmax(0,1fr);gap:12px}.why2 .vid-box{min-height:0;aspect-ratio:16/9}.nums .nv{font-size:22px}.nums .card{padding:16px}}
-@media (max-width:374px){.nums .card{padding:14px}} /* 320 px: «Автопарк» fits the half-width tile */
+@media (max-width:900px){.why2{grid-template-columns:minmax(0,1fr);gap:12px}.why2 .vid{min-height:0;aspect-ratio:16/9}.nums .nv{font-size:22px}.nums .card{padding:16px}}
+@media (max-width:374px){.nums .card{padding:14px}.nums b,.nums p{overflow-wrap:anywhere;hyphens:auto}} /* 320 px: «Автопарк» fits the half-width tile */
 /* partners (Partners.astro): 5 grey tiles, logos grey and multiplied, colour on hover. 5 in a row down to 561 px, then 2 columns with the 5th across both */
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .logos li{display:grid;place-items:center;height:104px;padding:0 12px}
