@@ -123,13 +123,13 @@ for (const f of [...walk(join(site, 'src/pages'), '.astro'), ...walk(join(site, 
   }
 }
 
-// Radii come from one place (global.css :root tokens): every border-radius is var(--r-xs|s|m|l|xl) / var(--pill), 0 or a calc() of those. The token definitions are the only raw px.
+// Radii come from one place (global.css :root tokens): every border-radius is var(--r-xs|box|s|m|l|xl) / var(--pill), 0 or a calc() of those. The token definitions are the only raw px.
 // SVG rx (drawings, icon sprite) is geometry, not a UI radius, and is not scanned.
-const radiusOk = v => v.replace(/var\(--(?:r-xs|r-s|r-m|r-l|r-xl|pill)\)/g, '').replace(/\b0\b/g, '').replace(/calc\(|\)|!important|[\s+*/-]/g, '') === '';
+const radiusOk = v => v.replace(/var\(--(?:r-xs|r-box|r-s|r-m|r-l|r-xl|pill)\)/g, '').replace(/\b0\b/g, '').replace(/calc\(|\)|!important|[\s+*/-]/g, '') === '';
 for (const f of [...walk(join(site, 'src'), '.css'), ...walk(join(site, 'src'), '.astro'), ...walk(join(site, 'src'), '.ts')]) {
   readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     for (const m of line.matchAll(/(?:border(?:-[a-z]+)*-radius|borderRadius)["']?\s*[:=]\s*["'`{]?([^;}"'`]+)/g)) {
-      if (!radiusOk(m[1])) problems.push(`${relative(site, f)}:${i + 1}: raw border-radius «${m[1].trim()}» — use var(--r-xs|--r-s|--r-m|--r-l|--r-xl|--pill)`);
+      if (!radiusOk(m[1])) problems.push(`${relative(site, f)}:${i + 1}: raw border-radius «${m[1].trim()}» — use var(--r-xs|--r-box|--r-s|--r-m|--r-l|--r-xl|--pill)`);
     }
   });
 }
