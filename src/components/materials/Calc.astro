@@ -13,6 +13,7 @@ import { ASK, N, S, rub } from '../../data/prices';
 // unit 'м³' (chernozem, fertile soil: sold by the cube, price per m³): no weight, the result is the volume, the machines of S.matTruckM3 and the sum; the minimum is N.matMinM3.
 // start = the values the fields open with (default 10 × 10 м, 20 см).
 // Snow mode (stage 6b, /vyvoz-snega/): trucks = [20, 30] adds the «Площадь» row and replaces the single «Рейсов по …» line with one row per truck («Самосвал 20 м³ — N рейсов»);
+// exact also bills a volume under the minimum as the minimum (the «Минимальный заказ … посчитаем по минимальной машине» line says so).
 // itemLabel renames the «Материал» caption of the item tile (snow: «Услуга»); volumeLabel renames «Объём»; sumLabel renames the big sum; exact = the sum is volume × price as «от X ₽» (no rounding to 100); min = the minimum order in the unit (default N.matMin*);
 // orderName = what the order dialog names instead of the item label. Without these options the output is the material calculator of stage 5.
 export type CalcItem = { label: string; price: number | null; density?: number; k?: number }; // density: t per m³, not needed for unit 'м³'
@@ -28,7 +29,7 @@ const hasK = items.some(x => x.k);
 const m3 = ex.l * ex.w * ex.cm / 100, loose = m3 * (it.k ?? 1), t = cube ? m3 : loose * it.density!;
 const trip = cube ? S.matTruckM3 : N.matTripMax, min = minOpt ?? (cube ? N.matMinM3 : N.matMinT);
 const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
-const sumOf = (qty: number, price: number) => exact ? `от ${rub(Math.round(qty * price))} ₽` : `≈ ${rub(Math.round(qty * price / 100) * 100)} ₽`;
+const sumOf = (qty: number, price: number) => exact ? `от ${rub(Math.round(Math.max(qty, min) * price))} ₽` : `≈ ${rub(Math.round(qty * price / 100) * 100)} ₽`;
 // «30 рейсов»: the number big, the word small grey (as the units of a price); the same function runs in the script below
 const rejs = (n: number) => `${n}\u00a0<small>${n % 10 === 1 && n % 100 !== 11 ? 'рейс' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'рейса' : 'рейсов'}</small>`;
 const tiles = items.length <= 4;
@@ -63,9 +64,9 @@ const perT = (x: CalcItem) => x.price !== null ? `от ${rub(x.price)} ₽/${uni
     <div class="mc-res" aria-live="polite">
       <dl>
         {snow && <div><dt>Площадь</dt><dd data-o="area">{`${fmt(ex.l * ex.w)}\u00a0м²`}</dd></div>}
-        <div><dt>{volumeLabel ?? (hasK ? 'Объём после укатки' : 'Объём')}</dt><dd data-o="m3">{snow ? '≈ ' : ''}{fmt(m3)} м³</dd></div>
-        {hasK && <div><dt>Завезти насыпью, примерно</dt><dd data-o="loose">≈ {Math.round(loose * 10) / 10} м³</dd></div>}
-        {!cube && <div><dt>Вес, примерно</dt><dd data-o="t">≈ {Math.round(t)} т</dd></div>}
+        <div><dt>{volumeLabel ?? (hasK ? 'Объём после укатки' : 'Объём')}</dt><dd data-o="m3">{`${snow ? '≈\u00a0' : ''}${fmt(m3)}\u00a0м³`}</dd></div>
+        {hasK && <div><dt>Завезти насыпью, примерно</dt><dd data-o="loose">{`≈\u00a0${Math.round(loose * 10) / 10}\u00a0м³`}</dd></div>}
+        {!cube && <div><dt>Вес, примерно</dt><dd data-o="t">{`≈\u00a0${Math.round(t)}\u00a0т`}</dd></div>}
         {snow
           ? trucks.map((v, i) => <div><dt>Самосвал {`${v}\u00a0м³`}</dt><dd data-o={`truck${i}`} set:html={rejs(Math.ceil(t / v))} /></div>)
           : <div><dt>Рейсов по {`${trip}\u00a0${unit}`}</dt><dd data-o="trips">{Math.ceil(t / trip)}</dd></div>}
@@ -91,17 +92,17 @@ const perT = (x: CalcItem) => x.price !== null ? `от ${rub(x.price)} ₽/${uni
     const run = () => {
       const it = items[pick()];
       const m3 = val('l') * val('w') * val('cm') / 100, loose = m3 * (it.k ?? 1), t = cube ? m3 : loose * it.density!;
-      out('m3').textContent = `${trucks.length ? '≈ ' : ''}${dec(m3)} м³`;
+      out('m3').textContent = `${trucks.length ? '≈\u00a0' : ''}${dec(m3)}\u00a0м³`;
       if (trucks.length) {
         out('area').textContent = `${fmt(val('l') * val('w'))}\u00a0м²`;
         trucks.forEach((v, i) => { out(`truck${i}`).innerHTML = t > 0 ? rejs(Math.ceil(t / v)) : '—'; });
       }
       const lo = box.querySelector<HTMLElement>('[data-o=loose]');
-      if (lo) lo.textContent = `≈ ${dec(loose)} м³`;
+      if (lo) lo.textContent = `≈\u00a0${dec(loose)}\u00a0м³`;
       const wt = box.querySelector<HTMLElement>('[data-o=t]');
-      if (wt) wt.textContent = `≈ ${dec(t)} т`;
+      if (wt) wt.textContent = `≈\u00a0${dec(t)}\u00a0т`;
       if (!trucks.length) out('trips').textContent = t > 0 ? String(Math.ceil(t / trip)) : '—';
-      const sum = it.price === null ? null : exact ? `от ${fmt(Math.round(t * it.price))} ₽` : `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;
+      const sum = it.price === null ? null : exact ? `от ${fmt(Math.round((t > 0 ? Math.max(t, min) : 0) * it.price))} ₽` : `≈ ${fmt(Math.round(t * it.price / 100) * 100)} ₽`;
       out('cost').innerHTML = priceHtml(sum ?? box.dataset.ask!);
       out('min').hidden = !(t > 0 && t < min);
       // the dialog gets the material and the computed amount; the price line is the sum without delivery (or the ask text)
