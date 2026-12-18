@@ -1,7 +1,7 @@
 ---
 // Documents block of a material page (D-168 stage 5): one card, rows = icon tile · bold name · grey text. Replaces InfoTiles id="dokumenty" there.
 // Icon by the title (sprite, first match): безнал / оплата → wallet; компании / строек → briefcase; талон / акт / паспорт → certificate; класс / лицензия → shield;
-// сеяный → layers; полигон / куда / пункт → pin; машины → truck; otherwise receipt (Договор). Used by material and waste pages (InfoTiles id="dokumenty"). The default slot goes under the card (a sub line, photos).
+// сеяный → layers; полигон / куда / пункт → pin; машины → truck; АИС ОССиГ → building (stage 6b); otherwise receipt (Договор). Used by material and waste pages (InfoTiles id="dokumenty"). The default slot goes under the card (a sub line, photos).
 // A row can end with a client gap (draft shown in yellow), as an InfoTiles tile.
 import Section from '../Section.astro';
 import Icon from '../Icon.astro';
@@ -10,7 +10,7 @@ import type { GapId } from '../../data/gaps';
 export type DocRow = { t: string; p?: string; gap?: GapId; draft?: string };
 interface Props { title?: string; sub?: string; items: DocRow[] }
 const { title = 'Документы и оплата', sub, items } = Astro.props;
-const rules: [RegExp, string][] = [[/безнал|оплат/i, 'wallet'], [/компани|строек/i, 'briefcase'], [/талон|(^|[\s/])акт|паспорт/i, 'certificate'], [/класс|лиценз/i, 'shield'], [/сеян/i, 'layers'], [/полигон|куда|пункт/i, 'pin'], [/машин/i, 'truck']];
+const rules: [RegExp, string][] = [[/безнал|оплат/i, 'wallet'], [/компани|строек/i, 'briefcase'], [/талон|(^|[\s/])акт|паспорт/i, 'certificate'], [/класс|лиценз/i, 'shield'], [/сеян/i, 'layers'], [/полигон|куда|пункт/i, 'pin'], [/машин/i, 'truck'], [/оссиг/i, 'building']];
 const iconOf = (t: string) => rules.find(([re]) => re.test(t))?.[1] ?? 'receipt';
 ---
 <Section id="dokumenty" title={title} sub={sub}>

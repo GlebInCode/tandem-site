@@ -1,5 +1,4 @@
 ---
-import Price from '../../../components/Price.astro';
 // Contaminated soil (client item G3, D-122). Brief: docs/pages/briefs/grunt-zagryaznennyj.md.
 // Queries (Москва и область, Nov 2026): order intent ≈ 80–100 (утилизация загрязнённых грунтов 24, вывоз 11, обезвреживание 31,
 // грунт 4 класса 13 + 13, вывоз грунта класса опасности 27, нефтезагрязнённый грунт 54) + B2B reference ≈ 1 000–1 500
@@ -8,7 +7,7 @@ import Price from '../../../components/Price.astro';
 // Client 2026-12-09 (5.1.1–5.1.7): price by the waste passport, analysis by a laboratory (not us), licences named, never shown. ФККО + 89-ФЗ ст. 14: data/zagr.ts.
 import Base from '../../../layouts/Base.astro';
 import Shots from '../../../components/Shots.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Steps, { type Step } from '../../../components/Steps.astro';
 import Faq, { type FaqItem } from '../../../components/Faq.astro';
 import OtherServices from '../../../components/OtherServices.astro';
@@ -16,8 +15,8 @@ import LeadForm from '../../../components/LeadForm.astro';
 import PriceRows from '../../../components/waste/PriceRows.astro';
 import InfoTiles from '../../../components/waste/InfoTiles.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
-import { u, link } from '../../../data/site';
-import { P, S, N, rub } from '../../../data/prices';
+import { link } from '../../../data/site';
+import { P, S, N, rub, priceHtml } from '../../../data/prices';
 import { soilHref, soilDrafts as D } from '../../../data/soil';
 import { KT } from '../../../data/kotlovan';
 import { ZG, SM, fkkoSoil, clsName, zgKinds, zgSources } from '../../../data/zagr';
@@ -62,26 +61,29 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
   description="Вывозим грунт с нефтепродуктами, химией и строительными отходами: цена по паспорту отхода, лицензии на 3–4 класс, договор, талоны и акты, АИС ОССиГ. 24/7."
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз и утилизация загрязнённого грунта"
   lead="Вывозим нефтезагрязнённый грунт, грунт с химией и насыпной грунт со строительными отходами — грунт 4 и 3 класса опасности. Погрузим своим экскаватором и отвезём на обезвреживание и утилизацию. Цена — по паспорту отхода: зависит от класса опасности. Пришлите паспорт или протокол — посчитаем."
-  points={[
-    ['Лицензии', ' — на транспортирование и утилизацию отходов 3 и 4 класса опасности'],
-    ['Цена по паспорту', ' — зависит от класса опасности'],
-    ['Документы', ' — талоны на утилизацию грунта, утилизационные акты, электронные талоны'],
+  cta="Заказать вывоз" line={false}
+  facts={[
+    { icon: 'shield', b: 'Лицензии', t: 'на транспортирование и утилизацию отходов 3 и 4 класса опасности' },
+    { icon: 'receipt', b: 'Цена по паспорту', t: 'зависит от класса опасности' },
+    { icon: 'certificate', b: 'Документы', t: 'талоны на утилизацию грунта, утилизационные акты, электронные талоны' },
   ]}
-  cta="Заказать вывоз">
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">по паспорту отхода</span>
-    <ul>
-      <li><span>Загрязнённый грунт, 3–4 класс</span><b><Price s="по паспорту отхода" /></b></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
-      <li><span>Чистый грунт, 5 класс</span><b class="n"><Price s={clean} /></b></li>
-    </ul>
-    <div class="foot"><span>Талоны, акты, АИС ОССиГ</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  photo={{ src: '/img/work-soil-bulldozer.jpg', alt: 'Бульдозер и самосвал на площадке' }}
+  priceTitle="Цена" date="по паспорту отхода" footText="Талоны, акты, АИС ОССиГ" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: 'Загрязнённый грунт, 3–4 класс', price: priceHtml('по паспорту отхода'), order: order.title, orderPrice: order.price },
+    { label: 'Погрузка экскаватором', price: priceHtml(`от ${rub(P.machineLoading)} ₽`) },
+    { label: 'Чистый грунт, 5 класс', price: priceHtml(clean) },
+  ]}
+  bar={{ name: 'Загрязнённый грунт', price: 'по паспорту отхода', tabs: [['kakoj-grunt', 'Какой грунт'], ['ceny', 'Цена'], ['klass', 'Класс'], ['fkko', 'Коды ФККО'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'receipt', b: 'Договор', t: 'безнал, цены с НДС' },
+    { icon: 'building', b: 'АИС ОССиГ', t: 'вывоз оформляем для строек в Москве' },
+    { icon: 'phone', b: 'Заявки', t: 'круглосуточно' },
+    { icon: 'excavator', b: 'Погрузка', t: 'своим экскаватором' },
+  ]} />
 
 <InfoTiles id="kakoj-grunt" title="Какой грунт принимаем" cols={4}
   sub="Класс опасности задаёт каталог ФККО или анализ пробы. Берём грунт 3, 4 и 5 класса."
@@ -125,19 +127,16 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
   <p class="sub" style="margin-top:20px">На отходы 1–4 класса составляется паспорт отхода (89-ФЗ, ст. 14). Если вид отхода есть в ФККО, подтверждать класс в Росприроднадзоре не нужно.</p>
 </div></section>
 
-<section class="s" id="dokumenty"><div class="in">
-  <h2>Документы и лицензии</h2>
-  <p class="sub">Подтверждаем, что грунт вывезен и утилизирован законно, — для отчёта компании и проверок.</p>
-  <div class="split">
-    <div class="grid" style="--c:2">
-      <div class="card tile"><b>Лицензии</b><p>На транспортирование и утилизацию отходов 3–4 класса</p></div>
-      <div class="card tile"><b>Договор</b><p>С компаниями и частными заказчиками. Безнал, цены с НДС, закрывающие документы.</p></div>
-      <div class="card tile"><b>Талоны и акты</b><p>Талоны на утилизацию грунта, утилизационные акты и электронные талоны</p></div>
-      <div class="card tile"><b>АИС ОССиГ</b><p>Оформляем вывоз грунта в АИС ОССиГ — для строек в Москве.</p></div>
-    </div>
-    <PhotoSlot id="ph-zg-docs" caption="Талоны и акты" />
-  </div>
-</div></section>
+<InfoTiles id="dokumenty" title="Документы и лицензии" cols={4}
+  sub="Подтверждаем, что грунт вывезен и утилизирован законно, — для отчёта компании и проверок."
+  items={[
+    { t: 'Лицензии', p: 'На транспортирование и утилизацию отходов 3–4 класса' },
+    { t: 'Договор', p: 'С компаниями и частными заказчиками. Безнал, цены с НДС, закрывающие документы.' },
+    { t: 'Талоны и акты', p: 'Талоны на утилизацию грунта, утилизационные акты и электронные талоны' },
+    { t: 'АИС ОССиГ', p: 'Оформляем вывоз грунта в АИС ОССиГ — для строек в Москве.' },
+  ]}>
+  <div style="margin-top:20px"><PhotoSlot id="ph-zg-docs" ratio="16:9" caption="Талоны и акты" /></div>
+</InfoTiles>
 
 <InfoTiles id="kak-vyvozim" title="Как вывозим" cols={3}
   items={[
@@ -154,7 +153,7 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
 
 <section class="s"><div class="in">
   <h2>Откуда вывозим</h2>
-  <ul class="chips">{zgSources.map(t => <li>{t}</li>)}</ul>
+  <ul class="chips">{zgSources.map(t => <li class="chip">{t}</li>)}</ul>
   <p class="sub" style="margin-top:20px">Чистый грунт с участка или котлована — <a class="ln" href={link(soilHref)}>обычный вывоз грунта</a>; грунт с бетоном и кирпичом с участка — <a class="ln" href={link(SM)}>вывоз грунта с мусором</a>.</p>
 </div></section>
 
@@ -170,10 +169,3 @@ const order = { title: 'Вывоз загрязнённого грунта', pri
   text="Оставьте телефон и адрес — перезвоним, уточним объём и чем загрязнён грунт, назовём цену по паспорту отхода. Паспорт, протокол и фото можно прислать в мессенджер." />
 </main>
 </Base>
-
-<style>
-  .split{margin-top:20px}
-  .split>div>.sub:first-child{margin-top:0}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
-  .chips li{background:var(--card);border:1px solid var(--line);border-radius:var(--pill);padding:8px 16px;font-size:15px}
-</style>

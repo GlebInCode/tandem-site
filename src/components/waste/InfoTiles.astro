@@ -9,8 +9,11 @@ import DocRows from '../materials/DocRows.astro';
 // (preferred cols, then fewer / more; a last row of 2 or 3 tiles stretches over the row; none fits → one column), separately for desktop and 561–900 px.
 import Gap from '../Gap.astro';
 import type { GapId } from '../../data/gaps';
+import { link } from '../../data/site';
 // order: a tile with a price that has no page of its own gets «Заказать» (M23, user 2026-12-04).
-export type InfoTile = { t: string; p?: string; gap?: GapId; draft?: string; k?: string; order?: { title: string; price: string } };
+// p: a string, or parts with inline links and prices ({ price } goes through <Price>); list: bullet lines (shared .list) between the title and the text (грунт с мусором).
+export type TilePart = string | { text: string; href: string } | { price: string };
+export type InfoTile = { t: string; p?: string | TilePart[]; list?: string[]; gap?: GapId; draft?: string; k?: string; order?: { title: string; price: string } };
 interface Props { title: string; sub?: string; items: InfoTile[]; cols?: number; id?: string }
 const { title, sub, items, cols = 3, id } = Astro.props;
 const n = items.length;
@@ -34,7 +37,8 @@ const priced = (k?: string) => !!k && k.includes('₽');
       <div class="card it" style={`--sd:${span(cd, i)};--st:${span(ct, i)}`}>
         {it.k && (priced(it.k) ? <span class="it-pr"><Price s={it.k} /></span> : <span class="it-k"><Price s={it.k} /></span>)}
         <b>{it.t}</b>
-        {(it.p || it.gap) && <p>{it.p}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>}
+        {it.list && <ul class="list">{it.list.map(x => <li>{x}</li>)}</ul>}
+        {(it.p || it.gap) && <p>{typeof it.p === 'string' ? it.p : it.p?.map(x => typeof x === 'string' ? x : 'price' in x ? <Price s={x.price} /> : <a class="ln" href={link(x.href)}>{x.text}</a>)}{it.p && it.gap && ' '}{it.gap && (it.draft ? <Gap id={it.gap}>{it.draft}</Gap> : <Gap id={it.gap} />)}</p>}
         {it.order && <button class="row-go it-go" type="button" data-order={it.order.title} data-price={it.order.price}>Заказать</button>}
       </div>
     ))}

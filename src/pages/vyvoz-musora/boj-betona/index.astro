@@ -1,5 +1,4 @@
 ---
-import Price from '../../../components/Price.astro';
 // Removal of concrete, brick and ЖБИ debris by dump truck. Brief: docs/pages/briefs/boj-betona.md (D-164, D-163, D-61, D-152); template: docs/pages/waste-type.md; pattern: /vyvoz-musora/samosvalom/.
 // Queries (Wordstat 14.11–13.12.2026, Moscow + oblast): вывоз бетона 86, вывоз бетонного боя 45, вывоз кирпича 36, вывоз жби 29, вывоз боя бетона 13, вывоз железобетона 12;
 // утилизация бетона 54 (answered in «Куда идёт бой»); info (ФККО, вес) ≈ 30 % → FAQ and the weight table. Order core ≈ 250–300 / month, peak May–August.
@@ -10,7 +9,7 @@ import Price from '../../../components/Price.astro';
 // Prices and sizes only from data/prices.ts (D-46). «Our works» block hidden: no photos (gap waste-objects, D-92).
 import GeoBlock from '../../../components/geo/GeoBlock.astro';
 import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
+import MaterialHero from '../../../components/materials/MaterialHero.astro';
 import Gap from '../../../components/Gap.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import Section from '../../../components/Section.astro';
@@ -27,7 +26,7 @@ import Accepts from '../../../components/waste/Accepts.astro';
 import Examples from '../../../components/waste/Examples.astro';
 import { link } from '../../../data/site';
 import { drawing } from '../../../data/drawings';
-import { P, S, N, rub, wasteHref } from '../../../data/prices';
+import { P, S, N, rub, wasteHref, priceHtml } from '../../../data/prices';
 import { wasteDrafts, heavyDensity, heavyFit, dumpT } from '../../../data/waste';
 import { weightRows, fkkoBoj } from '../../../data/boj';
 import { clsName } from '../../../data/zagr';
@@ -89,27 +88,29 @@ const order = { title: 'Вывоз боя бетона и кирпича', price
   description={`Вывоз и утилизация боя бетона, кирпича и ЖБИ после демонтажа: самосвалы ${S.dump20} и ${S.dump30} м³, погрузка экскаватором. Цены с НДС.`}
   crumbs={crumbs} schema={schema}>
 <main>
-<PageHero crumbs={crumbs}
+<MaterialHero crumbs={crumbs}
   h1="Вывоз боя бетона и кирпича в Москве и Московской области"
   lead={`Вывозим бой бетона, кирпича и ЖБИ после демонтажа: самосвал ${v20} или ${v30}, погрузка нашим экскаватором. Бой тяжёлый, поэтому машину заполняют по весу — сколько рейсов нужно, посчитаем по фото.`}
-  cta="Заказать вывоз">
-  <p class="facts" slot="after-facts">
-    <span>Своя техника и погрузка</span>
-    <span>Одна цена по Москве и области, с НДС</span>
-    <span>Заказы 24/7</span>
-    <span><Gap id="bb-recycle">Перерабатываем бетон сами</Gap></span>
-  </p>
-  <div class="pc" slot="side">
-    <h2>Цена</h2>
-    <span class="date">за рейс, вывоз и утилизация включены</span>
-    <ul>
-      <li><span>Самосвал {v20}</span><b class="n"><Price s={`от ${rub(P.dump20)} ₽`} /></b></li>
-      <li><span>Самосвал {v30}</span><b class="n"><Price s={`от ${rub(P.dump30)} ₽`} /></b></li>
-      <li><span>Погрузка экскаватором</span><b class="n"><Price s={`от ${rub(P.machineLoading)} ₽`} /></b></li>
-    </ul>
-    <div class="foot"><span>Цены с НДС, одна цена по области</span><span class="go"><a class="more" href="#ceny">Подробнее →</a><button class="row-go" type="button" data-order={order.title} data-price={order.price}>Заказать</button></span></div>
-  </div>
-</PageHero>
+  cta="Заказать вывоз" line={false}
+  facts={[
+    { icon: 'excavator', b: 'Своя техника', t: 'и погрузка' },
+    { icon: 'pin', b: 'Одна цена', t: 'по Москве и области, с НДС' },
+    { icon: 'calendar', b: 'Заказы', t: '24/7' },
+  ]}
+  photo={{ src: '/img/work-recycled-screening.jpg', alt: 'Грохот сортирует вторичный щебень из боя бетона' }}
+  priceTitle="Цена" date="за рейс, вывоз и утилизация включены" footText="Цены с НДС, одна цена по области" moreHref="#ceny" moreText="Подробнее →"
+  rows={[
+    { label: `Самосвал ${v20}`, price: priceHtml(p20), order: order.title, orderPrice: order.price },
+    { label: `Самосвал ${v30}`, price: priceHtml(p30) },
+    { label: 'Погрузка экскаватором', price: priceHtml(pLoad) },
+  ]}
+  bar={{ name: 'Бой бетона', price: p20, tabs: [['ceny', 'Цена'], ['ves', 'Вес'], ['primery', 'Примеры'], ['chto-mozhno', 'Что можно'], ['dokumenty', 'Документы'], ['faq', 'Вопросы']] }}
+  trust={[
+    { icon: 'pile', b: 'Перерабатываем бетон сами', gap: 'bb-recycle', t: '' },
+    { icon: 'shield', b: '5 класс отходов', t: 'паспорт отхода не нужен' },
+    { icon: 'receipt', b: 'Договор и безнал', t: 'закрывающие документы' },
+    { icon: 'certificate', b: 'Коды ФККО', t: 'сверены на сайте Росприроднадзора' },
+  ]} />
 
 <PriceRows title="Цена вывоза боя бетона и кирпича"
   sub="Цена — за рейс: подадим самосвал, вывезем бой и утилизируем. Погрузку экскаватором считаем отдельно."
