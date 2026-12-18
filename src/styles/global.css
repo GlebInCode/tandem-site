@@ -386,6 +386,8 @@ label i{font-style:normal;font-weight:400;color:var(--mut)}
 label .hint{font-size:12px;line-height:1.3;margin-top:-2px}
 input,select,textarea{height:52px;border:1px solid var(--line2);border-radius:var(--r-m);padding:0 14px;font:400 16px var(--f);color:var(--ink);background:var(--sf2,var(--card))}
 textarea{height:96px;padding-top:12px;resize:vertical}
+/* Safari draws a native select with its own corner radius and ⌃⌄ arrows, ignoring --r-m: drop the native look, draw the sprite chevron «chev» (stroke = --mut #6e6e73; a data URL cannot read a token) */
+select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}
 label.wide{grid-column:1/-1}
 form .btn{grid-column:1/-1;justify-self:start}
 form small{grid-column:1/-1;color:var(--mut);font-size:var(--fs-cap)}
@@ -595,17 +597,17 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 
 /* cross-sell (OtherServices, D-168): 3 cards (square photo, name, price, grey line) and one line of links under them */
 .also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.also a.card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;overflow:hidden;text-decoration:none}
-.also a.card>img{width:112px;height:112px;object-fit:cover}
-.also a.card>div{min-width:0;padding:14px 18px}
-.also-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px}
+.also a.card{display:grid;grid-template-columns:112px minmax(0,1fr);overflow:hidden;text-decoration:none}
+.also a.card>img{width:100%;height:100%;min-height:112px;object-fit:cover} /* the photo fills the card's full height: a fixed 112 px square left strips above and below in taller cards */
+.also a.card>div{align-self:center;min-width:0;padding:14px 18px}
+.also-top{display:flex;flex-direction:column;align-items:flex-start;gap:2px} /* name, then price under it in every card: a wrapped price pushed right sat on a line of its own in some cards only */
 .also-top b{font-size:17px;font-weight:600;line-height:1.3}
 .also a:hover .also-top b{color:var(--a-text)}
 .also a:not([href]):hover .also-top b{color:inherit}
-.also-pr{margin-left:auto;font-size:16px;color:var(--cap)}
+.also-pr{font-size:16px;color:var(--cap)}
 .also-d{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--mut)}
 .also-more{margin-top:20px;font-size:15px;color:var(--mut)}
-@media (max-width:900px){.also{grid-template-columns:minmax(0,1fr);gap:8px}.also a.card{grid-template-columns:88px minmax(0,1fr)}.also a.card>img{width:88px;height:88px}.also a.card>div{padding:12px 14px}}
+@media (max-width:900px){.also{grid-template-columns:minmax(0,1fr);gap:8px}.also a.card{grid-template-columns:88px minmax(0,1fr)}.also a.card>img{min-height:88px}.also a.card>div{padding:12px 14px}}
 
 /* «ways» cards (hubs: how to haul / which classes; v2 stage 6a): white link cards, name 18/600 ink + arrow, text 15 grey; .wp = price at the bottom (waste hub); hover turns the name orange, no border jump */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
