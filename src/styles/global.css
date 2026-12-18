@@ -224,7 +224,7 @@ svg.i.l{width:28px;height:28px}
   .pc ul.cats li.ord a{flex-direction:column;align-items:flex-start;gap:2px;min-height:0}
   .pc li.ord{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center} /* phones: price under the name, the pill on the right */
   .pc li.ord>:first-child,.pc li.ord>b{grid-column:1}
-  .pc li.ord>b{text-align:left}
+  .pc li.ord>b,.pc ul.cats li.ord a>b{text-align:left} /* stacked price under the name: a wrapped ask text («по паспорту отхода») starts at the left edge */
   .pc li.ord>.row-go{grid-column:2;grid-row:1/span 2}
   .pc li.ord>b{max-width:none}
   .hero .in{padding-top:24px}
