@@ -1,11 +1,14 @@
-// Company contacts and global flags. Placeholders («…») are waiting for the client (docs/project/client-facts.md).
+// Company contacts and global flags (docs/project/client-facts.md).
 export const company = {
   name: 'ТАНДЕМ',
   phone: '+7 (985) 447-41-00',
   phoneHref: 'tel:+79854474100',
   hours: 'круглосуточно',
-  legal: 'ООО …, ИНН …, ОГРН …',
-  address: 'Адрес офиса / базы',
+  email: 'tandem-stroit@mail.ru',
+  // Requisites: shown only on /kontakty/ (owner 2026-12-18: no address, no legal line in the footer). Source: docs/project/client-facts.md → Operator details.
+  legalName: 'Индивидуальный предприниматель Мхоян Аветик Генрикович',
+  inn: '500321094117',
+  ogrnip: '326508100239437',
 };
 
 // Search engines may index the site only on the real host. Every preview build stays noindex.
