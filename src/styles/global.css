@@ -524,8 +524,8 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 /* info tiles (waste/InfoTiles.astro, stage 6a): white 18 px cards on a 12-column grid, spans set by the component so the count fills the grid; title 17/600, text 15 grey;
    a priced tile shows the price 20/600 above the title and its «Заказать» pill at the bottom. Equal height inside a row, no photo stretching */
 .it-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.it{grid-column:span var(--sd);display:flex;flex-direction:column;padding:24px}
-.it>b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink)}
+.it{grid-column:span var(--sd);display:flex;flex-direction:column;padding:24px;overflow-wrap:break-word}
+.it>b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);hyphens:auto} /* 3 tiles at 561–700 px: a long title word («крупногабаритных») hyphenates instead of running out of the tile */
 .it p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--mut)}
 .it-k{display:block;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--cap)}
 .it-pr{display:block;margin-bottom:6px;font-size:20px;line-height:1.2;font-weight:600}
@@ -725,9 +725,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 @media (max-width:900px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ac-c{padding:20px}}
 @media (max-width:560px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:minmax(0,1fr)}}
 /* ✓ / ✕ glyph titles of the old tile cards: still used by the asphalt pages and /razrabotka-kotlovana/ (stage 7) */
-.acc.ok b::before,.acc.no b::before{display:inline-block;width:22px;font-weight:600}
-.acc.ok b::before{content:"✓";color:#2f7a3b}
-.acc.no b::before{content:"✕";color:var(--a-text)}
+.acc.ok b::before{display:inline-block;width:22px;font-weight:600;content:"✓";color:#2f7a3b}
 
 /* cost examples (Examples.astro, stage 6a): white cards of natural height; kicker 12 grey, title 18/600, rows label grey · value 600 on hairlines, total 20/600 */
 .ex-g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:20px;align-items:start}
@@ -739,11 +737,13 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .ex-c li>span{color:var(--mut)}
 .ex-c li b{font-weight:600;color:var(--ink);text-align:right}
 .ex-c li:not(.tot) b{white-space:normal}  /* long values («2 рейса контейнера…») wrap; the total stays on one line */
-.ex-c li.tot b{font-size:20px}
+.ex-c li.tot{flex-wrap:wrap;row-gap:2px}  /* a long total drops under its label instead of running past the card (561–900 px, 3–4 cards at 1024) */
+.ex-c li.tot b{margin-left:auto;font-size:20px;white-space:normal}
+.ex-c li.tot .pv,.ex-add{white-space:nowrap}
 .ex-note{margin-top:16px;font-size:var(--fs-sm);color:var(--mut);max-width:760px}
 @media (max-width:900px){.ex-g{grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:12px}.ex-c{padding:20px}}
 @media (max-width:560px){.ex-g{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:374px){.ex-c li.tot{flex-wrap:wrap;gap:2px 12px}.ex-c li.tot b{font-size:18px}} /* 320 px: the total drops under its label instead of widening the page */
+@media (max-width:374px){.ex-c li.tot b{font-size:18px}}
 .facts:not(.lic) span span::before,.facts span span::before{content:none;display:none}
 @media (max-width:560px){.prow .tr{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}.prow .pr{text-align:left}.prow .th span+span{display:none}}
 
