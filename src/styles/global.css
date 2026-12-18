@@ -536,7 +536,7 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 @media (max-width:900px){.it-g{gap:12px}.it{grid-column:span var(--st);padding:20px}}
 @media (max-width:560px){.it{grid-column:1/-1}}
 .it-x{margin-top:20px} /* a note or table card a page puts after the tiles (InfoTiles slot) */
-.it-ft{margin-top:auto;padding-top:12px;font-size:15px;line-height:1.45;color:var(--ink2)} /* a last line pinned to the tile bottom: «Цена — …» (asphalt choice tiles) */
+.it .it-ft{margin-top:auto;padding-top:12px;font-size:15px;line-height:1.45;color:var(--ink2)} /* a last line pinned to the tile bottom: «Цена — …» (asphalt choice tiles); `.it` in the selector so it beats `.it p` */
 .it-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start} /* tiles in one column + a photo card (InfoTiles photo) */
 @media (max-width:900px){.it-w{grid-template-columns:minmax(0,1fr);gap:12px}}
 
