@@ -1,23 +1,16 @@
 ---
-// Object cards of the asphalt section (hub: 3 objects + crumb page, crumb page: 3 objects): photo, heading, one line, link via link().
+// Object cards of the asphalt section (hub: 3 objects + crumb page = 4 cards, crumb page: 3 objects): the type-card look (TypeCards classes of global.css «type cards» +
+// .tc-lnk): white 18 px card, photo 4:3 on top, name 18/600 + arrow, grey line; the whole card is a link via link(). 4 cards → 4 / 2 / 1 columns, 3 cards → 3 / 1 (.tc-3).
 import { u, link } from '../../data/site';
 export type AsphaltCard = { href: string; photo: string; alt: string; h: string; t: string };
 interface Props { cards: AsphaltCard[] }
 const { cards } = Astro.props;
 ---
-<div class="grid" style={`--c:${cards.length}`}>
+<div class:list={['grid', { 'tc-3': cards.length === 3 }]} style={`--c:${cards.length}`}>
   {cards.map(o => (
-    <a class="card as-card" href={link(o.href)}>
-      <img src={u('/img/' + o.photo)} alt={o.alt} loading="lazy" decoding="async" width="1200" height="900">
-      <b>{o.h}<span class="arr"> →</span></b><span>{o.t}</span>
+    <a class="card tcard tc-lnk" href={link(o.href)}>
+      <div class="tc-ph"><img src={u('/img/' + o.photo)} alt={o.alt} loading="lazy" decoding="async" width="1200" height="900"></div>
+      <div class="tc-b"><b>{o.h}<span class="arr"> →</span></b><span>{o.t}</span></div>
     </a>
   ))}
 </div>
-
-<style>
-  .as-card{display:grid;align-content:start;gap:6px;overflow:hidden;text-decoration:none;border:1px solid transparent}
-  .as-card:hover{border-color:var(--ink)}
-  .as-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
-  .as-card b{font-size:18px;font-weight:500;padding-inline:20px}
-  .as-card span:not(.arr){font-size:15px;color:var(--ink2);padding:0 20px 20px}
-</style>

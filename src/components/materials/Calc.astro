@@ -81,7 +81,7 @@ const perT = (x: CalcItem) => x.price !== null ? `от ${rub(x.price)} ₽/${uni
   import { priceHtml } from '../../data/price-html';
   const fmt = (n: number) => Math.round(n).toLocaleString('ru-RU');
   const dec = (n: number) => (Math.round(n * 10) / 10).toLocaleString('ru-RU');
-  document.querySelectorAll<HTMLElement>('.mc').forEach(box => {
+  document.querySelectorAll<HTMLElement>('.mc:not(.pcalc)').forEach(box => {
     const items = JSON.parse(box.dataset.items!) as { label: string; price: number | null; density?: number; k?: number }[];
     const trip = Number(box.dataset.trip), min = Number(box.dataset.min), unit = box.dataset.unit!, cube = unit === 'м³';
     const trucks = box.dataset.trucks ? JSON.parse(box.dataset.trucks) as number[] : [], exact = box.dataset.exact !== undefined, orderName = box.dataset.orderName;

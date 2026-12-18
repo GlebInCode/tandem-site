@@ -46,7 +46,9 @@ export const exampleNote = `Крошку считаем по слою после
 
 // Layer rows of the crumb page (kroshka.ts): [object, layer, base].
 const [pathRow, driveRow, truckRow] = crumbLayers;
-export const layers = { path: pathRow[1], drive: driveRow[1], truck: truckRow[1], truckBase: truckRow[2] };
+// plain spaces here: the FAQ answers (and their FAQPage JSON-LD) keep their text; the table cells carry the no-break spaces
+const plain = (t: string) => t.replace(/\u00a0/g, ' ').replace(/\u2060/g, '');
+export const layers = { path: plain(pathRow[1]), drive: plain(driveRow[1]), truck: plain(truckRow[1]), truckBase: plain(truckRow[2]) };
 
 export type Block = { id: string; title: string; sub?: string; cols: number; items: InfoTile[] };
 // «Асфальт или крошка для …» tile: price = which price line it ends with (hot → gap asf-hot-price, crumb → crumbLaying); gap = extra client claim.
@@ -73,7 +75,7 @@ export const faqShared: FaqItem[] = [faqPrice, faqMin];
 
 const ans = {
   winter: 'Крошку привезём круглый год, укладывают её при плюсовой температуре в сухую погоду.',
-  winterHot: 'Горячий асфальт кладём при воздухе не ниже +5 °C, осенью не ниже +10 °C.',
+  winterHot: 'Горячий асфальт кладём при воздухе не ниже +5 °C, осенью не ниже +10 °C.',
   dust: 'После укатки пыли почти нет. В жару первые недели может пахнуть битумом.',
 };
 
@@ -135,8 +137,8 @@ export const pages: Record<ObjId, Page> = {
       id: 'pravlenie', title: 'Для правления СНТ', cols: 4,
       sub: 'Правлению нужна понятная сумма на дорогу и на одного собственника. Считаем так: дорогу делим на участки, цену — на число участков.',
       items: [
-        { k: 'Размеры', t: 'Ширина 3–4,5 м, с разъездами', p: 'На длинной дороге нужны разъезды, чтобы встречные машины могли разъехаться.' },
-        { k: 'Минимум', t: `От ${min}${nb}м²`, p: `Это около ${Math.round(min / 3.5 / 10) * 10} м дороги шириной 3,5 м. Меньше — привезём крошку, уложите сами.` },
+        { k: 'Размеры', t: 'Ширина 3–4,5 м, с разъездами', p: 'На длинной дороге нужны разъезды, чтобы встречные машины могли разъехаться.' },
+        { k: 'Минимум', t: `От ${min}${nb}м²`, p: `Это около ${Math.round(min / 3.5 / 10) * 10} м дороги шириной 3,5 м. Меньше — привезём крошку, уложите сами.` },
         { k: 'Грунтовка', t: 'Ямы засыплем крошкой', p: 'Если дорога грунтовая, ямы и колеи можно засыпать крошкой и укатать.' },
         { k: 'Оплата', t: 'Договор с СНТ', p: 'Оплата по договору с правлением —', gap: 'asf-docs', draft: 'безнал, НДС, смета и акт.' },
       ],
