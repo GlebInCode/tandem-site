@@ -1,11 +1,12 @@
 ---
-// Contacts (D-180). Brief: docs/pages/briefs/kontakty.md. Owner 2026-12-18: no address, office or map anywhere;
+// Contacts (D-180). Brief: docs/pages/briefs/kontakty.md. Owner 2026-12-18: no address, office or office map anywhere; the service-area map (GeoBlock, as on service pages) is in «Где работаем» (D-185);
 // requisites live only on this page (the footer carries no legal line). Bank details are not shown (card on request).
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import Icon from '../../components/Icon.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import GeoBlock from '../../components/geo/GeoBlock.astro';
 import { company, messengers, link, u } from '../../data/site';
 
 const crumbs = [{ name: 'Главная', href: '/' }, { name: 'Контакты', href: '/kontakty/' }];
@@ -55,9 +56,7 @@ const schema = [{
   </div>
 </Section>
 
-<Section title="Где работаем">
-  <p class="where">{area}, заезжаем по всей области. <a class="more" href={link('/dostavka/')}>Доставка и география →</a></p>
-</Section>
+<GeoBlock title="Где работаем" sub="Москва и вся Московская область. Стоимость зависит от адреса и услуги — назовите адрес, рассчитаем." />
 
 <Section title="Реквизиты">
   <div class="card it req">
@@ -77,7 +76,6 @@ const schema = [{
   .kmsg{display:flex;flex-wrap:wrap;gap:8px}
   .kmsg a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border-radius:var(--pill);background:var(--page);font-size:15px;font-weight:500}
   .kmsg a:hover{color:var(--a-text)}
-  .where{font-size:var(--fs-body);line-height:1.5}
   .req dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:0}
   .req dt{font-size:12px;font-weight:500;color:var(--cap)}
   .req dd{margin:4px 0 0;font-size:var(--fs-body);line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
