@@ -535,17 +535,10 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .it-go{align-self:flex-start;margin-top:auto;padding:0 18px}
 @media (max-width:900px){.it-g{gap:12px}.it{grid-column:span var(--st);padding:20px}}
 @media (max-width:560px){.it{grid-column:1/-1}}
-
-/* worked cost example (D-50) */
-.calc{padding:40px;display:grid;grid-template-columns:6fr 5fr;gap:40px}
-.calc>div>p{color:var(--ink2)}
-.calc ol{margin:0;padding:0;list-style:none;display:grid;gap:0}
-.calc li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-.calc li:last-child{border-bottom:1px solid var(--line)}
-.calc li span{color:var(--ink2)}
-.calc li b{font-weight:600;text-align:right}
-.calc .note{margin-top:14px;font-size:var(--fs-sm);color:var(--mut)}
-@media (max-width:900px){.calc{grid-template-columns:1fr;gap:20px;padding:24px 20px}}
+.it-x{margin-top:20px} /* a note or table card a page puts after the tiles (InfoTiles slot) */
+.it-ft{margin-top:auto;padding-top:12px;font-size:15px;line-height:1.45;color:var(--ink2)} /* a last line pinned to the tile bottom: «Цена — …» (asphalt choice tiles) */
+.it-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start} /* tiles in one column + a photo card (InfoTiles photo) */
+@media (max-width:900px){.it-w{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 /* FAQ (Faq, D-168): left H2 + grey line, right the accordion; the plus turns 45° when open */
 .faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
@@ -725,8 +718,6 @@ footer .msg{border:0;padding:0;margin:12px 0 0 -10px}
 .ac-l li{padding:12px 0;border-top:1px solid var(--line)}
 @media (max-width:900px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ac-c{padding:20px}}
 @media (max-width:560px){.ac-grid,.ac-grid.ac-ph{grid-template-columns:minmax(0,1fr)}}
-/* ✓ / ✕ glyph titles of the old tile cards: still used by the asphalt pages and /razrabotka-kotlovana/ (stage 7) */
-.acc.ok b::before{display:inline-block;width:22px;font-weight:600;content:"✓";color:#2f7a3b}
 
 /* cost examples (Examples.astro, stage 6a): white cards of natural height; kicker 12 grey, title 18/600, rows label grey · value 600 on hairlines, total 20/600 */
 .ex-g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:20px;align-items:start}
@@ -976,6 +967,9 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .mc-seg input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}
 .mc-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mc-dims input,.mc-m select{width:100%;min-width:0;font-size:16px;font-weight:500}
+.mc-dims label{align-content:space-between} /* a label that wraps to two lines (pit: «Ширина дна, м» at 320 px) keeps its field level with the others */
+.mc-chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;font-weight:400;line-height:1.35;color:var(--ink2);cursor:pointer} /* pit calculator: slopes yes / no */
+.mc-chk input{flex:none;width:20px;height:20px;padding:0;accent-color:var(--ink)}
 .mc-note{margin:0;font-size:13px;line-height:1.45;color:var(--mut)} /* under the fields, at the bottom of the grey panel: fills the height the dark panel sets (stage 5b) */
 .mc-note:first-of-type{margin-top:auto;padding-top:24px}
 .mc-note+.mc-note{margin-top:8px}
@@ -994,6 +988,8 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .mc-res dd small{font-size:.45em;font-weight:400;color:var(--dk-mut)} /* «30 рейсов»: the word small grey (snow calculator) */
 .mc-res .btn{width:100%;margin-top:auto}
 @media (max-width:900px){.mc{grid-template-columns:minmax(0,1fr);gap:12px}.mc-form,.mc-res{padding:20px;border-radius:var(--r-l)}.mc-seg{grid-template-columns:minmax(0,1fr)}.mc-seg label>span{min-height:56px}.mc-res dd{font-size:24px}.mc-res .sum dd{font-size:32px}}
+@media (max-width:900px){.mc-seg.sh{grid-template-columns:repeat(var(--k),minmax(0,1fr))}.mc-seg.sh label>span{min-height:52px;align-items:center;padding-inline:8px;text-align:center}}
+@media (min-width:901px) and (max-width:1100px),(max-width:374px){.mc-pit .mc-res dl>.w{grid-column:1/-1}} /* the two sums («≈ 330 000 ₽») do not fit half of the narrow ink panel */
 /* delivery block (Delivery.astro): fact tiles + photo card + formula strip; the tile count fills the grid (--dc columns, --dp on phones; Delivery.astro stops the build otherwise) */
 .dlv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
 .dlv.solo{grid-template-columns:minmax(0,1fr)}
@@ -1028,3 +1024,24 @@ a:not([href]) .arr,a.more:not([href]){display:none}
 .doc b{font-size:17px;font-weight:600}
 .doc>span:last-child{font-size:15px;color:var(--mut)}
 @media (max-width:900px){.docs{padding:4px 16px}.doc{grid-template-columns:44px minmax(0,1fr);gap:8px 14px}.doc>span:last-child{grid-column:1/-1}}
+
+/* slope table of the pit page (RefBlock, 4 columns: soil + 3 depths) */
+.tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+.tbl.slopew .pr{text-align:left}
+@media (max-width:560px){.tbl.slopew .th,.tbl.slopew .tr{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;padding-inline:14px}.tbl.slopew .pr{font-size:14px}.tbl.slopew .name{font-size:14px}}
+@media (max-width:374px){.tbl.slopew .th,.tbl.slopew .tr{gap:6px;padding-inline:12px}.tbl.slopew .pr,.tbl.slopew .name{font-size:13px}}
+/* «Смесь привозит завод» (asphalt hub): one white card of two paragraphs, the bold start ink */
+.zv{margin-top:20px;padding:28px 32px;display:grid;gap:12px;font-size:17px;line-height:1.5;color:var(--ink2)}
+.zv p{margin:0}
+.zv b{font-weight:600;color:var(--ink)}
+@media (max-width:900px){.zv{padding:20px;font-size:16px}}
+/* link cards with a photo (AsphaltCards.astro, built on the type-card classes): name 18/600 + arrow, grey text, hover turns the name orange without a border jump */
+.tc-lnk{text-decoration:none;color:inherit}
+.tc-lnk b{display:block;font-size:18px;line-height:1.3;font-weight:600;color:var(--ink)}
+.tc-lnk:hover b{color:var(--a-text)}
+.tc-lnk .arr{font-weight:400;color:var(--cap)}
+.tc-lnk .tc-b>span:not(.arr){margin-top:6px;font-size:15px;line-height:1.45;color:var(--mut)}
+@media (max-width:900px){.grid.tc-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grid.tc-3{grid-template-columns:minmax(0,1fr)}.tc-3 .tc-ph{aspect-ratio:16/9}}
+/* a link line under two cards or a tile grid (Accepts slot: «Крошка: цена, пример расчёта, калькулятор →») */
+.ac-more{margin:20px 0 0;font-size:17px}
