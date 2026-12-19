@@ -79,8 +79,8 @@ const base = (homeHtml.match(/<a class="logo" href="([^"]*)"/)?.[1] ?? '/').repl
 // The desktop part starts at the utility row (class="util", «Доставка», «Контакты»), which sits above <header>.
 const header = homeHtml.slice(homeHtml.indexOf('class="util"'), homeHtml.indexOf('</header>'));
 const [panels, phone] = header.split('class="mnav"');
-// Legal texts (consents, D-181) are reached from the form checkboxes only, like the gap list.
-const legal = /^\/soglasie(-otzyv)?\/$/;
+// Legal texts (consents D-181, policy and thanks page D-189) are reached from checkboxes, the footer and forms only, like the gap list.
+const legal = /^\/(soglasie(-otzyv)?|privacy|spasibo)\/$/;
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const page = '/' + relative(dist, f).replace(/index\.html$/, '');
   if (page === '/' || fromParent.test(page) || legal.test(page)) continue;
