@@ -174,3 +174,17 @@ test('Telegram off / SMTP off in config: no rows for that channel', async () => 
   assert.equal(w.count('outbox'), 0);
   assert.equal(w.count(), 1);
 });
+
+test('DRY_RUN: notifications are printed, nothing reaches Telegram or SMTP', async () => {
+  const w = makeWorld({ DRY_RUN: 'true', TG_TOKEN: '', SMTP_HOST: '' });
+  await w.post(lead());
+  const printed = [];
+  const orig = console.log;
+  console.log = (...a) => printed.push(a.join(' '));
+  try { await processOutbox(w.ctx, w.clock); } finally { console.log = orig; }
+  assert.equal(w.tgSent.length, 0);
+  assert.equal(w.mails.length, 0);
+  assert.ok(printed.some((x) => x.includes('DRY_RUN: NOT SENT TELEGRAM') && x.includes('Новая заявка №1')));
+  assert.ok(printed.some((x) => x.includes('DRY_RUN: NOT SENT EMAIL') && x.includes('Заявка №1')));
+  assert.equal(w.db.prepare("SELECT COUNT(*) AS n FROM outbox WHERE status = 'sent'").get().n, 2);
+});

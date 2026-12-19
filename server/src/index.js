@@ -10,6 +10,7 @@ const config = loadConfig();
 const db = openDb(config.dbPath);
 const ctx = createContext(config, db);
 
+if (config.dryRun) ctx.log('DRY_RUN is on: Telegram and email are printed here, nothing is sent');
 if (!config.allowedOrigins.length) ctx.log('warning: ALLOWED_ORIGINS is empty, every lead will be rejected');
 if (!config.tg) ctx.log('warning: Telegram is off (TG_TOKEN / TG_CHAT_ID missing)');
 if (!config.smtp) ctx.log('warning: email is off (SMTP_HOST / MAIL_TO missing)');
@@ -25,7 +26,7 @@ const worker = setInterval(async () => {
   if (busy) return;
   busy = true;
   try { await processOutbox(ctx); } catch (err) { ctx.log(`worker error ${err.name}`); } finally { busy = false; }
-}, 30_000);
+}, config.dryRun ? 2_000 : 30_000);
 
 const purge = () => { try { purgeOld(ctx); } catch (err) { ctx.log(`purge error ${err.name}`); } };
 purge();

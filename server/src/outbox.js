@@ -1,5 +1,10 @@
 import { getMeta, setMeta } from './db.js';
-import { CAP_TEXT, leadEmail, sendEmail, sendTelegram, telegramText } from './notify.js';
+import { CAP_TEXT, leadEmail, sendEmail as realEmail, sendTelegram as realTelegram, telegramText } from './notify.js';
+
+// DRY_RUN (local work): print instead of sending. Same call shape as the real senders, so the queue logic is unchanged.
+const BAR = '=== DRY_RUN: NOT SENT ';
+const sendTelegram = (a, text) => (a.dryRun ? Promise.resolve(console.log(`${BAR}TELEGRAM ===\n${text}\n===`)) : realTelegram(a, text));
+const sendEmail = (a, mail) => (a.dryRun ? Promise.resolve(console.log(`${BAR}EMAIL ===\nSubject: ${mail.subject}\n${mail.text}\n===`)) : realEmail(a, mail));
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -31,7 +36,7 @@ async function telegramAllowed(ctx, now) {
   if (now < until) return false;
   const sent = ctx.db.prepare("SELECT COUNT(*) AS n FROM outbox WHERE channel = 'telegram' AND status = 'sent' AND sent_at > ?").get(now - HOUR).n;
   if (sent < TG_CAP) return true;
-  await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch }, CAP_TEXT); // throws -> retried on the next tick
+  await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch, dryRun: ctx.config.dryRun }, CAP_TEXT); // throws -> retried on the next tick
   setMeta(ctx.db, 'tg_cap_until', now + HOUR);
   ctx.log('telegram cap reached, warning sent');
   return false;
@@ -42,10 +47,10 @@ async function deliver(ctx, row, now) {
   if (row.channel === 'telegram') {
     if (!ctx.config.tg) return done(ctx, row, 'skipped', now);
     if (!(await telegramAllowed(ctx, now))) return done(ctx, row, 'skipped', now);
-    await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch }, telegramText(lead));
+    await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch, dryRun: ctx.config.dryRun }, telegramText(lead));
   } else {
     if (!ctx.config.smtp) return done(ctx, row, 'skipped', now);
-    await sendEmail({ smtp: ctx.config.smtp, mailer: ctx.mailer() }, leadEmail(lead));
+    await sendEmail({ smtp: ctx.config.smtp, mailer: ctx.config.dryRun ? null : ctx.mailer(), dryRun: ctx.config.dryRun }, leadEmail(lead));
   }
   done(ctx, row, 'sent', now);
   ctx.log(`outbox id=${row.id} lead=${row.lead_id} ${row.channel} sent`);
@@ -78,10 +83,10 @@ export async function checkStuck(ctx, now = ctx.now()) {
     + '\nЗаявки сохранены, проверьте сервер: npm run leads.';
   let ok = false;
   if (ctx.config.smtp) {
-    try { await sendEmail({ smtp: ctx.config.smtp, mailer: ctx.mailer() }, { subject: 'Уведомления о заявках не уходят', text, html: `<pre>${text}</pre>` }); ok = true; } catch { /* email is the broken one */ }
+    try { await sendEmail({ smtp: ctx.config.smtp, mailer: ctx.config.dryRun ? null : ctx.mailer(), dryRun: ctx.config.dryRun }, { subject: 'Уведомления о заявках не уходят', text, html: `<pre>${text}</pre>` }); ok = true; } catch { /* email is the broken one */ }
   }
   if (ctx.config.tg) {
-    try { await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch }, 'Уведомления о заявках не уходят, проверьте сервер'); ok = true; } catch { /* ignore */ }
+    try { await sendTelegram({ tg: ctx.config.tg, fetch: ctx.fetch, dryRun: ctx.config.dryRun }, 'Уведомления о заявках не уходят, проверьте сервер'); ok = true; } catch { /* ignore */ }
   }
   if (ok) {
     setMeta(ctx.db, 'alert_sent_at', now);

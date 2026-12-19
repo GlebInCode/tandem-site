@@ -14,13 +14,16 @@ function parseLimits(raw) {
 export function loadConfig(env = process.env) {
   const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
   const smtpPort = Number(env.SMTP_PORT || 465);
+  // DRY_RUN=true (local work only): Telegram and email are printed to the console instead of being sent.
+  const dryRun = String(env.DRY_RUN || '').toLowerCase() === 'true';
   return {
+    dryRun,
     host: env.HOST || '127.0.0.1',
     port: Number(env.PORT || 8787),
     dbPath: env.DB_PATH || '/var/lib/tandem/leads.db',
     allowedOrigins: list(env.ALLOWED_ORIGINS),
-    tg: env.TG_TOKEN && env.TG_CHAT_ID ? { token: env.TG_TOKEN, chatId: env.TG_CHAT_ID } : null,
-    smtp: env.SMTP_HOST && env.MAIL_TO
+    tg: dryRun ? { token: 'dry-run', chatId: 'dry-run' } : env.TG_TOKEN && env.TG_CHAT_ID ? { token: env.TG_TOKEN, chatId: env.TG_CHAT_ID } : null,
+    smtp: dryRun ? { host: 'dry-run', port: 465, user: '', pass: '', to: 'dry-run' } : env.SMTP_HOST && env.MAIL_TO
       ? {
           host: env.SMTP_HOST,
           port: smtpPort,
