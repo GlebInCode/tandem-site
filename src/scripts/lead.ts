@@ -98,6 +98,7 @@ function say(msg: HTMLElement, text: string, phone?: { tel: string; href: string
     a.className = 'ln';
     a.href = phone.href;
     a.textContent = phone.tel;
+    a.style.whiteSpace = 'nowrap'; // the number never breaks across lines on phones
     msg.append(' ', a);
   }
 }
