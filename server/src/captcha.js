@@ -5,9 +5,10 @@
 // a non-200 answer as "ok"; an "ok" with an empty host may mean an internal failure.
 export const VALIDATE_URL = 'https://smartcaptcha.cloud.yandex.ru/validate';
 
-/** Returns 'ok' | 'failed' | 'unchecked' (Yandex unreachable, slow or broken: accept and mark). */
+/** Returns 'ok' | 'failed' | 'missing' (no token: script blocked or not loaded, D-190) | 'unchecked' (Yandex unreachable, slow or broken: accept and mark). */
 export async function checkCaptcha({ key, token, ip, fetch }) {
-  if (!token || typeof token !== 'string') return 'failed';
+  if (token === undefined || token === null || token === '') return 'missing';
+  if (typeof token !== 'string') return 'failed';
   try {
     const body = new URLSearchParams({ secret: key, token });
     if (ip && ip !== 'unknown') body.set('ip', ip);

@@ -1,3 +1,5 @@
+import { SERVICES } from './services.js';
+
 // Message texts and senders. D-187: Telegram text has NO personal data (no name, phone, comment, address).
 
 const TZ = 'Europe/Moscow';
@@ -14,9 +16,9 @@ export function formatPhone(p) {
   return m ? `+7 ${m[1]} ${m[2]}-${m[3]}-${m[4]}` : p || '';
 }
 
-// A service name is shown in Telegram only if it is plain words: no digits, so no phone or address can leak.
+// A service name is shown in Telegram only if it is exactly one of our own services (D-190): nothing typed by a visitor can leak.
 function safeService(s) {
-  return /^[\p{L} \-–.,()]{1,50}$/u.test(s || '') ? s : '';
+  return SERVICES.includes(s) ? s : '';
 }
 
 export function telegramText(lead) {
@@ -31,6 +33,7 @@ export function telegramText(lead) {
 const MARK_LABEL = {
   suspect: 'подозрительно: ссылка в тексте',
   captcha_unchecked: 'без проверки капчей',
+  captcha_missing: 'без токена капчи (скрипт не загрузился или заблокирован)',
 };
 
 function marksList(lead) {

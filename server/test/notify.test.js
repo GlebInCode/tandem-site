@@ -26,7 +26,10 @@ test('Telegram text: a service holding digits or an address is dropped, not sent
   assert.equal(telegramText({ ...base, service: '89854474100' }), 'Новая заявка №3 · 14:32');
   assert.equal(telegramText({ ...base, service: 'ул. Мира 3' }), 'Новая заявка №3 · 14:32');
   assert.equal(telegramText({ ...base, service: null }), 'Новая заявка №3 · 14:32');
-  assert.equal(telegramText({ ...base, service: 'Доставка материалов' }), 'Новая заявка №3 · Доставка материалов · 14:32');
+  // D-190: plain words that are not one of our services are dropped too
+  assert.equal(telegramText({ ...base, service: 'Доставка материалов' }), 'Новая заявка №3 · 14:32');
+  assert.equal(telegramText({ ...base, service: 'Иван Петров' }), 'Новая заявка №3 · 14:32');
+  assert.equal(telegramText({ ...base, service: 'Вывоз снега' }), 'Новая заявка №3 · Вывоз снега · 14:32');
   assert.equal(telegramText({ ...base, form: 'review', service: 'Вывоз снега' }), 'Новая заявка №3 · Вывоз снега · 14:32 · отзыв');
 });
 
@@ -41,6 +44,8 @@ test('email: full lead, subject with +7 985 …, Moscow time, marks', async () =
   assert.ok(mail.html.includes('<table'));
   const suspect = leadEmail({ ...row(w), marks: 'suspect,captcha_unchecked' });
   assert.match(suspect.text, /Отметки: подозрительно: ссылка в тексте; без проверки капчей/);
+  const missing = leadEmail({ ...row(w), marks: 'captcha_missing' });
+  assert.match(missing.text, /Отметки: без токена капчи/);
 });
 
 test('email: html escapes user text', async () => {
