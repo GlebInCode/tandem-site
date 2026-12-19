@@ -100,6 +100,11 @@ test('check 5: same phone within 24 h is stored as repeat, no Telegram row, emai
   const mail = w.mails.find((m) => m.subject.includes(`№${second.id}`));
   assert.match(mail.subject, new RegExp(`повтор заявки №${first.id}`));
   assert.match(mail.text, /Отметки: повтор заявки/);
+  // an order from the same phone is a repeat too; a review is not
+  const order = await json(await w.post(lead({ form: 'order', phone: '+79851112233' })));
+  assert.equal(w.db.prepare('SELECT repeat_of FROM leads WHERE id = ?').get(order.id).repeat_of, first.id);
+  const review = await json(await w.post(lead({ form: 'review', phone: '+79851112233', rating: 5, text: 'Хорошо' }), { ip: '5.6.7.8' }));
+  assert.equal(w.db.prepare('SELECT marks FROM leads WHERE id = ?').get(review.id).marks, '');
   // after 24 h it is a new lead again
   w.clock += 25 * 60 * 60 * 1000;
   const third = await json(await w.post(lead({ phone: '8 (985) 111-22-33' })));

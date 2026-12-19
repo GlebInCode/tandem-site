@@ -65,8 +65,10 @@ export function createApp(ctx) {
     const marks = [];
     let repeatOf = null;
     if (lead.phone) {
-      const prev = db.prepare('SELECT id FROM leads WHERE phone = ? AND form = ? AND created_at > ? ORDER BY id LIMIT 1')
-        .get(lead.phone, lead.form, now - DAY);
+      // A lead and an order from one phone are the same customer (launch plan: same phone = «повтор»); reviews count apart.
+      const kinds = lead.form === 'review' ? ['review', 'review'] : ['lead', 'order'];
+      const prev = db.prepare('SELECT id FROM leads WHERE phone = ? AND form IN (?, ?) AND created_at > ? ORDER BY id LIMIT 1')
+        .get(lead.phone, ...kinds, now - DAY);
       if (prev) { marks.push('repeat'); repeatOf = prev.id; }
     }
 

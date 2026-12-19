@@ -55,7 +55,7 @@ All names are in `.env.example`.
 - Save first: the lead and its outbox rows are one transaction, then the answer. A worker (every 30 s) sends due rows; retries after 1, 5, 15, 60 min, then hourly for 24 h, then the row is `dead`.
 - One hour of failing rows sends one alert (email, and Telegram if it works); it re-arms when the queue clears.
 - Telegram: more than 10 notices in a rolling hour send one «Подозрительно много заявок» message, then none for the hour. Email is never capped.
-- Marks: `repeat` (same phone and form within 24 h: no Telegram, email says «повтор заявки №N»), `suspect` (link in free text: email only), `captcha_unchecked` (Yandex did not answer: accepted).
+- Marks: `repeat` (same phone within 24 h, lead and order together, reviews apart: no Telegram, email says «повтор заявки №N»), `suspect` (link in free text: email only), `captcha_unchecked` (Yandex did not answer: accepted).
 - SmartCaptcha is checked against `https://smartcaptcha.cloud.yandex.ru/validate` (see `src/captcha.js`).
 - No IP or user agent is stored; logs hold lead ids and results only, never a phone or a name.
 - A job at start and every 24 h deletes leads older than 365 days (privacy policy term) and logs the count.
