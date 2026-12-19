@@ -34,6 +34,21 @@ The `ExperimentalWarning` about SQLite in the log is expected (see below).
 
 Body: `form` (`lead`/`order`/`review`), `phone`, `name?`, `service?`, `position?`, `comment?`, `consent: true`, `consentVersion`, `page`, `utm`, `yclid?`, `ymClientId?`, `captchaToken`, `hp` (honeypot, empty), `t` (ms since the form was shown). Review adds `rating` (1-5), `text`, `place?`, `publishConsent`; its phone is optional.
 
+## Local end-to-end (prod build against this server)
+
+From `site/`, in three terminals (nothing is sent: `DRY_RUN=true` prints the Telegram text and the email to the server console):
+
+```sh
+# 1. lead server
+cd server && npm ci
+DRY_RUN=true DB_PATH=./data/leads.db ALLOWED_ORIGINS=http://localhost:4322 LIMITS=ip10min=100,ipday=100 node src/index.js
+# 2. build the site the way production does (PUBLIC_API=/api), without the real Metrika counter, then serve it with /api proxied
+npm run build:local && npm run serve:local        # http://localhost:4322
+# 3. leads: npm run leads  (in server/, same DB_PATH)
+```
+
+Optional: `PUBLIC_CAPTCHA_SITEKEY=<key>` at build time turns the invisible captcha on (the server then needs `CAPTCHA_ON=true` and `CAPTCHA_SERVER_KEY`). Without a sitekey the forms send without a token. Do not press «Принять» on a build made with the real `PUBLIC_YM_ID`: it sends hits to the live counter.
+
 Checks run in this order (`src/app.js`): body size / JSON / Origin, honeypot and fill time, consent, field formats, limits (per IP in memory, per phone repeat within 24 h), SmartCaptcha, links in free text.
 
 ## Env
@@ -48,14 +63,16 @@ All names are in `.env.example`.
 | `TG_TOKEN`, `TG_CHAT_ID` | Telegram; empty = no Telegram rows |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` | email; port 465 = TLS; empty `SMTP_HOST` = no email rows |
 | `CAPTCHA_ON`, `CAPTCHA_SERVER_KEY` | SmartCaptcha check; only the exact value `true` switches it on |
+| `DRY_RUN` | `true` = print notifications to the console, send nothing (local work only) |
 | `LIMITS` | `ip10min=3,ipday=10,minfill=3000` (defaults) |
 
 ## How it behaves
 
 - Save first: the lead and its outbox rows are one transaction, then the answer. A worker (every 30 s) sends due rows; retries after 1, 5, 15, 60 min, then hourly for 24 h, then the row is `dead`.
 - One hour of failing rows sends one alert (email, and Telegram if it works); it re-arms when the queue clears.
+- Telegram shows the service only if it is exactly one of `src/services.js` (same list as the lead form select; `test/services.test.js` fails when they differ); anything else is left out (D-190).
 - Telegram: more than 10 notices in a rolling hour send one «Подозрительно много заявок» message, then none for the hour. Email is never capped.
-- Marks: `repeat` (same phone within 24 h, lead and order together, reviews apart: no Telegram, email says «повтор заявки №N»), `suspect` (link in free text: email only), `captcha_unchecked` (Yandex did not answer: accepted).
+- Marks: `repeat` (same phone within 24 h, lead and order together, reviews apart: no Telegram, email says «повтор заявки №N»), `suspect` (link in free text: email only), `captcha_unchecked` (Yandex did not answer: accepted), `captcha_missing` (no token at all: script blocked or not loaded; email only, no Telegram, D-190; a present but failed token is still a silent reject).
 - SmartCaptcha is checked against `https://smartcaptcha.cloud.yandex.ru/validate` (see `src/captcha.js`).
 - No IP or user agent is stored; logs hold lead ids and results only, never a phone or a name.
 - A job at start and every 24 h deletes leads older than 365 days (privacy policy term) and logs the count.
