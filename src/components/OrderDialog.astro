@@ -1,9 +1,10 @@
 ---
 // «Заказать» from a price-list row (designer review 2026-12-02, D-56): native <dialog> with the chosen position,
 // one-tap call, call-back request and messengers. Bottom sheet on phones. Opened by any [data-order] button:
-// data-order = position title, data-price = price text. Trial build: the call-back is not sent yet (D-41).
-import { company, u, messengers, live, link } from '../data/site';
+// data-order = position title, data-price = price text. Production build: the call-back goes to the lead server (src/scripts/lead.ts); preview keeps the trial message.
+import { company, u, messengers, live, link, apiLive, leadAttrs } from '../data/site';
 import ConsentCheck from './ConsentCheck.astro';
+import Honeypot from './Honeypot.astro';
 // callText: label of the call-back field (materials: delivery; waste pages pass their own).
 interface Props { callText?: string }
 const { callText = 'перезвоним и посчитаем стоимость' } = Astro.props;
@@ -15,18 +16,21 @@ const { callText = 'перезвоним и посчитаем стоимост�
   <p class="odlg-p"></p>
   <a class="btn p odlg-call" href={company.phoneHref}>Позвонить</a>
   <span class="odlg-or">или</span>
-  <form class="odlg-f" novalidate>
+  <form class="odlg-f" novalidate {...(apiLive ? leadAttrs : {})}>
     <input type="hidden" name="position">
     <label>Телефон — {callText}<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" autocomplete="tel" placeholder="+7" required></label>
+    <Honeypot />
     <ConsentCheck />
     <button class="btn soft" type="submit">Перезвоните мне</button>
-    <small class="odlg-msg"></small>
+    <small class="odlg-msg" aria-live="polite"></small>
     {live('/privacy/') && <small>Как мы обрабатываем данные — в <a class="ln" href={link('/privacy/')}>Политике</a></small>}
   </form>
   <div class="odlg-m">{messengers.map(m => <a href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}<span>Написать в мессенджер</span></div>
 </dialog>
 
 <script>
+  import { live, wire, shown } from '../scripts/lead';
+  import { track } from '../scripts/goals';
   const dlg = document.querySelector<HTMLDialogElement>('dialog.odlg.order');
   if (dlg) {
     const title = dlg.querySelector('.odlg-t')!, price = dlg.querySelector('.odlg-p')!;
@@ -40,10 +44,14 @@ const { callText = 'перезвоним и посчитаем стоимост�
       pos.value = [b.dataset.order, b.dataset.price].filter(Boolean).join(' — ');
       msg.textContent = '';
       dlg.showModal();
+      shown(dlg.querySelector('form')!);
+      track('order_open', { position: b.dataset.order ?? '', page: location.pathname });
     });
     dlg.querySelector('.odlg-x')!.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.querySelector('form')!.addEventListener('submit', (e) => {
+    const form = dlg.querySelector('form')!;
+    if (live) wire(form, 'order', msg as HTMLElement);
+    else form.addEventListener('submit', (e) => {
       e.preventDefault();
       msg.textContent = 'Пробная версия: в\u00a0рабочей заявка с\u00a0позицией уйдёт менеджеру в\u00a0Telegram.';
       const box = dlg.querySelector<HTMLInputElement>('input[data-consent]');

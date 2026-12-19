@@ -50,5 +50,6 @@ const ld: object[] = [
 <CookieBanner />
 
 <div class="dock"><a class="btn p" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>{messengers.map(m => <a class="mi" href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
+<script>import '../scripts/goals'; // Metrika goals phone_click / messenger_click / email_click; no-op without consent</script>
 </body>
 </html>

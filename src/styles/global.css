@@ -380,6 +380,8 @@ svg.i.mini{width:48px;height:24px;color:var(--ink)}
 .leadf-form .btn{justify-self:stretch}
 .leadf-form small{text-align:center}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden} /* honeypot of live forms (Honeypot.astro): off-screen, still rendered */
+form small.bad{color:var(--a-text)} /* send error under a live form (lead.ts) */
 label{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;font-size:var(--fs-sm);font-weight:500;color:var(--ink2)}
 label i{font-style:normal;font-weight:400;color:var(--mut)}
 /* hint under a field (user 2026-12-09): on the label line it pushed the field down next to its neighbour */

@@ -45,3 +45,12 @@ export const noindexPages = ['/spasibo/', '/probely/'];
 
 // Yandex Metrika counter id; unset (every preview build) → no Metrika code at all, no cookie banner.
 export const ymId = (import.meta.env.PUBLIC_YM_ID as string | undefined) || '';
+
+// The build talks to the lead server (build:prod sets PUBLIC_API=/api). Without it every form keeps the trial message and never sends.
+export const apiLive = !!import.meta.env.PUBLIC_API;
+
+// Version of the consent texts a form sends with the lead (docs/site/legal/consents.md). Bump with the texts.
+export const consentVersion = 'consents-1.2';
+
+// data-* a live form needs (src/scripts/lead.ts): kind, consent version and the phone for the failure message.
+export const leadAttrs = { 'data-lead': '', 'data-cv': consentVersion, 'data-tel': company.phone, 'data-tel-href': company.phoneHref };
