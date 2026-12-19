@@ -1,0 +1,31 @@
+[Unit]
+Description=TANDEM lead server (POST /api/lead)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tandem-leads
+Group=tandem-leads
+WorkingDirectory=/opt/tandem/server
+EnvironmentFile=/etc/tandem/lead.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=3
+UMask=0077
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tandem
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
