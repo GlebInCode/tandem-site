@@ -1,7 +1,10 @@
 // Build checks (project docs/project/workflow.md → Checks; rules in skill tandem-astro). Run after `astro build`: `npm test`.
 // dist: one H1, title and description length, unique title / description. src: no typed prices, no bare internal links.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
+
+// `--prod`: the production build (npm run test:prod) must also meet launch-readiness §3.7 (D-189). Without it: the preview build must stay a preview.
+const PROD = process.argv.includes('--prod');
 
 const site = new URL('..', import.meta.url).pathname;
 const dist = join(site, 'dist');
@@ -79,8 +82,8 @@ const base = (homeHtml.match(/<a class="logo" href="([^"]*)"/)?.[1] ?? '/').repl
 // The desktop part starts at the utility row (class="util", «Доставка», «Контакты»), which sits above <header>.
 const header = homeHtml.slice(homeHtml.indexOf('class="util"'), homeHtml.indexOf('</header>'));
 const [panels, phone] = header.split('class="mnav"');
-// Legal texts (consents, D-181) are reached from the form checkboxes only, like the gap list.
-const legal = /^\/soglasie(-otzyv)?\/$/;
+// Legal texts (consents D-181, policy and thanks page D-189) are reached from checkboxes, the footer and forms only, like the gap list.
+const legal = /^\/(soglasie(-otzyv)?|privacy|spasibo)\/$/;
 for (const f of walk(dist, '.html').filter(p => !skip(p))) {
   const page = '/' + relative(dist, f).replace(/index\.html$/, '');
   if (page === '/' || fromParent.test(page) || legal.test(page)) continue;
@@ -134,6 +137,17 @@ for (const f of [...walk(join(site, 'src'), '.css'), ...walk(join(site, 'src'), 
   });
 }
 
+// Font sizes (lesson literal-colour, 3rd time in PR #55): a component or page <style> uses var(--fs-*), never the raw px of a token.
+// global.css keeps its legacy literals (≈ 70) until a redesign pass; new shared CSS there follows the same rule by review.
+const fsTokens = Object.fromEntries([...readFileSync(join(site, 'src/styles/global.css'), 'utf8').matchAll(/--(fs-[a-z0-9-]+):(\d+)px/g)].map(m => [m[2], m[1]]));
+for (const f of walk(join(site, 'src'), '.astro')) {
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?(\d+)px/g)) {
+      if (fsTokens[m[1]]) problems.push(`${relative(site, f)}:${i + 1}: font size ${m[1]}px — use var(--${fsTokens[m[1]]})`);
+    }
+  });
+}
+
 // Typographer (src/middleware.ts → src/data/typo.ts): unit cases, then every built page (404 and probely too): no text node with a short word + plain space or a number + plain space + unit.
 import { typoHtml, typoText, SHORT_WORDS, UNITS } from '../src/data/typo.ts';
 const NB = '\u00a0';
@@ -158,6 +172,51 @@ for (const f of walk(dist, '.html')) {
   for (const text of bare.split(/<\/?[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/)) {
     const m = text.match(hangWord) || text.match(hangUnit) || text.match(hangDash);
     if (m && n++ < 3) problems.push(`${page}: plain space after a short word / inside number + unit / before a dash (typographer off?): «${text.slice(Math.max(0, m.index - 20), m.index + 20).replace(/\s+/g, ' ')}»`);
+  }
+}
+
+// Build modes (D-189, brief launch-readiness §3.1, §3.7). Production = `npm run build:prod`; everything else is a preview.
+const pageOf = f => '/' + relative(dist, f).replace(/index\.html$/, '');
+const htmlFiles = walk(dist, '.html');
+const read = f => readFileSync(f, 'utf8');
+const robots = read(join(dist, 'robots.txt'));
+const sitemap = existsSync(join(dist, 'sitemap.xml')) ? read(join(dist, 'sitemap.xml')) : '';
+if (PROD) {
+  for (const f of htmlFiles) {
+    const html = read(f), page = pageOf(f);
+    if (/http-equiv="refresh"/.test(html)) continue; // redirect stub written by Astro: no layout
+    if (/\bdata-gap\b|class="[^"]*\bgap\b|Уточнить у клиента/.test(html)) problems.push(`${page}: prod build shows a gap mark (.gap / data-gap): PUBLIC_CLIENT=true missing?`);
+    if (/mc\.yandex\./.test(html)) problems.push(`${page}: «mc.yandex» in the HTML — Metrika may be loaded only by the script after «Принять» (D-189)`);
+    // CSP is script-src 'self': inline scripts (other than JSON-LD data) would be blocked
+    for (const m of html.matchAll(/<script\b([^>]*)>/g)) if (!/\bsrc=|type="application\/ld\+json"/.test(m[1])) problems.push(`${page}: inline <script> — the production CSP forbids it (assetsInlineLimit 0 missing?)`);
+    if (!/id="cookie-banner"[^>]*data-ym="\d+"/.test(html)) problems.push(`${page}: no cookie banner with data-ym (PUBLIC_YM_ID missing?)`);
+    if (!/data-cookie-settings/.test(html)) problems.push(`${page}: footer has no «Настройки cookie» button`);
+    if (!/href="[^"]*\/privacy\/"[^>]*>Политика конфиденциальности/.test(html)) problems.push(`${page}: footer has no link «Политика конфиденциальности»`);
+  }
+  if (existsSync(join(dist, 'probely'))) problems.push('/probely/ is in the production build');
+  if (/Disallow:\s*\//.test(robots) || !/Allow:\s*\//.test(robots) || !/Sitemap:\s*\S+\/sitemap\.xml/.test(robots)) problems.push('robots.txt: must allow crawling and point to sitemap.xml');
+  // sitemap = every indexable built page (canonical, no noindex, not a redirect stub), nothing else
+  const indexable = new Set();
+  for (const f of htmlFiles) {
+    const html = read(f);
+    if (/<meta name="robots" content="noindex/.test(html) || /http-equiv="refresh"/.test(html) || /^404\.html$/.test(relative(dist, f))) continue;
+    const canon = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+    if (!canon) problems.push(`${pageOf(f)}: indexable page without canonical`); else indexable.add(canon);
+  }
+  const listed = new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]));
+  for (const u of indexable) if (!listed.has(u)) problems.push(`sitemap.xml: missing ${u}`);
+  for (const u of listed) if (!indexable.has(u)) problems.push(`sitemap.xml: lists ${u}, which is not an indexable page`);
+  // launch blockers that are data, not code: warned, not failed (privacy markers from docs, policy §5.2, date)
+  const open = new Set();
+  for (const f of htmlFiles) for (const m of read(f).matchAll(/⟦[^⟧]*⟧/g)) open.add(`${pageOf(f)} ${m[0]}`);
+  if (open.size) console.warn(`⚠ ${open.size} unfilled legal marker(s), fill before launch (src/data/legal.ts):\n  ${[...open].join('\n  ')}`);
+} else {
+  // a preview stays a preview: no indexing, no Metrika UI, no sitemap promise
+  if (!/Disallow:\s*\//.test(robots)) problems.push('robots.txt: a preview build must say «Disallow: /»');
+  for (const f of htmlFiles) {
+    const html = read(f);
+    if (/id="cookie-banner"|data-cookie-settings|mc\.yandex\./.test(html)) problems.push(`${pageOf(f)}: preview build has the cookie banner or Metrika (PUBLIC_YM_ID must be unset)`);
+    if (!/<meta name="robots" content="noindex/.test(html) && !/http-equiv="refresh"/.test(html)) problems.push(`${pageOf(f)}: preview build is indexable (PUBLIC_INDEXABLE must be unset)`);
   }
 }
 

@@ -7,7 +7,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:client": "PUBLIC_CLIENT=true astro build && node scripts/prune-client.mjs",
-    "test": "astro build && node scripts/check-build.mjs"
+    "build:prod": "PUBLIC_INDEXABLE=true PUBLIC_CLIENT=true PUBLIC_YM_ID=114223833 astro build && node scripts/prune-prod.mjs",
+    "test": "astro build && node scripts/check-build.mjs",
+    "test:prod": "npm run build:prod && node scripts/check-build.mjs --prod"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.3.0",

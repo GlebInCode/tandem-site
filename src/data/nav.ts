@@ -149,4 +149,5 @@ export const quickLinks: { name: string; href: string }[] = [
   { name: 'Доставка', href: '/dostavka/' },
   { name: 'Контакты', href: '/kontakty/' },
 ].filter(c => live(c.href));
-export const companyLinks = [...quickLinks, ...[{ name: 'Политика конфиденциальности', href: '/privacy/' }].filter(c => live(c.href))];
+// The policy link moved to the footer legal line (D-189).
+export const companyLinks = quickLinks;

@@ -266,7 +266,7 @@ const order = 'Расчёт стоимости доставки';
 
 <style>
   .dl-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-  .dl-two h3{font-size:22px;font-weight:500;margin-bottom:12px}
+  .dl-two h3{font-size:var(--fs-h3);font-weight:500;margin-bottom:12px}
   .dl-list{list-style:none;margin:0;padding:0 24px}
   .dl-list li+li{border-top:1px solid var(--line)}
   .dl-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px 0;text-decoration:none}
@@ -274,7 +274,7 @@ const order = 'Расчёт стоимости доставки';
   .dl-list b{display:block;font-size:16px;font-weight:500}
   .dl-list a:hover b{color:var(--a-text)}
   .dl-list small{display:block;font-size:var(--fs-cap);color:var(--cap)}
-  .dl-pr{flex:none;max-width:45%;font-size:17px;text-align:right} /* the number stays unbroken (.pv words wrap only between words), a long «укладка крошки от …» wraps inside 45% of the row */
+  .dl-pr{flex:none;max-width:45%;font-size:var(--fs-body);text-align:right} /* the number stays unbroken (.pv words wrap only between words), a long «укладка крошки от …» wraps inside 45% of the row */
   @media (max-width:374px){.dl-list{padding:0 16px}.dl-list a{gap:12px}}
   .dl-trucks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .dl-trucks article{padding:24px;display:flex;flex-direction:column;align-items:flex-start}

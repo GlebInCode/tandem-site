@@ -1,0 +1,40 @@
+---
+// Cookie banner + Yandex Metrika loader (D-189, brief launch-readiness §3.5; texts: docs/site/legal/consents.md §E).
+// Rendered only when PUBLIC_YM_ID is set (production build): without a counter there is nothing to consent to.
+// The Metrika script is never in the HTML: src/scripts/consent.ts injects it after «Принять» (and on later visits while the choice is «all»).
+// «Настройки cookie» in the footer (data-cookie-settings) reopens the banner. Choice: localStorage `cookie-consent` = {choice, version, date}.
+import { ymId, link } from '../data/site';
+---
+{ymId && (
+<div class="ckb" id="cookie-banner" role="dialog" aria-label="Файлы cookie" data-ym={ymId} hidden>
+  <p>Мы используем файлы cookie. Необходимые нужны для работы сайта, аналитические (Яндекс Метрика) — чтобы понимать, какие страницы полезны. Аналитические включим только с вашего согласия. <a class="ln" href={link('/privacy/#cookie')}>Подробнее</a></p>
+  <div class="ckb-act">
+    <button type="button" class="ckb-b ckb-yes" data-cookie="all">Принять</button>
+    <button type="button" class="ckb-b ckb-no" data-cookie="necessary">Только необходимые</button>
+  </div>
+</div>
+)}
+
+<style is:global>
+  .ckb{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:12px;width:min(960px,calc(100% - 24px));display:flex;align-items:center;gap:24px;
+    padding:16px 20px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border:1px solid var(--line2);border-radius:var(--r-l);box-shadow:0 8px 32px rgba(0,0,0,.12);font-size:var(--fs-sm);line-height:1.45;color:var(--ink2)}
+  .ckb[hidden]{display:none}
+  .ckb p{margin:0;flex:1;min-width:0}
+  .ckb-act{display:flex;gap:8px;flex:none}
+  .ckb-b{height:44px;min-width:168px;padding:0 20px;border:0;border-radius:var(--pill);font:600 15px var(--f);cursor:pointer}
+  .ckb-yes{background:var(--ink);color:#fff}
+  .ckb-yes:hover{background:var(--dk4)}
+  .ckb-no{background:var(--page);color:var(--ink);border:1px solid var(--line2)}
+  .ckb-no:hover{background:var(--line)}
+  /* phones: above the call bar (.dock = 10 + 50 + 10 px + safe area), two buttons of equal width in a row */
+  @media (max-width:900px){
+    .ckb{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+    .ckb-b{flex:1;min-width:0;padding:0 8px;font-size:var(--fs-sm)}
+  }
+</style>
+
+<script>
+  // The logic is a separate chunk loaded only where the banner exists, so a build without PUBLIC_YM_ID never loads Metrika code.
+  if (document.getElementById('cookie-banner')) import('../scripts/consent');
+</script>
