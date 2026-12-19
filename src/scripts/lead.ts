@@ -54,7 +54,7 @@ function loadCaptcha(): Promise<boolean> {
       try {
         sc.subscribe(widget, 'challenge-visible', () => { challenge = true; });
         // closed: the token callback follows a solved challenge within moments; if none came, the visitor gave up (the caller treats null as a cancel)
-        sc.subscribe(widget, 'challenge-hidden', () => { challenge = false; setTimeout(() => settle(null), 400); });
+        sc.subscribe(widget, 'challenge-hidden', () => { challenge = false; setTimeout(() => settle(null), 1500); }); // generous: a late token after a solved challenge must not read as a cancel
         sc.subscribe(widget, 'network-error', () => settle(''));
         sc.subscribe(widget, 'javascript-error', () => settle(''));
       } catch { /* older script without subscribe: the callback and the timeout still work */ }

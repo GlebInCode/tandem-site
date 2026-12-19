@@ -1,6 +1,6 @@
 ---
 // Lead form (D-168): left H2 + grey text, no phone number (the header carries it); right a panel with the fields. Production build (PUBLIC_API): posts to the lead server through src/scripts/lead.ts; preview keeps the trial message.
-import { live, link, apiLive, leadAttrs } from '../data/site';
+import { live, link, apiLive, leadAttrs, fieldMax } from '../data/site';
 import ConsentCheck from './ConsentCheck.astro';
 import Honeypot from './Honeypot.astro';
 export const services = ['Нерудные материалы', 'Асфальтирование', 'Вывоз мусора', 'Вывоз грунта', 'Вывоз снега', 'Утилизация опасных отходов'] as const;
@@ -16,9 +16,9 @@ const { service = services[0], verb = 'Рассчитаем', title = 'стои�
   </div>
   <form class="leadf-form" novalidate {...(apiLive ? leadAttrs : {})}>
     <label>Телефон<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" autocomplete="tel" placeholder="+7" required></label>
-    <label>Имя<input name="name" class="ym-disable-keys ym-hide-content" autocomplete="name"><i class="hint">необязательно</i></label>
+    <label>Имя<input name="name" class="ym-disable-keys ym-hide-content" autocomplete="name" maxlength={fieldMax.name}><i class="hint">необязательно</i></label>
     <label class="wide">Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
-    <label class="wide">Комментарий<textarea name="comment" class="ym-disable-keys ym-hide-content">{comment && `${comment}. `}</textarea><i class="hint">адрес, объём, сроки</i></label>
+    <label class="wide">Комментарий<textarea name="comment" class="ym-disable-keys ym-hide-content" maxlength={fieldMax.comment}>{comment && `${comment}. `}</textarea><i class="hint">адрес, объём, сроки</i></label>
     <Honeypot />
     <ConsentCheck />
     <button class="btn p" type="submit">Оставить заявку</button>

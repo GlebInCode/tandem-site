@@ -52,5 +52,9 @@ export const apiLive = !!import.meta.env.PUBLIC_API;
 // Version of the consent texts a form sends with the lead (docs/site/legal/consents.md). Bump with the texts.
 export const consentVersion = 'consents-1.2';
 
-// data-* a live form needs (src/scripts/lead.ts): kind, consent version and the phone for the failure message.
+// data-* a live form needs (src/scripts/lead.ts): marker, consent version and the phone for the failure message.
 export const leadAttrs = { 'data-lead': '', 'data-cv': consentVersion, 'data-tel': company.phone, 'data-tel-href': company.phoneHref };
+
+// Longest text the lead server accepts per field (server/src/validate.js LIMIT; server/test/limits.test.js keeps the two equal).
+// Forms set maxlength from it, so a long text is cut while typing instead of failing the send with «Не получилось отправить».
+export const fieldMax = { name: 80, comment: 1000, place: 200, text: 3000 } as const;
