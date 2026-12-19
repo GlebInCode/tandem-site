@@ -1,0 +1,18 @@
+{
+  "name": "tandem-leads",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TANDEM lead server: POST /api/lead, SQLite, outbox to Telegram (notice only) and email",
+  "engines": { "node": ">=24.4" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "leads": "node --env-file-if-exists=.env src/cli.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3",
+    "nodemailer": "^10.6.8"
+  }
+}
