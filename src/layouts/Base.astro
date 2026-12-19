@@ -11,6 +11,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import OrderDialog from '../components/OrderDialog.astro';
 import Lightbox from '../components/Lightbox.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import type { Crumb } from '../components/Crumbs.astro';
 
 // schema: page JSON-LD objects (Service, FAQPage…); crumbs add BreadcrumbList. Organization is on every page (D-51).
@@ -46,6 +47,7 @@ const ld: object[] = [
 <Lightbox />
 
 <Footer />
+<CookieBanner />
 
 <div class="dock"><a class="btn p" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>{messengers.map(m => <a class="mi" href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
 </body>

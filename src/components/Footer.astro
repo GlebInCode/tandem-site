@@ -1,6 +1,7 @@
 ---
-// Page frame, bottom (D-168 stage 2): sitemap in the 4 job columns from data/nav.ts + «Компания», phone once, legal line.
-import { company, u, link, messengers } from '../data/site';
+// Page frame, bottom (D-168 stage 2): sitemap in the 4 job columns from data/nav.ts + «Компания», phone once, legal line
+// (policy link + «Настройки cookie», which reopens the banner; the button exists only where the banner does, D-189).
+import { company, u, link, messengers, ymId } from '../data/site';
 import { footerJobs, companyLinks } from '../data/nav';
 ---
 <footer id="kontakty">
@@ -14,5 +15,9 @@ import { footerJobs, companyLinks } from '../data/nav';
     {footerJobs.map(j => <div><h4>{j.label}</h4><ul>{j.items.map(i => <li><a href={link(i.href)}>{i.name}</a></li>)}</ul></div>)}
     <div><h4>Компания</h4><ul>{companyLinks.map(c => <li><a href={link(c.href)}>{c.name}</a></li>)}</ul></div>
   </div>
-  <div class="legal"><div class="in">ТАНДЕМ © 2026 · Москва и Московская область</div></div>
+  <div class="legal"><div class="in">
+    <span>ТАНДЕМ © 2026 · Москва и Московская область</span>
+    <a href={link('/privacy/')}>Политика конфиденциальности</a>
+    {ymId && <button type="button" data-cookie-settings>Настройки cookie</button>}
+  </div></div>
 </footer>
