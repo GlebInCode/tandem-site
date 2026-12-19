@@ -59,21 +59,23 @@ const plural = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'отзывов' 
     <button class="btn p" type="submit">Отправить отзыв</button>
     <small class="odlg-msg" aria-live="polite"></small>
   </form>
+  <p class="odlg-ok" role="status" tabindex="-1" hidden>Спасибо! Отзыв появится на сайте после проверки.</p>
 </dialog>
 
 <script>
   import { live, wire, shown } from '../scripts/lead';
   const dlg = document.querySelector<HTMLDialogElement>('dialog.rdlg');
   if (dlg) {
-    const f = dlg.querySelector('form')!, msg = dlg.querySelector('.odlg-msg')!;
+    const f = dlg.querySelector('form')!, msg = dlg.querySelector('.odlg-msg')!, ok = dlg.querySelector<HTMLElement>('.odlg-ok')!;
     document.addEventListener('click', (e) => {
       if (!(e.target as HTMLElement).closest('[data-review]')) return;
+      if (!ok.hidden) { ok.hidden = true; f.hidden = false; f.reset(); msg.textContent = ''; } // reopened after a sent review: a clean form
       dlg.showModal();
       shown(f);
     });
     dlg.querySelector('.odlg-x')!.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    if (live) wire(f, 'review', msg as HTMLElement, () => f.reportValidity());
+    if (live) wire(f, 'review', msg as HTMLElement, () => f.reportValidity(), () => { f.hidden = true; ok.hidden = false; ok.focus(); });
     else f.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!f.reportValidity()) return;

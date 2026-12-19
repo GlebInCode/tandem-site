@@ -123,8 +123,8 @@ function payload(f: HTMLFormElement, kind: Kind) {
 
 const digits = (s: string) => s.replace(/\D/g, '').length;
 
-/** Connects a form to the lead server. `before` runs on a submit that is going out (e.g. reportValidity). */
-export function wire(f: HTMLFormElement, kind: Kind, msg: HTMLElement, before?: () => boolean) {
+/** Connects a form to the lead server. `before` runs on a submit that is going out (e.g. reportValidity). `onSent` replaces the redirect to /spasibo/ (reviews show a confirmation in the dialog). */
+export function wire(f: HTMLFormElement, kind: Kind, msg: HTMLElement, before?: () => boolean, onSent?: () => void) {
   const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const label = btn.textContent;
   const phone = { tel: f.dataset.tel || '', href: f.dataset.telHref || '' };
@@ -166,6 +166,7 @@ export function wire(f: HTMLFormElement, kind: Kind, msg: HTMLElement, before?: 
       try { data = await res.json(); } catch { /* not JSON */ }
       if (res.status === 400 && (data.error === 'phone')) { idle(); say(msg, 'Проверьте номер телефона'); return; }
       if (!res.ok || !data.ok) throw new Error('rejected');
+      if (onSent) { idle(); track(GOAL[kind], { form: kind, service: String(body.service ?? ''), page: location.pathname }); onSent(); return; }
       f.closest('dialog')?.close();
       const goto = () => location.assign((import.meta.env.BASE_URL as string).replace(/\/$/, '') + '/spasibo/');
       track(GOAL[kind], { form: kind, service: String(body.service ?? ''), page: location.pathname }, goto);
