@@ -16,15 +16,16 @@ example.ru {
 	# CSP hosts, checked 2026-12-19 against Yandex docs:
 	#  Metrika (yandex.ru/support/metrica/ru/code/install-counter-csp): mc.yandex.ru, mc.yandex.com, mc.webvisor.com, mc.webvisor.org, yastatic.net,
 	#    wss:// the same mc.* hosts (Webvisor); child-src / frame-src blob: + mc.yandex.ru (Webvisor, click map); img-src mc.* (counter pixel).
-	#  SmartCaptcha (PR C): the docs name only the script host smartcaptcha.cloud.yandex.ru; the check endpoint smartcaptcha.yandexcloud.net is called by
-	#    our server, not the browser. The widget iframe / connect hosts are NOT documented: both smartcaptcha hosts are allowed for script/frame/connect
-	#    as a guess. VERIFY in the browser console (CSP violations) on the test host once the captcha is wired in PR C, then narrow it.
+	#  SmartCaptcha (PR C): docs yandex.cloud/en/docs/smartcaptcha/operations/advanced-method name one host, smartcaptcha.cloud.yandex.ru (captcha.js and the
+	#    widget). The docs publish no CSP list; allowed for script-src, frame-src (the widget / challenge iframe) and connect-src on that one host.
+	#    The check endpoint (also smartcaptcha.cloud.yandex.ru/validate) is called by our server, not the browser. VERIFY in the console (CSP violations)
+	#    on the test host with a real key; add a host only if a violation names it.
 	#  Scripts are all files (build:prod sets assetsInlineLimit 0), so script-src has no 'unsafe-inline'. style-src keeps 'unsafe-inline': Astro inlines
 	#  component CSS and a few style="" attributes remain.
 	#  frame-ancestors (D-190): only our site and the Metrika report views (click map, scroll map, Webvisor frame the site); no X-Frame-Options, it cannot
 	#  allow-list hosts. VERIFY the host list against the Metrika CSP page («frame-ancestors») on the test host before launch.
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; child-src blob: https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.by https://metrica.yandex.com https://metrika.yandex.kz https://*.webvisor.com"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net https://smartcaptcha.cloud.yandex.ru; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org https://smartcaptcha.cloud.yandex.ru; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://smartcaptcha.cloud.yandex.ru; child-src blob: https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.by https://metrica.yandex.com https://metrika.yandex.kz https://*.webvisor.com"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
