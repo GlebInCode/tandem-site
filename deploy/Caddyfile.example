@@ -1,0 +1,92 @@
+# Caddy config of the production / test host (D-189, brief launch-readiness §3.6; redirect map: launch-plan.md step 9).
+# Copy to /etc/caddy/Caddyfile, replace the two hosts. The site is the static `npm run build:prod` output, released to
+# /var/www/tandem/releases/<sha> with /var/www/tandem/current as the symlink. Domain is undecided (D-189): the host name is the only thing to change.
+# Test host: <ip-with-dashes>.sslip.io behind basic auth (see the commented block in `handle`).
+
+# www → apex, one 301 (add the www host to DNS; Caddy gets both certificates by itself)
+www.example.ru {
+	redir https://example.ru{uri} permanent
+}
+
+example.ru {
+	root * /var/www/tandem/current
+	encode zstd gzip
+
+	# --- security headers ---
+	# CSP hosts, checked 2026-12-19 against Yandex docs:
+	#  Metrika (yandex.ru/support/metrica/ru/code/install-counter-csp): mc.yandex.ru, mc.yandex.com, mc.webvisor.com, mc.webvisor.org, yastatic.net,
+	#    wss:// the same mc.* hosts (Webvisor); child-src / frame-src blob: + mc.yandex.ru (Webvisor, click map); img-src mc.* (counter pixel).
+	#  SmartCaptcha (PR C): the docs name only the script host smartcaptcha.cloud.yandex.ru; the check endpoint smartcaptcha.yandexcloud.net is called by
+	#    our server, not the browser. The widget iframe / connect hosts are NOT documented: both smartcaptcha hosts are allowed for script/frame/connect
+	#    as a guess. VERIFY in the browser console (CSP violations) on the test host once the captcha is wired in PR C, then narrow it.
+	#  Scripts are all files (build:prod sets assetsInlineLimit 0), so script-src has no 'unsafe-inline'. style-src keeps 'unsafe-inline': Astro inlines
+	#  component CSS and a few style="" attributes remain.
+	#  frame-ancestors 'none' / X-Frame-Options DENY (brief): the Metrika click-map and scroll-map views frame the site from metrika.yandex.ru and will be
+	#  blocked. If the owner wants them: frame-ancestors 'self' https://metrika.yandex.ru (full host list: same CSP page, «Адреса для frame-ancestors») and drop X-Frame-Options.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; child-src blob: https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		X-Frame-Options "DENY"
+		# HSTS without preload; add `; preload` only after a stable month (brief §3.6)
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# --- cache: hashed assets for a year, photos / video for a month, HTML and the rest for 5 minutes ---
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@media path /img/* /video/* /icons.svg
+	header @media Cache-Control "public, max-age=2592000"
+	@html not path /_astro/* /img/* /video/* /icons.svg
+	header @html Cache-Control "public, max-age=300"
+
+	# --- old Tilda URLs → new pages, all 301 (launch-plan.md step 9; verify with `curl -I` on each) ---
+	redir /vyvoz-musora-i-grunta /vyvoz-musora/ permanent
+	redir /vyvoz-musora-i-grunta/ /vyvoz-musora/ permanent
+	redir /nerudnye-materialy /nerudnye-materialy/ permanent
+	redir /utilizaciya-opasnyh-othodov /utilizaciya-opasnyh-othodov/ permanent
+	redir /vyvoz-snega /vyvoz-snega/ permanent
+	redir /contacts /kontakty/ permanent
+	redir /contacts/ /kontakty/ permanent
+	redir /privacy /privacy/ permanent
+	redir /thanks /spasibo/ permanent
+	redir /thanks/ /spasibo/ permanent
+	redir /geografiya /dostavka/ permanent
+	redir /geografiya/ /dostavka/ permanent
+
+	# any other folder URL without the trailing slash → with it, 301 (file_server alone answers 308)
+	@noslash {
+		not path */
+		not path *.*
+		file {path}/index.html
+	}
+	redir @noslash {path}/ permanent
+
+	# --- lead server (PR B, feat/lead-server): stub, listens on localhost only ---
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle {
+		# test host only: uncomment and put a bcrypt hash (`caddy hash-password`) instead of the placeholder
+		# basicauth {
+		#	test <hash>
+		# }
+		file_server
+	}
+
+	# 404 page is served with status 404
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+
+	log {
+		output file /var/log/caddy/tandem-access.log
+	}
+}
