@@ -137,6 +137,17 @@ for (const f of [...walk(join(site, 'src'), '.css'), ...walk(join(site, 'src'), 
   });
 }
 
+// Font sizes (lesson literal-colour, 3rd time in PR #55): a component or page <style> uses var(--fs-*), never the raw px of a token.
+// global.css keeps its legacy literals (≈ 70) until a redesign pass; new shared CSS there follows the same rule by review.
+const fsTokens = Object.fromEntries([...readFileSync(join(site, 'src/styles/global.css'), 'utf8').matchAll(/--(fs-[a-z0-9-]+):(\d+)px/g)].map(m => [m[2], m[1]]));
+for (const f of walk(join(site, 'src'), '.astro')) {
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/font(?:-size)?:\s*(?:\d{3}\s+)?(\d+)px/g)) {
+      if (fsTokens[m[1]]) problems.push(`${relative(site, f)}:${i + 1}: font size ${m[1]}px — use var(--${fsTokens[m[1]]})`);
+    }
+  });
+}
+
 // Typographer (src/middleware.ts → src/data/typo.ts): unit cases, then every built page (404 and probely too): no text node with a short word + plain space or a number + plain space + unit.
 import { typoHtml, typoText, SHORT_WORDS, UNITS } from '../src/data/typo.ts';
 const NB = '\u00a0';
