@@ -70,7 +70,7 @@ example.ru {
 
 	handle {
 		# test host only: uncomment and put a bcrypt hash (`caddy hash-password`) instead of the placeholder
-		# basicauth {
+		# basic_auth {
 		#	test <hash>
 		# }
 		file_server
