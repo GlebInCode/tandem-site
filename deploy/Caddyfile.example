@@ -21,14 +21,13 @@ example.ru {
 	#    as a guess. VERIFY in the browser console (CSP violations) on the test host once the captcha is wired in PR C, then narrow it.
 	#  Scripts are all files (build:prod sets assetsInlineLimit 0), so script-src has no 'unsafe-inline'. style-src keeps 'unsafe-inline': Astro inlines
 	#  component CSS and a few style="" attributes remain.
-	#  frame-ancestors 'none' / X-Frame-Options DENY (brief): the Metrika click-map and scroll-map views frame the site from metrika.yandex.ru and will be
-	#  blocked. If the owner wants them: frame-ancestors 'self' https://metrika.yandex.ru (full host list: same CSP page, «Адреса для frame-ancestors») and drop X-Frame-Options.
+	#  frame-ancestors (D-190): only our site and the Metrika report views (click map, scroll map, Webvisor frame the site); no X-Frame-Options, it cannot
+	#  allow-list hosts. VERIFY the host list against the Metrika CSP page («frame-ancestors») on the test host before launch.
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; child-src blob: https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://smartcaptcha.cloud.yandex.ru https://smartcaptcha.yandexcloud.net; child-src blob: https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.by https://metrica.yandex.com https://metrika.yandex.kz https://*.webvisor.com"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		X-Frame-Options "DENY"
 		# HSTS without preload; add `; preload` only after a stable month (brief §3.6)
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		-Server
