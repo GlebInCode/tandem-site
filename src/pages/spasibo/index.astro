@@ -1,0 +1,32 @@
+---
+// Thank-you page after a lead (D-189, brief launch-readiness §3.2). noindex, not in the sitemap. The form flow that lands here is PR C.
+// The Tilda URL /thanks is redirected here by the server (deploy/Caddyfile.example); Direct keeps a URL goal on /spasibo/.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { company, messengers, link, u } from '../../data/site';
+import { navJobs } from '../../data/nav';
+import { callbackText } from '../../data/legal';
+---
+<Base title="Заявка принята — спасибо, что обратились в ТАНДЕМ" description="Заявка принята. Мы перезвоним по указанному номеру. Если вопрос срочный, позвоните или напишите в мессенджер — отвечаем круглосуточно." noindex>
+<main><section class="s thanks"><div class="in">
+  <h1>Заявка принята</h1>
+  <p class="lead">{callbackText}. Если вопрос срочный, позвоните сами или напишите в мессенджер: отвечаем круглосуточно.</p>
+  <div class="th-act">
+    <a class="btn p" href={company.phoneHref}><Icon name="phone" size="m" />Позвонить</a>
+    <div class="msg">{messengers.map(m => <a href={m.href} target="_blank" rel="noopener" aria-label={m.name}><img src={u(`/img/brand/${m.icon}-dark.svg`)} alt=""></a>)}</div>
+  </div>
+  <h2>Пока ждёте</h2>
+  <ul class="th-links">{navJobs.map(j => <li><a class="btn soft" href={link(j.all.href)}>{j.label}</a></li>)}</ul>
+</div></section></main>
+</Base>
+
+<style>
+  .thanks{padding-block:72px}
+  .thanks h1{font-size:var(--fs-h1);line-height:1.1;font-weight:600;letter-spacing:-.025em;margin:0 0 16px}
+  .thanks .lead{font-size:var(--fs-lead);line-height:1.45;color:var(--ink2);max-width:30em;margin:0 0 28px}
+  .th-act{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+  .th-act .msg{border-left:0;padding-left:0}
+  .thanks h2{font-size:var(--fs-h3);line-height:1.25;font-weight:600;margin:0 0 16px}
+  .th-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;max-width:52em}
+  @media (max-width:900px){.thanks{padding-block:40px}.thanks h1{font-size:var(--fs-h1-m)}.thanks .lead{font-size:17px}}
+</style>

@@ -15,3 +15,6 @@ export const processors = [
   { who: 'ООО «ЯНДЕКС.ОБЛАКО», ОГРН 1187746678580, ИНН 7704458262', address: '⟦адрес из ЕГРЮЛ⟧', what: 'сервис защиты форм от спама (SmartCaptcha)', data: 'данные из раздела 3.4' },
   { who: '⟦юридическое лицо почтового сервиса mail.ru⟧', address: '⟦адрес из ЕГРЮЛ⟧', what: 'доставка уведомлений о заявках сотрудникам Оператора', data: 'данные из раздела 3.1' },
 ];
+
+// TODO(lr-callback): the call-back time the client promises. Not confirmed → no number on /spasibo/. Confirmed → e.g. «Перезвоним в течение 15 минут».
+export const callbackText = 'Скоро перезвоним';
