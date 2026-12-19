@@ -1,0 +1,6 @@
+---
+// Bot trap of a live form (brief launch-readiness §5, D-188): a real-looking field off-screen, not display:none (bots skip those), out of the tab order.
+// The server drops a lead whose `website` is filled. Rendered only when the build talks to the lead server (PUBLIC_API), so a preview is unchanged.
+import { apiLive } from '../data/site';
+---
+{apiLive && <div class="hp" aria-hidden="true"><label>Сайт<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>}

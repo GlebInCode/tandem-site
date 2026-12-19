@@ -190,6 +190,12 @@ if (PROD) {
     // CSP is script-src 'self': inline scripts (other than JSON-LD data) would be blocked
     for (const m of html.matchAll(/<script\b([^>]*)>/g)) if (!/\bsrc=|type="application\/ld\+json"/.test(m[1])) problems.push(`${page}: inline <script> — the production CSP forbids it (assetsInlineLimit 0 missing?)`);
     if (!/id="cookie-banner"[^>]*data-ym="\d+"/.test(html)) problems.push(`${page}: no cookie banner with data-ym (PUBLIC_YM_ID missing?)`);
+    // live forms (PR C): every form posts to the lead server and carries the honeypot; no trial text is left
+    for (const m of html.matchAll(/<form\b[\s\S]*?<\/form>/g)) {
+      if (!/\bdata-lead\b/.test(m[0].slice(0, m[0].indexOf('>')))) problems.push(`${page}: a <form> without data-lead (not wired to the lead server)`);
+      if (!/<input\b(?=[^>]*name="website")(?=[^>]*tabindex="-1")(?=[^>]*autocomplete="off")/.test(m[0])) problems.push(`${page}: a <form> without the honeypot field «website» (tabindex -1, autocomplete off)`);
+    }
+    if (/Пробная версия/.test(html)) problems.push(`${page}: «Пробная версия» in the production HTML (PUBLIC_API missing?)`);
     if (!/data-cookie-settings/.test(html)) problems.push(`${page}: footer has no «Настройки cookie» button`);
     if (!/href="[^"]*\/privacy\/"[^>]*>Политика конфиденциальности/.test(html)) problems.push(`${page}: footer has no link «Политика конфиденциальности»`);
   }
@@ -216,6 +222,7 @@ if (PROD) {
   for (const f of htmlFiles) {
     const html = read(f);
     if (/id="cookie-banner"|data-cookie-settings|mc\.yandex\./.test(html)) problems.push(`${pageOf(f)}: preview build has the cookie banner or Metrika (PUBLIC_YM_ID must be unset)`);
+    if (/data-lead\b|name="website"/.test(html)) problems.push(`${pageOf(f)}: preview build has a live form (data-lead / honeypot): PUBLIC_API must be unset, the preview never sends`);
     if (!/<meta name="robots" content="noindex/.test(html) && !/http-equiv="refresh"/.test(html)) problems.push(`${pageOf(f)}: preview build is indexable (PUBLIC_INDEXABLE must be unset)`);
   }
 }

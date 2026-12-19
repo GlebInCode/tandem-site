@@ -26,7 +26,10 @@ test('Telegram text: a service holding digits or an address is dropped, not sent
   assert.equal(telegramText({ ...base, service: '89854474100' }), 'Новая заявка №3 · 14:32');
   assert.equal(telegramText({ ...base, service: 'ул. Мира 3' }), 'Новая заявка №3 · 14:32');
   assert.equal(telegramText({ ...base, service: null }), 'Новая заявка №3 · 14:32');
-  assert.equal(telegramText({ ...base, service: 'Доставка материалов' }), 'Новая заявка №3 · Доставка материалов · 14:32');
+  // D-190: plain words that are not one of our services are dropped too
+  assert.equal(telegramText({ ...base, service: 'Доставка материалов' }), 'Новая заявка №3 · 14:32');
+  assert.equal(telegramText({ ...base, service: 'Иван Петров' }), 'Новая заявка №3 · 14:32');
+  assert.equal(telegramText({ ...base, service: 'Вывоз снега' }), 'Новая заявка №3 · Вывоз снега · 14:32');
   assert.equal(telegramText({ ...base, form: 'review', service: 'Вывоз снега' }), 'Новая заявка №3 · Вывоз снега · 14:32 · отзыв');
 });
 
@@ -41,6 +44,8 @@ test('email: full lead, subject with +7 985 …, Moscow time, marks', async () =
   assert.ok(mail.html.includes('<table'));
   const suspect = leadEmail({ ...row(w), marks: 'suspect,captcha_unchecked' });
   assert.match(suspect.text, /Отметки: подозрительно: ссылка в тексте; без проверки капчей/);
+  const missing = leadEmail({ ...row(w), marks: 'captcha_missing' });
+  assert.match(missing.text, /Отметки: без токена капчи/);
 });
 
 test('email: html escapes user text', async () => {
@@ -168,4 +173,18 @@ test('Telegram off / SMTP off in config: no rows for that channel', async () => 
   await w.post(lead());
   assert.equal(w.count('outbox'), 0);
   assert.equal(w.count(), 1);
+});
+
+test('DRY_RUN: notifications are printed, nothing reaches Telegram or SMTP', async () => {
+  const w = makeWorld({ DRY_RUN: 'true', TG_TOKEN: '', SMTP_HOST: '' });
+  await w.post(lead());
+  const printed = [];
+  const orig = console.log;
+  console.log = (...a) => printed.push(a.join(' '));
+  try { await processOutbox(w.ctx, w.clock); } finally { console.log = orig; }
+  assert.equal(w.tgSent.length, 0);
+  assert.equal(w.mails.length, 0);
+  assert.ok(printed.some((x) => x.includes('DRY_RUN: NOT SENT TELEGRAM') && x.includes('Новая заявка №1')));
+  assert.ok(printed.some((x) => x.includes('DRY_RUN: NOT SENT EMAIL') && x.includes('Заявка №1')));
+  assert.equal(w.db.prepare("SELECT COUNT(*) AS n FROM outbox WHERE status = 'sent'").get().n, 2);
 });

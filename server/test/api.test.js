@@ -121,7 +121,6 @@ test('check 6: captcha on, ok / failed / missing token / Yandex unreachable', as
 
   w.captchaMode = 'failed';
   assert.deepEqual(await json(await w.post(lead())), { ok: true }); // silent reject
-  assert.deepEqual(await json(await w.post(lead({ captchaToken: undefined }))), { ok: true });
   assert.equal(w.count(), 1);
 
   for (const mode of ['down', 'http500', 'nohost']) {
@@ -131,6 +130,23 @@ test('check 6: captcha on, ok / failed / missing token / Yandex unreachable', as
     assert.ok(r.id, mode);
     assert.equal(w.db.prepare('SELECT marks FROM leads WHERE id = ?').get(r.id).marks, 'captcha_unchecked', mode);
   }
+});
+
+test('check 6 (D-190): no captcha token is stored as captcha_missing, email only; a bad token stays a bot reject', async () => {
+  const w = makeWorld({ CAPTCHA_ON: 'true' });
+  for (const missing of [undefined, '', null]) {
+    w.clock += 11 * 60 * 1000;
+    const r = await json(await w.post(lead({ captchaToken: missing })));
+    assert.ok(r.id, `token ${missing}`);
+    assert.equal(w.db.prepare('SELECT marks FROM leads WHERE id = ?').get(r.id).marks, 'captcha_missing');
+    const ch = w.db.prepare('SELECT channel FROM outbox WHERE lead_id = ?').all(r.id).map((x) => x.channel);
+    assert.deepEqual(ch, ['email']);
+  }
+  assert.equal(w.captchaCalls.length, 0); // nothing to validate
+  w.captchaMode = 'failed';
+  w.clock += 11 * 60 * 1000;
+  assert.deepEqual(await json(await w.post(lead({ captchaToken: 'bad' }))), { ok: true });
+  assert.equal(w.count(), 3);
 });
 
 test('check 6: CAPTCHA_ON=false never calls Yandex', async () => {

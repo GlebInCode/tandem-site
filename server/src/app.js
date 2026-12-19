@@ -77,6 +77,7 @@ export function createApp(ctx) {
       const verdict = await checkCaptcha({ key: config.captchaKey, token: body.captchaToken, ip, fetch: ctx.fetch });
       if (verdict === 'failed') return botOk('captcha');
       if (verdict === 'unchecked') marks.push('captcha_unchecked');
+      if (verdict === 'missing') marks.push('captcha_missing'); // D-190: never lost silently, but no Telegram
     }
 
     // 7. links in free text -> stored, email only
@@ -84,7 +85,7 @@ export function createApp(ctx) {
 
     // Save first (lead + outbox in one transaction), notify second (the worker).
     const channels = [];
-    if (config.tg && !marks.includes('repeat') && !marks.includes('suspect')) channels.push('telegram');
+    if (config.tg && !marks.some((m) => m === 'repeat' || m === 'suspect' || m === 'captcha_missing')) channels.push('telegram');
     if (config.smtp) channels.push('email');
     const u = lead.utm;
     const id = transaction(db, () => {
