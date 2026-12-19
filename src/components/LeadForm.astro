@@ -14,10 +14,10 @@ const { service = services[0], verb = 'Рассчитаем', title = 'стои�
     <p>{text}</p>
   </div>
   <form class="leadf-form" novalidate>
-    <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-    <label>Имя<input name="name" autocomplete="name"><i class="hint">необязательно</i></label>
+    <label>Телефон<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" autocomplete="tel" placeholder="+7" required></label>
+    <label>Имя<input name="name" class="ym-disable-keys ym-hide-content" autocomplete="name"><i class="hint">необязательно</i></label>
     <label class="wide">Услуга<select name="service">{services.map(s => <option selected={s === service}>{s}</option>)}</select></label>
-    <label class="wide">Комментарий<textarea name="comment">{comment && `${comment}. `}</textarea><i class="hint">адрес, объём, сроки</i></label>
+    <label class="wide">Комментарий<textarea name="comment" class="ym-disable-keys ym-hide-content">{comment && `${comment}. `}</textarea><i class="hint">адрес, объём, сроки</i></label>
     <ConsentCheck />
     <button class="btn p" type="submit">Оставить заявку</button>
     <small class="msg-out">Пробная версия: заявка пока не отправляется.</small>

@@ -17,7 +17,7 @@ const { callText = 'перезвоним и посчитаем стоимост�
   <span class="odlg-or">или</span>
   <form class="odlg-f" novalidate>
     <input type="hidden" name="position">
-    <label>Телефон — {callText}<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+    <label>Телефон — {callText}<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" autocomplete="tel" placeholder="+7" required></label>
     <ConsentCheck />
     <button class="btn soft" type="submit">Перезвоните мне</button>
     <small class="odlg-msg"></small>
