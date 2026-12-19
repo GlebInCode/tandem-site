@@ -27,11 +27,10 @@ import { ymId, link } from '../data/site';
   .ckb-yes:hover{background:var(--dk4)}
   .ckb-no{background:var(--page);color:var(--ink);border:1px solid var(--line2)}
   .ckb-no:hover{background:var(--line)}
-  /* phones: above the call bar (.dock = 10 + 50 + 10 px + safe area), buttons stacked at equal width */
+  /* phones: above the call bar (.dock = 10 + 50 + 10 px + safe area), two buttons of equal width in a row */
   @media (max-width:900px){
     .ckb{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-    .ckb-act{flex-direction:column}
-    .ckb-b{width:100%;min-width:0}
+    .ckb-b{flex:1;min-width:0;padding:0 8px;font-size:14px}
   }
 </style>
 

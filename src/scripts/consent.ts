@@ -59,6 +59,7 @@ const choose = (choice: Choice) => {
 if (banner) {
   const saved = read();
   if (saved === 'all') loadMetrika();
+  else if (saved === 'necessary') dropMetrika(); // leftovers written while the counter was still running before the reload
   show(saved === null);
   banner.querySelectorAll<HTMLButtonElement>('[data-cookie]').forEach(b => b.addEventListener('click', () => choose(b.dataset.cookie as Choice)));
   document.addEventListener('click', (e) => {
