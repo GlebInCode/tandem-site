@@ -39,3 +39,9 @@ export const messengers = [
 
 // What the hero button (and the anchor bar button) puts in the order dialog by default: the H1 without the region tail.
 export const heroOrder = (h1: string) => h1.replace(/ (в|по) Москв.*$/, '');
+
+// Pages that exist but stay out of the sitemap (noindex or internal). The build check compares sitemap.xml with the built HTML.
+export const noindexPages = ['/spasibo/', '/probely/'];
+
+// Yandex Metrika counter id; unset (every preview build) → no Metrika code at all, no cookie banner.
+export const ymId = (import.meta.env.PUBLIC_YM_ID as string | undefined) || '';
